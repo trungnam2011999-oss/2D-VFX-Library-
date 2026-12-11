@@ -10,7 +10,7 @@ SAMPLE = os.path.join(ROOT, 'design', 'samples', SAMPLE_NAME)
 SHOTS = os.path.join(ROOT, 'design', 'shots'); os.makedirs(SHOTS, exist_ok=True)
 URL = 'http://localhost:4173/'
 ELECTRON = '--electron' in sys.argv
-EXE = os.path.join(ROOT, 'out-test', 'win-unpacked', 'SpineStage Studio.exe')
+EXE = os.path.join(ROOT, os.environ.get('SPINESTAGE_BUILD', 'out-test'), 'win-unpacked', 'SpineStage Studio.exe')
 # Separate profile so the test never touches the user's own app data (OPFS, saved library root).
 TEST_PROFILE = os.path.join(ROOT, 'out-test', 'profile')
 
