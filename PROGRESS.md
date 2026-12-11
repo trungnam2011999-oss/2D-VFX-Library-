@@ -191,3 +191,22 @@ entered, so commits are **local only**; run `git push origin feature/animation-l
   Preview body), real Explorer/Recycle Bin paths.
 - Git: 11 local commits on `feature/animation-library`, **not pushed** (push waits for a GitHub login in Git
   Credential Manager; no credentials were entered). Run `git push origin feature/animation-library`.
+
+## Real Spine file tests (2026-12-11)
+- Sample: `D:\SOURCE\SPINE TEMPLATE FX\Arrow_FX\lrsc6` (Spine 3.8.75, 1 animation) copied to `design/samples/lrsc6/`
+  (git-ignored; the original is never touched). The template folder only has 3.8 files; no 4.1 sample yet.
+- `tools/real_test.py` copies the sample into the private file system and opens it with a test-only hook
+  (`?testRoot=VFX`, Electron `--test-root=VFX`), then checks: JSON Preview loads it and the effect is in view,
+  Render Queue renders a thumbnail, the WebM really has frames, the library shows it, preview plays the original,
+  Split lists the animations, "Needs re-render" appears after the skeleton changes, "Re-render thumbnail" clears it.
+- `python tools/real_test.py --electron` runs the same against the built exe (`out-test/win-unpacked`) through the
+  DevTools port, with a separate `--user-data-dir` profile so the user's own app data is never touched.
+- Result: **11/11 in the browser, 11/11 in Electron.** Fonts render correctly in Electron.
+- Bugs found and fixed by these tests:
+  1. **Thumbnails were empty videos** (110 bytes, black cards) although marked "Rendered": the recorder's tracks
+     were stopped before it flushed, and the VP9 encoder sometimes yields no frames for the first short clip.
+     Fix: stop tracks after `onstop`, fall back to VP8 when the result is empty, and treat < 1 KB as an error.
+  2. JSON Preview opened VFX off-screen (fitted to the setup pose): the first loop now fits the union of the poses
+     played (stops as soon as the user pans / zooms / presses Fit).
+  3. The thumbnail context menu stayed open over the Split screen.
+- Build with these fixes: `out-test\SpineStage Studio-1.0.0-win.zip` (`out\` was locked by a running copy of the app).

@@ -526,6 +526,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   const openSplit = async (item: AnyItem, silent = false) => {
     if (!root) return;
+    setMenu(null);
     // A spine asset splits its folder (or its images/ subfolder); a PNG sequence splits the folder it lives in.
     const rel = isSeqItem(item) ? item.relPath : item.asset.relPath;
     try {

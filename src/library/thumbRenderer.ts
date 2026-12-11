@@ -149,40 +149,50 @@ export async function renderThumbnailWebM(
     const ctx = recCanvas.getContext('2d');
     if (!ctx) throw new Error('2D canvas unavailable.');
 
-    const mimeType = pickMimeType();
-    const stream = recCanvas.captureStream(fps);
     // ~0.15 bit per pixel: small files, good enough for a 500px preview.
     const bitrate = Math.round(Math.min(2_500_000, Math.max(250_000, size.width * size.height * fps * 0.15)));
-    const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: bitrate });
-    const chunks: BlobPart[] = [];
-    recorder.ondataavailable = (e) => {
-      if (e.data && e.data.size > 0) chunks.push(e.data);
-    };
-    const stopped = new Promise<Blob>((resolve) => {
-      recorder.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' }));
-    });
-
     const frameMs = 1000 / fps;
 
-    recorder.start();
-    const startedAt = performance.now();
-    try {
-      for (let f = 0; f < totalFrames; f++) {
-        if (options.isCancelled?.()) throw new DOMException('Cancelled', 'AbortError');
-        instance.seek(animInfo.name, f / fps, false);
-        instance.draw(THUMB_BG);
-        ctx.drawImage(glCanvas, 0, 0);
-        // Drift-compensated pacing: MediaRecorder timestamps frames in real time.
-        const wait = startedAt + (f + 1) * frameMs - performance.now();
-        await new Promise((r) => setTimeout(r, Math.max(0, wait)));
+    const record = async (mimeType: string): Promise<Blob> => {
+      const stream = recCanvas.captureStream(fps);
+      const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: bitrate });
+      const chunks: BlobPart[] = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+      const stopped = new Promise<Blob>((resolve) => {
+        recorder.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' }));
+      });
+      recorder.start();
+      const startedAt = performance.now();
+      try {
+        for (let f = 0; f < totalFrames; f++) {
+          if (options.isCancelled?.()) throw new DOMException('Cancelled', 'AbortError');
+          instance.seek(animInfo.name, f / fps, false);
+          instance.draw(THUMB_BG);
+          ctx.drawImage(glCanvas, 0, 0);
+          // Drift-compensated pacing: MediaRecorder timestamps frames in real time.
+          const wait = startedAt + (f + 1) * frameMs - performance.now();
+          await new Promise((r) => setTimeout(r, Math.max(0, wait)));
+        }
+      } finally {
+        if (recorder.state !== 'inactive') recorder.stop();
       }
-    } finally {
-      if (recorder.state !== 'inactive') recorder.stop();
-      stream.getTracks().forEach((t) => t.stop());
-    }
+      // Stop the tracks only after the recorder has flushed: stopping them right after stop() drops the
+      // frames (the file is just a ~110 byte header).
+      try {
+        return await stopped;
+      } finally {
+        stream.getTracks().forEach((t) => t.stop());
+      }
+    };
 
-    const blob = await stopped;
-    if (blob.size === 0) throw new Error('Recorded video is empty.');
+    const first = pickMimeType();
+    let blob = await record(first);
+    // The VP9 encoder sometimes produces no frames for the first short clip of a page; VP8 is reliable.
+    const vp8 = 'video/webm;codecs=vp8';
+    if (blob.size < 1024 && first !== vp8 && MediaRecorder.isTypeSupported(vp8)) blob = await record(vp8);
+    if (blob.size < 1024) throw new Error(`Recorded video is empty (${blob.size} bytes).`);
     return { blob, width: size.width, height: size.height, fps, durationSec };
   } finally {
     try {

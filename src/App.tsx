@@ -611,6 +611,24 @@ export default function App() {
     };
   }, [handleIncomingFiles, openDirectoryHandleAndLoad]);
 
+  // Test hook: `?testRoot=<path inside the origin private file system>` (Electron: `--test-root=<path>`)
+  // opens that folder as if it was picked with "Open Folder". Used by tools/real_test.py; no effect otherwise.
+  const testRootDone = useRef(false);
+  useEffect(() => {
+    const name = new URLSearchParams(window.location.search).get('testRoot');
+    if (!name || testRootDone.current || !navigator.storage?.getDirectory) return;
+    testRootDone.current = true;
+    void (async () => {
+      try {
+        let dir = await navigator.storage.getDirectory();
+        for (const part of name.split('/').filter(Boolean)) dir = await dir.getDirectoryHandle(part);
+        await openDirectoryHandleAndLoad(dir);
+      } catch (err) {
+        console.error('testRoot failed', err);
+      }
+    })();
+  }, [openDirectoryHandleAndLoad]);
+
   const handleOpenRootFolder = useCallback(async () => {
     if (supportsDirectoryPicker()) {
       try {

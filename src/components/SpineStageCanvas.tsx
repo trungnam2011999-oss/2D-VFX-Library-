@@ -171,11 +171,17 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
       };
     }, []);
 
-    const fitCamera = () => {
+    // After loading, the first pass of the animation keeps the view fitted to the union of the poses seen so
+    // far (VFX often fly far from the setup pose). Any pan / zoom by the user stops it.
+    const autoFitRef = useRef<{ pending: boolean; played: number; box: { x: number; y: number; width: number; height: number } | null }>({ pending: false, played: 0, box: null });
+    const stopAutoFit = () => {
+      autoFitRef.current.pending = false;
+    };
+    const fitCamera = (box?: { x: number; y: number; width: number; height: number }) => {
       const inst = instanceRef.current;
       const canvas = canvasRef.current;
       if (!inst || !canvas) return;
-      const b = inst.getBounds();
+      const b = box ?? inst.getBounds();
       const pad = 1.35;
       const w = Math.max(40, b.width);
       const h = Math.max(40, b.height);
@@ -276,7 +282,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
     };
 
     useImperativeHandle(ref, () => ({
-      fitToView: fitCamera,
+      fitToView: () => { stopAutoFit(); fitCamera(); },
       resetView: () => {
         cameraRef.current = { x: 0, y: 120, zoom: 1 };
         setZoomDisplay(100);
@@ -392,6 +398,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
           });
 
           fitCamera();
+          autoFitRef.current = { pending: true, played: 0, box: null };
           setLoading(false);
 
           let lastTime = performance.now();
@@ -414,6 +421,25 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
               inst.update(rawDelta * s.speed);
             } else {
               inst.update(0);
+            }
+
+            const af = autoFitRef.current;
+            if (af.pending && s.isPlaying && !s.setupPosePreview) {
+              af.played += rawDelta * s.speed;
+              const b = inst.getBounds();
+              if (Number.isFinite(b.width) && b.width > 0 && Number.isFinite(b.x)) {
+                if (!af.box) af.box = { ...b };
+                else {
+                  const x1 = Math.min(af.box.x, b.x);
+                  const y1 = Math.min(af.box.y, b.y);
+                  const x2 = Math.max(af.box.x + af.box.width, b.x + b.width);
+                  const y2 = Math.max(af.box.y + af.box.height, b.y + b.height);
+                  af.box = { x: x1, y: y1, width: x2 - x1, height: y2 - y1 };
+                }
+                fitCamera(af.box);
+              }
+              const dur = inst.animations.find((a) => a.name === s.activeAnimation)?.duration ?? 1;
+              if (af.played >= Math.min(1.5, Math.max(0.3, dur))) af.pending = false;
             }
 
             inst.renderer.camera.position.x = cameraRef.current.x;
@@ -519,6 +545,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const dx = (e.clientX - dragRef.current.startX) * dpr;
       const dy = (e.clientY - dragRef.current.startY) * dpr;
+      stopAutoFit();
       cameraRef.current.x = dragRef.current.camStartX - dx * cameraRef.current.zoom;
       cameraRef.current.y = dragRef.current.camStartY + dy * cameraRef.current.zoom;
     };
@@ -538,6 +565,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
       e.preventDefault();
       const factor = e.deltaY < 0 ? 1.12 : 0.89;
       const nextZoom = Math.min(12, Math.max(0.05, cameraRef.current.zoom / factor));
+      stopAutoFit();
       cameraRef.current.zoom = nextZoom;
       setZoomDisplay(Math.round((1 / nextZoom) * 100));
     };
@@ -900,6 +928,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
               type="button"
               onClick={() => {
                 const next = Math.max(0.05, cameraRef.current.zoom * 1.2);
+                stopAutoFit();
                 cameraRef.current.zoom = next;
                 setZoomDisplay(Math.round((1 / next) * 100));
               }}
@@ -911,6 +940,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
             <button
               type="button"
               onClick={() => {
+                stopAutoFit();
                 cameraRef.current.zoom = 1;
                 setZoomDisplay(100);
               }}
@@ -923,6 +953,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
               type="button"
               onClick={() => {
                 const next = Math.min(12, cameraRef.current.zoom / 1.2);
+                stopAutoFit();
                 cameraRef.current.zoom = next;
                 setZoomDisplay(Math.round((1 / next) * 100));
               }}
@@ -934,7 +965,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
             <div className="w-px h-4 bg-white/10 mx-0.5" />
             <button
               type="button"
-              onClick={fitCamera}
+              onClick={() => { stopAutoFit(); fitCamera(); }}
               title="Fit to viewport [F]"
               className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-200 hover:text-white hover:bg-white/10 rounded transition-colors whitespace-nowrap shrink-0"
             >
@@ -944,6 +975,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
             <button
               type="button"
               onClick={() => {
+                stopAutoFit();
                 cameraRef.current = { x: 0, y: 120, zoom: 1 };
                 setZoomDisplay(100);
               }}

@@ -32,7 +32,12 @@ function createWindow(targetUrl) {
     win.loadURL(targetUrl);
   } else {
     const distIndex = path.join(__dirname, '..', 'dist', 'index.html');
-    win.loadFile(distIndex);
+    // Test only: --test-root=<folder in the private file system> --test-tab=spine|library
+    const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || '').slice(k.length + 3);
+    const query = {};
+    if (arg('test-root')) query.testRoot = arg('test-root');
+    if (arg('test-tab')) query.tab = arg('test-tab');
+    win.loadFile(distIndex, Object.keys(query).length ? { query } : undefined);
   }
 }
 
