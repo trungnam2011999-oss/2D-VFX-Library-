@@ -142,10 +142,17 @@ async def flow(pg):
     check('preview plays the original spine (no error)', await pg.get_by_text('Original spine file not found').count() == 0)
     # 4. Split for a spine asset
     await card.first.click(button='right'); await pg.wait_for_timeout(300)
-    await pg.get_by_role('button', name='Split images').click(); await pg.wait_for_timeout(4000)
-    await snap(pg, 'split_spine')
-    check('Split lists the animations', await pg.get_by_text('Animations', exact=False).count() > 0)
-    await pg.get_by_text('Back to library').first.click(); await pg.wait_for_timeout(800)
+    await pg.get_by_role('button', name='Split images').click(); await pg.wait_for_timeout(2500)
+    drawer = pg.locator('[data-split-drawer]')
+    check('Split images opens the drawer under the library (no separate screen)',
+          await drawer.count() == 1 and await pg.get_by_text('Back to library').count() == 0)
+    n = await drawer.locator('.lib-card').count()
+    check('drawer lists the images of the thumbnail folder', n > 0, f'{n} cards')
+    if n:
+        await drawer.locator('.lib-card').first.click(); await pg.wait_for_timeout(1500)
+        check('clicking an image opens it in the preview pane', await pg.get_by_role('button', name='Edit tools').count() > 0)
+    await snap(pg, 'split_drawer')
+    await pg.get_by_role('button', name='Close images folder').click(); await pg.wait_for_timeout(500)
     # 5. Stale + re-render
     await pg.evaluate(TOUCH, f'{ASSET}/{SAMPLE_NAME}.json')
     await pg.get_by_role('button', name='Rescan').first.click(); await pg.wait_for_timeout(3000)

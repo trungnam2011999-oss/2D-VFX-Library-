@@ -270,3 +270,12 @@ diff 7.3%, the rest is data: effect art, animation count, recent folder names).
 - Folder loaded without write access (drag & drop / file input): items show "Queued" (was "File not loaded") and
   Render all explains that the folder must be opened with Open Folder.
 - `tools/queue_all_test.py --src <folder> --limit N`: 20 skeletons of the user's folder, 33/33 queued and rendered.
+
+## Split images: bottom drawer instead of a separate screen (user request)
+- "Split images" (thumbnail context menu) and the seq preview's "Folder images" button no longer open the full Split
+  screen. They show the thumbnail folder's images in an "Images folder" drawer under the library: Hide/Show, folder
+  label, All / Sequence / Singles filters, close ✕, a scrolling strip of image cards. Clicking a card opens it in the
+  preview pane on the right (Edit tools work as usual). The drawer takes its own space in the layout, so it covers no
+  card (the old drawer was an overlay). The Split / SplitCollapsed boards are no longer used for this flow;
+  `SplitScreen.tsx` is kept in the repo but not mounted.
+- real_test: 15/15 (drawer opens, lists 2 image groups of lrsc6, click opens the preview).

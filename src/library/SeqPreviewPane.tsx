@@ -172,8 +172,8 @@ export function SeqPreviewPane({ seq, isActive, editing, onToggleEdit, onOpenSpl
           </div>
         </div>
         {!editing && onOpenSplit && (
-          <button type="button" onClick={onOpenSplit} title="Open this folder in the Split screen" className="lib-btn" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}>
-            Open in Split
+          <button type="button" onClick={onOpenSplit} title="Show the images of this folder in the drawer below" className="lib-btn" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}>
+            Folder images
           </button>
         )}
       </div>

@@ -128,24 +128,18 @@ async def SeqEdit(pg):
 
 async def open_split(pg):
     await open_seq(pg)
-    await pg.get_by_role('button', name='Open in Split').click(); await pg.wait_for_timeout(2000)
+    await pg.get_by_role('button', name='Folder images').click(); await pg.wait_for_timeout(2000)
 
+# "Split images" is a drawer under the library now (user request), not the Split / SplitCollapsed boards.
 @screen
 async def Split(pg):
+    await pg.get_by_text('hit_big · default').first.click(button='right'); await pg.wait_for_timeout(300)
+    await pg.get_by_role('button', name='Split images').click(); await pg.wait_for_timeout(2000)
+    await shot(pg, 'Split_drawer')
     await open_split(pg)
-    await pg.get_by_role('button', name='Tint #EAB308').click(); await pg.wait_for_timeout(600)
-    await shot(pg, 'Split')
-    await pg.get_by_role('button', name='Background Pick custom background color').click(); await pg.wait_for_timeout(300)
-    await shot(pg, 'Split_picker')
-
-@screen
-async def SplitCollapsed(pg):
-    await open_split(pg)
-    await pg.get_by_role('button', name='Hide image panel').click()
-    await pg.get_by_role('tab', name='Optimize').click()
-    await pg.get_by_role('button', name='÷2 Frames').click()
-    await pg.get_by_role('button', name='Scan dupes / empty').click(); await pg.wait_for_timeout(1200)
-    await shot(pg, 'SplitCollapsed')
+    await shot(pg, 'Split_drawer_seq')
+    await pg.get_by_role('button', name='Hide', exact=True).click(); await pg.wait_for_timeout(300)
+    await shot(pg, 'Split_drawer_hidden')
 
 @screen
 async def Rename(pg):

@@ -21,7 +21,6 @@ import {
 import { LibraryPreview } from './LibraryPreview';
 import { SeqCard } from './SeqCard';
 import { SeqEditor } from './SeqEditor';
-import { SplitScreen } from './SplitScreen';
 import { CardTitle } from './CardTitle';
 import { loadBundleForAsset } from './bundleLoader';
 import { renderThumbnailWebM } from './thumbRenderer';
@@ -207,6 +206,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const [dragging, setDragging] = useState(false);
   const dSearch = useDeferredValue(search);
   const [split, setSplit] = useState<{ item: AnyItem; seqs: VfxSequence[] } | null>(null);
+  // "Split images" shows the thumbnail's folder images in a drawer under the library (no separate screen).
+  const [drawerOpen, setDrawerOpen] = useState(true);
+  const [splitFilter, setSplitFilter] = useState<'all' | 'seq' | 'single'>('all');
   // Edit panel <-> preview pane: the processed stage is portaled into the preview, transport is shared.
   const [stageHost, setStageHost] = useState<HTMLDivElement | null>(null);
   const [editW, setEditW] = useState(420);
@@ -568,8 +570,12 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       if (seqs.length === 0) seqs = await loadFolderSequences(root, rel);
       setSplit({ item, seqs });
       setSelectedId(item.id);
-      setActiveSeq(null);
-      setEditOpen(false);
+      if (!silent) setDrawerOpen(true);
+      // Keep a PNG sequence that is already open in the preview; a spine asset starts with no image picked.
+      if (!isSeqItem(item)) {
+        setActiveSeq(null);
+        setEditOpen(false);
+      }
       if (!silent && seqs.length === 0) showToast('No images found in this asset folder.');
     } catch (err) {
       setError(`Split failed: ${errorText(err)}`);
@@ -1234,7 +1240,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   const leftRail = leftCollapsed || editOpen;
   // Main boards draw plain 1px pane edges; the PNG sequence preview / edit boards show the splitter grips.
-  const plainEdges = !activeSeq || !!split;
+  const plainEdges = !activeSeq;
   const currentItemTags = selectedItem ? data.items[selectedItem.id] ?? [] : [];
 
   const tagsBlock = (withImport: boolean) => (
@@ -1659,7 +1665,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         </section>
 
         {/* Pane 3: preview / edit */}
-        {activeSeq && root && !split ? (
+        {activeSeq && root ? (
           <>
             <Splitter side="right" label="preview" width={seqW} min={320} max={maxRight} collapsed={rightCollapsed} onResize={setSeqW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
             <div className="lib-pane lib-fade-in" style={{ width: rightCollapsed ? 0 : editOpen ? 400 : seqW, flex: 'none', display: 'flex', minHeight: 0, overflow: 'hidden' }}>
@@ -1698,7 +1704,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   onChanged={(msg) => {
                     thumbnailCache.invalidatePrefix(`${activeSeq.id}|`);
                     showToast(msg);
-                    void scan(root);
+                    void scan(root).then(() => split && void openSplit(split.item, true));
                   }}
                   onClose={() => setEditOpen(false)}
                   stageHost={stageHost}
@@ -1719,6 +1725,64 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           </>
         )}
       </div>
+
+      {/* Split images: the selected thumbnail's folder images, in a drawer that takes its own space (covers nothing). */}
+      {split && (() => {
+        const counts = {
+          all: split.seqs.length,
+          seq: split.seqs.filter((q) => q.frames.length > 1).length,
+          single: split.seqs.filter((q) => q.frames.length === 1).length,
+        };
+        const shown = split.seqs
+          .filter((q) => splitFilter === 'all' || (splitFilter === 'seq') === q.frames.length > 1)
+          .sort((a, b) => Number(a.frames.length === 1) - Number(b.frames.length === 1));
+        const label = isSeqItem(split.item) ? split.item.label : split.item.asset.skeletonFile.replace(/\.(json|skel)$/i, '');
+        const folder = (isSeqItem(split.item) ? split.item.relPath : split.item.asset.relPath).join(' / ');
+        return (
+          <div data-split-drawer style={{ flex: 'none', display: 'flex', flexDirection: 'column', background: '#0E1117', borderTop: '1px solid rgba(255,255,255,.14)', boxShadow: '0 -8px 24px rgba(0,0,0,.3)' }}>
+            <div style={{ height: 44, flex: 'none', display: 'flex', alignItems: 'center', gap: 10, padding: '0 16px', fontSize: 12, minWidth: 0 }}>
+              <button type="button" className="lib-btn" onClick={() => setDrawerOpen((o) => !o)} aria-expanded={drawerOpen} style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 30, padding: '0 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#E2E8F0', fontWeight: 600 }}>
+                {drawerOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" style={{ transform: 'rotate(-90deg)' }} />}
+                {drawerOpen ? 'Hide' : 'Show'}
+              </button>
+              <span style={{ flex: 'none', fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 15 }}>Images folder</span>
+              <span title={folder} style={{ minWidth: 0, flex: '0 1 auto', fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: '#CBD5E1', padding: '3px 8px', background: '#171B24', border: '1px solid rgba(255,255,255,.08)', borderRadius: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {label} · {folder || '/'}
+              </span>
+              {(['all', 'seq', 'single'] as const).map((v) => (
+                <button key={v} type="button" onClick={() => setSplitFilter(v)} style={{ flex: 'none', height: 26, padding: '0 10px', borderRadius: 13, fontSize: 12, fontWeight: 600, background: splitFilter === v ? 'rgba(255,255,255,.1)' : 'transparent', border: `1px solid ${splitFilter === v ? '#CBD5E1' : 'rgba(255,255,255,.14)'}`, color: splitFilter === v ? '#fff' : '#CBD5E1' }}>
+                  {v === 'all' ? 'All' : v === 'seq' ? 'Sequence' : 'Singles'} {counts[v]}
+                </button>
+              ))}
+              <span style={{ marginLeft: 'auto', color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>
+                Click an image to preview it · numbered files play as a sequence
+              </span>
+              <button type="button" onClick={() => setSplit(null)} title="Close" aria-label="Close images folder" style={{ flex: 'none', display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: '#94A3B8', cursor: 'pointer' }}>
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {drawerOpen && (
+              <div style={{ display: 'flex', gap: 12, overflowX: 'auto', overflowY: 'hidden', padding: '2px 16px 14px', scrollbarGutter: 'stable' }}>
+                {shown.length === 0 && <p style={{ fontSize: 12, color: '#64748B', padding: '16px 0' }}>No images found in this folder.</p>}
+                {shown.map((q) => (
+                  <SeqCard
+                    key={q.id}
+                    id={q.id}
+                    seq={q}
+                    compact
+                    selected={activeSeq?.id === q.id}
+                    tabActive={isActive}
+                    onSelect={() => {
+                      setActiveSeq(q);
+                      setEditOpen(false);
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       <footer style={{ height: 28, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', background: '#0E1117', borderTop: border, fontSize: 12, color: '#94A3B8' }}>
         <span>
@@ -1988,26 +2052,6 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         <div style={{ ...panelStyle, position: 'fixed', bottom: 44, left: '50%', transform: 'translateX(-50%)', zIndex: 60, padding: '8px 16px', fontSize: 12 }}>{toast}</div>
       )}
 
-      {split && root && (
-        <SplitScreen
-          item={split.item}
-          seqs={split.seqs}
-          root={root}
-          kindLabel={kindLabel}
-          isActive={isActive}
-          activeSeq={activeSeq}
-          onSelectSeq={(q) => setActiveSeq(q)}
-          onBack={() => {
-            setSplit(null);
-            setActiveSeq(null);
-          }}
-          onChanged={(msg) => {
-            if (activeSeq) thumbnailCache.invalidatePrefix(`${activeSeq.id}|`);
-            showToast(msg);
-            void scan(root).then(() => void openSplit(split.item, true));
-          }}
-        />
-      )}
     </div>
   );
 }
