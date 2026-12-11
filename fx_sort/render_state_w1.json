@@ -1809,6 +1809,971 @@
     "shizhen",
     "shou"
    ]
+  },
+  "1/lrsc319": {
+   "items": [
+    {
+     "id": "f558eb23-05de-444d-8e15-65c6c6410577::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc319__in1__default.png",
+     "dur": 2
+    },
+    {
+     "id": "f558eb23-05de-444d-8e15-65c6c6410577::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc319__in2__default.png",
+     "dur": 1.0666999816894531
+    }
+   ],
+   "hints": [
+    "baodian",
+    "chongji",
+    "guangbolan",
+    "guangbolv",
+    "guangquan",
+    "juqi",
+    "juqiquan",
+    "keji",
+    "kuosanguangmang",
+    "lizi",
+    "lvquan"
+   ]
+  },
+  "1/lrsc321": {
+   "items": [
+    {
+     "id": "9e4ebb3c-ad77-4725-8fdd-8015bf12e3d6::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc321__in1__default.png",
+     "dur": 2
+    },
+    {
+     "id": "9e4ebb3c-ad77-4725-8fdd-8015bf12e3d6::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc321__in2__default.png",
+     "dur": 1.0666999816894531
+    }
+   ],
+   "hints": [
+    "baodian",
+    "chongji",
+    "guangbolan",
+    "guangbolv",
+    "guangquan",
+    "juqi",
+    "juqiquan",
+    "keji",
+    "kuosanguangmang",
+    "lizi",
+    "lvquan"
+   ]
+  },
+  "1/lrsc324": {
+   "items": [
+    {
+     "id": "6e3201b5-97b3-4489-87fa-75a7deb8ee7b::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc324__in__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "baodian",
+    "dian",
+    "guang",
+    "penjian",
+    "yuan"
+   ]
+  },
+  "1/lrsc327": {
+   "items": [
+    {
+     "id": "b3ea2b9b-bdc0-4b15-bc22-e829bd15d493::default::loop1",
+     "anim": "loop1",
+     "skin": "default",
+     "tile": "1_lrsc327__loop1__default.png",
+     "dur": 1
+    },
+    {
+     "id": "b3ea2b9b-bdc0-4b15-bc22-e829bd15d493::default::loop2",
+     "anim": "loop2",
+     "skin": "default",
+     "tile": "1_lrsc327__loop2__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "wings"
+   ]
+  },
+  "1/lrsc33": {
+   "items": [
+    {
+     "id": "ccf6828c-c3bc-4313-99ab-3a1bdbd2ae9d::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "1_lrsc33__action1__default.png",
+     "dur": 1.2999999523162842
+    },
+    {
+     "id": "ccf6828c-c3bc-4313-99ab-3a1bdbd2ae9d::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "1_lrsc33__action2__default.png",
+     "dur": 1.600000023841858
+    },
+    {
+     "id": "ccf6828c-c3bc-4313-99ab-3a1bdbd2ae9d::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "1_lrsc33__action3__default.png",
+     "dur": 1.600000023841858
+    }
+   ],
+   "hints": []
+  },
+  "1/lrsc332": {
+   "items": [
+    {
+     "id": "bd35f98d-921d-4303-b185-3ee4553ce892::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc332__in__default.png",
+     "dur": 1.4666999578475952
+    },
+    {
+     "id": "bd35f98d-921d-4303-b185-3ee4553ce892::default::loop",
+     "anim": "loop",
+     "skin": "default",
+     "tile": "1_lrsc332__loop__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "daoguangp",
+    "dici",
+    "guangxiaohong",
+    "xiabanl",
+    "xing",
+    "yuan (2)"
+   ]
+  },
+  "1/lrsc335": {
+   "items": [
+    {
+     "id": "3e50f8b4-8fb1-4b0e-ab98-ff55b84a2df5::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc335__in__default.png",
+     "dur": 1.1332999467849731
+    },
+    {
+     "id": "3e50f8b4-8fb1-4b0e-ab98-ff55b84a2df5::default::loop",
+     "anim": "loop",
+     "skin": "default",
+     "tile": "1_lrsc335__loop__default.png",
+     "dur": 0.96670001745224
+    }
+   ],
+   "hints": [
+    "huoxing",
+    "huozhu",
+    "lanfu",
+    "xiaohuo"
+   ]
+  },
+  "1/lrsc338": {
+   "items": [
+    {
+     "id": "fb0ff2b2-6255-4c95-8ed7-739f283287fc::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc338__in__default.png",
+     "dur": 4.6666998863220215
+    }
+   ],
+   "hints": [
+    "dilie",
+    "quan"
+   ]
+  },
+  "1/lrsc340": {
+   "items": [
+    {
+     "id": "0ae142dd-f1eb-4763-8045-ca97280548fc::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc340__in__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "0ae142dd-f1eb-4763-8045-ca97280548fc::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc340__in2__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "baodian",
+    "danjia",
+    "shan",
+    "tiao"
+   ]
+  },
+  "1/lrsc343": {
+   "items": [
+    {
+     "id": "1d854b27-ed72-4ebc-9253-070ae3c6eeb5::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc343__in__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "baodiandi",
+    "flash",
+    "qi",
+    "star",
+    "suipian"
+   ]
+  },
+  "1/lrsc346": {
+   "items": [
+    {
+     "id": "223acd79-79c0-4207-ba14-b0c4aa2188e6::default::loop1",
+     "anim": "loop1",
+     "skin": "default",
+     "tile": "1_lrsc346__loop1__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "223acd79-79c0-4207-ba14-b0c4aa2188e6::default::loop2",
+     "anim": "loop2",
+     "skin": "default",
+     "tile": "1_lrsc346__loop2__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "liudong",
+    "xian",
+    "yun"
+   ]
+  },
+  "1/lrsc349": {
+   "items": [
+    {
+     "id": "fc77bb2e-198b-4068-9f1f-53d9ba5e95d8::default::loop1",
+     "anim": "loop1",
+     "skin": "default",
+     "tile": "1_lrsc349__loop1__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "fc77bb2e-198b-4068-9f1f-53d9ba5e95d8::default::loop2",
+     "anim": "loop2",
+     "skin": "default",
+     "tile": "1_lrsc349__loop2__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "beijing",
+    "liudong",
+    "tiao",
+    "xian"
+   ]
+  },
+  "1/lrsc351": {
+   "items": [
+    {
+     "id": "cf06991d-bf17-4b4a-881d-5ee4fef3b468::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc351__in__default.png",
+     "dur": 0.5666999816894531
+    }
+   ],
+   "hints": [
+    "bowen",
+    "pen",
+    "shui",
+    "shuipen",
+    "si"
+   ]
+  },
+  "1/lrsc354": {
+   "items": [
+    {
+     "id": "93f16541-011c-4e71-b0d2-0fc6f7bf7e6e::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc354__in1__default.png",
+     "dur": 1.9666999578475952
+    },
+    {
+     "id": "93f16541-011c-4e71-b0d2-0fc6f7bf7e6e::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc354__in2__default.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "di",
+    "diquan",
+    "guang",
+    "huan",
+    "line"
+   ]
+  },
+  "1/lrsc357": {
+   "items": [
+    {
+     "id": "ef62847f-5d7d-4a4d-9543-1205de625018::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc357__in__default.png",
+     "dur": 0.8999999761581421
+    }
+   ],
+   "hints": [
+    "bingbao",
+    "guangxiao",
+    "suipian"
+   ]
+  },
+  "1/lrsc36": {
+   "items": [
+    {
+     "id": "4c826b89-0b21-48bd-9ba9-04d50df09df9::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "1_lrsc36__action__default.png",
+     "dur": 2.066699981689453
+    }
+   ],
+   "hints": [
+    "baoguanga",
+    "guangyunaa",
+    "huangbao",
+    "sheguang",
+    "xingchen",
+    "xingchenbb",
+    "xingzhuia"
+   ]
+  },
+  "1/lrsc362": {
+   "items": [
+    {
+     "id": "bb5afa6e-1762-4992-8bbb-34a0e16cae3a::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc362__in1__default.png",
+     "dur": 1.5666999816894531
+    },
+    {
+     "id": "bb5afa6e-1762-4992-8bbb-34a0e16cae3a::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc362__in2__default.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "di",
+    "diquan",
+    "fengdao",
+    "liang",
+    "shachen",
+    "sui"
+   ]
+  },
+  "1/lrsc365": {
+   "items": [
+    {
+     "id": "09b55849-0830-4adb-b4b9-f7c318c95d2a::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc365__in1__default.png",
+     "dur": 2.3333001136779785
+    },
+    {
+     "id": "09b55849-0830-4adb-b4b9-f7c318c95d2a::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc365__in2__default.png",
+     "dur": 2.3333001136779785
+    }
+   ],
+   "hints": [
+    "bingbao",
+    "di",
+    "diquan",
+    "guang",
+    "sui",
+    "suipian"
+   ]
+  },
+  "1/lrsc368": {
+   "items": [
+    {
+     "id": "a253b7c1-cae5-4144-940a-e8d66a130a03::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc368__in1__default.png",
+     "dur": 1.2000000476837158
+    },
+    {
+     "id": "a253b7c1-cae5-4144-940a-e8d66a130a03::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc368__in2__default.png",
+     "dur": 1.2000000476837158
+    }
+   ],
+   "hints": [
+    "di",
+    "diquan",
+    "guang",
+    "line",
+    "suipian"
+   ]
+  },
+  "1/lrsc370": {
+   "items": [
+    {
+     "id": "36985726-ff65-4cc5-bad4-18a199f63309::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc370__in1__default.png",
+     "dur": 1.2000000476837158
+    },
+    {
+     "id": "36985726-ff65-4cc5-bad4-18a199f63309::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc370__in2__default.png",
+     "dur": 1.166700005531311
+    }
+   ],
+   "hints": [
+    "bowen",
+    "lizi",
+    "star",
+    "tianguang"
+   ]
+  },
+  "1/lrsc373": {
+   "items": [
+    {
+     "id": "a4e95a49-aedf-4e83-8929-70631b5d4692::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc373__in1__default.png",
+     "dur": 1
+    },
+    {
+     "id": "a4e95a49-aedf-4e83-8929-70631b5d4692::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc373__in2__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "beiguang",
+    "dianhuan",
+    "guangxiaozi",
+    "guangzhuzi",
+    "liang",
+    "liubianxingzi",
+    "liubianxingzixia"
+   ]
+  },
+  "1/lrsc376": {
+   "items": [
+    {
+     "id": "73c8e337-bdb9-4312-a8fd-9fcac678b440::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc376__in__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "bao",
+    "guang",
+    "xiaosan",
+    "yuan"
+   ]
+  },
+  "1/lrsc379": {
+   "items": [
+    {
+     "id": "756fbe3e-a399-4544-a1b2-bd7e9c99ec3f::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc379__in__default.png",
+     "dur": 1.166700005531311
+    },
+    {
+     "id": "756fbe3e-a399-4544-a1b2-bd7e9c99ec3f::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc379__in1__default.png",
+     "dur": 1.166700005531311
+    }
+   ],
+   "hints": [
+    "bao",
+    "bowen",
+    "dian",
+    "guang",
+    "yuan",
+    "zhangyujiao",
+    "zhangyujiaoer"
+   ]
+  },
+  "1/lrsc381": {
+   "items": [
+    {
+     "id": "4e740c91-59db-4b92-a789-64175bdac602::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc381__in__default.png",
+     "dur": 1.166700005531311
+    },
+    {
+     "id": "4e740c91-59db-4b92-a789-64175bdac602::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc381__in1__default.png",
+     "dur": 1.166700005531311
+    }
+   ],
+   "hints": [
+    "bao",
+    "bowen",
+    "dian",
+    "guang",
+    "xiaosan",
+    "yuan",
+    "zhangyujiao",
+    "zhangyujiaoer"
+   ]
+  },
+  "1/lrsc384": {
+   "items": [
+    {
+     "id": "9cc3f4af-d552-4968-84ea-cffaf803e2c9::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc384__in__default.png",
+     "dur": 1.166700005531311
+    },
+    {
+     "id": "9cc3f4af-d552-4968-84ea-cffaf803e2c9::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc384__in1__default.png",
+     "dur": 1.166700005531311
+    }
+   ],
+   "hints": [
+    "bao",
+    "bowen",
+    "dian",
+    "guang",
+    "xiaosan",
+    "yuan",
+    "zhangyujiao",
+    "zhangyujiaoer"
+   ]
+  },
+  "1/lrsc387": {
+   "items": [
+    {
+     "id": "49d3e44e-ed34-4c93-af50-ae9724ac2343::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc387__in__default.png",
+     "dur": 4
+    },
+    {
+     "id": "49d3e44e-ed34-4c93-af50-ae9724ac2343::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc387__in1__default.png",
+     "dur": 4
+    },
+    {
+     "id": "49d3e44e-ed34-4c93-af50-ae9724ac2343::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc387__in2__default.png",
+     "dur": 3.1666998863220215
+    },
+    {
+     "id": "49d3e44e-ed34-4c93-af50-ae9724ac2343::default::in2a",
+     "anim": "in2a",
+     "skin": "default",
+     "tile": "1_lrsc387__in2a__default.png",
+     "dur": 3.1666998863220215
+    },
+    {
+     "id": "49d3e44e-ed34-4c93-af50-ae9724ac2343::default::in2b",
+     "anim": "in2b",
+     "skin": "default",
+     "tile": "1_lrsc387__in2b__default.png",
+     "dur": 3.1666998863220215
+    },
+    {
+     "id": "49d3e44e-ed34-4c93-af50-ae9724ac2343::default::in3",
+     "anim": "in3",
+     "skin": "default",
+     "tile": "1_lrsc387__in3__default.png",
+     "dur": 3.1666998863220215
+    },
+    {
+     "id": "49d3e44e-ed34-4c93-af50-ae9724ac2343::default::in3a",
+     "anim": "in3a",
+     "skin": "default",
+     "tile": "1_lrsc387__in3a__default.png",
+     "dur": 3.1666998863220215
+    },
+    {
+     "id": "49d3e44e-ed34-4c93-af50-ae9724ac2343::default::in3b",
+     "anim": "in3b",
+     "skin": "default",
+     "tile": "1_lrsc387__in3b__default.png",
+     "dur": 3.1666998863220215
+    }
+   ],
+   "hints": [
+    "bao",
+    "bowen",
+    "dian",
+    "guang",
+    "hei",
+    "kuosan",
+    "penjian",
+    "xing",
+    "xz",
+    "yanwu",
+    "yuan",
+    "yun"
+   ]
+  },
+  "1/lrsc39": {
+   "items": [
+    {
+     "id": "a6603a5e-72c9-4832-b5d0-788f36bc3f78::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "1_lrsc39__action1__default.png",
+     "dur": 1.1332999467849731
+    },
+    {
+     "id": "a6603a5e-72c9-4832-b5d0-788f36bc3f78::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "1_lrsc39__action2__default.png",
+     "dur": 0.9333000183105469
+    }
+   ],
+   "hints": [
+    "baoling",
+    "baoyan",
+    "dilie",
+    "guangyun",
+    "linghun"
+   ]
+  },
+  "1/lrsc392": {
+   "items": [
+    {
+     "id": "6fcf042f-2ca1-4fc6-92d9-17fb61a921d2::default::loop",
+     "anim": "loop",
+     "skin": "default",
+     "tile": "1_lrsc392__loop__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "xingguang",
+    "zhuan"
+   ]
+  },
+  "1/lrsc395": {
+   "items": [
+    {
+     "id": "0971ea7b-40e2-475c-99af-d29452ceed9c::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc395__in__default.png",
+     "dur": 5.866700172424316
+    }
+   ],
+   "hints": [
+    "fireshang",
+    "firexia",
+    "guang",
+    "guangxiao",
+    "penjian",
+    "shan",
+    "tiao",
+    "zhuan"
+   ]
+  },
+  "1/lrsc398": {
+   "items": [
+    {
+     "id": "a91e647f-1552-45ac-b601-ea6adb29b767::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc398__in__default.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "dian",
+    "shan",
+    "shizi",
+    "xiaosan",
+    "yuan",
+    "zhen"
+   ]
+  },
+  "1/lrsc40": {
+   "items": [
+    {
+     "id": "8e4e6c54-727c-4d1f-8578-75d2d06ae5d5::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "1_lrsc40__action1__default.png",
+     "dur": 1.766700029373169
+    },
+    {
+     "id": "8e4e6c54-727c-4d1f-8578-75d2d06ae5d5::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "1_lrsc40__action2__default.png",
+     "dur": 1.733299970626831
+    },
+    {
+     "id": "8e4e6c54-727c-4d1f-8578-75d2d06ae5d5::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "1_lrsc40__action3__default.png",
+     "dur": 1.399999976158142
+    }
+   ],
+   "hints": [
+    "glow"
+   ]
+  },
+  "1/lrsc402": {
+   "items": [
+    {
+     "id": "28e5704b-2a87-4e72-8f90-d79efc4df23f::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc402__in1__default.png",
+     "dur": 1.4333000183105469
+    },
+    {
+     "id": "28e5704b-2a87-4e72-8f90-d79efc4df23f::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc402__in2__default.png",
+     "dur": 1.4333000183105469
+    },
+    {
+     "id": "28e5704b-2a87-4e72-8f90-d79efc4df23f::default::out",
+     "anim": "out",
+     "skin": "default",
+     "tile": "1_lrsc402__out__default.png",
+     "dur": 1.4333000183105469
+    }
+   ],
+   "hints": [
+    "bo",
+    "dian",
+    "fazhen",
+    "guang",
+    "suipian",
+    "xuanzhuan",
+    "yuan"
+   ]
+  },
+  "1/lrsc405": {
+   "items": [
+    {
+     "id": "51774bd2-28fe-4618-93f8-32a89651d7c7::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc405__in__default.png",
+     "dur": 2.6666998863220215
+    },
+    {
+     "id": "51774bd2-28fe-4618-93f8-32a89651d7c7::default::loop",
+     "anim": "loop",
+     "skin": "default",
+     "tile": "1_lrsc405__loop__default.png",
+     "dur": 2.6666998863220215
+    },
+    {
+     "id": "51774bd2-28fe-4618-93f8-32a89651d7c7::default::loop1",
+     "anim": "loop1",
+     "skin": "default",
+     "tile": "1_lrsc405__loop1__default.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "bao",
+    "daoan",
+    "dian",
+    "ditu",
+    "guang",
+    "huo",
+    "liudong",
+    "yan"
+   ]
+  },
+  "1/lrsc408": {
+   "items": [
+    {
+     "id": "41e0531e-4308-43ff-ad4f-d895969b0628::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc408__in__default.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "baoza",
+    "dian",
+    "huo",
+    "shan",
+    "tiao"
+   ]
+  },
+  "1/lrsc410": {
+   "items": [
+    {
+     "id": "aed21a33-614d-479c-ab18-15bcd3a346d9::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc410__in__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "bao",
+    "dian",
+    "kuosan"
+   ]
+  },
+  "1/lrsc413": {
+   "items": [
+    {
+     "id": "5495f0f2-5af9-437a-b4d1-d4e66a681f1f::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "1_lrsc413__in1__default.png",
+     "dur": 2.9667000770568848
+    },
+    {
+     "id": "5495f0f2-5af9-437a-b4d1-d4e66a681f1f::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "1_lrsc413__in2__default.png",
+     "dur": 2.9667000770568848
+    },
+    {
+     "id": "5495f0f2-5af9-437a-b4d1-d4e66a681f1f::default::in3",
+     "anim": "in3",
+     "skin": "default",
+     "tile": "1_lrsc413__in3__default.png",
+     "dur": 3
+    }
+   ],
+   "hints": [
+    "dian",
+    "line",
+    "zouxian"
+   ]
+  },
+  "1/lrsc416": {
+   "items": [
+    {
+     "id": "caf101b6-a71f-417a-b712-446747cbcf7e::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc416__in__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "bao",
+    "dian",
+    "kuosan"
+   ]
+  },
+  "1/lrsc419": {
+   "items": [
+    {
+     "id": "4db54497-dd07-4ca9-80ea-350cc67d8f45::default::loop",
+     "anim": "loop",
+     "skin": "default",
+     "tile": "1_lrsc419__loop__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "dian",
+    "guang",
+    "tiao",
+    "zi"
+   ]
+  },
+  "1/lrsc421": {
+   "items": [
+    {
+     "id": "cc62a820-bd37-4610-a3e0-dc74495d0fa3::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc421__in__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "lianzi",
+    "zhuan"
+   ]
+  },
+  "1/lrsc424": {
+   "items": [
+    {
+     "id": "2b79c513-6e12-4c64-9c99-82b1dbdac7dc::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "1_lrsc424__in__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "xue"
+   ]
   }
  },
  "errors": {}
