@@ -37,6 +37,12 @@ async def main():
         check('x on the chip unticks it on the left too', 'Pick tags on the left' in await tag_bar(pg)
               and await pg.locator('[data-tag-row="hit"] svg').count() == 0)
 
+        await pg.locator('aside').get_by_role('button', name='Select all', exact=True).click(); await pg.wait_for_timeout(300)
+        bar = await tag_bar(pg)
+        check('Tag tab Select all ticks every tag (shown in the tag bar)', all(k in bar for k in ('Hit', 'Skill', 'Buff', 'Debuff', 'Ambient', 'Untagged')), bar.replace('\n', ' '))
+        await pg.locator('aside').get_by_role('button', name='Clear all', exact=True).click(); await pg.wait_for_timeout(300)
+        check('Clear all unticks them', 'Pick tags on the left' in await tag_bar(pg))
+
         # 2. Right-click a tag on the left.
         await pg.locator('[data-tag-row="amb"]').click(button='right'); await pg.wait_for_timeout(300)
         menu = pg.get_by_role('menu')

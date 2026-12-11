@@ -1839,8 +1839,20 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 )}
                 <button
                   type="button"
+                  title={tagSearch.trim() ? 'Tick every tag that matches the search' : 'Tick every tag (Untagged included)'}
+                  onClick={() => {
+                    const q = tagSearch.trim().toLowerCase();
+                    const all = [...data.tags.map((t) => ({ id: t.id, name: t.name })), { id: UNTAGGED, name: 'Untagged' }].filter((t) => t.name.toLowerCase().includes(q));
+                    setTagFilter((cur) => new Set([...cur, ...all.map((t) => t.id)]));
+                  }}
+                  style={{ flex: 'none', height: 34, padding: '0 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                >
+                  Select all
+                </button>
+                <button
+                  type="button"
                   onClick={() => setTagFilter(new Set())}
-                  style={{ height: 34, padding: '0 12px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}
+                  style={{ flex: 'none', height: 34, padding: '0 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
                 >
                   Clear all
                 </button>
@@ -1961,7 +1973,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           {/* Tag bar: shows only the tags picked in the Tag list on the left (kept in sync), so many tags take no room. */}
           <div style={{ minHeight: 48, boxSizing: 'content-box', flex: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '0 16px', whiteSpace: 'nowrap', borderBottom: border, background: '#11141B' }}>
             <span style={{ flex: 'none', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', marginRight: 2 }}>TAG</span>
-            <div data-tag-bar style={{ flex: '0 1 auto', minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '8px 0' }}>
+            <div data-tag-bar style={{ flex: '1 1 160px', minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '8px 0' }}>
             {tagFilter.size === 0 ? (
               <button
                 type="button"

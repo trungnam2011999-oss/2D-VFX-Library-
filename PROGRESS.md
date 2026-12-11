@@ -312,3 +312,5 @@ diff 7.3%, the rest is data: effect art, animation count, recent folder names).
 - Drag a thumbnail onto a tag of the left list to add the tag (ticked cards go together; dragging over the Tag tab
   opens the list).
 - tools/select_move_test.py 20/20; show_all_test 9/9; real_test 15/15; queue_all PASS.
+- Tag tab: Select all next to Clear all (ticks every tag, or the ones matching the tag search). Tag bar keeps the TAG
+  label and its buttons on one row while the chips wrap. select_move_test 22/22.
