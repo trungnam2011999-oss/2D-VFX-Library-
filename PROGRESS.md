@@ -289,3 +289,26 @@ diff 7.3%, the rest is data: effect art, animation count, recent folder names).
   User folder `4000+ FX\1`: ~1150 sequences/images from 4225 files instead of ~13 900 PNGs; lrsc2 shows only the
   `baoyan` sequence (its 40 texture parts and lrsc2.png are skipped).
 - tools/show_all_test.py: 9/9. tools/shots.py turns Show all on (the boards draw the sequences).
+
+## Thumbnail framing, Explorer, multi-select, Move to Library, tag bar, tag menu, drag to tag (user requests)
+- Framing: the renderer measures the pixels that are visibly drawn (on the thumbnail background) over the animation,
+  two passes (skeleton bounds, then zoomed on the first result), and frames that box + 24px each side, longest side
+  499px, max 2x enlargement. Cards scale the video to fit (contain) instead of showing small videos at their own size.
+  tools/framing_test.py on 20 skeletons of the user's folder (33 animations): 28/33 within 4..40px on every side and
+  centred (old renders: borders up to ~250px, off-centre); the rest have a faint glow at the visibility threshold.
+  Existing thumbnails change only when re-rendered (selection bar › Re-render, or right-click › Re-render thumbnail).
+- Open in Explorer (thumbnail menu): a new Explorer window with the thumbnail's folder selected
+  (`explorer.exe /select,"<path>"` via the new `native:reveal-new` IPC). Not verified on Windows (it opens a window).
+- Multi-select: tick box on every card (hover; always visible while selecting), Ctrl-click, Shift-click range,
+  Select all (Ctrl+A), Esc clears. Selection bar: N selected, Select all, Clear, Assign tag (add/remove for all),
+  Re-render (spine items), Move to Library.
+- Move to Library: <root>/Library/<first tag>/ (Untagged without a tag). Spine thumbnail = whole skeleton folder
+  (all animations + _thumbs); a sequence gets its own folder Library/<tag>/<name>/; a single image goes into the tag
+  folder (` (2)` on a name clash). Confirm dialog with destinations, animations that come along and skipped items.
+  Tags/labels follow (sequence ids are recomputed with the scan's own grouping on the destination folder).
+- Tag bar above the grid shows only the tags ticked in the left Tag list (x unticks on both sides); empty: one
+  "Pick tags on the left" chip. Left tag right-click menu: Rename, Change color, Show only this tag, Select its items,
+  Move its items to Library, Delete tag (asks first; the section delete icon asks too).
+- Drag a thumbnail onto a tag of the left list to add the tag (ticked cards go together; dragging over the Tag tab
+  opens the list).
+- tools/select_move_test.py 20/20; show_all_test 9/9; real_test 15/15; queue_all PASS.

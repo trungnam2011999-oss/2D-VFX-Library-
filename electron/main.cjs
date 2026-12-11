@@ -53,6 +53,19 @@ ipcMain.handle('native:show-item', (_e, p) => {
   shell.showItemInFolder(a);
   return true;
 });
+// A new Explorer window with the item selected (shell.showItemInFolder may reuse a window that is already open).
+ipcMain.handle('native:reveal-new', (_e, p) => {
+  const a = asPath(p);
+  if (!a || !fs.existsSync(a)) return false;
+  if (process.platform !== 'win32') {
+    shell.showItemInFolder(a);
+    return true;
+  }
+  const { spawn } = require('child_process');
+  // Absolute, existing Windows path (it cannot contain quotes): passed verbatim so Explorer gets /select,"<path>".
+  spawn('explorer.exe', [`/select,"${path.normalize(a)}"`], { windowsVerbatimArguments: true, detached: true, stdio: 'ignore' }).unref();
+  return true;
+});
 ipcMain.handle('native:open-path', async (_e, p) => {
   const a = asPath(p);
   if (!a || !fs.existsSync(a)) return false;

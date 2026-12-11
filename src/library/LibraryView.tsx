@@ -47,7 +47,8 @@ import {
   scanLibraryRoot,
   writeLibraryData,
 } from './thumbFs';
-import { createSubfolder, deleteFolderPermanently, renameFolder } from './folderOps';
+import { createSubfolder, deleteFolderPermanently, listFileNames, moveFilesInto, moveFolderInto, renameFolder, safeFolderName } from './folderOps';
+import { isSupportedImage, splitFolderFilesIntoSequences } from '../vfxStudio/utils/fileSystemStream';
 import { getAbsRoot, getNative, joinAbs, setAbsRoot } from './native';
 import {
   TAG_COLORS,
@@ -195,6 +196,17 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const [editOpen, setEditOpen] = useState(false);
   const [renamingItem, setRenamingItem] = useState<string | null>(null);
   const [renamingTag, setRenamingTag] = useState<string | null>(null);
+  /** Multi-select: ticked cards (independent of the single card open in the preview). */
+  const [checked, setChecked] = useState<Set<string>>(() => new Set());
+  const checkAnchor = useRef<string | null>(null);
+  const [bulkTagOpen, setBulkTagOpen] = useState(false);
+  const [moveAsk, setMoveAsk] = useState<string[] | null>(null);
+  const [moving, setMoving] = useState<string | null>(null);
+  /** Right-click menu of a tag in the left Tag list. */
+  const [tagMenu, setTagMenu] = useState<{ x: number; y: number; id: string } | null>(null);
+  const [deletingTag, setDeletingTag] = useState<string | null>(null);
+  /** Tag row of the left list a thumbnail is dragged over. */
+  const [dropTag, setDropTag] = useState<string | null>(null);
   const readW = (k: string, d: number) => {
     try {
       const v = Number(localStorage.getItem(`spinestage_lib_${k}`));
@@ -472,6 +484,20 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     }
     const p = absOf(file ? [...rel, file] : rel)!;
     const ok = file ? await native.showItemInFolder(p) : await native.openPath(p);
+    if (!ok) showToast('Path not found. Re-link the Explorer path if the folder moved.');
+  };
+
+  /** Open in Explorer for a thumbnail: a new Explorer window with the thumbnail's folder selected. */
+  const revealItemFolder = async (rel: string[]) => {
+    if (!native) return showToast('Open in Explorer is only available in the desktop app.');
+    if (!absRoot) {
+      await linkExplorerPath();
+      return;
+    }
+    // The root itself has no parent folder to select it in: open it instead.
+    if (rel.length === 0) return void revealInExplorer(rel);
+    const p = absOf(rel)!;
+    const ok = native.revealInNewWindow ? await native.revealInNewWindow(p) : await native.showItemInFolder(p);
     if (!ok) showToast('Path not found. Re-link the Explorer path if the folder moved.');
   };
 
@@ -760,10 +786,11 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   // ---------- Context menu ----------
   useEffect(() => {
-    if (!menu && !folderMenu) return;
+    if (!menu && !folderMenu && !tagMenu) return;
     const close = () => {
       setMenu(null);
       setFolderMenu(null);
+      setTagMenu(null);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close();
@@ -802,6 +829,257 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   }, []);
   const tagIdFromEvent = (e: React.SyntheticEvent) =>
     (e.currentTarget as HTMLElement).closest('[data-tag-id]')?.getAttribute('data-tag-id') ?? undefined;
+  // ---------- Multi-select (tick boxes) ----------
+  const orderedIdsRef = useRef<string[]>([]);
+  const toggleChecked = useCallback((id: string, e?: React.MouseEvent) => {
+    const anchor = checkAnchor.current;
+    setChecked((cur) => {
+      const next = new Set(cur);
+      if (e?.shiftKey && anchor) {
+        // Shift: tick the whole range between the last ticked card and this one (in the order shown).
+        const ids = orderedIdsRef.current;
+        const a = ids.indexOf(anchor);
+        const b = ids.indexOf(id);
+        if (a >= 0 && b >= 0) {
+          for (let i = Math.min(a, b); i <= Math.max(a, b); i++) next.add(ids[i]);
+          return next;
+        }
+      }
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+    checkAnchor.current = id;
+  }, []);
+  /** Card click: Ctrl/Shift tick cards, a plain click opens the card in the preview. */
+  const onCardClick = useCallback(
+    (id: string, e?: React.MouseEvent) => {
+      if (e && (e.ctrlKey || e.metaKey || e.shiftKey)) {
+        e.preventDefault();
+        toggleChecked(id, e);
+        return;
+      }
+      selectById(id);
+    },
+    [toggleChecked, selectById]
+  );
+  const clearChecked = useCallback(() => {
+    setChecked(new Set());
+    setBulkTagOpen(false);
+    checkAnchor.current = null;
+  }, []);
+  // Ticks of cards that no longer exist (moved, deleted, hidden) are dropped.
+  useEffect(() => {
+    setChecked((cur) => {
+      if (cur.size === 0) return cur;
+      const alive = new Set(everyItem.map((it) => it.id));
+      const next = new Set([...cur].filter((id) => alive.has(id)));
+      return next.size === cur.size ? cur : next;
+    });
+  }, [everyItem]);
+  // Ctrl+A ticks every card shown, Esc clears the ticks.
+  useEffect(() => {
+    if (!isActive) return;
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el?.closest('input,textarea,select,[contenteditable="true"]')) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        setChecked(new Set(orderedIdsRef.current));
+      } else if (e.key === 'Escape' && !menu && !tagMenu && !moveAsk && !deletingTag) {
+        clearChecked();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isActive, menu, tagMenu, moveAsk, deletingTag, clearChecked]);
+
+  const bulkSetTag = (tagId: string) => {
+    const ids = [...checked];
+    const all = ids.every((id) => dataRef.current.items[id]?.includes(tagId));
+    for (const id of ids) setItemTag(id, tagId, !all);
+    showToast(all ? `Tag removed from ${ids.length} items.` : `Tag added to ${ids.length} items.`);
+  };
+
+  /** Re-renders the thumbnails of several spine items one after the other (one rescan at the end). */
+  const rerenderMany = async (items: LibraryItem[]) => {
+    if (!root || rerendering || items.length === 0) return;
+    if (!(await ensurePermission(root, 'readwrite'))) return showToast('Write permission was not granted, the thumbnails cannot be saved.');
+    const bundles = new Map<string, Awaited<ReturnType<typeof loadBundleForAsset>>>();
+    const fails: string[] = [];
+    let ok = 0;
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      setRerendering(item.id);
+      setMoving(`Re-rendering ${i + 1}/${items.length}: ${item.label} · ${item.entry.animation}`);
+      try {
+        if (!bundles.has(item.asset.assetId)) bundles.set(item.asset.assetId, await loadBundleForAsset(item.asset));
+        const bundle = bundles.get(item.asset.assetId);
+        if (!bundle) throw new Error('Original spine file not found in the folder.');
+        const result = await renderThumbnailWebM(bundle, { animation: item.entry.animation, skin: item.entry.skin });
+        await saveThumbnail(item.asset.dir, {
+          skeletonFile: item.asset.skeletonFile,
+          animation: item.entry.animation,
+          skin: item.entry.skin,
+          blob: result.blob,
+          width: result.width,
+          height: result.height,
+          fps: result.fps,
+          durationSec: result.durationSec,
+        });
+        ok++;
+      } catch (err) {
+        fails.push(`${item.label} · ${item.entry.animation}: ${errorText(err)}`);
+      }
+    }
+    setRerendering(null);
+    setMoving(null);
+    showToast(`Re-rendered ${ok}/${items.length} thumbnails.`);
+    if (fails.length) setError(`Re-render failed for ${fails.length}: ${fails.slice(0, 3).join(' · ')}`);
+    await scan(root);
+  };
+
+  // ---------- Move to Library ----------
+  /** Sorted items go to <root>/Library/<first tag>/ (Untagged when there is none). */
+  const LIBRARY_DIR = 'Library';
+  const tagFolderOf = (id: string): string => {
+    const cur = dataRef.current;
+    const t = (cur.items[id] ?? []).map((tid) => cur.tags.find((x) => x.id === tid)).find(Boolean);
+    return t ? safeFolderName(t.name) : 'Untagged';
+  };
+  type MovePlan = {
+    folders: Array<{ rel: string[]; dst: string[]; label: string; extra: number }>;
+    seqs: Array<{ item: SeqItem; dst: string[] }>;
+    skipped: string[];
+  };
+  const planMove = (ids: string[]): MovePlan => {
+    const plan: MovePlan = { folders: [], seqs: [], skipped: [] };
+    const idSet = new Set(ids);
+    const seen = new Set<string>();
+    for (const id of ids) {
+      const it = everyRef.current.find((x) => x.id === id);
+      if (!it) continue;
+      const tagDir = [LIBRARY_DIR, tagFolderOf(id)];
+      const tagKey = tagDir.join('/');
+      const label = labelsRef.current[id] ?? it.label;
+      if (isSeqItem(it)) {
+        // A sequence gets its own folder (Library/<tag>/<name>/); a single image goes straight into the tag folder.
+        const multi = it.seq.frames.length > 1;
+        const cur = it.relPath.join('/');
+        const inPlace = multi ? it.relPath.length === tagDir.length + 1 && cur.startsWith(`${tagKey}/`) : cur === tagKey;
+        if (inPlace) {
+          plan.skipped.push(`${label} (already in ${tagKey})`);
+          continue;
+        }
+        plan.seqs.push({ item: it, dst: multi ? [...tagDir, safeFolderName(it.seq.name, 'Sequence')] : tagDir });
+      } else {
+        // A spine thumbnail moves its whole skeleton folder (with every animation and its _thumbs).
+        const rel = it.asset.relPath;
+        const key = rel.join('/');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        if (rel.length === 0) {
+          plan.skipped.push(`${label} (the library root itself cannot be moved)`);
+          continue;
+        }
+        if (rel.slice(0, -1).join('/') === tagKey) {
+          plan.skipped.push(`${label} (already in ${tagKey})`);
+          continue;
+        }
+        if (key === LIBRARY_DIR || tagKey.startsWith(`${key}/`)) {
+          plan.skipped.push(`${label} (its folder contains the Library folder)`);
+          continue;
+        }
+        const extra = everyRef.current.filter((x) => {
+          if (isSeqItem(x) || idSet.has(x.id)) return false;
+          const p = x.asset.relPath.join('/');
+          return p === key || p.startsWith(`${key}/`);
+        }).length;
+        plan.folders.push({ rel, dst: tagDir, label, extra });
+      }
+    }
+    // A folder inside another folder that moves goes along with it.
+    const keys = plan.folders.map((f) => f.rel.join('/'));
+    plan.folders = plan.folders.filter((f) => !keys.some((k) => f.rel.join('/').startsWith(`${k}/`)));
+    return plan;
+  };
+  const doMove = async (ids: string[]) => {
+    if (!root) return;
+    setMoveAsk(null);
+    if (!(await ensurePermission(root, 'readwrite'))) return showToast('Write permission was not granted, nothing was moved.');
+    const plan = planMove(ids);
+    const total = plan.seqs.length + plan.folders.length;
+    if (total === 0) return showToast('Nothing to move: the selected items are already sorted.');
+    const exact = new Map<string, string>();
+    const prefixes: Array<[string, string]> = [];
+    const fails: string[] = [];
+    let n = 0;
+    // Sequences first: one inside a skeleton folder that also moves leaves it before the folder goes.
+    for (const { item, dst } of plan.seqs) {
+      setMoving(`Moving ${++n}/${total}: ${item.label}`);
+      try {
+        const names = item.seq.frames.map((f) => f.name);
+        const renamed = await moveFilesInto(root, item.relPath, names, dst);
+        // The new tag id comes from the same grouping the scan uses, on the destination folder.
+        const files = (await listFileNames(root, dst)).filter((f) => isSupportedImage(f));
+        const seqs = splitFolderFilesIntoSequences(dst.join('/'), dst[dst.length - 1], files.map((name) => ({ name })));
+        const first = renamed.get(names[0]);
+        const hit = seqs.find((q) => q.frames.some((f) => f.name === first));
+        if (hit) exact.set(item.id, `seq::${hit.id}`);
+      } catch (err) {
+        fails.push(`${item.label}: ${errorText(err)}`);
+      }
+    }
+    for (const f of plan.folders) {
+      setMoving(`Moving ${++n}/${total}: ${f.label}`);
+      try {
+        const to = await moveFolderInto(root, f.rel, f.dst);
+        prefixes.push([f.rel.join('/'), to.join('/')]);
+      } catch (err) {
+        fails.push(`${f.label}: ${errorText(err)}`);
+      }
+    }
+    // Tags and names follow the moved items. Spine ids are stored in _thumbs/meta.json and move with the folder;
+    // sequence ids contain their folder path.
+    const mapId = (id: string): string => {
+      const direct = exact.get(id);
+      if (direct) return direct;
+      if (!id.startsWith('seq::')) return id;
+      const parts = id.split('::');
+      const folderPath = parts[1] ?? '';
+      for (const [from, to] of prefixes) {
+        if (folderPath === from || folderPath.startsWith(`${from}/`)) {
+          parts[1] = to + folderPath.slice(from.length);
+          return parts.join('::');
+        }
+      }
+      return id;
+    };
+    const cur = dataRef.current;
+    const items: Record<string, string[]> = {};
+    for (const [k, v] of Object.entries(cur.items)) items[mapId(k)] = v;
+    const labels: Record<string, string> = {};
+    for (const [k, v] of Object.entries(cur.labels ?? {})) labels[mapId(k)] = v;
+    const next: LibraryData = { ...cur, items, labels };
+    window.clearTimeout(saveTimer.current);
+    setData(next);
+    dataRef.current = next;
+    try {
+      await writeLibraryData(root, next);
+    } catch (err) {
+      fails.push(`library.json: ${errorText(err)}`);
+    }
+    setMoving(null);
+    clearChecked();
+    setSelectedId(null);
+    setActiveSeq(null);
+    setEditOpen(false);
+    setSplit(null);
+    showToast(`Moved ${total - fails.length}/${total} to ${LIBRARY_DIR}.`);
+    if (fails.length) setError(`Move failed for ${fails.length}: ${fails.slice(0, 3).join(' · ')}`);
+    await scan(root);
+  };
+
   const openMenuFor = useCallback((e: React.MouseEvent, id: string) => {
     e.preventDefault();
     const tagId = tagIdFromEvent(e);
@@ -809,10 +1087,33 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     setMenuSub(false);
     setMenu({ x: e.clientX, y: e.clientY, itemId: id, tagId });
   }, []);
+  const checkedRef = useRef(checked);
+  checkedRef.current = checked;
   const dragItem = useCallback((e: React.DragEvent, id: string) => {
     e.dataTransfer.setData(DRAG_MIME, id);
     e.dataTransfer.effectAllowed = 'copy';
+    const n = checkedRef.current.has(id) ? checkedRef.current.size : 1;
+    if (n > 1) {
+      const ghost = document.createElement('div');
+      ghost.textContent = `${n} items`;
+      ghost.style.cssText = 'position:fixed;top:-100px;left:0;padding:6px 12px;border-radius:8px;background:#F97316;color:#0B0D11;font:700 13px Plus Jakarta Sans,sans-serif';
+      document.body.appendChild(ghost);
+      e.dataTransfer.setDragImage(ghost, 10, 10);
+      window.setTimeout(() => ghost.remove(), 0);
+    }
   }, []);
+  /** Dropping a thumbnail on a tag adds the tag; a ticked card brings every ticked card along. */
+  const dropOnTag = useCallback(
+    (tagId: string, draggedId: string) => {
+      const ids = checkedRef.current.has(draggedId) ? [...checkedRef.current] : [draggedId];
+      for (const id of ids) setItemTag(id, tagId, true);
+      const name = dataRef.current.tags.find((t) => t.id === tagId)?.name ?? '';
+      showToast(ids.length > 1 ? `Tag “${name}” added to ${ids.length} items.` : `Tag “${name}” added.`);
+    },
+    // showToast only sets state
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [setItemTag]
+  );
   const startRenameItem = useCallback((id: string) => setRenamingItem(id), []);
   const cancelRenameItem = useCallback(() => setRenamingItem(null), []);
   /** Label-only rename: the files on disk are never touched. */
@@ -861,7 +1162,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         tabActive={isActive}
         width={cardW}
         editing={renamingItem === item.id}
-        onSelect={selectById}
+        checked={checked.has(item.id)}
+        onCheck={toggleChecked}
+        onSelect={onCardClick}
         onContextMenu={openMenuFor}
         onDragStart={dragItem}
         onStartRename={startRenameItem}
@@ -878,7 +1181,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         tabActive={isActive}
         width={cardW}
         editing={renamingItem === item.id}
-        onSelect={selectById}
+        checked={checked.has(item.id)}
+        onCheck={toggleChecked}
+        onSelect={onCardClick}
         onContextMenu={openMenuFor}
         onDragStart={dragItem}
         onStartRename={startRenameItem}
@@ -929,6 +1234,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     }
     return out;
   }, [rows, sel, tagFilter, visibleItems, data]);
+
+  /** Card order on screen (for Shift-click ranges and Ctrl+A). */
+  const orderedIds = useMemo(
+    () => (groupMode === 'grid' ? visibleItems.map((it) => it.id) : [...new Set(sections.flatMap((sec) => sec.items.map((it) => it.id)))]),
+    [groupMode, visibleItems, sections]
+  );
+  orderedIdsRef.current = orderedIds;
 
   useEffect(() => {
     onCount?.(shownItems.length);
@@ -1233,6 +1545,28 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       statusSlot
     );
 
+  const selBtn = (): React.CSSProperties => ({
+    display: 'flex',
+    alignItems: 'center',
+    gap: 6,
+    height: 30,
+    padding: '0 10px',
+    borderRadius: 8,
+    background: '#171B24',
+    border: '1px solid rgba(255,255,255,.14)',
+    color: '#E2E8F0',
+    fontSize: 12,
+    fontWeight: 600,
+    whiteSpace: 'nowrap',
+    cursor: 'pointer',
+  });
+  const openTagMenu = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setMenu(null);
+    setFolderMenu(null);
+    setTagMenu({ x: Math.min(e.clientX, window.innerWidth - 250), y: Math.min(e.clientY, window.innerHeight - 330), id });
+  };
   const pill = (active: boolean): React.CSSProperties => ({
     padding: '4px 9px',
     borderRadius: 6,
@@ -1336,6 +1670,10 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 key={m}
                 type="button"
                 onClick={() => setLeftMode(m)}
+                onDragOver={(e) => {
+                  if (m === 'tags' && e.dataTransfer.types.includes(DRAG_MIME) && leftMode !== 'tags') setLeftMode('tags');
+                }}
+                title={m === 'tags' ? 'Tags (drag a thumbnail here to open the list, then drop it on a tag)' : undefined}
                 style={{ flex: 1, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, border: 0, borderRadius: 8, fontSize: 13, background: leftMode === m ? 'rgba(249,115,22,.18)' : 'transparent', color: leftMode === m ? '#FED7AA' : '#94A3B8', fontWeight: leftMode === m ? 700 : 600 }}
               >
                 {m === 'folders' ? <FolderIcon className="w-3.5 h-3.5" /> : <TagIcon className="w-3.5 h-3.5" />}
@@ -1413,8 +1751,26 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     return (
                       <div
                         key={t.id}
+                        data-tag-row={t.id}
+                        data-drop={dropTag === t.id || undefined}
                         onClick={() => toggleTagFilter(t.id)}
-                        style={{ display: 'flex', alignItems: 'center', gap: 10, height: 40, boxSizing: 'border-box', padding: '0 8px', borderRadius: 8, marginBottom: 2, cursor: 'pointer', background: on ? 'rgba(255,255,255,.07)' : 'transparent', color: on ? '#FFFFFF' : '#CBD5E1', fontWeight: on ? 700 : 500 }}
+                        onContextMenu={(e) => openTagMenu(e, t.id)}
+                        onDragOver={(e) => {
+                          if (!t.real || !e.dataTransfer.types.includes(DRAG_MIME)) return;
+                          e.preventDefault();
+                          e.dataTransfer.dropEffect = 'copy';
+                          if (dropTag !== t.id) setDropTag(t.id);
+                        }}
+                        onDragLeave={() => setDropTag((cur) => (cur === t.id ? null : cur))}
+                        onDrop={(e) => {
+                          const id = e.dataTransfer.getData(DRAG_MIME);
+                          setDropTag(null);
+                          if (!t.real || !id) return;
+                          e.preventDefault();
+                          dropOnTag(t.id, id);
+                        }}
+                        title={t.real ? 'Click to filter · drop thumbnails here to tag them · right-click for more' : undefined}
+                        style={{ display: 'flex', alignItems: 'center', gap: 10, height: 40, boxSizing: 'border-box', padding: '0 8px', borderRadius: 8, marginBottom: 2, cursor: 'pointer', background: dropTag === t.id ? 'rgba(249,115,22,.18)' : on ? 'rgba(255,255,255,.07)' : 'transparent', outline: dropTag === t.id ? `2px dashed ${t.color}` : 'none', outlineOffset: -2, color: on ? '#FFFFFF' : '#CBD5E1', fontWeight: on ? 700 : 500 }}
                       >
                         <span style={{ flex: 'none', width: 16, height: 16, borderRadius: 4, boxSizing: 'border-box', border: `1.5px solid ${on ? '#F97316' : '#64748B'}`, background: on ? '#F97316' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           {on && <Check className="w-3 h-3" color="#0B0D11" strokeWidth={4} />}
@@ -1602,30 +1958,58 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             </div>
           </div>
 
-          {/* Quick tag bar */}
-          <div style={{ minHeight: 52, boxSizing: 'content-box', flex: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '0 16px', whiteSpace: 'nowrap', borderBottom: border, background: '#11141B' }}>
+          {/* Tag bar: shows only the tags picked in the Tag list on the left (kept in sync), so many tags take no room. */}
+          <div style={{ minHeight: 48, boxSizing: 'content-box', flex: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '0 16px', whiteSpace: 'nowrap', borderBottom: border, background: '#11141B' }}>
             <span style={{ flex: 'none', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', marginRight: 2 }}>TAG</span>
-            <div style={{ flex: '0 1 auto', minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '9px 0' }}>
-            {[...data.tags.map((t) => ({ id: t.id, name: t.name, color: t.color ?? '#94A3B8' })), { id: UNTAGGED, name: 'Untagged', color: '#64748B' }].map((t) => {
-              const on = tagFilter.has(t.id);
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  title={t.name}
-                  onClick={() => toggleTagFilter(t.id)}
-                  style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 28, padding: '0 9px', borderRadius: 14, background: on ? 'rgba(255,255,255,.1)' : 'transparent', border: `1px solid ${on ? t.color : 'rgba(255,255,255,.14)'}`, color: on ? '#FFFFFF' : '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
-                >
-                  <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color }} />
-                  {t.name}
-                  <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{tagCount(t.id)}</span>
-                </button>
-              );
-            })}
+            <div data-tag-bar style={{ flex: '0 1 auto', minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '8px 0' }}>
+            {tagFilter.size === 0 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setLeftCollapsed(false);
+                  setLeftMode('tags');
+                }}
+                title="Tick tags in the Tag list on the left: they show up here"
+                style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px', borderRadius: 14, background: 'transparent', border: '1px dashed rgba(255,255,255,.22)', color: '#94A3B8', fontSize: 12, fontWeight: 600 }}
+              >
+                <TagIcon className="w-3.5 h-3.5" />
+                Pick tags on the left ({data.tags.length})
+              </button>
+            ) : (
+              [...data.tags.map((t) => ({ id: t.id, name: t.name, color: t.color ?? '#94A3B8' })), { id: UNTAGGED, name: 'Untagged', color: '#64748B' }]
+                .filter((t) => tagFilter.has(t.id))
+                .map((t) => (
+                  <span
+                    key={t.id}
+                    title={t.name}
+                    onContextMenu={(e) => openTagMenu(e, t.id)}
+                    style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 28, padding: '0 4px 0 9px', borderRadius: 14, background: 'rgba(255,255,255,.1)', border: `1px solid ${t.color}`, color: '#FFFFFF', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                  >
+                    <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color }} />
+                    {t.name}
+                    <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{tagCount(t.id)}</span>
+                    <button
+                      type="button"
+                      aria-label={`Hide ${t.name}`}
+                      title="Untick (also in the Tag list)"
+                      onClick={() => toggleTagFilter(t.id)}
+                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, padding: 0, border: 0, borderRadius: 10, background: 'transparent', color: '#94A3B8', cursor: 'pointer' }}
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                ))
+            )}
+            {tagFilter.size > 0 && (
+              <button type="button" onClick={() => setTagFilter(new Set())} style={{ flex: 'none', height: 28, padding: '0 8px', border: 0, background: 'transparent', color: '#94A3B8', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+                Clear
+              </button>
+            )}
             <button
               type="button"
               aria-label="New tag"
               onClick={() => {
+                setLeftCollapsed(false);
                 setLeftMode('tags');
                 setNewTagOpen(true);
               }}
@@ -1634,7 +2018,17 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
               <Plus className="w-3.5 h-3.5" />
             </button>
             </div>
-            <div style={{ flex: 'none', marginLeft: 'auto', display: 'flex', padding: 3, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
+            <button
+              type="button"
+              onClick={() => setChecked(new Set(orderedIds))}
+              disabled={orderedIds.length === 0}
+              title="Tick every card shown (Ctrl+A). Ctrl-click or the tick box: one card. Shift-click: a range."
+              style={{ flex: 'none', marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6, height: 30, padding: '0 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', color: '#CBD5E1', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+            >
+              <Check className="w-3.5 h-3.5" />
+              Select all
+            </button>
+            <div style={{ flex: 'none', display: 'flex', padding: 3, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
               <button type="button" title="Show all tags" onClick={() => setTagView('all')} style={pill(tagView === 'all')}>
                 All
               </button>
@@ -1644,6 +2038,58 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             </div>
           </div>
 
+
+          {checked.size > 0 && (() => {
+            const pickedSpine = everyItem.filter((it): it is LibraryItem => checked.has(it.id) && !isSeqItem(it));
+            return (
+              <div data-selection-bar style={{ flex: 'none', position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, padding: '8px 16px', background: 'rgba(249,115,22,.08)', borderBottom: '1px solid rgba(249,115,22,.35)' }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, fontWeight: 700, color: '#FDBA74' }}>
+                  <span style={{ width: 18, height: 18, borderRadius: 5, background: '#F97316', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Check className="w-3 h-3" color="#0B0D11" strokeWidth={4} />
+                  </span>
+                  {checked.size} selected
+                </span>
+                <button type="button" onClick={() => setChecked(new Set(orderedIds))} style={selBtn()}>
+                  Select all ({orderedIds.length})
+                </button>
+                <button type="button" onClick={clearChecked} style={selBtn()}>
+                  Clear
+                </button>
+                <span style={{ width: 1, height: 20, background: 'rgba(255,255,255,.14)' }} />
+                <button type="button" onClick={() => setBulkTagOpen((v) => !v)} aria-expanded={bulkTagOpen} style={selBtn()}>
+                  <TagIcon className="w-3.5 h-3.5" />
+                  Assign tag
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </button>
+                {pickedSpine.length > 0 && (
+                  <button type="button" disabled={!!rerendering} onClick={() => void rerenderMany(pickedSpine)} style={selBtn()} title="Render the thumbnails again with the current framing">
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    Re-render ({pickedSpine.length})
+                  </button>
+                )}
+                <button type="button" onClick={() => setMoveAsk([...checked])} style={{ ...selBtn(), marginLeft: 'auto', background: '#F97316', border: '1px solid #F97316', color: '#0B0D11' }}>
+                  <FolderOpen className="w-3.5 h-3.5" />
+                  Move to Library
+                </button>
+                {bulkTagOpen && (
+                  <div style={{ ...panelStyle, position: 'absolute', zIndex: 30, left: 150, top: 44, width: 220, maxHeight: 280, overflowY: 'auto' }}>
+                    {data.tags.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: '#94A3B8' }}>No tags yet.</p>}
+                    {data.tags.map((t) => {
+                      const n = [...checked].filter((id) => data.items[id]?.includes(t.id)).length;
+                      return (
+                        <button key={t.id} type="button" style={menuRow()} onClick={() => bulkSetTag(t.id)} title={n === checked.size ? 'Click to remove from all selected' : 'Click to add to all selected'}>
+                          <span style={{ width: 12, flex: 'none' }}>{n === checked.size ? <Check className="w-3.5 h-3.5" color="#FB923C" /> : n > 0 ? <span style={{ display: 'block', width: 8, height: 2, background: '#FB923C' }} /> : null}</span>
+                          <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? '#94A3B8', flex: 'none' }} />
+                          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.name}</span>
+                          <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{n}/{checked.size}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
           {error && (
             <div className="px-4 py-2 text-xs text-red-300 bg-red-500/10 border-b border-red-500/20 flex items-center gap-2">
               <span className="flex-1">{error}</span>
@@ -1653,7 +2099,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             </div>
           )}
 
-          <div ref={gridBoxRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', scrollbarGutter: 'stable', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div ref={gridBoxRef} className={checked.size > 0 ? 'lib-selecting' : undefined} style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', scrollbarGutter: 'stable', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
             {shownItems.length === 0 && !scanning && (
               <div className="max-w-lg mx-auto text-center py-16 space-y-2">
                 <p className="text-sm text-slate-300">No thumbnails in this folder yet.</p>
@@ -1680,8 +2126,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   cardW={cardW}
                   onToggleExpanded={() => toggleRow(sec.id)}
                   onRename={(name) => renameTag(sec.id, name)}
-                  onDelete={() => deleteTag(sec.id)}
-                  onDropItem={sec.real ? (itemId) => setItemTag(itemId, sec.id, true) : undefined}
+                  onDelete={() => setDeletingTag(sec.id)}
+                  onDropItem={sec.real ? (itemId) => dropOnTag(sec.id, itemId) : undefined}
                   renderCard={(it) =>
                     sec.real ? (
                       <div key={`${sec.id}${it.id}`} data-tag-id={sec.id} style={{ display: 'contents' }}>
@@ -1906,9 +2352,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             type="button"
             style={menuRow()}
             onClick={() =>
-              isSeqItem(menuItem)
-                ? void revealInExplorer(menuItem.relPath, menuItem.seq.frames[0]?.name)
-                : void revealInExplorer(menuItem.asset.relPath, menuItem.asset.skeletonFile)
+              void revealItemFolder(isSeqItem(menuItem) ? menuItem.relPath : menuItem.asset.relPath)
             }
           >
             <FolderOpen className="w-4 h-4" color="#94A3B8" />
@@ -2080,6 +2524,128 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             </div>
           );
         })()}
+
+      {tagMenu && (() => {
+        const t = data.tags.find((x) => x.id === tagMenu.id);
+        const real = !!t;
+        const name = t?.name ?? 'Untagged';
+        const ids = shownItems.filter((it) => (real ? data.items[it.id]?.includes(tagMenu.id) : !data.items[it.id]?.length)).map((it) => it.id);
+        const row = (label: string, icon: React.ReactNode, onClick: (e: React.MouseEvent) => void, opts: { danger?: boolean; disabled?: boolean; hint?: string } = {}) => (
+          <button type="button" disabled={opts.disabled} style={{ ...menuRow(false, opts.danger), opacity: opts.disabled ? 0.45 : 1 }} onClick={onClick}>
+            {icon}
+            <span style={{ flex: 1 }}>{label}</span>
+            {opts.hint && <span style={{ fontFamily: mono, fontSize: 11, color: '#64748B' }}>{opts.hint}</span>}
+          </button>
+        );
+        return (
+          <div role="menu" aria-label={`Tag ${name}`} onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, position: 'fixed', zIndex: 60, width: 236, left: tagMenu.x, top: tagMenu.y }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 10px 8px', fontSize: 12, color: '#94A3B8', borderBottom: '1px solid rgba(255,255,255,.08)', marginBottom: 4 }}>
+              <span style={{ width: 9, height: 9, borderRadius: 3, background: t?.color ?? '#64748B' }} />
+              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 700, color: '#E2E8F0' }}>{name}</span>
+              <span style={{ fontFamily: mono }}>{ids.length}</span>
+            </div>
+            {real && row('Rename', <Pencil className="w-4 h-4" color="#94A3B8" />, () => { setTagMenu(null); setLeftCollapsed(false); setLeftMode('tags'); setRenamingTag(tagMenu.id); }, { hint: 'dbl-click' })}
+            {real && row('Change color', <span style={{ width: 16, height: 16, borderRadius: 5, background: t!.color ?? '#94A3B8', border: '1px solid rgba(255,255,255,.35)', flex: 'none' }} />, (e) => { setTagMenu(null); openColor(e, tagMenu.id, t!.color ?? '#94A3B8'); })}
+            {row('Show only this tag', <TagIcon className="w-4 h-4" color="#94A3B8" />, () => { setTagMenu(null); setTagFilter(new Set([tagMenu.id])); setTagView('selected'); })}
+            {row(`Select its items`, <Check className="w-4 h-4" color="#94A3B8" />, () => { setTagMenu(null); setChecked(new Set(ids)); }, { disabled: ids.length === 0, hint: String(ids.length) })}
+            {row('Move its items to Library', <FolderOpen className="w-4 h-4" color="#94A3B8" />, () => { setTagMenu(null); setMoveAsk(ids); }, { disabled: ids.length === 0 })}
+            {real && <div style={{ height: 1, background: 'rgba(255,255,255,.08)', margin: '4px 0' }} />}
+            {real && row('Delete tag', <Trash2 className="w-4 h-4" color="#FCA5A5" />, () => { setTagMenu(null); setDeletingTag(tagMenu.id); }, { danger: true })}
+          </div>
+        );
+      })()}
+
+      {deletingTag && (() => {
+        const t = data.tags.find((x) => x.id === deletingTag);
+        if (!t) return null;
+        const n = Object.values(data.items).filter((v) => v.includes(t.id)).length;
+        return (
+          <div onClick={() => setDeletingTag(null)} style={{ position: 'fixed', inset: 0, zIndex: 70, background: 'rgba(0,0,0,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div role="dialog" aria-label="Delete tag" onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, width: 400, padding: 20 }}>
+              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 17, fontWeight: 600, marginBottom: 8 }}>Delete tag “{t.name}”?</div>
+              <p style={{ fontSize: 13, color: '#CBD5E1', lineHeight: 1.5 }}>
+                {n === 0 ? 'No item uses this tag.' : `${n} item${n > 1 ? 's' : ''} lose${n > 1 ? '' : 's'} this tag.`} No file is deleted.
+              </p>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18 }}>
+                <button type="button" onClick={() => setDeletingTag(null)} style={{ height: 34, padding: '0 16px', background: 'transparent', border: '1px solid rgba(255,255,255,.2)', borderRadius: 8, color: '#E2E8F0', fontSize: 13, fontWeight: 600 }}>
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={() => {
+                    deleteTag(t.id);
+                    setTagFilter((cur) => {
+                      const next = new Set(cur);
+                      next.delete(t.id);
+                      return next;
+                    });
+                    setDeletingTag(null);
+                    showToast(`Tag “${t.name}” deleted.`);
+                  }}
+                  style={{ height: 34, padding: '0 16px', background: '#DC2626', border: 0, borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700 }}
+                >
+                  Delete tag
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {moveAsk && (() => {
+        const plan = planMove(moveAsk);
+        const byDest = new Map<string, number>();
+        for (const f of plan.folders) byDest.set(f.dst.join('/'), (byDest.get(f.dst.join('/')) ?? 0) + 1);
+        for (const q of plan.seqs) {
+          const k = (q.item.seq.frames.length > 1 ? q.dst.slice(0, -1) : q.dst).join('/');
+          byDest.set(k, (byDest.get(k) ?? 0) + 1);
+        }
+        const extra = plan.folders.reduce((a, f) => a + f.extra, 0);
+        const total = plan.folders.length + plan.seqs.length;
+        return (
+          <div onClick={() => setMoveAsk(null)} style={{ position: 'fixed', inset: 0, zIndex: 70, background: 'rgba(0,0,0,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div role="dialog" aria-label="Move to Library" onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, width: 460, padding: 20 }}>
+              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 17, fontWeight: 600, marginBottom: 6 }}>Move to Library</div>
+              <p style={{ fontSize: 13, color: '#CBD5E1', lineHeight: 1.5, marginBottom: 10 }}>
+                {total === 0
+                  ? 'Nothing to move: the selected items are already sorted.'
+                  : <>Moves the files on disk into <code>{rootName}/Library/&lt;tag&gt;/</code> (first tag of each item). Tags and names are kept.</>}
+              </p>
+              {total > 0 && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 180, overflowY: 'auto', padding: 10, background: '#0E1117', border: '1px solid rgba(255,255,255,.08)', borderRadius: 8, fontSize: 12 }}>
+                  {[...byDest.entries()].map(([k, n]) => (
+                    <div key={k} style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+                      <span style={{ fontFamily: mono, color: '#E2E8F0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{k}/</span>
+                      <span style={{ color: '#94A3B8', flex: 'none' }}>{n} item{n > 1 ? 's' : ''}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <ul style={{ margin: '10px 0 0', paddingLeft: 18, fontSize: 12, color: '#94A3B8', lineHeight: 1.6 }}>
+                {plan.folders.length > 0 && <li>{plan.folders.length} skeleton folder{plan.folders.length > 1 ? 's move' : ' moves'} whole (all animations and <code>_thumbs</code>){extra > 0 ? `: ${extra} other animation${extra > 1 ? 's come' : ' comes'} along` : ''}.</li>}
+                {plan.seqs.some((q) => q.item.seq.frames.length > 1) && <li>Each sequence gets its own folder named after it.</li>}
+                {plan.skipped.length > 0 && <li title={plan.skipped.join('\n')}>{plan.skipped.length} skipped (already sorted or not movable).</li>}
+              </ul>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18 }}>
+                <button type="button" onClick={() => setMoveAsk(null)} style={{ height: 34, padding: '0 16px', background: 'transparent', border: '1px solid rgba(255,255,255,.2)', borderRadius: 8, color: '#E2E8F0', fontSize: 13, fontWeight: 600 }}>
+                  Cancel
+                </button>
+                <button type="button" autoFocus disabled={total === 0} onClick={() => void doMove(moveAsk)} style={{ height: 34, padding: '0 16px', background: total === 0 ? '#475569' : '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 13, fontWeight: 700 }}>
+                  Move {total} to Library
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {moving && (
+        <div role="status" style={{ ...panelStyle, position: 'fixed', bottom: 44, right: 24, zIndex: 65, padding: '10px 14px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 10, maxWidth: 420 }}>
+          <RefreshCw className="w-3.5 h-3.5 animate-spin" color="#FB923C" />
+          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{moving}</span>
+        </div>
+      )}
 
       {toast && (
         <div style={{ ...panelStyle, position: 'fixed', bottom: 44, left: '50%', transform: 'translateX(-50%)', zIndex: 60, padding: '8px 16px', fontSize: 12 }}>{toast}</div>

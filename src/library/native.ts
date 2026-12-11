@@ -2,6 +2,8 @@
 export interface SpinestageNative {
   pickFolderPath(): Promise<string | null>;
   showItemInFolder(p: string): Promise<boolean>;
+  /** New Explorer window with the item selected (older preload builds may not have it). */
+  revealInNewWindow?(p: string): Promise<boolean>;
   openPath(p: string): Promise<boolean>;
   trashItem(p: string): Promise<boolean>;
   startDrag(p: string): void;

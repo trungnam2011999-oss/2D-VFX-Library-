@@ -1,10 +1,11 @@
 /**
  * Renders one (animation + skin) of a spine bundle to a looping WebM thumbnail.
  *
- * Size rule (never stretches the VFX, aspect ratio is kept):
- *   1. Union the skeleton bounds over every sampled frame of the animation.
- *   2. scale = min(0.5, 499 / longestSide) -> 50% of the source size, longest side < 500px.
- *   3. Width/height are rounded to even numbers (video codec requirement).
+ * Framing (never stretches the VFX, aspect ratio is kept):
+ *   1. Union the skeleton bounds over the sampled frames (a first, rough area).
+ *   2. Measure the pixels that are really drawn inside that area over the animation (two passes, the second zoomed
+ *      in): invisible attachments, empty slots and far-away bones no longer make the effect small or off-centre.
+ *   3. The video is that box plus THUMB_PAD_PX on each side, longest side THUMB_MAX_SIDE (499px), even sizes.
  *
  * Background: fixed dark color. WebM alpha is not reliable through MediaRecorder and additive/screen
  * blended VFX turn the wrong color on a transparent background, so the dark background is baked in.
@@ -16,8 +17,16 @@ import type { SpineBundleFiles, SpineVersionTag } from '../types/spine';
 export const THUMB_FPS = 20;
 export const THUMB_MAX_SIDE = 499;
 export const THUMB_SCALE = 0.5;
-const THUMB_PADDING = 0.03;
+/** Empty border around the drawn pixels, in video pixels. */
+export const THUMB_PAD_PX = 24;
+/** Small effects are enlarged at most this much (world unit -> video pixel), so they are not blown up into blur. */
+const THUMB_MAX_UPSCALE = 2;
+const MEASURE_SIDE = 512;
+const MEASURE_SAMPLES = 40;
+/** Sum of |R|+|G|+|B| differences from the background above which a pixel is visible. */
+const VISIBLE_DIFF = 36;
 const THUMB_BG: [number, number, number, number] = [11 / 255, 13 / 255, 17 / 255, 1];
+const BG8 = [11, 13, 17];
 
 export interface RenderedThumb {
   blob: Blob;
@@ -32,16 +41,115 @@ function evenSize(value: number): number {
   return Math.max(16, Math.floor(value / 2) * 2);
 }
 
-/** Pure size rule, exported so it can be tested without WebGL. */
-export function computeThumbSize(boundsW: number, boundsH: number): {
+/**
+ * Pure size rule, exported so it can be tested without WebGL: the drawn box (world units) fills the video up to
+ * THUMB_MAX_SIDE including THUMB_PAD_PX on each side; `scale` is video pixels per world unit.
+ */
+export function computeThumbSize(contentW: number, contentH: number): {
   width: number;
   height: number;
   scale: number;
 } {
-  const w = Math.max(1, boundsW);
-  const h = Math.max(1, boundsH);
-  const scale = Math.min(THUMB_SCALE, THUMB_MAX_SIDE / Math.max(w, h));
-  return { width: evenSize(w * scale), height: evenSize(h * scale), scale };
+  const w = Math.max(1, contentW);
+  const h = Math.max(1, contentH);
+  const scale = Math.min(THUMB_MAX_UPSCALE, (THUMB_MAX_SIDE - THUMB_PAD_PX * 2) / Math.max(w, h));
+  return {
+    width: Math.min(THUMB_MAX_SIDE - 1, evenSize(w * scale + THUMB_PAD_PX * 2)),
+    height: Math.min(THUMB_MAX_SIDE - 1, evenSize(h * scale + THUMB_PAD_PX * 2)),
+    scale,
+  };
+}
+
+type Box = { minX: number; minY: number; maxX: number; maxY: number };
+
+/**
+ * Box (world units) of the pixels that are visibly drawn inside `area` over the animation. Frames are drawn on the
+ * thumbnail background; a pixel counts when it differs from it enough to be seen (a faint glow that nobody can see
+ * on the dark background would otherwise make the effect small).
+ * Returns null when nothing visible was drawn.
+ */
+function measureDrawnBox(
+  instance: LoadedSpineInstance,
+  canvas: HTMLCanvasElement,
+  animName: string,
+  fps: number,
+  totalFrames: number,
+  area: Box
+): { box: Box; unit: number } | null {
+  const aw = Math.max(1e-3, area.maxX - area.minX);
+  const ah = Math.max(1e-3, area.maxY - area.minY);
+  const unit = Math.max(aw, ah) / MEASURE_SIDE; // world units per measuring pixel
+  const w = Math.max(8, Math.ceil(aw / unit));
+  const h = Math.max(8, Math.ceil(ah / unit));
+  canvas.width = w;
+  canvas.height = h;
+  const cam = instance.renderer.camera;
+  cam.position.x = area.minX + aw / 2;
+  cam.position.y = area.minY + ah / 2;
+  cam.zoom = unit;
+  cam.viewportWidth = w;
+  cam.viewportHeight = h;
+  cam.update();
+  const gl = instance.gl;
+  const px = new Uint8Array(w * h * 4);
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  const samples = Math.min(totalFrames, MEASURE_SAMPLES);
+  for (let i = 0; i < samples; i++) {
+    const frame = samples === totalFrames ? i : Math.round((i / Math.max(1, samples - 1)) * (totalFrames - 1));
+    instance.seek(animName, frame / fps, false);
+    instance.draw(THUMB_BG);
+    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    for (let y = 0; y < h; y++) {
+      let row = y * w * 4;
+      for (let x = 0; x < w; x++, row += 4) {
+        if (Math.abs(px[row] - BG8[0]) + Math.abs(px[row + 1] - BG8[1]) + Math.abs(px[row + 2] - BG8[2]) > VISIBLE_DIFF) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+        }
+      }
+    }
+  }
+  if (!Number.isFinite(x0)) return null;
+  // readPixels rows start at the bottom, like world y.
+  const left = cam.position.x - (w * unit) / 2;
+  const bottom = cam.position.y - (h * unit) / 2;
+  return {
+    box: { minX: left + x0 * unit, maxX: left + (x1 + 1) * unit, minY: bottom + y0 * unit, maxY: bottom + (y1 + 1) * unit },
+    unit,
+  };
+}
+
+/** Skeleton bounds, then the drawn pixels in two passes (the second zoomed in on the first result). */
+function measureContentBox(
+  instance: LoadedSpineInstance,
+  canvas: HTMLCanvasElement,
+  animName: string,
+  fps: number,
+  totalFrames: number
+): Box {
+  const b = measureRecordedBounds(instance, animName, fps, totalFrames);
+  const mw = (b.maxX - b.minX) * 0.05;
+  const mh = (b.maxY - b.minY) * 0.05;
+  const first = measureDrawnBox(instance, canvas, animName, fps, totalFrames, {
+    minX: b.minX - mw,
+    minY: b.minY - mh,
+    maxX: b.maxX + mw,
+    maxY: b.maxY + mh,
+  });
+  if (!first) return b;
+  const g = first.unit * 2; // the first pass can be off by its pixel size: look a bit wider
+  const second = measureDrawnBox(instance, canvas, animName, fps, totalFrames, {
+    minX: first.box.minX - g,
+    minY: first.box.minY - g,
+    maxX: first.box.maxX + g,
+    maxY: first.box.maxY + g,
+  });
+  return (second ?? first).box;
 }
 
 const MAX_BOUNDS_SAMPLES = 120;
@@ -121,16 +229,13 @@ export async function renderThumbnailWebM(
     // Last frame is strictly before `duration` so the loop restarts without a duplicated frame.
     const totalFrames = Math.max(2, Math.round(durationSec * fps));
 
-    // 1. Union of the bounds of the frames that will actually be recorded (not the json width/height,
-    //    VFX often leave the setup frame). Capped so very long animations stay quick to measure.
-    const b = measureRecordedBounds(instance, animInfo.name, fps, totalFrames);
-    const boundsW = b.maxX - b.minX;
-    const boundsH = b.maxY - b.minY;
+    // 1-2. Box of the pixels really drawn over the animation (see the header comment).
+    const b = measureContentBox(instance, glCanvas, animInfo.name, fps, totalFrames);
+    const boundsW = Math.max(1e-3, b.maxX - b.minX);
+    const boundsH = Math.max(1e-3, b.maxY - b.minY);
 
-    // 2. Pixel size from the 50% / <500px rule.
-    const padW = boundsW * (1 + THUMB_PADDING * 2);
-    const padH = boundsH * (1 + THUMB_PADDING * 2);
-    const size = computeThumbSize(padW, padH);
+    // 3. Video size: the box + THUMB_PAD_PX each side, longest side < 500px.
+    const size = computeThumbSize(boundsW, boundsH);
 
     glCanvas.width = size.width;
     glCanvas.height = size.height;
@@ -138,8 +243,8 @@ export async function renderThumbnailWebM(
     const cam = instance.renderer.camera;
     cam.position.x = b.minX + boundsW / 2;
     cam.position.y = b.minY + boundsH / 2;
-    // zoom = world units per pixel; max() guarantees nothing is cropped after the even rounding.
-    cam.zoom = Math.max(padW / size.width, padH / size.height);
+    // zoom = world units per pixel; the box always fits inside the padding after the even rounding.
+    cam.zoom = Math.max(boundsW / Math.max(1, size.width - THUMB_PAD_PX * 2), boundsH / Math.max(1, size.height - THUMB_PAD_PX * 2));
     cam.viewportWidth = size.width;
     cam.viewportHeight = size.height;
     cam.update();

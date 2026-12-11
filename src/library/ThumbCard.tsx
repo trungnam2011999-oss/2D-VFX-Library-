@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState } from 'react';
+import { CardCheck } from './CardCheck';
 import { CardTitle } from './CardTitle';
 import { getThumbFile } from './thumbFs';
 import type { LibraryItem } from './types';
@@ -13,7 +14,10 @@ interface Props {
   editing: boolean;
   /** The skeleton file changed after this thumbnail was rendered. */
   stale?: boolean;
-  onSelect: (id: string) => void;
+  onSelect: (id: string, e?: React.MouseEvent) => void;
+  /** Multi-select tick (absent: no tick box). */
+  checked?: boolean;
+  onCheck?: (id: string, e: React.MouseEvent) => void;
   onContextMenu: (e: React.MouseEvent, id: string) => void;
   onDragStart: (e: React.DragEvent, id: string) => void;
   onStartRename: (id: string) => void;
@@ -25,7 +29,7 @@ interface Props {
  * Fixed-size card. The WebM keeps its own aspect ratio (object-contain, never stretched).
  * The video is loaded lazily and only plays while it is on screen.
  */
-function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing, stale = false, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename }: Props) {
+function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing, stale = false, checked = false, onCheck, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
@@ -42,6 +46,16 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  // A re-rendered thumbnail (new file / render time) is loaded again instead of keeping the old video.
+  const fileKey = `${item.entry.file}|${item.entry.renderedAt ?? ''}`;
+  const lastKey = useRef(fileKey);
+  useEffect(() => {
+    if (lastKey.current === fileKey) return;
+    lastKey.current = fileKey;
+    setUrl(null);
+    setFailed(false);
+  }, [fileKey]);
 
   // Create the blob URL the first time the card is seen.
   useEffect(() => {
@@ -84,9 +98,10 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
       draggable
       className="lib-card"
       data-selected={selected}
+      data-checked={checked}
       onDragStart={(e) => onDragStart(e, item.id)}
       onContextMenu={(e) => onContextMenu(e, item.id)}
-      onClick={() => onSelect(item.id)}
+      onClick={(e) => onSelect(item.id, e)}
       title={`${label}${skinLabel}\n${item.entry.width}×${item.entry.height}px · ${item.entry.durationSec.toFixed(2)}s`}
       style={{
         flex: `0 0 ${width}px`,
@@ -110,13 +125,14 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
             playsInline
             autoPlay
             draggable={false}
-            style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
+            style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
           />
         ) : (
           <span style={{ fontSize: 11, color: '#475569' }}>{failed ? 'Cannot read file' : '…'}</span>
         )}
+        {onCheck && <CardCheck id={item.id} checked={checked} onCheck={onCheck} />}
         {stale && (
-          <span title="The spine file changed after this thumbnail was rendered (right-click › Re-render thumbnail)" style={{ position: 'absolute', left: 6, top: 6, padding: '2px 7px', borderRadius: 5, background: 'rgba(245,158,11,.2)', border: '1px solid rgba(245,158,11,.45)', color: '#FCD34D', fontSize: 11, fontWeight: 600 }}>
+          <span title="The spine file changed after this thumbnail was rendered (right-click › Re-render thumbnail)" style={{ position: 'absolute', left: onCheck ? 36 : 6, top: 6, padding: '2px 7px', borderRadius: 5, background: 'rgba(245,158,11,.2)', border: '1px solid rgba(245,158,11,.45)', color: '#FCD34D', fontSize: 11, fontWeight: 600 }}>
             Needs re-render
           </span>
         )}

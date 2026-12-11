@@ -171,3 +171,21 @@
 .lib-edit-cta:active {
   transform: scale(0.99);
 }
+
+/* Multi-select tick box: visible on hover, when ticked, or while a selection exists. */
+.lib-card .lib-check {
+  opacity: 0;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.lib-card:hover .lib-check,
+.lib-check[data-on='true'],
+.lib-selecting .lib-card .lib-check {
+  opacity: 1;
+}
+.lib-check:hover {
+  transform: scale(1.08);
+}
+.lib-card[data-checked='true'] {
+  border-color: #f97316 !important;
+  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.55) !important;
+}

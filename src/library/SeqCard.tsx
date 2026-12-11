@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import type { VfxSequence } from '../vfxStudio/types/vfx';
+import { CardCheck } from './CardCheck';
 import { CardTitle } from './CardTitle';
 
 interface Props {
@@ -12,7 +13,10 @@ interface Props {
   compact?: boolean;
   width?: number;
   editing?: boolean;
-  onSelect: (id: string) => void;
+  onSelect: (id: string, e?: React.MouseEvent) => void;
+  /** Multi-select tick (absent: no tick box). */
+  checked?: boolean;
+  onCheck?: (id: string, e: React.MouseEvent) => void;
   onContextMenu?: (e: React.MouseEvent, id: string) => void;
   onDragStart?: (e: React.DragEvent, id: string) => void;
   onStartRename?: (id: string) => void;
@@ -58,7 +62,7 @@ async function limited<T>(job: () => Promise<T>): Promise<T> {
 /** Image-sequence card: frames are loaded lazily when visible and auto-played in a loop. */
 function SeqCardImpl({
   id, seq, label, selected, tabActive, compact, width = 168, editing = false,
-  onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename,
+  checked = false, onCheck, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename,
 }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -131,10 +135,11 @@ function SeqCardImpl({
     <div
       className="lib-card"
       data-selected={selected}
+      data-checked={checked}
       draggable={!!onDragStart && !editing}
       onDragStart={(e) => onDragStart?.(e, id)}
       onContextMenu={(e) => onContextMenu?.(e, id)}
-      onClick={() => onSelect(id)}
+      onClick={(e) => onSelect(id, e)}
       title={`${name}\n${isSingle ? 'Single image' : `${seq.frames.length} frames`}`}
       style={{
         flex: `0 0 ${w}px`,
@@ -166,10 +171,11 @@ function SeqCardImpl({
         }}
       >
         {urls.length > 0 ? (
-          <img ref={imgRef} src={urls[0]} alt="" draggable={false} onLoad={(e) => !dim && setDim({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+          <img ref={imgRef} src={urls[0]} alt="" draggable={false} onLoad={(e) => !dim && setDim({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} style={compact ? { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' } : { width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
         ) : failed ? (
           <span style={{ fontSize: 11, color: '#475569' }}>Cannot read file</span>
         ) : null}
+        {onCheck && <CardCheck id={id} checked={checked} onCheck={onCheck} />}
         {!isSingle && (
           <span style={{ position: 'absolute', ...(compact ? { left: 6 } : { right: 6 }), top: 6, padding: '2px 6px', borderRadius: 5, background: compact ? 'rgba(249,115,22,.9)' : 'rgba(249,115,22,.92)', color: '#0B0D11', fontFamily: mono, fontSize: 11, fontWeight: 600 }}>
             SEQ {seq.frames.length}f
