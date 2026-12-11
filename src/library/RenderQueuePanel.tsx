@@ -137,27 +137,39 @@ export function RenderQueuePanel({
   /** Work out pending / done / stale for each mark by reading `_thumbs/meta.json`. */
   const refreshStatuses = useCallback(async () => {
     const next: Record<string, StatusInfo> = {};
+    // One read of _thumbs/meta.json per skeleton, not per animation (a folder can queue thousands).
+    const groups = new Map<string, RenderMark[]>();
     for (const mark of marks) {
-      const bundle = bundleByKey.get(mark.bundleKey);
-      if (!bundle || !rootHandle) {
-        next[mark.key] = { status: 'unavailable' };
+      const g = groups.get(mark.bundleKey);
+      if (g) g.push(mark);
+      else groups.set(mark.bundleKey, [mark]);
+    }
+    for (const [bundleKey, group] of groups) {
+      const first = group[0];
+      if (!bundleByKey.get(bundleKey)) {
+        for (const m of group) next[m.key] = { status: 'unavailable' };
+        continue;
+      }
+      if (!rootHandle) {
+        // Loaded without write access (drag & drop / file input): Render all explains how to fix it.
+        for (const m of group) next[m.key] = { status: 'pending' };
         continue;
       }
       try {
-        const dir = await resolveFolderHandle(rootHandle, mark.folderPath);
-        const asset = await readAssetThumbs(dir, mark.skeletonFileName);
-        const entry = asset?.thumbs.find(
-          (t) => t.animation === mark.animation && t.skin === mark.skin
-        );
-        if (!entry) {
-          next[mark.key] = { status: 'pending' };
-        } else {
-          const modified = await getSourceModified(dir, mark.skeletonFileName);
-          next[mark.key] = { status: modified > entry.sourceModified ? 'stale' : 'done', entry };
-          void loadThumb(mark, entry);
+        const dir = await resolveFolderHandle(rootHandle, first.folderPath);
+        const asset = await readAssetThumbs(dir, first.skeletonFileName);
+        const modified = asset ? await getSourceModified(dir, first.skeletonFileName) : 0;
+        for (const mark of group) {
+          const entry = asset?.thumbs.find((t) => t.animation === mark.animation && t.skin === mark.skin);
+          if (!entry) {
+            next[mark.key] = { status: 'pending' };
+          } else {
+            next[mark.key] = { status: modified > entry.sourceModified ? 'stale' : 'done', entry };
+            void loadThumb(mark, entry);
+          }
         }
       } catch {
-        next[mark.key] = { status: 'unavailable' };
+        for (const m of group) next[m.key] = { status: 'unavailable' };
       }
     }
     setStatuses((prev) => {
@@ -251,6 +263,8 @@ export function RenderQueuePanel({
     },
     [bundleByKey, rootHandle, running, setStatus, versionPref, loadThumb, onRendered]
   );
+
+  const multiSkeleton = useMemo(() => new Set(marks.map((x) => x.bundleKey)).size > 1, [marks]);
 
   const toRender = marks.filter((m) => {
     const s = statuses[m.key]?.status ?? 'pending';
@@ -370,7 +384,7 @@ export function RenderQueuePanel({
                   <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.animation}</div>
                   <div style={{ fontSize: 11, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     skin {m.skin}
-                    {new Set(marks.map((x) => x.bundleKey)).size > 1 ? ` · ${m.bundleName}` : ''}
+                    {multiSkeleton ? ` · ${m.bundleName}` : ''}
                   </div>
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>

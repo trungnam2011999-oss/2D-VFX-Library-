@@ -259,3 +259,14 @@ diff 7.3%, the rest is data: effect art, animation count, recent folder names).
   real lengths. Hint added under the animation legend.
 - `tools/queue_all_test.py` (4 real skeletons from Arrow_FX copied to design/samples/multi): 12/12 queued, no
   duplicates on a second click, 12/12 rendered.
+
+## Fix: Queue all animations on a big folder (user report, folder of 500 skeletons)
+- Reproduced with the user's folder (500 skeletons, 15 530 files): the app stopped at 54/500 with React error #185
+  ("Maximum update depth exceeded"): the read loop set the status line for every skeleton without yielding.
+  Now it yields to the browser and updates the status at most every 200 ms. Result: 857/857 animations from 500
+  skeletons in ~1-2 s (counted against the JSON files), UI re-render 24-33 ms with 857 rows.
+- Render Queue reads `_thumbs/meta.json` once per skeleton instead of once per animation; the per-row skeleton-count
+  check is computed once.
+- Folder loaded without write access (drag & drop / file input): items show "Queued" (was "File not loaded") and
+  Render all explains that the folder must be opened with Open Folder.
+- `tools/queue_all_test.py --src <folder> --limit N`: 20 skeletons of the user's folder, 33/33 queued and rendered.

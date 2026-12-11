@@ -1281,9 +1281,17 @@ export default function App() {
       if (targets.length === 0) return;
       const added: RenderMark[] = [];
       const failed: string[] = [];
+      let lastStatus = 0;
       for (let i = 0; i < targets.length; i++) {
         const b = targets[i];
-        setBulkStatus(`Reading animations ${i + 1}/${targets.length}…`);
+        // Yield to the browser now and then and throttle the status line: hundreds of back-to-back state updates
+        // without a pause make React stop with "Maximum update depth exceeded".
+        const now = performance.now();
+        if (i === 0 || now - lastStatus > 200) {
+          lastStatus = now;
+          setBulkStatus(`Reading animations ${i + 1}/${targets.length}…`);
+          await new Promise((r) => setTimeout(r, 0));
+        }
         try {
           const info = await readSkeletonInfo(b, versionPref);
           // The skin shown on the stage for the open skeleton, otherwise the same default rule.
