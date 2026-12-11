@@ -27,12 +27,12 @@ interface StatusInfo {
 }
 
 const STATUS_LABEL: Record<RenderStatus, string> = {
-  pending: 'Chưa render',
-  rendering: 'Đang render…',
-  done: 'Đã render',
-  stale: 'Cần render lại',
-  error: 'Lỗi',
-  unavailable: 'Chưa nạp file',
+  pending: 'Not rendered',
+  rendering: 'Rendering…',
+  done: 'Rendered',
+  stale: 'Needs re-render',
+  error: 'Error',
+  unavailable: 'File not loaded',
 };
 
 const STATUS_CLASS: Record<RenderStatus, string> = {
@@ -111,14 +111,14 @@ export function RenderQueuePanel({
       if (running || targets.length === 0) return;
       if (!rootHandle) {
         setNotice(
-          'Cần mở thư mục bằng nút Open Folder (không phải kéo thả) để app ghi được thumbnail vào thư mục.'
+          'Open the folder with the Open Folder button (not drag & drop) so the app can write thumbnails into it.'
         );
         return;
       }
       // Runs inside the click handler, so the browser can show the permission prompt.
       const granted = await ensurePermission(rootHandle, 'readwrite');
       if (!granted) {
-        setNotice('Chưa được cấp quyền ghi vào thư mục, không thể lưu thumbnail.');
+        setNotice('Write permission was not granted, thumbnails cannot be saved.');
         return;
       }
 
@@ -191,8 +191,8 @@ export function RenderQueuePanel({
       <div className="flex-1 overflow-y-auto px-2 pb-2 space-y-3">
         {grouped.length === 0 && (
           <p className="text-xs text-slate-500 text-center py-8 px-3">
-            Chưa có animation nào được đánh dấu. Tick ô vuông bên cạnh animation ở tab
-            Animations để đưa vào hàng đợi.
+            No animation is marked yet. Tick the checkbox next to an animation in the
+            Animations tab to add it to the queue.
           </p>
         )}
 
@@ -230,7 +230,7 @@ export function RenderQueuePanel({
                     disabled={running || info.status === 'unavailable'}
                     onClick={() => void renderMarks([m])}
                     className="text-[10px] px-1.5 py-0.5 rounded border border-white/10 text-slate-300 hover:border-orange-500/60 disabled:opacity-40"
-                    title="Render mục này"
+                    title="Render this item"
                   >
                     Render
                   </button>
@@ -239,7 +239,7 @@ export function RenderQueuePanel({
                     disabled={running}
                     onClick={() => onRemove(m.key)}
                     className="text-slate-500 hover:text-red-300 disabled:opacity-40"
-                    title="Bỏ đánh dấu"
+                    title="Unmark"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -260,7 +260,7 @@ export function RenderQueuePanel({
             }}
             className="w-full py-2 text-xs font-semibold rounded-lg border border-red-400/40 text-red-200 hover:bg-red-500/10"
           >
-            Dừng
+            Stop
           </button>
         ) : (
           <div className="flex gap-2">
@@ -270,13 +270,13 @@ export function RenderQueuePanel({
               onClick={() => void renderMarks(toRender)}
               className="flex-1 py-2 text-xs font-semibold rounded-lg bg-orange-500 hover:bg-orange-400 disabled:opacity-40 text-white"
             >
-              Render tất cả ({toRender.length})
+              Render all ({toRender.length})
             </button>
             <button
               type="button"
               disabled={marks.length === 0}
               onClick={onClear}
-              title="Bỏ đánh dấu tất cả"
+              title="Unmark all"
               className="px-3 rounded-lg border border-white/10 text-slate-300 hover:border-red-400/50 disabled:opacity-40"
             >
               <Trash2 className="w-3.5 h-3.5" />

@@ -65,7 +65,21 @@ export interface LibraryItem {
 export interface LibraryTag {
   id: string;
   name: string;
+  /** Hex colour of the tag chip (optional for tags created before colours existed). */
+  color?: string;
 }
+
+export const TAG_COLORS = [
+  '#f97316',
+  '#ef4444',
+  '#eab308',
+  '#22c55e',
+  '#14b8a6',
+  '#3b82f6',
+  '#8b5cf6',
+  '#ec4899',
+  '#94a3b8',
+];
 
 /** `<root>/_library/library.json` */
 export interface LibraryData {

@@ -34,7 +34,6 @@ import {
 } from './components/FolderExplorerSidebar';
 import { BatchExportModal } from './components/BatchExportModal';
 import { SpineStageCanvas, type SpineStageHandle } from './components/SpineStageCanvas';
-import VfxStudioApp from './vfxStudio/VfxStudioApp';
 import AnimationLibraryApp from './library/AnimationLibraryApp';
 import { RenderQueuePanel } from './library/RenderQueuePanel';
 import { getBundleKey, makeMarkKey, type RenderMark } from './library/types';
@@ -97,7 +96,7 @@ import {
   SPINESTAGE_XWIN_DRAG_MIME,
 } from './utils/crossWindowTransfer';
 
-type MainAppTab = 'spine' | 'vfx' | 'library';
+type MainAppTab = 'spine' | 'library';
 
 const RENDER_MARKS_STORAGE_KEY = 'spinestage_render_marks_v1';
 
@@ -105,7 +104,6 @@ export default function App() {
   const [mainApp, setMainApp] = useState<MainAppTab>(() => {
     if (typeof window !== 'undefined') {
       const tab = new URLSearchParams(window.location.search).get('tab');
-      if (tab === 'vfx') return 'vfx';
       if (tab === 'library') return 'library';
     }
     return 'spine';
@@ -1242,17 +1240,6 @@ export default function App() {
           </button>
           <button
             type="button"
-            onClick={() => setMainApp('vfx')}
-            className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
-              mainApp === 'vfx'
-                ? 'border-orange-500 text-white'
-                : 'border-transparent text-slate-400 hover:text-slate-100'
-            }`}
-          >
-            VFX Sequence
-          </button>
-          <button
-            type="button"
             onClick={() => setMainApp('library')}
             className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
               mainApp === 'library'
@@ -1889,7 +1876,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setSidebarTab('queue')}
-                  title="Animation đã tick để render thumbnail"
+                  title="Animations ticked for thumbnail rendering"
                   className={`px-2 py-1 rounded-md transition-colors ${
                     sidebarTab === 'queue'
                       ? 'bg-white/10 text-white'
@@ -2540,17 +2527,6 @@ export default function App() {
       )}
       </div>
       )}
-
-      {/* Full VFX Sequence Studio View (kept mounted so library, dual pane & playback state persist across tab switches, paused when inactive) */}
-      <div
-        className={
-          mainApp === 'vfx'
-            ? 'flex-1 flex min-h-0 overflow-hidden'
-            : 'hidden'
-        }
-      >
-        <VfxStudioApp isActive={mainApp === 'vfx'} />
-      </div>
 
       {/* Animation Library (kept mounted so scanned folders, tags and previews persist across tab switches) */}
       <div

@@ -1,4 +1,5 @@
-const { app, BrowserWindow, Menu } = require('electron');
+const { app, BrowserWindow, Menu, dialog, ipcMain, shell, nativeImage } = require('electron');
+const fs = require('fs');
 const path = require('path');
 
 function createWindow(targetUrl) {
@@ -14,6 +15,7 @@ function createWindow(targetUrl) {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      preload: path.join(__dirname, 'preload.cjs'),
     },
   });
 
@@ -33,6 +35,39 @@ function createWindow(targetUrl) {
     win.loadFile(distIndex);
   }
 }
+
+ipcMain.handle('native:pick-folder', async (e) => {
+  const win = BrowserWindow.fromWebContents(e.sender);
+  const r = await dialog.showOpenDialog(win, { properties: ['openDirectory'] });
+  return r.canceled || !r.filePaths[0] ? null : r.filePaths[0];
+});
+const asPath = (p) => (typeof p === 'string' && path.isAbsolute(p) ? p : null);
+ipcMain.handle('native:show-item', (_e, p) => {
+  const a = asPath(p);
+  if (!a || !fs.existsSync(a)) return false;
+  shell.showItemInFolder(a);
+  return true;
+});
+ipcMain.handle('native:open-path', async (_e, p) => {
+  const a = asPath(p);
+  if (!a || !fs.existsSync(a)) return false;
+  return (await shell.openPath(a)) === '';
+});
+ipcMain.handle('native:trash', async (_e, p) => {
+  const a = asPath(p);
+  if (!a || !fs.existsSync(a)) return false;
+  await shell.trashItem(a);
+  return true;
+});
+ipcMain.handle('native:exists', (_e, p) => {
+  const a = asPath(p);
+  return !!a && fs.existsSync(a);
+});
+ipcMain.on('native:start-drag', (e, p) => {
+  const a = asPath(p);
+  if (!a || !fs.existsSync(a)) return;
+  e.sender.startDrag({ file: a, icon: nativeImage.createFromDataURL('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAFElEQVR4nGP8z8Dwn4EIwDiqkL4KAQBKIQoRq6Ex7wAAAABJRU5ErkJggg==') });
+});
 
 app.whenReady().then(() => {
   createWindow();

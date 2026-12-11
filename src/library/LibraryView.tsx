@@ -3,7 +3,9 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
+  Folder as FolderIcon,
   FolderOpen,
+  Tag as TagIcon,
   Pencil,
   Plus,
   RefreshCw,
@@ -27,7 +29,10 @@ import {
   scanLibraryRoot,
   writeLibraryData,
 } from './thumbFs';
+import { createSubfolder, deleteFolderPermanently, renameFolder } from './folderOps';
+import { getAbsRoot, getNative, joinAbs, setAbsRoot } from './native';
 import {
+  TAG_COLORS,
   makeItemId,
   type LibraryAsset,
   type LibraryData,
@@ -102,6 +107,17 @@ export function LibraryView({ kind, isActive }: Props) {
   const [newTagName, setNewTagName] = useState('');
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
   const [menu, setMenu] = useState<{ x: number; y: number; itemId: string } | null>(null);
+  const [leftMode, setLeftMode] = useState<'folders' | 'tags'>('folders');
+  const [tagFilter, setTagFilter] = useState<Set<string>>(new Set());
+  const [tagView, setTagView] = useState<'all' | 'selected'>('all');
+  const [tagSearch, setTagSearch] = useState('');
+  const [colorFor, setColorFor] = useState<string | null>(null);
+  const [folderMenu, setFolderMenu] = useState<{ x: number; y: number; path: string } | null>(null);
+  const [renamingFolder, setRenamingFolder] = useState<{ path: string; draft: string } | null>(null);
+  const [deletingFolder, setDeletingFolder] = useState<string | null>(null);
+  const [absRoot, setAbsRootState] = useState(() => getAbsRoot(kind));
+  const [toast, setToast] = useState<string | null>(null);
+  const native = getNative();
 
   const scanToken = useRef(0);
   const dataRef = useRef(data);
@@ -113,12 +129,12 @@ export function LibraryView({ kind, isActive }: Props) {
     const token = ++scanToken.current;
     setScanning(true);
     setError(null);
-    setScanMsg('Đang quét…');
+    setScanMsg('Scanning…');
     try {
       const [found, lib] = await Promise.all([
         scanLibraryRoot(handle, {
           onProgress: (n) => {
-            if (token === scanToken.current) setScanMsg(`Đã quét ${n} thư mục…`);
+            if (token === scanToken.current) setScanMsg(`Scanned ${n} folders…`);
           },
           isCancelled: () => token !== scanToken.current,
         }),
@@ -133,7 +149,7 @@ export function LibraryView({ kind, isActive }: Props) {
       setAssets(found);
       setData(lib);
     } catch (err) {
-      if (token === scanToken.current) setError(`Không quét được thư mục: ${errorText(err)}`);
+      if (token === scanToken.current) setError(`Could not scan the folder: ${errorText(err)}`);
     } finally {
       if (token === scanToken.current) {
         setScanning(false);
@@ -188,7 +204,7 @@ export function LibraryView({ kind, isActive }: Props) {
       setAccess('ready');
       await scan(root);
     } else {
-      setError('Chưa được cấp quyền đọc/ghi thư mục.');
+      setError('Read/write permission to the folder was not granted.');
     }
   }, [root, scan]);
 
@@ -211,7 +227,7 @@ export function LibraryView({ kind, isActive }: Props) {
       window.clearTimeout(saveTimer.current);
       saveTimer.current = window.setTimeout(() => {
         writeLibraryData(root, dataRef.current).catch((err) =>
-          setError(`Không lưu được tag: ${errorText(err)}`)
+          setError(`Could not save tags: ${errorText(err)}`)
         );
       }, 300);
     },
@@ -224,11 +240,11 @@ export function LibraryView({ kind, isActive }: Props) {
       if (!n) return false;
       const cur = dataRef.current;
       if (cur.tags.some((t) => t.name.toLowerCase() === n.toLowerCase())) {
-        setError(`Tag "${n}" đã tồn tại.`);
+        setError(`Tag "${n}" already exists.`);
         return false;
       }
       setError(null);
-      commitData({ ...cur, tags: [...cur.tags, { id: crypto.randomUUID(), name: n }] });
+      commitData({ ...cur, tags: [...cur.tags, { id: crypto.randomUUID(), name: n, color: TAG_COLORS[cur.tags.length % TAG_COLORS.length] }] });
       return true;
     },
     [commitData]
@@ -289,6 +305,108 @@ export function LibraryView({ kind, isActive }: Props) {
     [commitData]
   );
 
+  const setTagColor = useCallback(
+    (id: string, color: string) => {
+      const cur = dataRef.current;
+      commitData({ ...cur, tags: cur.tags.map((t) => (t.id === id ? { ...t, color } : t)) });
+    },
+    [commitData]
+  );
+
+  const toggleTagFilter = (id: string) =>
+    setTagFilter((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => setToast((t) => (t === msg ? null : t)), 4000);
+  };
+
+  // ---------- Explorer / folder operations ----------
+  const linkExplorerPath = async () => {
+    const p = await native?.pickFolderPath();
+    if (p) {
+      setAbsRoot(kind, p);
+      setAbsRootState(p);
+      showToast('Explorer path linked.');
+    }
+  };
+
+  const absOf = (rel: string[]): string | null => (absRoot ? joinAbs(absRoot, rel) : null);
+
+  const revealInExplorer = async (rel: string[], file?: string) => {
+    if (!native) return showToast('Open in Explorer is only available in the desktop app.');
+    if (!absRoot) {
+      await linkExplorerPath();
+      return;
+    }
+    const p = absOf(file ? [...rel, file] : rel)!;
+    const ok = file ? await native.showItemInFolder(p) : await native.openPath(p);
+    if (!ok) showToast('Path not found. Re-link the Explorer path if the folder moved.');
+  };
+
+  const importToSpine = async (item: LibraryItem) => {
+    const p = absOf([...item.asset.relPath, item.asset.skeletonFile]);
+    if (!native || !p) {
+      showToast('Link the Explorer path first (desktop app) to use Import to Spine.');
+      if (native) await linkExplorerPath();
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(p);
+    } catch {
+      /* clipboard may be blocked */
+    }
+    await native.showItemInFolder(p);
+    showToast('Path copied and file revealed. Drag it into Spine (File → Import Data) to create a skeleton.');
+  };
+
+  const doRenameFolder = async () => {
+    if (!root || !renamingFolder) return;
+    const { path, draft } = renamingFolder;
+    setRenamingFolder(null);
+    try {
+      const np = await renameFolder(root, path, draft);
+      if (folder === path || folder.startsWith(`${path}/`)) setFolder(np + folder.slice(path.length));
+      await scan(root);
+    } catch (err) {
+      setError(`Rename failed: ${errorText(err)}`);
+    }
+  };
+
+  const doDeleteFolder = async (path: string) => {
+    if (!root) return;
+    setDeletingFolder(null);
+    try {
+      const rel = path.split('/').filter(Boolean);
+      const abs = absOf(rel);
+      let trashed = false;
+      if (native && abs) trashed = await native.trashItem(abs);
+      if (!trashed) await deleteFolderPermanently(root, path);
+      if (folder === path || folder.startsWith(`${path}/`)) setFolder('');
+      showToast(trashed ? 'Moved to Recycle Bin.' : 'Folder deleted permanently.');
+      await scan(root);
+    } catch (err) {
+      setError(`Delete failed: ${errorText(err)}`);
+    }
+  };
+
+  const doNewSubfolder = async (parent: string) => {
+    if (!root) return;
+    const name = window.prompt('New subfolder name');
+    if (!name) return;
+    try {
+      await createSubfolder(root, parent, name);
+      await scan(root);
+    } catch (err) {
+      setError(`Could not create folder: ${errorText(err)}`);
+    }
+  };
+
   // ---------- Derived data ----------
   const rootName = root?.name ?? '';
   const tree = useMemo(() => buildTree(assets, rootName), [assets, rootName]);
@@ -325,6 +443,10 @@ export function LibraryView({ kind, isActive }: Props) {
         const p = it.asset.relPath.join('/');
         if (p !== folder && !p.startsWith(`${folder}/`)) return false;
       }
+      if (tagView === 'selected' && tagFilter.size > 0) {
+        const ids = data.items[it.id] ?? [];
+        if (!ids.some((t) => tagFilter.has(t))) return false;
+      }
       if (!q) return true;
       return (
         it.label.toLowerCase().includes(q) ||
@@ -332,16 +454,19 @@ export function LibraryView({ kind, isActive }: Props) {
         it.entry.skin.toLowerCase().includes(q)
       );
     });
-  }, [allItems, folder, search]);
+  }, [allItems, folder, search, tagView, tagFilter, data.items]);
 
   const rows = useMemo(() => {
-    const tagged = data.tags.map((tag) => ({
-      tag,
-      items: visibleItems.filter((it) => data.items[it.id]?.includes(tag.id)),
-    }));
-    const untagged = visibleItems.filter((it) => !data.items[it.id]?.length);
+    const onlySel = tagView === 'selected' && tagFilter.size > 0;
+    const tagged = data.tags
+      .filter((tag) => !onlySel || tagFilter.has(tag.id))
+      .map((tag) => ({
+        tag,
+        items: visibleItems.filter((it) => data.items[it.id]?.includes(tag.id)),
+      }));
+    const untagged = onlySel ? [] : visibleItems.filter((it) => !data.items[it.id]?.length);
     return { tagged, untagged };
-  }, [data, visibleItems]);
+  }, [data, visibleItems, tagView, tagFilter]);
 
   const selectedItem = useMemo(
     () => allItems.find((it) => it.id === selectedId) ?? null,
@@ -350,8 +475,11 @@ export function LibraryView({ kind, isActive }: Props) {
 
   // ---------- Context menu ----------
   useEffect(() => {
-    if (!menu) return;
-    const close = () => setMenu(null);
+    if (!menu && !folderMenu) return;
+    const close = () => {
+      setMenu(null);
+      setFolderMenu(null);
+    };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close();
     };
@@ -363,7 +491,7 @@ export function LibraryView({ kind, isActive }: Props) {
       window.removeEventListener('blur', close);
       window.removeEventListener('keydown', onKey);
     };
-  }, [menu]);
+  }, [menu, folderMenu]);
 
   const toggleRow = (id: string) =>
     setExpandedRows((prev) => {
@@ -397,14 +525,14 @@ export function LibraryView({ kind, isActive }: Props) {
       <div className="flex-1 flex items-center justify-center px-6">
         <div className="max-w-md text-center space-y-4">
           <FolderOpen className="w-10 h-10 text-orange-400 mx-auto" />
-          {access === 'checking' && <p className="text-sm text-slate-400">Đang kiểm tra thư mục đã lưu…</p>}
+          {access === 'checking' && <p className="text-sm text-slate-400">Checking the saved folder…</p>}
           {access === 'none' && (
             <>
-              <h2 className="text-lg font-semibold text-white">Chọn thư mục nguồn {kindLabel}</h2>
+              <h2 className="text-lg font-semibold text-white">Choose the {kindLabel} source folder</h2>
               <p className="text-sm text-slate-400">
-                Chọn thư mục chứa các file spine đã render thumbnail. Tag được lưu ngay trong thư
-                mục này (<code className="text-slate-300">_library/library.json</code>) nên không
-                bị mất khi cập nhật app.
+                Choose the folder that holds your rendered spine files. Tags are stored inside this
+                folder (<code className="text-slate-300">_library/library.json</code>) so they
+                survive app updates.
               </p>
               {canPickDirectory() ? (
                 <button
@@ -412,22 +540,21 @@ export function LibraryView({ kind, isActive }: Props) {
                   onClick={() => void chooseFolder()}
                   className="px-4 py-2 text-sm font-semibold rounded-lg bg-orange-500 hover:bg-orange-400 text-white"
                 >
-                  Chọn thư mục
+                  Choose folder
                 </button>
               ) : (
                 <p className="text-sm text-amber-300">
-                  Trình duyệt này không hỗ trợ chọn thư mục để ghi. Hãy dùng bản app Electron hoặc
-                  Chrome/Edge.
+                  This browser can't pick a writable folder. Use the Electron app or Chrome/Edge.
                 </p>
               )}
             </>
           )}
           {access === 'needs-permission' && (
             <>
-              <h2 className="text-lg font-semibold text-white">Kết nối lại thư mục</h2>
+              <h2 className="text-lg font-semibold text-white">Reconnect folder</h2>
               <p className="text-sm text-slate-400">
-                Thư mục <span className="text-slate-200">{root?.name}</span> cần được cấp lại quyền
-                đọc/ghi sau khi mở lại app.
+                The folder <span className="text-slate-200">{root?.name}</span> needs read/write
+                permission again after restarting the app.
               </p>
               <div className="flex justify-center gap-2">
                 <button
@@ -435,14 +562,14 @@ export function LibraryView({ kind, isActive }: Props) {
                   onClick={() => void reconnect()}
                   className="px-4 py-2 text-sm font-semibold rounded-lg bg-orange-500 hover:bg-orange-400 text-white"
                 >
-                  Kết nối lại
+                  Reconnect
                 </button>
                 <button
                   type="button"
                   onClick={() => void chooseFolder()}
                   className="px-4 py-2 text-sm rounded-lg border border-white/10 text-slate-200 hover:border-white/30"
                 >
-                  Chọn thư mục khác
+                  Choose another folder
                 </button>
               </div>
             </>
@@ -457,6 +584,7 @@ export function LibraryView({ kind, isActive }: Props) {
   const renderTree = (node: TreeNode, depth: number): React.ReactNode => {
     const isCollapsed = collapsed.has(node.path);
     const hasChildren = node.children.length > 0;
+    const isRenaming = renamingFolder?.path === node.path && depth > 0;
     return (
       <div key={node.path || '__root'}>
         <div
@@ -467,6 +595,12 @@ export function LibraryView({ kind, isActive }: Props) {
           }`}
           style={{ paddingLeft: 6 + depth * 12 }}
           onClick={() => setFolder(node.path)}
+          onDoubleClick={() => depth > 0 && setRenamingFolder({ path: node.path, draft: node.name })}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            setMenu(null);
+            setFolderMenu({ x: e.clientX, y: e.clientY, path: node.path });
+          }}
         >
           <button
             type="button"
@@ -483,9 +617,24 @@ export function LibraryView({ kind, isActive }: Props) {
           >
             {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
-          <span className="truncate flex-1" title={node.path || node.name}>
-            {depth === 0 ? `${node.name} (tất cả)` : node.name}
-          </span>
+          {isRenaming ? (
+            <input
+              autoFocus
+              value={renamingFolder.draft}
+              onClick={(e) => e.stopPropagation()}
+              onChange={(e) => setRenamingFolder({ path: node.path, draft: e.target.value })}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') void doRenameFolder();
+                if (e.key === 'Escape') setRenamingFolder(null);
+              }}
+              onBlur={() => void doRenameFolder()}
+              className="flex-1 min-w-0 px-1 py-0.5 text-xs bg-[#171B24] border border-orange-500/60 rounded text-white focus:outline-none"
+            />
+          ) : (
+            <span className="truncate flex-1" title={node.path || node.name}>
+              {depth === 0 ? `${node.name} (all)` : node.name}
+            </span>
+          )}
           <span className="text-[10px] text-slate-500 shrink-0">{node.count}</span>
         </div>
         {hasChildren && !isCollapsed && node.children.map((c) => renderTree(c, depth + 1))}
@@ -497,10 +646,10 @@ export function LibraryView({ kind, isActive }: Props) {
 
   return (
     <div className="flex-1 flex min-w-0 min-h-0">
-      {/* Pane 1: source folder tree */}
+      {/* Pane 1: Folders | Tags (one column, switchable) */}
       <aside className="w-60 shrink-0 border-r border-white/[0.08] bg-[#11141B] flex flex-col min-h-0">
         <div className="p-3 border-b border-white/[0.06] space-y-2">
-          <p className="text-[11px] uppercase tracking-wide text-slate-500">Nguồn {kindLabel}</p>
+          <p className="text-[11px] uppercase tracking-wide text-slate-500">{kindLabel} source</p>
           <p className="text-sm text-white truncate" title={rootName}>
             {rootName}
           </p>
@@ -512,28 +661,135 @@ export function LibraryView({ kind, isActive }: Props) {
               className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 text-xs rounded-md bg-[#171B24] border border-white/10 text-slate-200 hover:border-orange-500/60 disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${scanning ? 'animate-spin' : ''}`} />
-              Quét lại
+              Rescan
             </button>
             <button
               type="button"
               onClick={() => void chooseFolder()}
               className="px-2 py-1.5 text-xs rounded-md bg-[#171B24] border border-white/10 text-slate-200 hover:border-orange-500/60"
-              title="Chọn thư mục nguồn khác"
+              title="Choose another source folder"
             >
-              Đổi
+              Change
             </button>
             <button
               type="button"
               onClick={() => void forgetFolder()}
               className="px-2 py-1.5 text-xs rounded-md bg-[#171B24] border border-white/10 text-slate-400 hover:border-red-400/50"
-              title="Ngắt kết nối thư mục (không xóa file)"
+              title="Disconnect folder (files are kept)"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
           {scanMsg && <p className="text-[11px] text-slate-500">{scanMsg}</p>}
+          {native && (
+            <button
+              type="button"
+              onClick={() => void linkExplorerPath()}
+              className="w-full text-left text-[11px] text-slate-500 hover:text-slate-300 truncate"
+              title={absRoot || 'Link the real path of this folder so Explorer actions work'}
+            >
+              {absRoot ? `Explorer: ${absRoot}` : 'Link Explorer path…'}
+            </button>
+          )}
         </div>
-        <div className="flex-1 overflow-y-auto p-2">{renderTree(tree, 0)}</div>
+
+        <div className="p-2 border-b border-white/[0.06]">
+          <div className="flex rounded-lg bg-[#0E1117] p-0.5 text-xs">
+            {(['folders', 'tags'] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setLeftMode(m)}
+                className={`flex-1 flex items-center justify-center gap-1.5 py-1 rounded-md ${
+                  leftMode === m ? 'bg-[#232938] text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {m === 'folders' ? <FolderIcon className="w-3.5 h-3.5" /> : <TagIcon className="w-3.5 h-3.5" />}
+                {m === 'folders' ? 'Folders' : `Tags ${data.tags.length}`}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {leftMode === 'folders' ? (
+          <div className="flex-1 overflow-y-auto p-2">{renderTree(tree, 0)}</div>
+        ) : (
+          <div className="flex-1 min-h-0 flex flex-col">
+            <div className="p-2 space-y-1.5">
+              <input
+                value={tagSearch}
+                onChange={(e) => setTagSearch(e.target.value)}
+                placeholder="Search tags…"
+                className="w-full px-2 py-1 text-xs bg-[#171B24] border border-white/10 rounded-md text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-orange-500/60"
+              />
+              <div className="flex items-center justify-between text-[11px] text-slate-500">
+                <span>{tagFilter.size} selected</span>
+                <button
+                  type="button"
+                  onClick={() => setTagFilter(new Set())}
+                  className="hover:text-slate-200"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 overflow-y-auto px-2 pb-2 space-y-0.5">
+              {data.tags.length === 0 && (
+                <p className="text-xs text-slate-600 px-1 py-2">No tags yet. Use “+ Tag”.</p>
+              )}
+              {data.tags
+                .filter((t) => t.name.toLowerCase().includes(tagSearch.trim().toLowerCase()))
+                .map((t) => {
+                  const count = allItems.filter((it) => data.items[it.id]?.includes(t.id)).length;
+                  const color = t.color ?? '#94a3b8';
+                  return (
+                    <div key={t.id} className="relative">
+                      <div className="flex items-center gap-2 px-1.5 py-1 rounded-md hover:bg-white/[0.05] text-xs text-slate-200">
+                        <input
+                          type="checkbox"
+                          checked={tagFilter.has(t.id)}
+                          onChange={() => toggleTagFilter(t.id)}
+                          className="accent-orange-500"
+                        />
+                        <button
+                          type="button"
+                          title="Change colour"
+                          onClick={() => setColorFor(colorFor === t.id ? null : t.id)}
+                          className="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20"
+                          style={{ background: color }}
+                        />
+                        <span className="truncate flex-1">{t.name}</span>
+                        <span className="text-[10px] text-slate-500">{count}</span>
+                      </div>
+                      {colorFor === t.id && (
+                        <div className="absolute left-6 top-7 z-30 p-2 rounded-lg border border-white/10 bg-[#171B24] shadow-xl flex flex-wrap gap-1.5 w-40">
+                          {TAG_COLORS.map((c) => (
+                            <button
+                              key={c}
+                              type="button"
+                              onClick={() => {
+                                setTagColor(t.id, c);
+                                setColorFor(null);
+                              }}
+                              className="w-5 h-5 rounded-full border border-white/20"
+                              style={{ background: c }}
+                            />
+                          ))}
+                          <input
+                            type="color"
+                            value={color}
+                            onChange={(e) => setTagColor(t.id, e.target.value)}
+                            className="w-5 h-5 p-0 bg-transparent border-0"
+                            title="Custom colour"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
+        )}
       </aside>
 
       {/* Pane 2: thumbnail library grouped by tag */}
@@ -545,7 +801,7 @@ export function LibraryView({ kind, isActive }: Props) {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tìm theo tên, animation, skin…"
+              placeholder="Search name, animation, skin…"
               className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#171B24] border border-white/10 rounded-lg text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-orange-500/60"
             />
           </div>
@@ -570,10 +826,10 @@ export function LibraryView({ kind, isActive }: Props) {
                     setNewTagName('');
                   }
                 }}
-                placeholder="Tên tag mới"
+                placeholder="New tag name"
                 className="w-40 px-2 py-1.5 text-xs bg-[#171B24] border border-orange-500/60 rounded-lg text-slate-100 focus:outline-none"
               />
-              <button type="submit" className="p-1.5 rounded-md text-emerald-300 hover:bg-white/10" title="Thêm tag">
+              <button type="submit" className="p-1.5 rounded-md text-emerald-300 hover:bg-white/10" title="Add tag">
                 <Check className="w-4 h-4" />
               </button>
               <button
@@ -583,7 +839,7 @@ export function LibraryView({ kind, isActive }: Props) {
                   setNewTagName('');
                 }}
                 className="p-1.5 rounded-md text-slate-400 hover:bg-white/10"
-                title="Hủy"
+                title="Cancel"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -599,9 +855,47 @@ export function LibraryView({ kind, isActive }: Props) {
             </button>
           )}
           <span className="ml-auto text-xs text-slate-500">
-            {visibleItems.length} / {allItems.length} thumbnail
+            {visibleItems.length} / {allItems.length} thumbs
           </span>
         </div>
+
+        {data.tags.length > 0 && (
+          <div className="flex items-center gap-2 px-4 py-1.5 border-b border-white/[0.06] bg-[#0E1117] shrink-0 overflow-hidden whitespace-nowrap">
+            <span className="text-[10px] uppercase tracking-wide text-slate-500 shrink-0">Tag</span>
+            <div className="flex rounded-md bg-[#171B24] p-0.5 text-[11px] shrink-0">
+              {(['all', 'selected'] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => setTagView(v)}
+                  className={`px-2 py-0.5 rounded ${tagView === v ? 'bg-[#232938] text-white' : 'text-slate-400'}`}
+                >
+                  {v === 'all' ? 'All' : `Selected ${tagFilter.size}`}
+                </button>
+              ))}
+            </div>
+            <div className="flex gap-1.5 overflow-hidden min-w-0">
+              {data.tags.map((t) => {
+                const on = tagFilter.has(t.id);
+                const color = t.color ?? '#94a3b8';
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => toggleTagFilter(t.id)}
+                    className={`flex-none flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] border ${
+                      on ? 'text-white' : 'text-slate-400 border-white/10 hover:text-slate-200'
+                    }`}
+                    style={on ? { borderColor: color, background: `${color}33` } : undefined}
+                  >
+                    <span className="w-2 h-2 rounded-full" style={{ background: color }} />
+                    {t.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {error && (
           <div className="px-4 py-2 text-xs text-red-300 bg-red-500/10 border-b border-red-500/20 flex items-center gap-2">
@@ -615,11 +909,11 @@ export function LibraryView({ kind, isActive }: Props) {
         <div className="flex-1 overflow-y-auto p-4 space-y-6">
           {allItems.length === 0 && !scanning && (
             <div className="max-w-lg mx-auto text-center py-16 space-y-2">
-              <p className="text-sm text-slate-300">Chưa có thumbnail nào trong thư mục này.</p>
+              <p className="text-sm text-slate-300">No thumbnails in this folder yet.</p>
               <p className="text-xs text-slate-500">
-                Mở file ở tab JSON Preview, tick ô vuông cạnh animation cần dùng, vào tab Render
-                Queue rồi bấm Render. Thumbnail được ghi vào thư mục <code>_thumbs</code> cạnh
-                file spine, sau đó bấm "Quét lại" ở đây.
+                Open a file in JSON Preview, tick the checkbox next to the animations you want, then
+                open the Render Queue and press Render. Thumbnails are written to a{' '}
+                <code>_thumbs</code> folder next to the spine file; press Rescan here afterwards.
               </p>
             </div>
           )}
@@ -628,6 +922,7 @@ export function LibraryView({ kind, isActive }: Props) {
             <TagRow
               key={tag.id}
               title={tag.name}
+              color={tag.color}
               items={items}
               expanded={expandedRows.has(tag.id)}
               onToggleExpanded={() => toggleRow(tag.id)}
@@ -640,7 +935,7 @@ export function LibraryView({ kind, isActive }: Props) {
 
           {(rows.untagged.length > 0 || data.tags.length === 0) && allItems.length > 0 && (
             <TagRow
-              title="Chưa gắn tag"
+              title="Untagged"
               items={rows.untagged}
               expanded={expandedRows.has('__untagged')}
               onToggleExpanded={() => toggleRow('__untagged')}
@@ -655,6 +950,83 @@ export function LibraryView({ kind, isActive }: Props) {
         <LibraryPreview item={selectedItem} isActive={isActive} />
       </div>
 
+      {folderMenu && (
+        <div
+          className="fixed z-50 min-w-[12rem] rounded-lg border border-white/10 bg-[#171B24] shadow-xl py-1 text-xs"
+          style={{ left: Math.min(folderMenu.x, window.innerWidth - 220), top: Math.min(folderMenu.y, window.innerHeight - 220) }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {[
+            ['Reveal in Explorer', () => void revealInExplorer(folderMenu.path.split('/').filter(Boolean))],
+            ['New subfolder…', () => void doNewSubfolder(folderMenu.path)],
+            ['Rescan this folder', () => root && void scan(root)],
+          ].map(([label, fn]) => (
+            <button
+              key={label as string}
+              type="button"
+              onClick={() => {
+                (fn as () => void)();
+                setFolderMenu(null);
+              }}
+              className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
+            >
+              {label as string}
+            </button>
+          ))}
+          {folderMenu.path && (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setRenamingFolder({ path: folderMenu.path, draft: folderMenu.path.split('/').pop() ?? '' });
+                  setFolderMenu(null);
+                }}
+                className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
+              >
+                Rename
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setDeletingFolder(folderMenu.path);
+                  setFolderMenu(null);
+                }}
+                className="w-full px-3 py-1.5 text-left text-red-300 hover:bg-white/10 border-t border-white/[0.06] mt-1"
+              >
+                Delete…
+              </button>
+            </>
+          )}
+        </div>
+      )}
+
+      {deletingFolder && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center" onClick={() => setDeletingFolder(null)}>
+          <div className="w-96 rounded-xl border border-white/10 bg-[#171B24] p-5 space-y-3" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-sm font-semibold text-white">Delete folder “{deletingFolder.split('/').pop()}”?</h3>
+            <p className="text-xs text-slate-400">
+              {native && absRoot
+                ? 'The folder and everything inside it moves to the Recycle Bin.'
+                : 'The folder and everything inside it is deleted permanently (link the Explorer path in the desktop app to use the Recycle Bin).'}
+            </p>
+            <div className="flex justify-end gap-2 text-xs">
+              <button type="button" onClick={() => setDeletingFolder(null)} className="px-3 py-1.5 rounded-md border border-white/10 text-slate-200 hover:bg-white/10">
+                Cancel
+              </button>
+              <button type="button" onClick={() => void doDeleteFolder(deletingFolder)} className="px-3 py-1.5 rounded-md bg-red-500/80 text-white hover:bg-red-500">
+                {native && absRoot ? 'Move to Recycle Bin' : 'Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {toast && (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg bg-[#232938] border border-white/10 text-xs text-slate-100 shadow-xl">
+          {toast}
+        </div>
+      )}
+
       {menu && menuItem && (
         <div
           className="fixed z-50 min-w-[11rem] max-h-72 overflow-y-auto rounded-lg border border-white/10 bg-[#171B24] shadow-xl py-1 text-xs"
@@ -664,9 +1036,24 @@ export function LibraryView({ kind, isActive }: Props) {
           }}
           onClick={(e) => e.stopPropagation()}
         >
-          <p className="px-3 py-1 text-[10px] uppercase tracking-wide text-slate-500">Gắn tag</p>
+          <button
+            type="button"
+            onClick={() => void importToSpine(menuItem)}
+            className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
+          >
+            Import to Spine
+          </button>
+          <button
+            type="button"
+            onClick={() => void revealInExplorer(menuItem.asset.relPath, menuItem.asset.skeletonFile)}
+            className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
+          >
+            Open in Explorer
+          </button>
+          <div className="border-t border-white/[0.06] my-1" />
+          <p className="px-3 py-1 text-[10px] uppercase tracking-wide text-slate-500">Assign tag</p>
           {data.tags.length === 0 && (
-            <p className="px-3 py-1.5 text-slate-500">Chưa có tag. Bấm “+ Tag” để tạo.</p>
+            <p className="px-3 py-1.5 text-slate-500">No tags yet. Press “+ Tag” to create one.</p>
           )}
           {data.tags.map((tag: LibraryTag) => {
             const on = data.items[menuItem.id]?.includes(tag.id) ?? false;
@@ -691,7 +1078,7 @@ export function LibraryView({ kind, isActive }: Props) {
               }}
               className="w-full px-3 py-1.5 text-left text-slate-400 hover:bg-white/10 border-t border-white/[0.06] mt-1"
             >
-              Bỏ hết tag
+              Remove all tags
             </button>
           )}
         </div>
@@ -702,6 +1089,7 @@ export function LibraryView({ kind, isActive }: Props) {
 
 interface TagRowProps {
   title: string;
+  color?: string;
   items: LibraryItem[];
   expanded: boolean;
   onToggleExpanded: () => void;
@@ -714,6 +1102,7 @@ interface TagRowProps {
 
 function TagRow({
   title,
+  color,
   items,
   expanded,
   onToggleExpanded,
@@ -775,7 +1164,10 @@ function TagRow({
             />
           </form>
         ) : (
-          <h3 className="text-sm font-semibold text-white truncate">{title}</h3>
+          <h3 className="text-sm font-semibold text-white truncate flex items-center gap-2">
+            {color && <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: color }} />}
+            {title}
+          </h3>
         )}
         <span className="text-xs text-slate-500">{items.length}</span>
 
@@ -787,7 +1179,7 @@ function TagRow({
               setEditing(true);
             }}
             className="p-1 rounded text-slate-500 hover:text-slate-200 hover:bg-white/10"
-            title="Đổi tên tag"
+            title="Rename tag"
           >
             <Pencil className="w-3.5 h-3.5" />
           </button>
@@ -797,14 +1189,14 @@ function TagRow({
             type="button"
             onClick={() => setConfirmingDelete(true)}
             className="p-1 rounded text-slate-500 hover:text-red-300 hover:bg-white/10"
-            title="Xóa tag (không xóa file)"
+            title="Delete tag (files are kept)"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
         )}
         {confirmingDelete && (
           <span className="flex items-center gap-1.5 text-xs text-slate-300">
-            Xóa tag này? File không bị xóa.
+            Delete this tag? Files are kept.
             <button
               type="button"
               onClick={() => {
@@ -813,14 +1205,14 @@ function TagRow({
               }}
               className="px-2 py-0.5 rounded bg-red-500/20 text-red-200 hover:bg-red-500/30"
             >
-              Xóa
+              Delete
             </button>
             <button
               type="button"
               onClick={() => setConfirmingDelete(false)}
               className="px-2 py-0.5 rounded border border-white/10 hover:bg-white/10"
             >
-              Hủy
+              Cancel
             </button>
           </span>
         )}
@@ -831,14 +1223,14 @@ function TagRow({
             onClick={onToggleExpanded}
             className="ml-auto text-xs text-slate-400 hover:text-white"
           >
-            {expanded ? 'Thu gọn' : 'Xem tất cả'}
+            {expanded ? 'Collapse' : 'Show all'}
           </button>
         )}
       </div>
 
       {items.length === 0 ? (
         <p className="text-xs text-slate-600 py-3">
-          {onDropItem ? 'Kéo thumbnail vào đây, hoặc chuột phải thumbnail để gắn tag.' : 'Trống.'}
+          {onDropItem ? 'Drag thumbnails here, or right-click a thumbnail to assign this tag.' : 'Empty.'}
         </p>
       ) : (
         <div className={expanded ? 'flex flex-wrap gap-3' : 'flex gap-3 overflow-x-auto pb-2'}>

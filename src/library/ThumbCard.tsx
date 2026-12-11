@@ -95,7 +95,7 @@ export function ThumbCard({ item, selected, tabActive, onSelect, onContextMenu, 
             className="max-w-full max-h-full object-contain"
           />
         ) : (
-          <span className="text-[11px] text-slate-600">{failed ? 'Không đọc được file' : '…'}</span>
+          <span className="text-[11px] text-slate-600">{failed ? 'Cannot read file' : '…'}</span>
         )}
       </div>
       <div className="px-2.5 py-1.5 bg-[#11141B] border-t border-white/[0.06]">

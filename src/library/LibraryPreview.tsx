@@ -7,10 +7,10 @@ import { loadBundleForAsset } from './bundleLoader';
 import type { LibraryItem } from './types';
 
 const BACKGROUNDS = [
-  { id: 'dark', label: 'Tối', color: '#0b0d11' },
-  { id: 'slate', label: 'Xám', color: '#1e293b' },
-  { id: 'light', label: 'Sáng', color: '#e2e8f0' },
-  { id: 'green', label: 'Xanh lá', color: '#00b140' },
+  { id: 'dark', label: 'Dark', color: '#0b0d11' },
+  { id: 'slate', label: 'Slate', color: '#1e293b' },
+  { id: 'light', label: 'Light', color: '#e2e8f0' },
+  { id: 'green', label: 'Green', color: '#00b140' },
 ] as const;
 
 const SPEEDS = [0.25, 0.5, 1, 1.5, 2];
@@ -39,11 +39,13 @@ export function LibraryPreview({ item, isActive }: Props) {
   const [playing, setPlaying] = useState(true);
   const [loop, setLoop] = useState(true);
   const [speed, setSpeed] = useState(1);
-  const [bgId, setBgId] = useState<(typeof BACKGROUNDS)[number]['id']>('dark');
+  const [bgId, setBgId] = useState<(typeof BACKGROUNDS)[number]['id'] | 'transparent' | 'custom'>('dark');
+  const [customBg, setCustomBg] = useState('#3b82f6');
+  const [customAlpha, setCustomAlpha] = useState(1);
 
   // Values read by the animation frame loop without re-creating it.
-  const live = useRef({ playing, speed, bgId, isActive });
-  live.current = { playing, speed, bgId, isActive };
+  const live = useRef({ playing, speed, bgId, isActive, customBg, customAlpha });
+  live.current = { playing, speed, bgId, isActive, customBg, customAlpha };
   const view = useRef({
     bounds: { minX: -150, minY: -20, maxX: 150, maxY: 280 },
     panX: 0,
@@ -69,7 +71,7 @@ export function LibraryPreview({ item, isActive }: Props) {
       try {
         const bundle = await loadBundleForAsset(item.asset);
         if (cancelled) return;
-        if (!bundle) throw new Error('Không tìm thấy file spine gốc trong thư mục.');
+        if (!bundle) throw new Error('Original spine file not found in the folder.');
         // Wait one frame so the freshly keyed canvas is mounted.
         await new Promise((r) => requestAnimationFrame(r));
         const canvas = canvasRef.current;
@@ -186,8 +188,18 @@ export function LibraryPreview({ item, isActive }: Props) {
       cam.viewportHeight = h;
       cam.update();
 
-      const bg = BACKGROUNDS.find((b) => b.id === live.current.bgId) ?? BACKGROUNDS[0];
-      inst.draw(hexToRgbaTuple(bg.color, 1));
+      const cur = live.current;
+      if (cur.bgId === 'transparent') {
+        inst.draw(hexToRgbaTuple('#000000', 0));
+      } else if (cur.bgId === 'custom') {
+        {
+          const [cr, cg, cb] = hexToRgbaTuple(cur.customBg, 1);
+          inst.draw([cr * cur.customAlpha, cg * cur.customAlpha, cb * cur.customAlpha, cur.customAlpha]);
+        }
+      } else {
+        const bg = BACKGROUNDS.find((b) => b.id === cur.bgId) ?? BACKGROUNDS[0];
+        inst.draw(hexToRgbaTuple(bg.color, 1));
+      }
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -239,7 +251,16 @@ export function LibraryPreview({ item, isActive }: Props) {
         )}
       </div>
 
-      <div ref={wrapRef} className="relative flex-1 min-h-0 overflow-hidden bg-[#0B0D11]">
+      <div ref={wrapRef} className="relative flex-1 min-h-0 overflow-hidden bg-[#0B0D11]"
+        style={
+          bgId === 'transparent' || bgId === 'custom'
+            ? {
+                backgroundImage:
+                  'conic-gradient(#2a2f3a 25%, #3a4050 0 50%, #2a2f3a 0 75%, #3a4050 0)',
+                backgroundSize: '16px 16px',
+              }
+            : undefined
+        }>
         {item && (
           <canvas
             key={loadKey}
@@ -254,12 +275,12 @@ export function LibraryPreview({ item, isActive }: Props) {
         )}
         {!item && (
           <div className="absolute inset-0 flex items-center justify-center text-sm text-slate-500 px-6 text-center">
-            Chọn một thumbnail để xem animation gốc ở độ phân giải đầy đủ.
+            Select a thumbnail to view the original animation at full resolution.
           </div>
         )}
         {item && status === 'loading' && (
           <div className="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">
-            Đang nạp file spine…
+            Loading spine file…
           </div>
         )}
         {item && status === 'error' && (
@@ -284,7 +305,7 @@ export function LibraryPreview({ item, isActive }: Props) {
           disabled={status !== 'ready'}
           onClick={applySelection}
           className="p-1.5 rounded-md bg-[#171B24] border border-white/10 text-slate-200 hover:border-orange-500/60 disabled:opacity-40"
-          title="Chạy lại từ đầu"
+          title="Restart"
         >
           <RotateCcw className="w-3.5 h-3.5" />
         </button>
@@ -301,7 +322,7 @@ export function LibraryPreview({ item, isActive }: Props) {
           value={speed}
           onChange={(e) => setSpeed(Number(e.target.value))}
           className={selectClass}
-          title="Tốc độ"
+          title="Speed"
         >
           {SPEEDS.map((s) => (
             <option key={s} value={s}>
@@ -343,16 +364,58 @@ export function LibraryPreview({ item, isActive }: Props) {
               key={b.id}
               type="button"
               onClick={() => setBgId(b.id)}
-              title={`Nền ${b.label}`}
+              title={`${b.label} background`}
               style={{ backgroundColor: b.color }}
               className={`w-5 h-5 rounded border ${
                 bgId === b.id ? 'border-orange-500 ring-1 ring-orange-500/60' : 'border-white/20'
               }`}
             />
           ))}
+          <button
+            type="button"
+            onClick={() => setBgId('transparent')}
+            title="Transparent background"
+            style={{
+              backgroundImage:
+                'conic-gradient(#556 25%, #889 0 50%, #556 0 75%, #889 0)',
+              backgroundSize: '8px 8px',
+            }}
+            className={`w-5 h-5 rounded border ${
+              bgId === 'transparent' ? 'border-orange-500 ring-1 ring-orange-500/60' : 'border-white/20'
+            }`}
+          />
+          <label
+            title="Custom colour"
+            className={`w-5 h-5 rounded border overflow-hidden cursor-pointer ${
+              bgId === 'custom' ? 'border-orange-500 ring-1 ring-orange-500/60' : 'border-white/20'
+            }`}
+            style={{ background: customBg }}
+          >
+            <input
+              type="color"
+              value={customBg}
+              onChange={(e) => {
+                setCustomBg(e.target.value);
+                setBgId('custom');
+              }}
+              className="opacity-0 w-full h-full cursor-pointer"
+            />
+          </label>
+          {bgId === 'custom' && (
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={customAlpha}
+              onChange={(e) => setCustomAlpha(Number(e.target.value))}
+              title={`Opacity ${Math.round(customAlpha * 100)}%`}
+              className="w-16 accent-orange-500"
+            />
+          )}
         </div>
         <p className="w-full text-[10px] text-slate-600">
-          Lăn chuột để zoom · kéo để di chuyển · double-click để về giữa
+          Scroll to zoom · drag to pan · double-click to reset
         </p>
       </div>
     </div>
