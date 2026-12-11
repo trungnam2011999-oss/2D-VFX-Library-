@@ -1,0 +1,6 @@
+{
+  "name": "Remix SpineStage Studio",
+  "description": "Open Spine 2D files (.json, .skel, .atlas, .png, .zip), inspect every animation, and batch export to PNG Sequence, Sprite Sheet, GIF, or WebM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
