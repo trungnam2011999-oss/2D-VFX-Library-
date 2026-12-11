@@ -146,7 +146,8 @@ export default function App() {
   const [animSearch, setAnimSearch] = useState('');
 
   // Animations ticked to be rendered as library thumbnails (kept across sessions)
-  const [sidebarTab, setSidebarTab] = useState<'animations' | 'queue'>('animations');
+  const [queueOpen, setQueueOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [renderMarks, setRenderMarks] = useState<RenderMark[]>(() => {
     try {
       const raw = localStorage.getItem(RENDER_MARKS_STORAGE_KEY);
@@ -1252,8 +1253,19 @@ export default function App() {
         </nav>
 
         <div className="flex items-center justify-end gap-2 shrink-0 min-w-[110px]">
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setMoreOpen((o) => !o)}
+              title="More"
+              className="px-2.5 py-2 text-xs font-bold bg-[#171B24] hover:bg-white/10 text-slate-200 border border-white/10 rounded-lg"
+            >
+              …
+            </button>
+            {moreOpen && (
+              <div className="absolute right-0 top-full mt-2 z-50 w-64 p-2 rounded-lg border border-white/10 bg-[#171B24] shadow-xl flex flex-col gap-1.5" onClick={() => setMoreOpen(false)}>
           {!isRunningInElectron && (
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex flex-col gap-1.5">
               {readyZipUrl ? (
                 <div className="flex items-center rounded-lg bg-emerald-500/20 border border-emerald-400/50 overflow-hidden">
                   <a
@@ -1309,6 +1321,9 @@ export default function App() {
             <ExternalLink className="w-3.5 h-3.5 text-orange-400" />
             New Window
           </a>
+              </div>
+            )}
+          </div>
           {mainApp === 'spine' && (
             <button
               type="button"
@@ -1862,31 +1877,19 @@ export default function App() {
             {/* Animation Search */}
             <div className="p-4 pb-2.5 space-y-2.5">
               <div className="flex items-center gap-1 text-xs font-semibold">
+                <span className="px-2 py-1 text-white">Animations ({animations.length})</span>
                 <button
                   type="button"
-                  onClick={() => setSidebarTab('animations')}
-                  className={`px-2 py-1 rounded-md transition-colors ${
-                    sidebarTab === 'animations'
-                      ? 'bg-white/10 text-white'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  Animations ({animations.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSidebarTab('queue')}
+                  onClick={() => setQueueOpen((o) => !o)}
                   title="Animations ticked for thumbnail rendering"
-                  className={`px-2 py-1 rounded-md transition-colors ${
-                    sidebarTab === 'queue'
-                      ? 'bg-white/10 text-white'
-                      : 'text-slate-400 hover:text-slate-200'
+                  className={`ml-auto px-2 py-1 rounded-md transition-colors ${
+                    queueOpen ? 'bg-orange-500/20 text-orange-200' : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   Render Queue ({renderMarks.length})
                 </button>
               </div>
-              {sidebarTab === 'animations' && (
+              {(
                 <div className="relative">
                   <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
@@ -1900,16 +1903,7 @@ export default function App() {
               )}
             </div>
 
-            {sidebarTab === 'queue' ? (
-              <RenderQueuePanel
-                marks={renderMarks}
-                bundles={bundles}
-                rootHandle={currentRootHandle}
-                versionPref={versionPref}
-                onRemove={(key) => setRenderMarks((prev) => prev.filter((m) => m.key !== key))}
-                onClear={() => setRenderMarks([])}
-              />
-            ) : (
+            {false ? null : (
             /* Animation Items */
             <div className="flex-1 overflow-y-auto px-2 pb-3 space-y-0.5">
               {filteredAnimations.map((anim) => {
@@ -2524,6 +2518,24 @@ export default function App() {
           flipY={transformOptions.flipY}
           onExportCompleted={() => {}}
         />
+      )}
+      {queueOpen && (
+        <div className="shrink-0 h-72 border-t border-white/[0.08] bg-[#0E1117] flex flex-col min-h-0">
+          <div className="flex items-center px-4 py-1.5 text-xs text-slate-300 border-b border-white/[0.06]">
+            <span className="font-semibold">Render Queue ({renderMarks.length})</span>
+            <button type="button" onClick={() => setQueueOpen(false)} className="ml-auto p-1 text-slate-400 hover:text-white" title="Hide">
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <RenderQueuePanel
+            marks={renderMarks}
+            bundles={bundles}
+            rootHandle={currentRootHandle}
+            versionPref={versionPref}
+            onRemove={(key) => setRenderMarks((prev) => prev.filter((m) => m.key !== key))}
+            onClear={() => setRenderMarks([])}
+          />
+        </div>
       )}
       </div>
       )}
