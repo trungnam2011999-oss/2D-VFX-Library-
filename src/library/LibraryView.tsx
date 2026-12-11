@@ -160,7 +160,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     setError(null);
     setScanMsg('Scanning…');
     try {
-      const [found, lib, seqFound] = await Promise.all([
+      const [found, lib] = await Promise.all([
         scanLibraryRoot(handle, {
           onProgress: (n) => {
             if (token === scanToken.current) setScanMsg(`Scanned ${n} folders…`);
@@ -168,9 +168,6 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           isCancelled: () => token !== scanToken.current,
         }),
         readLibraryData(handle),
-        kind === 'vfx'
-          ? scanImageSequences(handle, () => token !== scanToken.current).catch(() => [] as SeqItem[])
-          : Promise.resolve([] as SeqItem[]),
       ]);
       if (token !== scanToken.current) return;
       found.sort(
@@ -179,8 +176,29 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           a.skeletonFile.localeCompare(b.skeletonFile)
       );
       setAssets(found);
-      setSeqItems(seqFound);
       setData(lib);
+      // Image sequences are scanned in the background so the library is usable right away.
+      if (kind === 'vfx') {
+        setSeqItems([]);
+        void scanImageSequences(
+          handle,
+          () => token !== scanToken.current,
+          (partial, n) => {
+            if (token !== scanToken.current) return;
+            setSeqItems(partial);
+            setScanMsg(`Scanning sequences… ${n} folders`);
+          }
+        )
+          .then((all) => {
+            if (token === scanToken.current) setSeqItems(all);
+          })
+          .catch(() => undefined)
+          .finally(() => {
+            if (token === scanToken.current) setScanMsg('');
+          });
+      } else {
+        setSeqItems([]);
+      }
     } catch (err) {
       if (token === scanToken.current) setError(`Could not scan the folder: ${errorText(err)}`);
     } finally {
@@ -1179,7 +1197,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       <footer style={{ height: 28, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', background: '#0E1117', borderTop: border, fontSize: 12, color: '#94A3B8' }}>
         <span>
           {allItems.length} thumbnails · {seqItems.length} sequences · {folderCount} folders
-          {scanning ? ' · scanning…' : ''}
+          {scanning || scanMsg ? ` · ${scanMsg || 'scanning…'}` : ''}
         </span>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <Check className="w-3.5 h-3.5" color="#4ADE80" />

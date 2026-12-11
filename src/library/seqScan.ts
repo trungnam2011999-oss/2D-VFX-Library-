@@ -25,40 +25,58 @@ async function rawImages(entries: FileSystemHandle[]): Promise<RawImageFile[]> {
   return raws;
 }
 
-/** Image sequences (2+ frames) in every folder of the library, except the `images` folder of spine exports. */
+/**
+ * Image sequences (2+ frames) in every folder of the library, except the `images` folder of spine exports.
+ * Folders are walked 8 at a time and results are reported as they arrive, so the UI never waits for the whole tree.
+ */
 export async function scanImageSequences(
   root: FileSystemDirectoryHandle,
-  isCancelled: () => boolean
+  isCancelled: () => boolean,
+  onProgress?: (found: SeqItem[], foldersScanned: number) => void
 ): Promise<SeqItem[]> {
   const out: SeqItem[] = [];
-  const walk = async (dir: FileSystemDirectoryHandle, rel: string[], parentIsSpine: boolean) => {
-    if (isCancelled()) return;
-    let entries: FileSystemHandle[];
-    try {
-      entries = await listDir(dir);
-    } catch {
-      return;
-    }
-    const isSpine = entries.some((e) => e.kind === 'directory' && e.name === '_thumbs');
-    const skipImages = parentIsSpine && rel[rel.length - 1]?.toLowerCase() === 'images';
-    if (!skipImages) {
-      const raws = await rawImages(entries);
-      if (raws.length > 1) {
-        const folderPath = rel.join('/');
-        const seqs = splitFolderFilesIntoSequences(folderPath, rel[rel.length - 1] ?? root.name, raws);
-        for (const seq of seqs) {
-          if (seq.frames.length < 2) continue;
-          out.push({ kind: 'seq', id: `seq::${seq.id}`, seq, relPath: rel, label: seq.name });
+  const queue: Array<{ dir: FileSystemDirectoryHandle; rel: string[]; parentIsSpine: boolean }> = [
+    { dir: root, rel: [], parentIsSpine: false },
+  ];
+  let scanned = 0;
+  let lastReport = 0;
+  while (queue.length > 0) {
+    if (isCancelled()) return out;
+    const batch = queue.splice(0, 8);
+    await Promise.all(
+      batch.map(async ({ dir, rel, parentIsSpine }) => {
+        let entries: FileSystemHandle[];
+        try {
+          entries = await listDir(dir);
+        } catch {
+          return;
         }
-      }
+        const isSpine = entries.some((e) => e.kind === 'directory' && e.name === '_thumbs');
+        const skipImages = parentIsSpine && rel[rel.length - 1]?.toLowerCase() === 'images';
+        if (!skipImages) {
+          const raws = await rawImages(entries);
+          if (raws.length > 1) {
+            const folderPath = rel.join('/');
+            const seqs = splitFolderFilesIntoSequences(folderPath, rel[rel.length - 1] ?? root.name, raws);
+            for (const seq of seqs) {
+              if (seq.frames.length < 2) continue;
+              out.push({ kind: 'seq', id: `seq::${seq.id}`, seq, relPath: rel, label: seq.name });
+            }
+          }
+        }
+        for (const e of entries) {
+          if (e.kind === 'directory' && !e.name.startsWith('.') && !SKIP.has(e.name)) {
+            queue.push({ dir: e as FileSystemDirectoryHandle, rel: [...rel, e.name], parentIsSpine: isSpine });
+          }
+        }
+      })
+    );
+    scanned += batch.length;
+    if (onProgress && Date.now() - lastReport > 400) {
+      lastReport = Date.now();
+      onProgress(out.slice(), scanned);
     }
-    for (const e of entries) {
-      if (e.kind === 'directory' && !e.name.startsWith('.') && !SKIP.has(e.name)) {
-        await walk(e as FileSystemDirectoryHandle, [...rel, e.name], isSpine);
-      }
-    }
-  };
-  await walk(root, [], false);
+  }
   return out;
 }
 
