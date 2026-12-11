@@ -140,7 +140,20 @@ async def SplitCollapsed(pg):
 
 @screen
 async def Rename(pg):
-    await pg.get_by_text('burst', exact=True).first.dblclick(); await pg.wait_for_timeout(300)
+    await pg.get_by_role('button', name='Tag').first.click(); await pg.wait_for_timeout(200)
+    for t in ['Hit', 'Skill']:
+        await pg.locator('aside').get_by_text(t, exact=True).first.click(); await pg.wait_for_timeout(150)
+    await pg.get_by_title('Show selected tags only').click(); await pg.wait_for_timeout(200)
+    await pg.get_by_text('hit_big · default').first.click(); await pg.wait_for_timeout(800)
+    # tag list row
+    await pg.locator('aside').get_by_text('Skill', exact=True).first.dblclick(); await pg.wait_for_timeout(250)
+    await shot(pg, 'Rename_tag'); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(150)
+    # section header
+    await pg.locator('h3', has_text='Hit').first.dblclick(); await pg.wait_for_timeout(250)
+    await shot(pg, 'Rename_section'); await pg.keyboard.press('Escape'); await pg.wait_for_timeout(150)
+    # card title with a duplicate name
+    await pg.get_by_text('Fire_Hit', exact=True).first.dblclick(); await pg.wait_for_timeout(250)
+    await pg.keyboard.press('Control+A'); await pg.keyboard.type('Fire_Hit'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)
     await shot(pg, 'Rename')
 
 async def main():

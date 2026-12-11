@@ -22,6 +22,7 @@ import { LibraryPreview } from './LibraryPreview';
 import { SeqCard } from './SeqCard';
 import { SeqEditor } from './SeqEditor';
 import { SplitScreen } from './SplitScreen';
+import { CardTitle } from './CardTitle';
 import { loadBundleForAsset } from './bundleLoader';
 import { renderThumbnailWebM } from './thumbRenderer';
 import type { ExternalPlayback } from '../vfxStudio/components/PreviewPanel';
@@ -159,7 +160,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const [activeSeq, setActiveSeq] = useState<VfxSequence | null>(null);
   const [editOpen, setEditOpen] = useState(false);
   const [renamingItem, setRenamingItem] = useState<string | null>(null);
-  const [renamingTag, setRenamingTag] = useState<{ id: string; draft: string; err?: string } | null>(null);
+  const [renamingTag, setRenamingTag] = useState<string | null>(null);
   const readW = (k: string, d: number) => {
     try {
       const v = Number(localStorage.getItem(`spinestage_lib_${k}`));
@@ -1340,7 +1341,26 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                           onClick={(e) => (t.real ? openColor(e, t.id, t.color) : e.stopPropagation())}
                           style={{ flex: 'none', width: 16, height: 16, padding: 0, borderRadius: 5, border: '1px solid rgba(255,255,255,.35)', background: t.color }}
                         />
-                        <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</span>
+                        {t.real ? (
+                          <CardTitle
+                            value={t.name}
+                            editing={renamingTag === t.id}
+                            onStart={() => setRenamingTag(t.id)}
+                            onCommit={(n) => {
+                              const err = n.trim() === t.name ? null : renameTag(t.id, n);
+                              if (!err) setRenamingTag(null);
+                              return err;
+                            }}
+                            onCancel={() => setRenamingTag(null)}
+                            height={26}
+                            floatingError
+                            fontWeight={on || renamingTag === t.id ? 700 : 500}
+                            textStyle={{ flex: 1, minWidth: 0 }}
+                            as="span"
+                          />
+                        ) : (
+                          <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</span>
+                        )}
                         <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{tagCount(t.id)}</span>
                       </div>
                     );
@@ -1856,7 +1876,7 @@ interface SectionProps {
   real: boolean;
   expanded: boolean;
   onToggleExpanded: () => void;
-  onRename: (name: string) => void;
+  onRename: (name: string) => string | null;
   onDelete: () => void;
   onDropItem?: (itemId: string) => void;
   renderCard: (item: AnyItem) => React.ReactNode;
@@ -1864,7 +1884,6 @@ interface SectionProps {
 
 function Section({ title, color, items, real, expanded, onToggleExpanded, onRename, onDelete, onDropItem, renderCard }: SectionProps) {
   const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(title);
   const [confirming, setConfirming] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const iconBtn: React.CSSProperties = { display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: '#94A3B8' };
@@ -1890,20 +1909,23 @@ function Section({ title, color, items, real, expanded, onToggleExpanded, onRena
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 30, marginBottom: 8 }}>
         <span style={{ width: 10, height: 10, borderRadius: 3, background: color }} />
-        {editing ? (
-          <input
-            autoFocus
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                if (draft.trim() && draft.trim() !== title) onRename(draft);
-                setEditing(false);
-              }
-              if (e.key === 'Escape') setEditing(false);
+        {real ? (
+          <CardTitle
+            value={title}
+            editing={editing}
+            onStart={() => setEditing(true)}
+            onCommit={(n) => {
+              const err = n.trim() === title ? null : onRename(n);
+              if (!err) setEditing(false);
+              return err;
             }}
-            onBlur={() => setEditing(false)}
-            style={{ height: 26, padding: '0 8px', background: '#0B0D11', border: '1px solid #F97316', borderRadius: 6, color: '#fff', fontSize: 14 }}
+            onCancel={() => setEditing(false)}
+            fontFamily="'Outfit', sans-serif"
+            fontSize={16}
+            height={26}
+            width={editing ? 160 : undefined}
+            floatingError
+            as="h3"
           />
         ) : (
           <h3 style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 16 }}>{title}</h3>
@@ -1911,7 +1933,7 @@ function Section({ title, color, items, real, expanded, onToggleExpanded, onRena
         <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: '#94A3B8', padding: '2px 7px', background: '#171B24', borderRadius: 10 }}>{items.length}</span>
         {real && !editing && !confirming && (
           <>
-            <button type="button" aria-label="Rename tag" style={iconBtn} onClick={() => { setDraft(title); setEditing(true); }}>
+            <button type="button" aria-label="Rename tag" style={iconBtn} onClick={() => setEditing(true)}>
               <Pencil className="w-3.5 h-3.5" />
             </button>
             <button type="button" aria-label="Delete tag" style={iconBtn} onClick={() => setConfirming(true)}>

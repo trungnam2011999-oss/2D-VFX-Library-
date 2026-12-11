@@ -131,3 +131,14 @@ entered, so commits are **local only**; run `git push origin feature/animation-l
   PNG SEQ chip, Open in Split, transport, BG bar, tags) match.
 - Still different: when the selected card is far right in a row, the row scrolls it into view (board shows row
   unscrolled); data (circle art vs fire art, names).
+
+## 4d. Rename — DONE
+- Board rule "double-click a name to rename" now works in all three places: tag list row (was missing),
+  tag section header (only had the pencil button, and ignored errors), card title (already worked).
+  All use `CardTitle`: orange field + glow, Enter saves, Esc cancels, empty / duplicate names keep the field open
+  with a red outline and "Name already exists". Tag rows / headers show the reason under the field without moving
+  the row. Removed the browser focus outline that drew a grey ring over the orange/red border.
+- Comparison: `design/compare/Rename_states.png` (row 1 board, then tag row, section header, card error).
+  `design/shots/Rename_tag.png`, `Rename_section.png`, `Rename.png`.
+- Not built (decision): the board's "Rename in place" help box is a note for the designer, not app UI.
+- Duplicate rule (unchanged logic): item names must be unique inside the same folder; tag names globally.
