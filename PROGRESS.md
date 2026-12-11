@@ -119,3 +119,15 @@ entered, so commits are **local only**; run `git push origin feature/animation-l
   (at most every 3 s) and the strip shows "N new" items found by that rescan ("up to date" otherwise); click = rescan.
 - Still different: root row shows "All" in the browser test (OPFS root has no name; Electron shows the real folder
   name); tag groups / counts are seed data.
+
+## 4c. SeqPreview (+ MainSeq) — DONE
+- Shot reproduces the board: Tag mode, Hit + Skill, a PNG seq tagged Hit (tagged through the real context menu),
+  selected. Compare `design/compare/SeqPreview.png` / `_crop.png`: preview pane within 1–2 px of the board.
+- Fixed: sequence preview pane is 460 px like the board (own saved width, the spine preview keeps 440);
+  tags block / notice spacing (10/7/3 px) and notice colours.
+- **Decision on MainSeq**: the MainSeq board is the older layout (Color/Optimize/Size/Export tabs inside the preview
+  pane). It conflicts with the newer SeqPreview + SeqEdit boards (CLAUDE.md: "SeqPreview (preview only + Edit
+  button)"), so the app follows SeqPreview/SeqEdit and MainSeq is compared through them; its shared parts (header,
+  PNG SEQ chip, Open in Split, transport, BG bar, tags) match.
+- Still different: when the selected card is far right in a row, the row scrolls it into view (board shows row
+  unscrolled); data (circle art vs fire art, names).

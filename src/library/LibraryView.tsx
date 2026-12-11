@@ -170,6 +170,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   };
   const [leftW, setLeftW] = useState(() => readW('leftW', 280));
   const [rightW, setRightW] = useState(() => readW('rightW', 440));
+  // The PNG sequence preview pane is a little wider in the boards (460 vs 440).
+  const [seqW, setSeqW] = useState(() => readW('seqW', 460));
   const [leftCollapsed, setLeftCollapsed] = useState(false);
   const [rightCollapsed, setRightCollapsed] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -683,10 +685,11 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     try {
       localStorage.setItem('spinestage_lib_leftW', String(leftW));
       localStorage.setItem('spinestage_lib_rightW', String(rightW));
+      localStorage.setItem('spinestage_lib_seqW', String(seqW));
     } catch {
       /* ignore */
     }
-  }, [leftW, rightW]);
+  }, [leftW, rightW, seqW]);
 
   // ---------- Context menu ----------
   useEffect(() => {
@@ -1171,14 +1174,14 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const tagsBlock = (withImport: boolean) => (
     <>
             {selectedItem && (
-              <div style={{ padding: '12px 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={withImport ? { padding: '12px 18px', display: 'flex', flexDirection: 'column', gap: 8 } : { padding: '10px 18px', display: 'flex', flexDirection: 'column', gap: 7 }}>
                 <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: '#94A3B8' }}>{selectedItem && isSeqItem(selectedItem) ? "THIS PNG SEQ'S TAGS" : "THIS THUMBNAIL'S TAGS"}</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {currentItemTags.map((tid) => {
                     const t = tagOf(tid);
                     if (!t) return null;
                     return (
-                      <span key={tid} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 6px 4px 9px', borderRadius: 14, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600 }}>
+                      <span key={tid} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: withImport ? '4px 6px 4px 9px' : '3px 6px 3px 9px', borderRadius: 14, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600 }}>
                         <span style={{ width: 8, height: 8, borderRadius: 2, background: t.color ?? '#94A3B8' }} />
                         {t.name}
                         <button type="button" onClick={() => setItemTag(selectedItem.id, tid, false)} style={{ color: '#94A3B8' }} aria-label={`Remove ${t.name}`}>
@@ -1194,7 +1197,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                       setMenu({ x: e.clientX, y: e.clientY, itemId: selectedItem.id });
                       e.stopPropagation();
                     }}
-                    style={{ padding: '4px 10px', borderRadius: 14, background: 'transparent', border: '1px dashed rgba(255,255,255,.25)', color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}
+                    style={{ padding: withImport ? '4px 10px' : '3px 10px', borderRadius: 14, background: 'transparent', border: '1px dashed rgba(255,255,255,.25)', color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}
                   >
                     + Add tag
                   </button>
@@ -1543,8 +1546,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         {/* Pane 3: preview / edit */}
         {activeSeq && root && !split ? (
           <>
-            <Splitter side="right" label="preview" width={rightW} min={320} max={720} collapsed={rightCollapsed} onResize={setRightW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
-            <div className="lib-pane lib-fade-in" style={{ width: rightCollapsed ? 0 : editOpen ? 400 : rightW, flex: 'none', display: 'flex', minHeight: 0, overflow: 'hidden' }}>
+            <Splitter side="right" label="preview" width={seqW} min={320} max={720} collapsed={rightCollapsed} onResize={setSeqW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
+            <div className="lib-pane lib-fade-in" style={{ width: rightCollapsed ? 0 : editOpen ? 400 : seqW, flex: 'none', display: 'flex', minHeight: 0, overflow: 'hidden' }}>
               <SeqPreviewPane
                 key={activeSeq.id}
                 seq={activeSeq}

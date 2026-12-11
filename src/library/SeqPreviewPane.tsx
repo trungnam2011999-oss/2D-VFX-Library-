@@ -288,7 +288,7 @@ export function SeqPreviewPane({ seq, isActive, editing, onToggleEdit, onOpenSpl
         <div style={{ minWidth: 0 }}><div style={lbl}>Folder</div><div style={val} title={seq.folderPath}>{folder}</div></div>
       </div>
       {!editing && (
-        <div style={{ margin: '14px 18px 18px', padding: '12px 14px', display: 'flex', gap: 12, alignItems: 'center', border: '1px dashed rgba(249,115,22,.45)', borderRadius: 10, background: 'rgba(249,115,22,.06)', color: '#E2E8F0', fontSize: 12, lineHeight: 1.5 }}>
+        <div style={{ flex: 'none', margin: '12px 18px', padding: '12px 14px', display: 'flex', gap: 12, alignItems: 'center', border: '1px dashed rgba(249,115,22,.5)', borderRadius: 10, background: 'rgba(249,115,22,.06)', color: '#CBD5E1', fontSize: 12, lineHeight: 1.5 }}>
           <Pencil style={{ flex: 'none', width: 20, height: 20, color: '#F97316' }} />
           <span>Edit tools (Color, Optimize, Size, Export) open in their own panel to the right. The preview stays here on the left.</span>
         </div>

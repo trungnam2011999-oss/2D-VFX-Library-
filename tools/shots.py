@@ -91,7 +91,17 @@ async def MainFolders(pg):
 
 @screen
 async def SeqPreview(pg):
-    await open_seq(pg); await shot(pg, 'SeqPreview')
+    # Board state: Tag mode, Hit + Skill selected, a PNG seq tagged Hit selected in the grid.
+    await pg.get_by_text('burst', exact=True).first.click(button='right'); await pg.wait_for_timeout(200)
+    await pg.get_by_role('button', name='Assign tag').click(); await pg.wait_for_timeout(150)
+    await pg.locator('button', has_text='Hit').last.click(); await pg.wait_for_timeout(300)
+    await pg.keyboard.press('Escape'); await pg.mouse.click(700, 860); await pg.wait_for_timeout(200)
+    await pg.get_by_role('button', name='Tag').first.click(); await pg.wait_for_timeout(200)
+    for t in ['Hit', 'Skill']:
+        await pg.locator('aside').get_by_text(t, exact=True).first.click(); await pg.wait_for_timeout(150)
+    await pg.get_by_title('Show selected tags only').click(); await pg.wait_for_timeout(200)
+    await pg.get_by_text('burst', exact=True).first.click(); await pg.wait_for_timeout(1500)
+    await shot(pg, 'SeqPreview')
 
 @screen
 async def MainSeq(pg):
