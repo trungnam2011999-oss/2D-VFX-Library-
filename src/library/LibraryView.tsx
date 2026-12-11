@@ -137,6 +137,12 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const [menu, setMenu] = useState<{ x: number; y: number; itemId: string; tagId?: string } | null>(null);
   const [menuSub, setMenuSub] = useState(false);
   const [groupMode, setGroupMode] = useState<'tag' | 'grid'>('tag');
+  // Show all: every PNG sequence and single image of the folders. Off: only the tagged ones (always shown with the
+  // spine thumbnails). Remembered.
+  const [showAllSeq, setShowAllSeq] = useState(() => localStorage.getItem('spinestage_lib_showAllSeq') === '1');
+  useEffect(() => {
+    localStorage.setItem('spinestage_lib_showAllSeq', showAllSeq ? '1' : '0');
+  }, [showAllSeq]);
   const [cardSize, setCardSize] = useState(168);
   // Columns of the thumbnail grid: 0 = Auto (as many as fit at the card size), else 1..5. Max 5 either way.
   const [cols, setCols] = useState<number>(() => {
@@ -584,16 +590,21 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   // ---------- Derived data ----------
   const rootName = root?.name ?? '';
+  const shownSeqItems = useMemo(
+    () => (showAllSeq ? seqItems : seqItems.filter((q) => (data.items[q.id]?.length ?? 0) > 0)),
+    [showAllSeq, seqItems, data.items]
+  );
+  const hiddenSeqCount = seqItems.length - shownSeqItems.length;
   const tree = useMemo(
     () =>
       buildTree(
         [
           ...assets.map((a) => ({ relPath: a.relPath, n: a.thumbs.length })),
-          ...seqItems.map((q) => ({ relPath: q.relPath, n: 1 })),
+          ...shownSeqItems.map((q) => ({ relPath: q.relPath, n: 1 })),
         ],
         rootName
       ),
-    [assets, seqItems, rootName]
+    [assets, shownSeqItems, rootName]
   );
 
   const allItems = useMemo<LibraryItem[]>(() => {
@@ -622,6 +633,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   }, [assets, rootName]);
 
   const everyItem = useMemo<AnyItem[]>(() => [...allItems, ...seqItems], [allItems, seqItems]);
+  /** What the grid shows: spine thumbnails + sequences/images (all with Show all, else only tagged ones). */
+  const shownItems = useMemo<AnyItem[]>(() => [...allItems, ...shownSeqItems], [allItems, shownSeqItems]);
 
   // Explorer sync: rescan when the window gets focus again (files may have changed in Explorer meanwhile)
   // and count the items that were not there before.
@@ -698,7 +711,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   const visibleItems = useMemo(() => {
     const q = dSearch.trim().toLowerCase();
-    return everyItem.filter((it) => {
+    return shownItems.filter((it) => {
       if (folder) {
         const p = (isSeqItem(it) ? it.relPath : it.asset.relPath).join('/');
         if (p !== folder && !p.startsWith(`${folder}/`)) return false;
@@ -716,7 +729,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         it.entry.skin.toLowerCase().includes(q)
       );
     });
-  }, [everyItem, folder, dSearch, tagView, tagFilter, data.items, data.labels]);
+  }, [shownItems, folder, dSearch, tagView, tagFilter, data.items, data.labels]);
 
   const rows = useMemo(() => {
     const onlySel = tagView === 'selected' && tagFilter.size > 0;
@@ -833,8 +846,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const UNTAGGED = '__untagged';
   const tagCount = (id: string) =>
     id === UNTAGGED
-      ? everyItem.filter((it) => !data.items[it.id]?.length).length
-      : everyItem.filter((it) => data.items[it.id]?.includes(id)).length;
+      ? shownItems.filter((it) => !data.items[it.id]?.length).length
+      : shownItems.filter((it) => data.items[it.id]?.includes(id)).length;
 
   const renderCard = (item: AnyItem, tagId?: string) => {
     const label = labelsRef.current[item.id] ?? item.label;
@@ -918,8 +931,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   }, [rows, sel, tagFilter, visibleItems, data]);
 
   useEffect(() => {
-    onCount?.(everyItem.length);
-  }, [everyItem.length, onCount]);
+    onCount?.(shownItems.length);
+  }, [shownItems.length, onCount]);
 
 
   // ---------- Empty / connect states (Empty board) ----------
@@ -1524,6 +1537,26 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 </button>
               ))}
             </div>
+            {seqItems.length > 0 && (
+              <button
+                type="button"
+                className="lib-btn"
+                aria-pressed={showAllSeq}
+                onClick={() => setShowAllSeq((v) => !v)}
+                title={
+                  showAllSeq
+                    ? 'Showing every PNG sequence and single image of the folders. Click to show only the tagged ones.'
+                    : `Only tagged sequences/images are shown with the thumbnails (${hiddenSeqCount} hidden). Click to show all.`
+                }
+                style={{ display: 'flex', alignItems: 'center', gap: 7, height: 32, padding: '0 11px', borderRadius: 8, background: showAllSeq ? 'rgba(249,115,22,.14)' : '#171B24', border: `1px solid ${showAllSeq ? 'rgba(249,115,22,.55)' : 'rgba(255,255,255,.1)'}`, color: showAllSeq ? '#FDBA74' : '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' }}
+              >
+                <span aria-hidden style={{ width: 14, height: 14, borderRadius: 4, display: 'grid', placeItems: 'center', background: showAllSeq ? '#F97316' : 'transparent', border: showAllSeq ? 0 : '1.5px solid #64748B', color: '#fff', fontSize: 10, lineHeight: 1 }}>
+                  {showAllSeq ? '✓' : ''}
+                </span>
+                Show all seq
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: showAllSeq ? '#FDBA74' : '#64748B' }}>{seqItems.length}</span>
+              </button>
+            )}
             <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', rowGap: 8 }}>
             {gridW > 0 && gridW < 860 ? (
               <label title="Number of columns (Auto fits as many as the card size allows, up to 5)" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, fontSize: 12, fontWeight: 600, color: '#CBD5E1', whiteSpace: 'nowrap', cursor: 'pointer' }}>
@@ -1621,7 +1654,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           )}
 
           <div ref={gridBoxRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', scrollbarGutter: 'stable', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
-            {everyItem.length === 0 && !scanning && (
+            {shownItems.length === 0 && !scanning && (
               <div className="max-w-lg mx-auto text-center py-16 space-y-2">
                 <p className="text-sm text-slate-300">No thumbnails in this folder yet.</p>
                 <p className="text-xs text-slate-500">
@@ -1786,7 +1819,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
       <footer style={{ height: 28, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', background: '#0E1117', borderTop: border, fontSize: 12, color: '#94A3B8' }}>
         <span>
-          {everyItem.length} thumbnails · {folderCount} folders
+          {allItems.length} thumbnails · {shownSeqItems.length} images{hiddenSeqCount > 0 ? ` (${hiddenSeqCount} hidden)` : ''} · {folderCount} folders
           {staleIds.size > 0 && (
             <>
               {' · '}

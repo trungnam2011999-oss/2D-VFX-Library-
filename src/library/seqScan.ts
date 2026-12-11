@@ -25,8 +25,29 @@ async function rawImages(entries: FileSystemHandle[]): Promise<RawImageFile[]> {
   return raws;
 }
 
+/** Texture page files named in the folder's `.atlas` files (they belong to the spine skeleton, not to the library). */
+async function atlasPages(entries: FileSystemHandle[]): Promise<Set<string>> {
+  const pages = new Set<string>();
+  for (const e of entries) {
+    if (e.kind !== 'file' || !e.name.toLowerCase().endsWith('.atlas')) continue;
+    pages.add(e.name.replace(/\.atlas$/i, '.png').toLowerCase());
+    try {
+      const text = await (await (e as FileSystemFileHandle).getFile()).text();
+      for (const line of text.split(/\r?\n/)) {
+        const t = line.trim();
+        if (!t.includes(':') && /\.(png|jpe?g|webp)$/i.test(t)) pages.add(t.toLowerCase());
+      }
+    } catch {
+      /* unreadable atlas: the same-name page is still skipped */
+    }
+  }
+  return pages;
+}
+
 /**
- * Image sequences (2+ frames) in every folder of the library, except the `images` folder of spine exports.
+ * Image sequences and single images in every folder of the library (spine `images` folders included). The library
+ * shows them all with "Show all seq", and only the tagged ones otherwise. Spine texture parts
+ * (`images` folders of spine exports, atlas pages) are left out.
  * Folders are walked 8 at a time and results are reported as they arrive, so the UI never waits for the whole tree.
  */
 export async function scanImageSequences(
@@ -51,15 +72,18 @@ export async function scanImageSequences(
         } catch {
           return;
         }
-        const isSpine = entries.some((e) => e.kind === 'directory' && e.name === '_thumbs');
+        const isSpine = entries.some(
+          (e) => (e.kind === 'directory' && e.name === '_thumbs') || (e.kind === 'file' && /\.(atlas|skel)$/i.test(e.name))
+        );
+        // Spine texture parts (the `images` folder of a spine export) are not effects: skip them.
         const skipImages = parentIsSpine && rel[rel.length - 1]?.toLowerCase() === 'images';
         if (!skipImages) {
-          const raws = await rawImages(entries);
-          if (raws.length > 1) {
+          const pages = await atlasPages(entries);
+          const raws = (await rawImages(entries)).filter((r) => !pages.has(r.name.toLowerCase()));
+          if (raws.length > 0) {
             const folderPath = rel.join('/');
             const seqs = splitFolderFilesIntoSequences(folderPath, rel[rel.length - 1] ?? root.name, raws);
             for (const seq of seqs) {
-              if (seq.frames.length < 2) continue;
               out.push({ kind: 'seq', id: `seq::${seq.id}`, seq, relPath: rel, label: seq.name });
             }
           }

@@ -279,3 +279,13 @@ diff 7.3%, the rest is data: effect art, animation count, recent folder names).
   card (the old drawer was an overlay). The Split / SplitCollapsed boards are no longer used for this flow;
   `SplitScreen.tsx` is kept in the repo but not mounted.
 - real_test: 15/15 (drawer opens, lists 2 image groups of lrsc6, click opens the preview).
+
+## Show all seq (user request)
+- Library toolbar: "Show all seq" toggle (remembered, default off). On: every PNG sequence and single image of the
+  folders is in the library. Off: only the tagged ones, shown in their tag section together with the spine thumbnails;
+  untagged sequences/images are hidden. Tag counts, folder tree, tab count and footer ("N images (M hidden)") follow it.
+- The scan now keeps single images too, but leaves out spine texture parts: the `images` folder of a spine export
+  (spine folder = has `_thumbs`, a `.atlas` or a `.skel`) and the atlas page files named in `.atlas`.
+  User folder `4000+ FX\1`: ~1150 sequences/images from 4225 files instead of ~13 900 PNGs; lrsc2 shows only the
+  `baoyan` sequence (its 40 texture parts and lrsc2.png are skipped).
+- tools/show_all_test.py: 9/9. tools/shots.py turns Show all on (the boards draw the sequences).

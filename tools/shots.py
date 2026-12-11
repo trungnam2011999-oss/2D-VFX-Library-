@@ -50,12 +50,14 @@ async () => {
 '''
 
 NO_SEED = {'Empty'}
-async def fresh(b, seed=True):
+async def fresh(b, seed=True, show_all_seq=True):
     pg = await b.new_page(viewport={'width': 1440, 'height': 900})
     pg.on('pageerror', lambda e: print('pageerror', str(e)[:200]))
     await pg.goto(URL)
     if not seed:
         await pg.wait_for_timeout(1500); return pg
+    # The boards draw the PNG sequences in the library: "Show all seq" on (the app's default is off).
+    await pg.evaluate(f"localStorage.setItem('spinestage_lib_showAllSeq', '{'1' if show_all_seq else '0'}')")
     await pg.evaluate(SEED); await pg.evaluate(SEED2); await pg.reload(); await pg.wait_for_timeout(2500)
     return pg
 
