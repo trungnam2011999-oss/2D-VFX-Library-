@@ -49,10 +49,13 @@ async () => {
 }
 '''
 
-async def fresh(b):
+NO_SEED = {'Empty'}
+async def fresh(b, seed=True):
     pg = await b.new_page(viewport={'width': 1440, 'height': 900})
     pg.on('pageerror', lambda e: print('pageerror', str(e)[:200]))
     await pg.goto(URL)
+    if not seed:
+        await pg.wait_for_timeout(1500); return pg
     await pg.evaluate(SEED); await pg.evaluate(SEED2); await pg.reload(); await pg.wait_for_timeout(2500)
     return pg
 
@@ -166,12 +169,16 @@ async def DeleteFolder(pg):
     im = Image.open(os.path.join(SHOTS, 'DeleteFolder_full.png')); W, H = im.size
     im.crop((W//2-360, H//2-220, W//2+360, H//2+220)).save(os.path.join(SHOTS, 'DeleteFolder.png'))
 
+@screen
+async def Empty(pg):
+    await shot(pg, 'Empty')
+
 async def main():
     names = sys.argv[1:] or list(SCREENS)
     async with async_playwright() as p:
         b = await p.chromium.launch()
         for n in names:
-            pg = await fresh(b)
+            pg = await fresh(b, n not in NO_SEED)
             try:
                 await SCREENS[n](pg)
             except Exception as e:

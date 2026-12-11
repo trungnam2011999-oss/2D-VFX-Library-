@@ -154,3 +154,12 @@ entered, so commits are **local only**; run `git push origin feature/animation-l
   "Delete permanently" (the desktop app with a linked Explorer path shows the board text); the OPFS root has no
   name so the path reads `/Ice`. "Subfolders" counts sub-folders that contain library items (the scan does not
   keep empty folders).
+
+## 4f. Empty — DONE
+- Connect screen rebuilt to the board: 64px orange folder tile, "Choose your VFX root folder" (Outfit 26),
+  `_thumbs` / `_library/library.json` text, **Choose folder…** + **Reconnect <saved path>**, the 3 step cards
+  (Mark in JSON Preview / Render Queue / Rescan library) and the write-access note. The old separate
+  "Reconnect folder" screen is merged into it (decision: Reconnect only shows when a saved folder needs permission
+  again, so a first start shows only "Choose folder…").
+- Comparison: `design/compare/Empty.png` (board left, app centre crop right; shot `design/shots/Empty.png`,
+  taken with no seeded library). Matches; the app crop is 1–3 px lower because the pane is taller than the board.

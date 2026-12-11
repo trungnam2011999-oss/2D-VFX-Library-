@@ -886,62 +886,62 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   }, [everyItem.length, onCount]);
 
 
-  // ---------- Empty / connect states ----------
+  // ---------- Empty / connect states (Empty board) ----------
   if (access !== 'ready') {
+    const monoFont = "'JetBrains Mono', monospace";
+    const steps = [
+      { n: 1, title: 'Mark in JSON Preview', body: 'Open a Spine file and tick the box next to each animation that needs a thumbnail.' },
+      { n: 2, title: 'Render Queue', body: `Click Render all. WebM thumbnails loop forever and keep the ${kindLabel} aspect ratio.` },
+      { n: 3, title: 'Rescan library', body: 'Come back to this tab: thumbnails appear and can be tagged and searched.' },
+    ];
+    const reconnectName = absRoot || root?.name || '';
     return (
-      <div className="flex-1 flex items-center justify-center px-6">
-        <div className="max-w-md text-center space-y-4">
-          <FolderOpen className="w-10 h-10 text-orange-400 mx-auto" />
-          {access === 'checking' && <p className="text-sm text-slate-400">Checking the saved folder…</p>}
-          {access === 'none' && (
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0E1117', color: '#F1F5F9', fontSize: 13, lineHeight: 'normal', overflow: 'auto', padding: 24 }}>
+        <div style={{ width: 700, maxWidth: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, textAlign: 'center' }}>
+          <div style={{ width: 64, height: 64, boxSizing: 'border-box', borderRadius: 16, background: 'rgba(249,115,22,.14)', border: '1px solid rgba(249,115,22,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FB923C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+          </div>
+          {access === 'checking' ? (
+            <p style={{ margin: 0, color: '#94A3B8', fontSize: 14 }}>Checking the saved folder…</p>
+          ) : (
             <>
-              <h2 className="text-lg font-semibold text-white">Choose the {kindLabel} source folder</h2>
-              <p className="text-sm text-slate-400">
-                Choose the folder that holds your rendered spine files. Tags are stored inside this
-                folder (<code className="text-slate-300">_library/library.json</code>) so they
-                survive app updates.
-              </p>
-              {canPickDirectory() ? (
-                <button
-                  type="button"
-                  onClick={() => void chooseFolder()}
-                  className="px-4 py-2 text-sm font-semibold rounded-lg bg-orange-500 hover:bg-orange-400 text-white"
-                >
-                  Choose folder
-                </button>
-              ) : (
-                <p className="text-sm text-amber-300">
-                  This browser can't pick a writable folder. Use the Electron app or Chrome/Edge.
+              <div>
+                <h2 style={{ margin: '0 0 8px', fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 26 }}>Choose your {kindLabel} root folder</h2>
+                <p style={{ margin: 0, color: '#94A3B8', fontSize: 14, lineHeight: 1.55 }}>
+                  {access === 'needs-permission' ? (
+                    <>The saved folder needs read/write permission again after restarting the app. </>
+                  ) : null}
+                  Thumbnails are saved next to the source files in <span style={{ fontFamily: monoFont, color: '#CBD5E1' }}>_thumbs</span>, tags are saved in{' '}
+                  <span style={{ fontFamily: monoFont, color: '#CBD5E1' }}>_library/library.json</span>. Nothing is stored outside this folder.
                 </p>
-              )}
-            </>
-          )}
-          {access === 'needs-permission' && (
-            <>
-              <h2 className="text-lg font-semibold text-white">Reconnect folder</h2>
-              <p className="text-sm text-slate-400">
-                The folder <span className="text-slate-200">{root?.name}</span> needs read/write
-                permission again after restarting the app.
-              </p>
-              <div className="flex justify-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => void reconnect()}
-                  className="px-4 py-2 text-sm font-semibold rounded-lg bg-orange-500 hover:bg-orange-400 text-white"
-                >
-                  Reconnect
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void chooseFolder()}
-                  className="px-4 py-2 text-sm rounded-lg border border-white/10 text-slate-200 hover:border-white/30"
-                >
-                  Choose another folder
-                </button>
               </div>
+              {canPickDirectory() ? (
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+                  <button type="button" className="lib-btn" onClick={() => void chooseFolder()} style={{ padding: '11px 20px', background: '#F97316', border: 0, borderRadius: 10, color: '#0B0D11', fontSize: 14, fontWeight: 700 }}>
+                    Choose folder…
+                  </button>
+                  {access === 'needs-permission' && root && (
+                    <button type="button" className="lib-btn" onClick={() => void reconnect()} style={{ padding: '11px 20px', background: '#171B24', border: '1px solid rgba(255,255,255,.14)', borderRadius: 10, color: '#E2E8F0', fontSize: 14, fontWeight: 600 }}>
+                      Reconnect {reconnectName}
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <p style={{ margin: 0, fontSize: 14, color: '#FCD34D' }}>This browser can't pick a writable folder. Use the desktop app or Chrome/Edge.</p>
+              )}
+              <div style={{ width: '100%', display: 'flex', gap: 12, marginTop: 6 }}>
+                {steps.map((st) => (
+                  <div key={st.n} style={{ flex: 1, boxSizing: 'border-box', padding: 14, borderRadius: 12, background: '#11141B', border: '1px solid rgba(255,255,255,.08)', textAlign: 'left' }}>
+                    <div style={{ width: 24, height: 24, boxSizing: 'border-box', borderRadius: '50%', background: '#171B24', border: '1px solid rgba(249,115,22,.5)', color: '#FDBA74', fontFamily: monoFont, fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>{st.n}</div>
+                    <div style={{ fontWeight: 700, marginBottom: 4 }}>{st.title}</div>
+                    <div style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.5 }}>{st.body}</div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ fontSize: 12, color: '#94A3B8' }}>Write access to the folder is required: the browser asks once on the first Render.</div>
             </>
           )}
-          {error && <p className="text-sm text-red-300">{error}</p>}
+          {error && <p style={{ margin: 0, fontSize: 13, color: '#FCA5A5' }}>{error}</p>}
         </div>
       </div>
     );
