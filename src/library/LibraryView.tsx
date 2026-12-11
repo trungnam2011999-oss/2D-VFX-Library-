@@ -14,6 +14,11 @@ import {
   X,
 } from 'lucide-react';
 import { LibraryPreview } from './LibraryPreview';
+import { SeqCard } from './SeqCard';
+import { SeqEditor } from './SeqEditor';
+import { loadFolderSequences, scanImageSequences } from './seqScan';
+import type { VfxSequence } from '../vfxStudio/types/vfx';
+import { thumbnailCache } from '../vfxStudio/utils/lruMediaCache';
 import { ThumbCard } from './ThumbCard';
 import {
   canPickDirectory,
@@ -36,7 +41,10 @@ import {
   makeItemId,
   type LibraryAsset,
   type LibraryData,
+  type AnyItem,
   type LibraryItem,
+  type SeqItem,
+  isSeqItem,
   type LibraryKind,
   type LibraryTag,
 } from './types';
@@ -53,10 +61,13 @@ interface TreeNode {
   children: TreeNode[];
 }
 
-function buildTree(assets: LibraryAsset[], rootName: string): TreeNode {
+function buildTree(
+  entries: { relPath: string[]; n: number }[],
+  rootName: string
+): TreeNode {
   const rootNode: TreeNode = { name: rootName, path: '', count: 0, children: [] };
-  for (const asset of assets) {
-    const n = asset.thumbs.length;
+  for (const asset of entries) {
+    const n = asset.n;
     let cur = rootNode;
     cur.count += n;
     let path = '';
@@ -116,6 +127,11 @@ export function LibraryView({ kind, isActive }: Props) {
   const [renamingFolder, setRenamingFolder] = useState<{ path: string; draft: string } | null>(null);
   const [deletingFolder, setDeletingFolder] = useState<string | null>(null);
   const [absRoot, setAbsRootState] = useState(() => getAbsRoot(kind));
+  const [seqItems, setSeqItems] = useState<SeqItem[]>([]);
+  const [editSeq, setEditSeq] = useState<VfxSequence | null>(null);
+  const [split, setSplit] = useState<{ item: LibraryItem; seqs: VfxSequence[] } | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(true);
+  const [splitFilter, setSplitFilter] = useState<'all' | 'seq' | 'single'>('all');
   const [toast, setToast] = useState<string | null>(null);
   const native = getNative();
 
@@ -131,7 +147,7 @@ export function LibraryView({ kind, isActive }: Props) {
     setError(null);
     setScanMsg('Scanning…');
     try {
-      const [found, lib] = await Promise.all([
+      const [found, lib, seqFound] = await Promise.all([
         scanLibraryRoot(handle, {
           onProgress: (n) => {
             if (token === scanToken.current) setScanMsg(`Scanned ${n} folders…`);
@@ -139,6 +155,9 @@ export function LibraryView({ kind, isActive }: Props) {
           isCancelled: () => token !== scanToken.current,
         }),
         readLibraryData(handle),
+        kind === 'vfx'
+          ? scanImageSequences(handle, () => token !== scanToken.current).catch(() => [] as SeqItem[])
+          : Promise.resolve([] as SeqItem[]),
       ]);
       if (token !== scanToken.current) return;
       found.sort(
@@ -147,6 +166,7 @@ export function LibraryView({ kind, isActive }: Props) {
           a.skeletonFile.localeCompare(b.skeletonFile)
       );
       setAssets(found);
+      setSeqItems(seqFound);
       setData(lib);
     } catch (err) {
       if (token === scanToken.current) setError(`Could not scan the folder: ${errorText(err)}`);
@@ -156,7 +176,7 @@ export function LibraryView({ kind, isActive }: Props) {
         setScanMsg('');
       }
     }
-  }, []);
+  }, [kind]);
 
   useEffect(() => {
     let cancelled = false;
@@ -407,9 +427,40 @@ export function LibraryView({ kind, isActive }: Props) {
     }
   };
 
+  const openSplit = async (item: LibraryItem, silent = false) => {
+    if (!root) return;
+    const rel = item.asset.relPath;
+    try {
+      let seqs: VfxSequence[] = [];
+      try {
+        seqs = await loadFolderSequences(root, [...rel, 'images']);
+      } catch {
+        seqs = [];
+      }
+      if (seqs.length === 0) seqs = await loadFolderSequences(root, rel);
+      setSplit({ item, seqs });
+      setDrawerOpen(true);
+      setSelectedId(item.id);
+      setEditSeq(null);
+      if (!silent && seqs.length === 0) showToast('No images found in this asset folder.');
+    } catch (err) {
+      setError(`Split failed: ${errorText(err)}`);
+    }
+  };
+
   // ---------- Derived data ----------
   const rootName = root?.name ?? '';
-  const tree = useMemo(() => buildTree(assets, rootName), [assets, rootName]);
+  const tree = useMemo(
+    () =>
+      buildTree(
+        [
+          ...assets.map((a) => ({ relPath: a.relPath, n: a.thumbs.length })),
+          ...seqItems.map((q) => ({ relPath: q.relPath, n: 1 })),
+        ],
+        rootName
+      ),
+    [assets, seqItems, rootName]
+  );
 
   const allItems = useMemo<LibraryItem[]>(() => {
     const perFolder = new Map<string, number>();
@@ -436,11 +487,13 @@ export function LibraryView({ kind, isActive }: Props) {
     return out;
   }, [assets, rootName]);
 
+  const everyItem = useMemo<AnyItem[]>(() => [...allItems, ...seqItems], [allItems, seqItems]);
+
   const visibleItems = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return allItems.filter((it) => {
+    return everyItem.filter((it) => {
       if (folder) {
-        const p = it.asset.relPath.join('/');
+        const p = (isSeqItem(it) ? it.relPath : it.asset.relPath).join('/');
         if (p !== folder && !p.startsWith(`${folder}/`)) return false;
       }
       if (tagView === 'selected' && tagFilter.size > 0) {
@@ -448,13 +501,14 @@ export function LibraryView({ kind, isActive }: Props) {
         if (!ids.some((t) => tagFilter.has(t))) return false;
       }
       if (!q) return true;
+      if (isSeqItem(it)) return it.label.toLowerCase().includes(q);
       return (
         it.label.toLowerCase().includes(q) ||
         it.entry.animation.toLowerCase().includes(q) ||
         it.entry.skin.toLowerCase().includes(q)
       );
     });
-  }, [allItems, folder, search, tagView, tagFilter, data.items]);
+  }, [everyItem, folder, search, tagView, tagFilter, data.items]);
 
   const rows = useMemo(() => {
     const onlySel = tagView === 'selected' && tagFilter.size > 0;
@@ -501,13 +555,36 @@ export function LibraryView({ kind, isActive }: Props) {
       return next;
     });
 
-  const renderCard = (item: LibraryItem) => (
+  const selectItem = (item: AnyItem) => {
+    setSelectedId(item.id);
+    setEditSeq(isSeqItem(item) ? item.seq : null);
+  };
+
+  const renderCard = (item: AnyItem) =>
+    isSeqItem(item) ? (
+      <SeqCard
+        key={item.id}
+        seq={item.seq}
+        selected={item.id === selectedId}
+        tabActive={isActive}
+        onSelect={() => selectItem(item)}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          setFolderMenu(null);
+          setMenu({ x: e.clientX, y: e.clientY, itemId: item.id });
+        }}
+        onDragStart={(e) => {
+          e.dataTransfer.setData(DRAG_MIME, item.id);
+          e.dataTransfer.effectAllowed = 'copy';
+        }}
+      />
+    ) : (
     <ThumbCard
       key={item.id}
       item={item}
       selected={item.id === selectedId}
       tabActive={isActive}
-      onSelect={() => setSelectedId(item.id)}
+      onSelect={() => selectItem(item)}
       onContextMenu={(e) => {
         e.preventDefault();
         setMenu({ x: e.clientX, y: e.clientY, itemId: item.id });
@@ -642,9 +719,10 @@ export function LibraryView({ kind, isActive }: Props) {
     );
   };
 
-  const menuItem = menu ? allItems.find((it) => it.id === menu.itemId) : null;
+  const menuItem = menu ? everyItem.find((it) => it.id === menu.itemId) : null;
 
   return (
+    <div className="flex-1 flex flex-col min-w-0 min-h-0">
     <div className="flex-1 flex min-w-0 min-h-0">
       {/* Pane 1: Folders | Tags (one column, switchable) */}
       <aside className="w-60 shrink-0 border-r border-white/[0.08] bg-[#11141B] flex flex-col min-h-0">
@@ -740,7 +818,7 @@ export function LibraryView({ kind, isActive }: Props) {
               {data.tags
                 .filter((t) => t.name.toLowerCase().includes(tagSearch.trim().toLowerCase()))
                 .map((t) => {
-                  const count = allItems.filter((it) => data.items[it.id]?.includes(t.id)).length;
+                  const count = everyItem.filter((it) => data.items[it.id]?.includes(t.id)).length;
                   const color = t.color ?? '#94a3b8';
                   return (
                     <div key={t.id} className="relative">
@@ -855,7 +933,7 @@ export function LibraryView({ kind, isActive }: Props) {
             </button>
           )}
           <span className="ml-auto text-xs text-slate-500">
-            {visibleItems.length} / {allItems.length} thumbs
+            {visibleItems.length} / {everyItem.length} items
           </span>
         </div>
 
@@ -907,7 +985,7 @@ export function LibraryView({ kind, isActive }: Props) {
         )}
 
         <div className="flex-1 overflow-y-auto p-4 space-y-6">
-          {allItems.length === 0 && !scanning && (
+          {everyItem.length === 0 && !scanning && (
             <div className="max-w-lg mx-auto text-center py-16 space-y-2">
               <p className="text-sm text-slate-300">No thumbnails in this folder yet.</p>
               <p className="text-xs text-slate-500">
@@ -933,7 +1011,7 @@ export function LibraryView({ kind, isActive }: Props) {
             />
           ))}
 
-          {(rows.untagged.length > 0 || data.tags.length === 0) && allItems.length > 0 && (
+          {(rows.untagged.length > 0 || data.tags.length === 0) && everyItem.length > 0 && (
             <TagRow
               title="Untagged"
               items={rows.untagged}
@@ -947,7 +1025,29 @@ export function LibraryView({ kind, isActive }: Props) {
 
       {/* Pane 3: preview of the original spine files */}
       <div className="w-[26rem] xl:w-[34rem] shrink-0 border-l border-white/[0.08] flex min-h-0">
-        <LibraryPreview item={selectedItem} isActive={isActive} />
+        {editSeq && root ? (
+          <SeqEditor
+            key={editSeq.id}
+            seq={editSeq}
+            root={root}
+            isActive={isActive}
+            existingNames={
+              new Set(
+                (split?.seqs ?? seqItems.map((q) => q.seq))
+                  .filter((q) => q.folderPath === editSeq.folderPath)
+                  .map((q) => q.name)
+              )
+            }
+            onChanged={(msg) => {
+              thumbnailCache.invalidatePrefix(`${editSeq.id}|`);
+              showToast(msg);
+              void scan(root).then(() => split && void openSplit(split.item, true));
+            }}
+            onClose={() => setEditSeq(null)}
+          />
+        ) : (
+          <LibraryPreview item={selectedItem} isActive={isActive} />
+        )}
       </div>
 
       {folderMenu && (
@@ -1026,6 +1126,56 @@ export function LibraryView({ kind, isActive }: Props) {
           {toast}
         </div>
       )}
+    </div>
+
+    {split && (
+      <div className="shrink-0 border-t border-white/[0.08] bg-[#0E1117] flex flex-col" style={{ maxHeight: drawerOpen ? '17rem' : undefined }}>
+        <div className="flex items-center gap-2 px-3 py-1.5 text-xs">
+          <button type="button" onClick={() => setDrawerOpen((o) => !o)} className="flex items-center gap-1 text-slate-200 hover:text-white">
+            {drawerOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+            Images · {split.item.label}
+          </button>
+          <span className="text-slate-500">
+            {split.seqs.filter((q) => q.frames.length > 1).length} seq · {split.seqs.filter((q) => q.frames.length === 1).length} single
+          </span>
+          <div className="flex rounded-md bg-[#171B24] p-0.5 ml-2">
+            {(['all', 'seq', 'single'] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setSplitFilter(v)}
+                className={`px-2 py-0.5 rounded ${splitFilter === v ? 'bg-[#232938] text-white' : 'text-slate-400'}`}
+              >
+                {v === 'all' ? 'All' : v === 'seq' ? 'Sequences' : 'Singles'}
+              </button>
+            ))}
+          </div>
+          <button type="button" onClick={() => setSplit(null)} className="ml-auto p-1 text-slate-400 hover:text-white" title="Close Split">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+        {drawerOpen && (
+          <div className="flex gap-3 overflow-x-auto px-3 pb-3 pt-1">
+            {split.seqs.length === 0 && <p className="text-xs text-slate-600 py-4">No images found.</p>}
+            {split.seqs
+              .filter((q) => splitFilter === 'all' || (splitFilter === 'seq') === q.frames.length > 1)
+              .sort((a, b) => Number(a.frames.length === 1) - Number(b.frames.length === 1))
+              .map((q) => (
+                <SeqCard
+                  key={q.id}
+                  seq={q}
+                  compact
+                  selected={editSeq?.id === q.id}
+                  tabActive={isActive}
+                  onSelect={() => {
+                    setEditSeq(q);
+                  }}
+                />
+              ))}
+          </div>
+        )}
+      </div>
+    )}
 
       {menu && menuItem && (
         <div
@@ -1036,16 +1186,31 @@ export function LibraryView({ kind, isActive }: Props) {
           }}
           onClick={(e) => e.stopPropagation()}
         >
+          {!isSeqItem(menuItem) && (
+            <>
+              <button
+                type="button"
+                onClick={() => void openSplit(menuItem)}
+                className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
+              >
+                Split images
+              </button>
+              <button
+                type="button"
+                onClick={() => void importToSpine(menuItem)}
+                className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
+              >
+                Import to Spine
+              </button>
+            </>
+          )}
           <button
             type="button"
-            onClick={() => void importToSpine(menuItem)}
-            className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
-          >
-            Import to Spine
-          </button>
-          <button
-            type="button"
-            onClick={() => void revealInExplorer(menuItem.asset.relPath, menuItem.asset.skeletonFile)}
+            onClick={() =>
+              isSeqItem(menuItem)
+                ? void revealInExplorer(menuItem.relPath, menuItem.seq.frames[0]?.name)
+                : void revealInExplorer(menuItem.asset.relPath, menuItem.asset.skeletonFile)
+            }
             className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
           >
             Open in Explorer
@@ -1090,14 +1255,14 @@ export function LibraryView({ kind, isActive }: Props) {
 interface TagRowProps {
   title: string;
   color?: string;
-  items: LibraryItem[];
+  items: AnyItem[];
   expanded: boolean;
   onToggleExpanded: () => void;
   /** Present only for real tags (not the "untagged" row). */
   onRename?: (name: string) => void;
   onDelete?: () => void;
   onDropItem?: (itemId: string) => void;
-  renderCard: (item: LibraryItem) => React.ReactNode;
+  renderCard: (item: AnyItem) => React.ReactNode;
 }
 
 function TagRow({

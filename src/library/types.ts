@@ -104,3 +104,19 @@ export function makeMarkKey(bundleKey: string, skin: string, animation: string):
 export function makeItemId(assetId: string, skin: string, animation: string): string {
   return `${assetId}::${skin}::${animation}`;
 }
+
+/** A PNG/WebP image sequence found in the library root (shown next to the spine thumbnails). */
+export interface SeqItem {
+  kind: 'seq';
+  /** Stable id used for tags: seq::<folderPath>::<name>::<ext> */
+  id: string;
+  seq: import('../vfxStudio/types/vfx').VfxSequence;
+  relPath: string[];
+  label: string;
+}
+
+export type AnyItem = LibraryItem | SeqItem;
+
+export function isSeqItem(it: AnyItem): it is SeqItem {
+  return (it as SeqItem).kind === 'seq';
+}
