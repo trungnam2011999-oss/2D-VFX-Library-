@@ -249,3 +249,13 @@ diff 7.3%, the rest is data: effect art, animation count, recent folder names).
   drag, double-click to reset, arrow keys. Height is shared by both previews and remembered; capped to the window.
 - The "Edit tools (Color, Optimize, Size, Export)" notice is now a button that opens the Edit panel; the Edit button
   in the seq preview header was removed (the panel closes with its own ✕). Verified by a drag test in Playwright.
+
+## JSON Preview: queue every animation of a folder (user request)
+- Right-click a folder in the Folders column → "Queue all animations" (shows how many skeletons): every animation of
+  every skeleton in that folder and its subfolders goes into the Render Queue. Also on a skeleton row (all of its
+  animations). Skin: the one on stage for the open skeleton, else the first named skin (same rule as the stage).
+- Animation names/lengths are read from the JSON without loading each skeleton on the stage (binary .skel: through
+  the runtime), cached per skeleton; no duplicates when run twice; a status line reports the result; ETA uses the
+  real lengths. Hint added under the animation legend.
+- `tools/queue_all_test.py` (4 real skeletons from Arrow_FX copied to design/samples/multi): 12/12 queued, no
+  duplicates on a second click, 12/12 rendered.

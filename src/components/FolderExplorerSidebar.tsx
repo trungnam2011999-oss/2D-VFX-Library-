@@ -20,6 +20,7 @@ import {
   Folder,
   FolderOpen,
   FolderPlus,
+  ListChecks,
   Image as ImageIcon,
   LayoutGrid,
   List,
@@ -108,6 +109,8 @@ interface FolderExplorerSidebarProps {
   /** Recently opened root folders, listed under RECENT at the bottom (board). */
   recentFolders?: Array<{ id: string; name: string; isDefault?: boolean }>;
   onOpenRecent?: (id: string) => void;
+  /** Tick every animation of these skeletons for the Render Queue (folder or skeleton context menu). */
+  onQueueAllAnimations?: (bundleIds: string[], label: string) => void;
 }
 
 type TreeFilterMode = 'all' | 'spine-only';
@@ -1001,6 +1004,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
   onClearDefaultFolder,
   recentFolders = [],
   onOpenRecent,
+  onQueueAllAnimations,
 }) => {
   const [search, setSearch] = useState('');
   const deferredSearch = useDeferredValue(search);
@@ -2671,12 +2675,44 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
             ),
             left: Math.min(
               contextMenu.x,
-              (typeof window !== 'undefined' ? window.innerWidth : 1200) - 190
+              (typeof window !== 'undefined' ? window.innerWidth : 1200) - 220
             ),
           }}
           onClick={(e) => e.stopPropagation()}
-          className="fixed z-50 w-44 rounded-lg border border-white/15 bg-[#151923] shadow-2xl py-1 text-xs"
+          className="fixed z-50 w-52 rounded-lg border border-white/15 bg-[#151923] shadow-2xl py-1 text-xs"
         >
+          {onQueueAllAnimations && (() => {
+            const ids: string[] = [];
+            if (contextMenu.targetType === 'folder') {
+              const collect = (n: WorkspaceFolderNode) => {
+                for (const f of n.files) if (f.bundleId) ids.push(f.bundleId);
+                for (const sub of n.folders) collect(sub);
+              };
+              const node = findFolderNodeByPath(tree, contextMenu.targetPath);
+              if (node) collect(node);
+            } else if (contextMenu.bundleId) {
+              ids.push(contextMenu.bundleId);
+            }
+            if (ids.length === 0) return null;
+            return (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setContextMenu(null);
+                    onQueueAllAnimations(ids, contextMenu.targetName);
+                  }}
+                  title={contextMenu.targetType === 'folder' ? 'Tick every animation of every skeleton in this folder and its subfolders' : 'Tick every animation of this skeleton'}
+                  className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-orange-200 hover:bg-white/[0.08]"
+                >
+                  <ListChecks className="w-3.5 h-3.5 text-orange-400" />
+                  <span className="flex-1">Queue all animations</span>
+                  {contextMenu.targetType === 'folder' && <span className="font-mono text-[10px] text-slate-500">{ids.length}</span>}
+                </button>
+                <div className="my-1 border-t border-white/[0.08]" />
+              </>
+            );
+          })()}
           {contextMenu.targetType === 'folder' && (
             <>
               <button

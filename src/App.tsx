@@ -35,6 +35,7 @@ import { SpineStageCanvas, type SpineStageHandle } from './components/SpineStage
 import AnimationLibraryApp from './library/AnimationLibraryApp';
 import { RenderQueuePanel } from './library/RenderQueuePanel';
 import { getSourceModified, readAssetThumbs, resolveFolderHandle } from './library/thumbFs';
+import { preferredSkin, readSkeletonInfo } from './library/skeletonInfo';
 import { getBundleKey, makeMarkKey, type RenderMark } from './library/types';
 import {
   generateThumbnailsSequentially,
@@ -1267,6 +1268,62 @@ export default function App() {
     },
     [activeBundle, effectiveSkin]
   );
+  // "Queue all animations" on a folder: every animation of every skeleton in it (subfolders included).
+  const [bulkStatus, setBulkStatus] = useState<string | null>(null);
+  const renderMarksRef = useRef(renderMarks);
+  renderMarksRef.current = renderMarks;
+  const bulkDurations = useRef(new Map<string, number>());
+  const queueAllAnimations = useCallback(
+    async (bundleIds: string[], label: string) => {
+      const targets = bundleIds
+        .map((id) => bundles.find((b) => b.id === id))
+        .filter((b): b is SpineBundleFiles => Boolean(b));
+      if (targets.length === 0) return;
+      const added: RenderMark[] = [];
+      const failed: string[] = [];
+      for (let i = 0; i < targets.length; i++) {
+        const b = targets[i];
+        setBulkStatus(`Reading animations ${i + 1}/${targets.length}…`);
+        try {
+          const info = await readSkeletonInfo(b, versionPref);
+          // The skin shown on the stage for the open skeleton, otherwise the same default rule.
+          const skin = b.id === activeBundle?.id ? effectiveSkin : preferredSkin(info.skins);
+          const bundleKey = getBundleKey(b);
+          for (const a of info.animations) {
+            const key = makeMarkKey(bundleKey, skin, a.name);
+            if (a.duration) bulkDurations.current.set(key, a.duration);
+            added.push({
+              key,
+              bundleKey,
+              bundleName: b.name,
+              folderPath: b.folderPath ?? '',
+              skeletonFileName: b.skeletonFileName,
+              animation: a.name,
+              skin,
+            });
+          }
+        } catch {
+          failed.push(b.name);
+        }
+      }
+      const already = new Set(renderMarksRef.current.map((m) => m.key));
+      const count = added.filter((m) => !already.has(m.key)).length;
+      setRenderMarks((prev) => {
+        const have = new Set(prev.map((m) => m.key));
+        const fresh = added.filter((m) => !have.has(m.key) && (have.add(m.key), true));
+        return [...prev, ...fresh];
+      });
+      setQueueCollapsed(false);
+      setBulkStatus(
+        `${label}: ${added.length} animation${added.length === 1 ? '' : 's'} from ${targets.length - failed.length} skeleton${targets.length - failed.length === 1 ? '' : 's'} in the Render Queue` +
+          (count < added.length ? ` (${added.length - count} already there)` : '') +
+          (failed.length ? ` · could not read ${failed.join(', ')}` : '')
+      );
+      window.setTimeout(() => setBulkStatus(null), 6000);
+    },
+    [bundles, versionPref, activeBundle, effectiveSkin]
+  );
+
   const allFilteredMarked =
     filteredAnimations.length > 0 &&
     filteredAnimations.every((a) => markedKeys.has(makeMarkKey(activeBundleKey, effectiveSkin, a.name)));
@@ -1869,6 +1926,7 @@ export default function App() {
             onOpenDefaultFolder={() => void handleReloadDefaultFolder()}
             onClearDefaultFolder={() => void handleClearDefaultFolder()}
             recentFolders={recentFolders}
+            onQueueAllAnimations={(ids, label) => void queueAllAnimations(ids, label)}
             onOpenRecent={(id) => {
               const rec = recentFolders.find((r) => r.id === id);
               if (rec) void handleOpenRecentEntry(rec);
@@ -2085,6 +2143,7 @@ export default function App() {
                 <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#475569' }} />None</span>
               </div>
               <div>Tick to add to Render Queue; applies to skin <b style={{ color: '#E2E8F0' }}>{effectiveSkin}</b>.</div>
+              <div style={{ color: '#64748B' }}>Right-click a folder → <b style={{ color: '#CBD5E1', fontWeight: 600 }}>Queue all animations</b> to add a whole folder.</div>
             </div>
           </aside>
 
@@ -2196,6 +2255,15 @@ export default function App() {
                   </>
                 }
               >
+                {bulkStatus && (
+                  <div
+                    role="status"
+                    className="absolute z-40"
+                    style={{ left: '50%', top: 56, transform: 'translateX(-50%)', maxWidth: 'calc(100% - 28px)', padding: '8px 14px', borderRadius: 10, background: 'rgba(17,20,27,.96)', border: '1px solid rgba(249,115,22,.5)', color: '#FED7AA', fontSize: 12, fontWeight: 600, lineHeight: 'normal', boxShadow: '0 8px 24px rgba(0,0,0,.4)' }}
+                  >
+                    {bulkStatus}
+                  </div>
+                )}
                 {/* Floating transport (JsonQueue board) */}
                 <div
                   onDragStart={(e) => e.preventDefault()}
@@ -2368,7 +2436,7 @@ export default function App() {
                 estimateSec={(m) =>
                   m.bundleKey === activeBundleKey
                     ? animations.find((a) => a.name === m.animation)?.duration
-                    : undefined
+                    : bulkDurations.current.get(m.key)
                 }
               />
             )}
