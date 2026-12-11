@@ -142,3 +142,15 @@ entered, so commits are **local only**; run `git push origin feature/animation-l
   `design/shots/Rename_tag.png`, `Rename_section.png`, `Rename.png`.
 - Not built (decision): the board's "Rename in place" help box is a note for the designer, not app UI.
 - Duplicate rule (unchanged logic): item names must be unique inside the same folder; tag names globally.
+
+## 4e. DeleteFolder — DONE
+- Dialog rebuilt to the board: red trash tile, `Delete folder "Ice"?` (Outfit 18), mono path, Recycle Bin text,
+  3 stat cards (Thumbnail / Spine files · PNG seq / Subfolders, computed from the scanned library), orange checkbox
+  "Remove tags assigned to these N items from the library" (new, on by default: also drops their custom labels),
+  Cancel / Move to Recycle Bin (36px). Esc / click outside cancel.
+- Comparison: board `design/render/DeleteFolder.png` vs app `design/shots/DeleteFolder.png` (dialog crop) and
+  `DeleteFolder_full.png`. Layout, sizes and colours match.
+- Differences (environment, not UI): the browser test has no Recycle Bin, so it says "deleted permanently" /
+  "Delete permanently" (the desktop app with a linked Explorer path shows the board text); the OPFS root has no
+  name so the path reads `/Ice`. "Subfolders" counts sub-folders that contain library items (the scan does not
+  keep empty folders).

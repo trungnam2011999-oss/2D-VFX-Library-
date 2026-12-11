@@ -467,9 +467,16 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     }
   };
 
+  const [deleteRemoveTags, setDeleteRemoveTags] = useState(true);
+  const itemsUnder = (path: string) =>
+    everyRef.current.filter((it) => {
+      const p = (isSeqItem(it) ? it.relPath : it.asset.relPath).join('/');
+      return p === path || p.startsWith(`${path}/`);
+    });
   const doDeleteFolder = async (path: string) => {
     if (!root) return;
     setDeletingFolder(null);
+    const doomed = itemsUnder(path).map((it) => it.id);
     try {
       const rel = path.split('/').filter(Boolean);
       const abs = absOf(rel);
@@ -477,6 +484,16 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       if (native && abs) trashed = await native.trashItem(abs);
       if (!trashed) await deleteFolderPermanently(root, path);
       if (folder === path || folder.startsWith(`${path}/`)) setFolder('');
+      if (deleteRemoveTags && doomed.length > 0) {
+        const cur = dataRef.current;
+        const items = { ...cur.items };
+        const labels = { ...(cur.labels ?? {}) };
+        for (const id of doomed) {
+          delete items[id];
+          delete labels[id];
+        }
+        commitData({ ...cur, items, labels });
+      }
       showToast(trashed ? 'Moved to Recycle Bin.' : 'Folder deleted permanently.');
       await scan(root);
     } catch (err) {
@@ -1817,28 +1834,77 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         </div>
       )}
 
-      {deletingFolder && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center" onClick={() => setDeletingFolder(null)}>
-          <div style={{ ...panelStyle, width: 400, padding: 20 }} onClick={(e) => e.stopPropagation()}>
-            <h3 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 16, marginBottom: 8 }}>
-              Delete folder “{deletingFolder.split('/').pop()}”?
-            </h3>
-            <p style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.5, marginBottom: 14 }}>
-              {native && absRoot
-                ? 'The folder and everything inside it moves to the Recycle Bin.'
-                : 'The folder and everything inside it is deleted permanently (link the Explorer path in the desktop app to use the Recycle Bin).'}
-            </p>
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-              <button type="button" onClick={() => setDeletingFolder(null)} style={{ height: 32, padding: '0 14px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600 }}>
-                Cancel
-              </button>
-              <button type="button" onClick={() => void doDeleteFolder(deletingFolder)} style={{ height: 32, padding: '0 14px', background: '#DC2626', border: 0, borderRadius: 8, color: '#fff', fontSize: 12, fontWeight: 700 }}>
-                {native && absRoot ? 'Move to Recycle Bin' : 'Delete'}
-              </button>
+      {deletingFolder &&
+        (() => {
+          const rel = deletingFolder.split('/').filter(Boolean);
+          const name = rel[rel.length - 1] ?? deletingFolder;
+          const items = itemsUnder(deletingFolder);
+          const spineItems = items.filter((it) => !isSeqItem(it)) as LibraryItem[];
+          const spineFiles = new Set(spineItems.map((it) => `${it.asset.relPath.join('/')}/${it.asset.skeletonFile}`)).size;
+          const seqCount = items.length - spineItems.length;
+          let subfolders = 0;
+          const findNode = (n: TreeNode): TreeNode | null => (n.path === deletingFolder ? n : n.children.map(findNode).find(Boolean) ?? null);
+          const countDesc = (n: TreeNode) => n.children.forEach((c) => { subfolders++; countDesc(c); });
+          const node = findNode(tree);
+          if (node) countDesc(node);
+          const recycle = !!(native && absRoot);
+          const stat = (label: string, value: string) => (
+            <div style={{ padding: '8px 10px', borderRadius: 8, background: '#0B0D11', border: '1px solid rgba(255,255,255,.08)' }}>
+              <div style={{ fontSize: 11, color: '#94A3B8' }}>{label}</div>
+              <div style={{ fontFamily: mono, fontSize: 13 }}>{value}</div>
             </div>
-          </div>
-        </div>
-      )}
+          );
+          return (
+            <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: 'rgba(7,8,11,.72)' }} onClick={() => setDeletingFolder(null)}>
+              <div
+                role="dialog"
+                aria-label={`Delete folder ${name}`}
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.key === 'Escape' && setDeletingFolder(null)}
+                style={{ width: 520, boxSizing: 'border-box', padding: 22, borderRadius: 16, background: '#171B24', border: '1px solid rgba(255,255,255,.16)', boxShadow: '0 24px 64px rgba(0,0,0,.6)', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 13, color: '#F1F5F9' }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span style={{ flex: 'none', width: 40, height: 40, boxSizing: 'border-box', borderRadius: 10, background: 'rgba(239,68,68,.15)', border: '1px solid rgba(239,68,68,.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-10 0 1 14h10l1-14" /></svg>
+                  </span>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 18 }}>Delete folder "{name}"?</div>
+                    <div style={{ fontFamily: mono, fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {absOf(rel) ?? [rootName, ...rel].join('/')}
+                    </div>
+                  </div>
+                </div>
+                <div style={{ fontSize: 13, lineHeight: 1.55, color: '#CBD5E1' }}>
+                  {recycle ? (
+                    <>The folder is moved to the <b>Windows Recycle Bin</b>, and you can restore it from Explorer.</>
+                  ) : (
+                    <>The folder and everything inside it is <b>deleted permanently</b>. Link the Explorer path in the desktop app to use the Recycle Bin instead.</>
+                  )}
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
+                  {stat('Thumbnail', String(spineItems.length))}
+                  {stat('Spine files / PNG seq', `${spineFiles} / ${seqCount}`)}
+                  {stat('Subfolders', String(subfolders))}
+                </div>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#CBD5E1', cursor: 'pointer' }}>
+                  <input type="checkbox" checked={deleteRemoveTags} onChange={(e) => setDeleteRemoveTags(e.target.checked)} style={{ position: 'absolute', opacity: 0, width: 0, height: 0 }} />
+                  <span style={{ flex: 'none', width: 16, height: 16, boxSizing: 'border-box', borderRadius: 4, background: deleteRemoveTags ? '#F97316' : 'transparent', border: deleteRemoveTags ? 0 : '1.5px solid #64748B', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    {deleteRemoveTags && <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0B0D11" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>}
+                  </span>
+                  {items.length === 1 ? 'Remove tags assigned to this item from the library' : `Remove tags assigned to these ${items.length} items from the library`}
+                </label>
+                <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 4 }}>
+                  <button type="button" className="lib-btn" onClick={() => setDeletingFolder(null)} style={{ height: 36, padding: '0 18px', background: 'transparent', border: '1px solid rgba(255,255,255,.2)', borderRadius: 8, color: '#E2E8F0', fontSize: 13, fontWeight: 600 }}>
+                    Cancel
+                  </button>
+                  <button type="button" autoFocus onClick={() => void doDeleteFolder(deletingFolder)} style={{ height: 36, padding: '0 18px', background: '#DC2626', border: 0, borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700 }}>
+                    {recycle ? 'Move to Recycle Bin' : 'Delete permanently'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
 
       {toast && (
         <div style={{ ...panelStyle, position: 'fixed', bottom: 44, left: '50%', transform: 'translateX(-50%)', zIndex: 60, padding: '8px 16px', fontSize: 12 }}>{toast}</div>

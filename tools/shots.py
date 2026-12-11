@@ -156,6 +156,16 @@ async def Rename(pg):
     await pg.keyboard.press('Control+A'); await pg.keyboard.type('Fire_Hit'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)
     await shot(pg, 'Rename')
 
+@screen
+async def DeleteFolder(pg):
+    await pg.get_by_role('button', name='Folders').first.click(); await pg.wait_for_timeout(300)
+    await pg.locator('aside').get_by_text('Ice', exact=True).first.click(button='right'); await pg.wait_for_timeout(200)
+    await pg.get_by_role('button', name='Delete…').click(); await pg.wait_for_timeout(300)
+    await shot(pg, 'DeleteFolder_full')
+    from PIL import Image
+    im = Image.open(os.path.join(SHOTS, 'DeleteFolder_full.png')); W, H = im.size
+    im.crop((W//2-360, H//2-220, W//2+360, H//2+220)).save(os.path.join(SHOTS, 'DeleteFolder.png'))
+
 async def main():
     names = sys.argv[1:] or list(SCREENS)
     async with async_playwright() as p:
