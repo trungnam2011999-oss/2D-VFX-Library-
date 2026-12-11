@@ -19,6 +19,7 @@ import {
   X,
   ZoomIn,
   ZoomOut,
+  SlidersHorizontal,
 } from 'lucide-react';
 import {
   createSpineInstance,
@@ -76,6 +77,37 @@ interface SpineStageCanvasProps {
   onLoadError: (message: string) => void;
   onTimeUpdate: (currentTime: number, duration: number) => void;
   onAnimationCompleted?: () => void;
+  /** JsonQueue board layout: floating breadcrumb + BG group, tools in a popover. */
+  boardChrome?: boolean;
+  breadcrumb?: React.ReactNode;
+  onZoomChange?: (percent: number) => void;
+  /** Rendered inside the viewport (e.g. a floating transport bar). */
+  children?: React.ReactNode;
+}
+
+const BG_HEX: Record<string, string> = {
+  dark: '#0B0D11',
+  slate: '#1E293B',
+  light: '#E2E8F0',
+  green: '#00B140',
+  checker: 'Alpha',
+  split: 'Split',
+  'custom-image': 'Image',
+};
+
+function swatchStyle(active: boolean, extra: React.CSSProperties): React.CSSProperties {
+  return {
+    flex: 'none',
+    width: 22,
+    height: 22,
+    padding: 0,
+    borderRadius: 6,
+    boxSizing: 'border-box',
+    border: active ? '2px solid #F97316' : '1px solid rgba(255,255,255,.3)',
+    boxShadow: active ? '0 0 0 2px rgba(249,115,22,.25)' : 'none',
+    cursor: 'pointer',
+    ...extra,
+  };
 }
 
 export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCanvasProps>(
@@ -103,6 +135,10 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
       onLoadError,
       onTimeUpdate,
       onAnimationCompleted,
+      boardChrome = false,
+      breadcrumb,
+      onZoomChange,
+      children,
     },
     ref
   ) {
@@ -115,6 +151,12 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
 
     const [loading, setLoading] = useState(true);
     const [zoomDisplay, setZoomDisplay] = useState(100);
+    const [toolsOpen, setToolsOpen] = useState(false);
+    const onZoomChangeRef = useRef(onZoomChange);
+    onZoomChangeRef.current = onZoomChange;
+    useEffect(() => {
+      onZoomChangeRef.current?.(zoomDisplay);
+    }, [zoomDisplay]);
 
     // Refs for mutable animation loop state without re-creating WebGL context
     const stateRef = useRef({
@@ -585,8 +627,15 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
     };
 
     const bgMode = transformOptions.backgroundMode;
-    const bgClass =
-      bgMode === 'checker'
+    const BOARD_BG_CLASS: Record<string, string> = {
+      dark: 'bg-[#0B0D11]',
+      slate: 'bg-[#1E293B]',
+      light: 'bg-[#E2E8F0]',
+      green: 'bg-[#00B140]',
+    };
+    const bgClass = boardChrome && BOARD_BG_CLASS[bgMode]
+      ? BOARD_BG_CLASS[bgMode]
+      : bgMode === 'checker'
         ? 'checkerboard-bg'
         : bgMode === 'light'
           ? 'bg-slate-100'
@@ -601,7 +650,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
     return (
       <div
         onDragStart={(e) => e.preventDefault()}
-        className="flex flex-col w-full h-full overflow-hidden select-none"
+        className="relative flex flex-col w-full h-full overflow-hidden select-none"
       >
         <input
           ref={bgFileInputRef}
@@ -616,7 +665,14 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
         />
 
         {/* Quick Stage Preview Bar: Backdrop Swatches + Overlays + Camera Controls */}
-        <div className="shrink-0 px-3 py-1.5 bg-[#0E1117] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+        {(!boardChrome || toolsOpen) && (
+        <div
+          className={
+            boardChrome
+              ? 'absolute right-[14px] top-[52px] z-40 max-w-[calc(100%-28px)] px-2.5 py-2 rounded-[10px] bg-[rgba(17,20,27,0.97)] border border-white/[0.12] shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-wrap items-center justify-end gap-2'
+              : 'shrink-0 px-3 py-1.5 bg-[#0E1117] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2'
+          }
+        >
           {/* Left: Background Swatches, Split, Custom Color, BG Image */}
           <div className="flex items-center gap-1.5 flex-wrap">
             <span className="text-[11px] text-slate-400 mr-0.5 hidden sm:inline">BG:</span>
@@ -1006,11 +1062,21 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
             )}
           </div>
         </div>
+        )}
 
         {/* Main WebGL Viewport Container */}
         <div
           ref={containerRef}
           className={`relative flex-1 min-h-0 w-full overflow-hidden ${bgClass}`}
+          style={
+            boardChrome && bgMode === 'dark'
+              ? {
+                  backgroundImage:
+                    'linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)',
+                  backgroundSize: '28px 28px',
+                }
+              : undefined
+          }
         >
           {/* Custom Image Backdrop */}
           {bgMode === 'custom-image' && transformOptions.customBgImageUrl && (
@@ -1064,8 +1130,97 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             onWheel={handleWheel}
+            title={boardChrome ? 'Drag to pan · Scroll to zoom · F Fit · Space Play' : undefined}
             className="relative z-10 w-full h-full block cursor-grab active:cursor-grabbing touch-none"
           />
+
+          {boardChrome && breadcrumb && (
+            <div
+              className="absolute z-30 flex items-center"
+              style={{ left: 14, top: 14, gap: 6, padding: '5px 10px', borderRadius: 8, background: 'rgba(17,20,27,.92)', border: '1px solid rgba(255,255,255,.1)', fontSize: 12, lineHeight: 'normal', maxWidth: 'calc(100% - 420px)', overflow: 'hidden', whiteSpace: 'nowrap' }}
+            >
+              {breadcrumb}
+            </div>
+          )}
+
+          {boardChrome && (
+            <div
+              className="absolute z-30 flex items-center"
+              style={{ right: 14, top: 14, gap: 6, padding: '5px 8px', borderRadius: 10, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(255,255,255,.12)', lineHeight: 'normal' }}
+            >
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', marginRight: 2 }}>BG</span>
+              {(
+                [
+                  { id: 'dark', label: 'Dark', bg: '#0B0D11' },
+                  { id: 'slate', label: 'Slate', bg: '#1E293B' },
+                  { id: 'light', label: 'Light', bg: '#E2E8F0' },
+                  { id: 'green', label: 'Green', bg: '#00B140' },
+                ] as const
+              ).map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  aria-label={`Background ${b.label}`}
+                  title={b.label}
+                  onClick={() => onChangeTransformOptions?.((prev) => ({ ...prev, backgroundMode: b.id }))}
+                  style={swatchStyle(bgMode === b.id, { background: b.bg })}
+                />
+              ))}
+              <span style={{ width: 1, height: 16, background: 'rgba(255,255,255,.14)', margin: '0 2px' }} />
+              <button
+                type="button"
+                aria-label="Background Transparent"
+                title="Transparent"
+                onClick={() => onChangeTransformOptions?.((prev) => ({ ...prev, backgroundMode: 'checker' }))}
+                style={swatchStyle(bgMode === 'checker', {
+                  backgroundColor: '#1B1F28',
+                  backgroundImage: 'conic-gradient(#3A4150 25%,#1B1F28 0 50%,#3A4150 0 75%,#1B1F28 0)',
+                  backgroundSize: '8px 8px',
+                })}
+              />
+              <label
+                aria-label="Pick custom background color"
+                title="Custom colour"
+                style={{
+                  ...swatchStyle(bgMode === 'custom', {
+                    background: 'conic-gradient(#ef4444,#eab308,#22c55e,#06b6d4,#6366f1,#ec4899,#ef4444)',
+                  }),
+                  position: 'relative',
+                  overflow: 'hidden',
+                  cursor: 'pointer',
+                  display: 'block',
+                }}
+              >
+                <input
+                  type="color"
+                  value={transformOptions.customBgColor}
+                  onChange={(e) =>
+                    onChangeTransformOptions?.((prev) => ({
+                      ...prev,
+                      backgroundMode: 'custom',
+                      customBgColor: e.target.value,
+                    }))
+                  }
+                  style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}
+                />
+              </label>
+              <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#E2E8F0', padding: '3px 7px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.14)', borderRadius: 6 }}>
+                {BG_HEX[bgMode] ?? transformOptions.customBgColor.toUpperCase()}
+              </span>
+              <button
+                type="button"
+                aria-label="Stage tools"
+                aria-expanded={toolsOpen}
+                title="Stage tools: split, BG image, debug overlays, camera frame, flip, setup pose, zoom, snapshot"
+                onClick={() => setToolsOpen((v) => !v)}
+                style={{ flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 24, height: 24, padding: 0, borderRadius: 6, background: toolsOpen ? 'rgba(249,115,22,.2)' : 'transparent', border: 0, color: toolsOpen ? '#FED7AA' : '#94A3B8', cursor: 'pointer' }}
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
+          {children}
 
           {/* Camera Safe Frame Overlay (9:16 mobile / 16:9 desktop) */}
           {cameraFrame !== 'off' && (
@@ -1085,16 +1240,16 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
 
           {/* Setup Pose Active Indicator */}
           {setupPosePreview && (
-            <div className="pointer-events-none absolute top-3 left-3 z-20 px-2.5 py-1 rounded bg-amber-500/90 text-[11px] font-semibold text-slate-950">
+            <div style={boardChrome ? { top: 52, left: 14 } : undefined} className="pointer-events-none absolute top-3 left-3 z-20 px-2.5 py-1 rounded bg-amber-500/90 text-[11px] font-semibold text-slate-950">
               SETUP / BIND POSE
             </div>
           )}
 
           {/* Pan hint */}
-          <div className="pointer-events-none absolute bottom-3 left-3 z-20 flex items-center gap-1.5 text-[11px] text-slate-300 bg-[#11141B]/80 px-2.5 py-1 rounded border border-white/10">
+          {!boardChrome && <div className="pointer-events-none absolute bottom-3 left-3 z-20 flex items-center gap-1.5 text-[11px] text-slate-300 bg-[#11141B]/80 px-2.5 py-1 rounded border border-white/10">
             <Move className="w-3 h-3" />
             <span>Drag to pan · Scroll to zoom · F Fit · Space Play</span>
-          </div>
+          </div>}
 
           {loading && (
             <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#0B0D11]/80 backdrop-blur-sm">

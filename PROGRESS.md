@@ -210,3 +210,23 @@ entered, so commits are **local only**; run `git push origin feature/animation-l
      played (stops as soon as the user pans / zooms / presses Fit).
   3. The thumbnail context menu stayed open over the Split screen.
 - Build with these fixes: `out-test\SpineStage Studio-1.0.0-win.zip` (`out\` was locked by a running copy of the app).
+
+## JsonQueue body (2026-12-11, after the real-file tests)
+Done, checked against `design/render/JsonQueue.png` with the real `lrsc6` sample (`design/shots/Real_queue_done.png`,
+diff 7.3%, the rest is data: effect art, animation count, recent folder names).
+- Left column: "Folders" header + collapse, "Search skeletons…", 32px folder rows / 34px skeleton rows with 22px thumb
+  and version, RECENT list at the bottom (opens the recent folder). Skeletons-only is now the default (remembered).
+  Decisions: the board header has only the collapse button; kept as small icons next to it (so no feature is lost):
+  show all files, list/thumbnail view, new folder, expand/collapse all. Favorites section only shows once a folder is
+  starred. The footer buttons (Set Default Folder, Open Root Folder) were removed: both are in the toolbar.
+- Middle column: Skins chips, Animations with board checkbox, duration and status dot (Rendered/Stale/None read from
+  `_thumbs/meta.json` for the current skin), "Select all"/"Clear all", legend. Filter box only when > 8 animations.
+  Transition Mix moved to the Inspector.
+- Stage: breadcrumb (file / skin / animation), BG group (Dark, Slate, Light, Green | Transparent, custom colour, hex),
+  floating transport (slider, frame step, play, restart, fps menu, Loop, 0.5x/1x/2x, Fit, zoom %). Default BG is Dark.
+  The old stage toolbar (split, BG image, debug overlays, camera frame, flip, setup pose, zoom, snapshot) opens from
+  the sliders icon in the BG group. Speeds 0.25x/1.5x are no longer offered (board shows 3).
+- Render Queue: bottom panel (Hide/Show, count, target `…/<folder>/_thumbs`, ETA, Clear, Render all / Stop), rows with
+  the rendered WebM, progress bar with real %, status, size, remove; per-row Render on hover. Appears when an
+  animation is ticked.
+- `tools/real_test.py` updated: 13/13 pass in the browser.

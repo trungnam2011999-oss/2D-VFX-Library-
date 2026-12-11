@@ -23,16 +23,13 @@ import {
   Image as ImageIcon,
   LayoutGrid,
   List,
-  PanelLeftClose,
   Pause,
   Pencil,
-  Pin,
   Play,
   Search,
   Sparkles,
   Star,
   Trash2,
-  Upload,
   X,
 } from 'lucide-react';
 import type {
@@ -66,6 +63,18 @@ let activeLocalSpineDrag: { type: 'folder' | 'file'; path: string } | null = nul
 
 const FOLDER_VISIBLE_CHUNK = 80;
 
+function headerIconBtn(active: boolean): React.CSSProperties {
+  return {
+    display: 'flex',
+    padding: 5,
+    background: active ? 'rgba(249,115,22,.15)' : 'transparent',
+    border: 0,
+    borderRadius: 6,
+    color: active ? '#FDBA74' : '#94A3B8',
+    cursor: 'pointer',
+  };
+}
+
 interface FolderExplorerSidebarProps {
   tree: WorkspaceFolderNode;
   bundles?: SpineBundleFiles[];
@@ -96,6 +105,9 @@ interface FolderExplorerSidebarProps {
   onChooseDefaultFolder?: () => void;
   onOpenDefaultFolder?: () => void;
   onClearDefaultFolder?: () => void;
+  /** Recently opened root folders, listed under RECENT at the bottom (board). */
+  recentFolders?: Array<{ id: string; name: string; isDefault?: boolean }>;
+  onOpenRecent?: (id: string) => void;
 }
 
 type TreeFilterMode = 'all' | 'spine-only';
@@ -987,10 +999,18 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
   onChooseDefaultFolder,
   onOpenDefaultFolder,
   onClearDefaultFolder,
+  recentFolders = [],
+  onOpenRecent,
 }) => {
   const [search, setSearch] = useState('');
   const deferredSearch = useDeferredValue(search);
-  const [filterMode, setFilterMode] = useState<TreeFilterMode>('all');
+  // Skeletons only by default (board); the choice is remembered.
+  const [filterMode, setFilterMode] = useState<TreeFilterMode>(() =>
+    localStorage.getItem('spinestage_explorer_filter') === 'all' ? 'all' : 'spine-only'
+  );
+  useEffect(() => {
+    localStorage.setItem('spinestage_explorer_filter', filterMode);
+  }, [filterMode]);
   const [viewMode, setViewMode] = useState<ExplorerViewMode>('list');
   const [expandedMap, setExpandedMap] = useState<Record<string, boolean>>({});
   const [folderVisibleLimits, setFolderVisibleLimits] = useState<Record<string, number>>({});
@@ -1555,7 +1575,8 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
     const isPreviewing = !isSpine && previewFile?.id === file.id;
     const isRenaming =
       renamingTarget?.type === 'file' && renamingTarget.path === file.path;
-    const padLeft = 10 + depth * 14;
+    // Aligned with the folder name: chevron (14) + gap (6) past the folder's own padding.
+    const padLeft = 8 + depth * 14 + 20;
 
     if (isSpine) {
       const thumb = file.bundleId ? thumbnails[file.bundleId] : undefined;
@@ -1587,11 +1608,9 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
               bundleId: file.bundleId,
             });
           }}
-          style={{ paddingLeft: `${padLeft}px` }}
-          className={`group w-full flex items-center justify-between gap-1.5 pr-2 py-1.5 text-left transition-colors cursor-pointer ${
-            isActive
-              ? 'bg-orange-500/15 text-white border-l-2 border-orange-500'
-              : 'text-slate-200 hover:bg-white/[0.05] border-l-2 border-transparent'
+          style={{ paddingLeft: `${padLeft}px`, height: 34, borderRadius: 6, boxSizing: 'border-box', color: isActive ? '#fff' : '#CBD5E1', fontWeight: isActive ? 700 : 500, background: isActive ? 'rgba(249,115,22,.15)' : undefined }}
+          className={`group w-full flex items-center justify-between gap-2 pr-2 text-left transition-colors cursor-pointer ${
+            isActive ? '' : 'hover:bg-white/[0.05]'
           }`}
           onClick={() => {
             if (!isRenaming && file.bundleId) onSelectBundle(file.bundleId);
@@ -1599,8 +1618,8 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
           title={file.path}
         >
           <div className="flex items-center gap-2 min-w-0 flex-1">
-            {thumb?.status === 'ready' && thumb.dataUrl ? (
-              <div className="w-5 h-5 rounded checkerboard-bg-sm border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+            <span style={{ flex: 'none', width: 22, height: 22, borderRadius: 5, boxSizing: 'border-box', background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+              {thumb?.status === 'ready' && thumb.dataUrl ? (
                 <img
                   src={thumb.dataUrl}
                   alt={file.name}
@@ -1608,14 +1627,10 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                   decoding="async"
                   className="w-full h-full object-contain"
                 />
-              </div>
-            ) : (
-              <Box
-                className={`w-3.5 h-3.5 shrink-0 ${
-                  isActive ? 'text-orange-400' : 'text-orange-400/80'
-                }`}
-              />
-            )}
+              ) : (
+                <Box className="w-3 h-3 shrink-0 text-orange-400/80" />
+              )}
+            </span>
             {isRenaming ? (
               renderInlineRenameInput()
             ) : (
@@ -1626,9 +1641,10 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                   startRename('file', file.path, file.name);
                 }}
                 title={`${file.path} (Double-click name to rename)`}
-                className="text-xs font-medium truncate cursor-text hover:underline decoration-dotted underline-offset-2"
+                className="truncate cursor-text"
+                style={{ fontSize: 13 }}
               >
-                {file.name}
+                {file.name.replace(/\.(json|skel|skel\.bytes)$/i, '')}
               </span>
             )}
           </div>
@@ -1664,11 +1680,8 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                 </span>
               )}
               <span
-                className={`text-[10px] font-mono px-1 rounded group-hover:hidden ${
-                  isActive
-                    ? 'bg-orange-500/20 text-orange-200'
-                    : 'text-slate-500'
-                }`}
+                className="group-hover:hidden"
+                style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8', fontWeight: 400 }}
               >
                 {verTag}
               </span>
@@ -1719,8 +1732,8 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
           if (!isRenaming) handleSelectNonSpineFile(file);
         }}
         title={file.path}
-        style={{ paddingLeft: `${padLeft}px` }}
-        className={`group w-full flex items-center justify-between gap-1.5 pr-2 py-1 text-left transition-colors cursor-pointer ${
+        style={{ paddingLeft: `${padLeft}px`, height: 28, borderRadius: 6, boxSizing: 'border-box' }}
+        className={`group w-full flex items-center justify-between gap-1.5 pr-2 text-left transition-colors cursor-pointer ${
           isPreviewing
             ? 'bg-white/[0.08] text-slate-100'
             : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.03]'
@@ -2125,32 +2138,16 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
             }
           }}
           title={node.path}
-          style={{ paddingLeft: `${padLeft}px` }}
-          className={`group w-full flex items-center justify-between gap-1.5 pr-2 py-1.5 text-left transition-colors cursor-pointer ${
-            isFocused
-              ? 'bg-amber-500/10 text-amber-100'
-              : 'text-slate-200 hover:bg-white/[0.04]'
-          }`}
+          style={{ paddingLeft: `${padLeft}px`, height: 32, borderRadius: 6, boxSizing: 'border-box', color: '#CBD5E1', fontWeight: 500, background: isFocused ? 'rgba(255,255,255,.04)' : undefined }}
+          className="group w-full flex items-center justify-between gap-1.5 pr-2 text-left transition-colors cursor-pointer hover:bg-white/[0.05]"
         >
           <div className="flex items-center gap-1.5 min-w-0 flex-1">
             {isExpanded ? (
-              <ChevronDown className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+              <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             ) : (
-              <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             )}
-            {isExpanded ? (
-              <FolderOpen
-                className={`w-3.5 h-3.5 shrink-0 ${
-                  hasSpines ? 'text-amber-400' : 'text-slate-400'
-                }`}
-              />
-            ) : (
-              <Folder
-                className={`w-3.5 h-3.5 shrink-0 ${
-                  hasSpines ? 'text-amber-400/85' : 'text-slate-400'
-                }`}
-              />
-            )}
+            <Folder className="w-3.5 h-3.5 shrink-0 text-slate-400" />
             {isRenaming ? (
               renderInlineRenameInput()
             ) : (
@@ -2161,7 +2158,8 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                   startRename('folder', node.path, node.name);
                 }}
                 title={`${node.path} (Double-click name to rename)`}
-                className="text-xs font-medium truncate cursor-text hover:underline decoration-dotted underline-offset-2"
+                className="truncate cursor-text"
+                style={{ fontSize: 13 }}
               >
                 {node.name}
               </span>
@@ -2228,9 +2226,8 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                 </button>
               </div>
               <span
-                className={`text-[10px] font-mono shrink-0 group-hover:hidden ${
-                  hasSpines ? 'text-orange-300/80' : 'text-slate-600'
-                }`}
+                className="shrink-0 group-hover:hidden"
+                style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8', fontWeight: 400 }}
                 title={
                   hasSpines
                     ? `${node.skeletonCount} Spine skeletons in folder`
@@ -2326,119 +2323,85 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
         isDraggingRef.current = false;
       }}
       className={`${
-        viewMode === 'large-thumbnails' ? 'w-72 xl:w-80' : 'w-60 xl:w-64'
+        viewMode === 'large-thumbnails' ? 'w-72 xl:w-80' : 'w-[260px]'
       } transition-[width] duration-150 border-r border-white/[0.08] bg-[#11141B] flex flex-col shrink-0 min-h-0 relative`}
+      style={{ padding: '12px 10px', gap: 10, boxSizing: 'border-box', lineHeight: 'normal' }}
     >
-      {/* Header */}
-      <div className="px-3.5 py-2.5 border-b border-white/[0.08] flex items-center justify-between gap-2 shrink-0">
-        <div className="min-w-0">
-          <h2 className="text-xs font-semibold text-slate-200 truncate">
-            Project Explorer
-          </h2>
-          <p className="text-[11px] font-mono text-slate-500 truncate mt-0.5">
-            {tree.skeletonCount} Spine · {tree.totalFileCount} files
-          </p>
-        </div>
-
-        <div className="flex items-center gap-0.5 shrink-0">
+      {/* Header (JsonQueue board: "Folders" + collapse) */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4px', flex: 'none' }}>
+        <span style={{ fontWeight: 700, fontSize: 13, color: '#F1F5F9' }} title={`${tree.skeletonCount} Spine · ${tree.totalFileCount} files`}>Folders</span>
+        <div className="flex items-center" style={{ gap: 2 }}>
+          <button
+            type="button"
+            onClick={() => setFilterMode(onlySpine ? 'all' : 'spine-only')}
+            onMouseEnter={(e) => openSpineBtnPreview(e.currentTarget)}
+            onMouseLeave={scheduleCloseSpineBtnPreview}
+            aria-pressed={!onlySpine}
+            title={onlySpine ? `Showing ${tree.skeletonCount} skeletons only. Click to show all files (atlas, png…)` : 'Showing all files. Click to show skeletons only'}
+            style={headerIconBtn(!onlySpine)}
+          >
+            <FileText className="w-[15px] h-[15px]" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode(viewMode === 'list' ? 'large-thumbnails' : 'list')}
+            aria-pressed={viewMode === 'large-thumbnails'}
+            title={viewMode === 'list' ? 'Large Thumbnails (Windows style)' : 'List View'}
+            style={headerIconBtn(viewMode === 'large-thumbnails')}
+          >
+            {viewMode === 'list' ? <LayoutGrid className="w-[15px] h-[15px]" /> : <List className="w-[15px] h-[15px]" />}
+          </button>
           <button
             type="button"
             onClick={() => handleCreateFolderAndRename('')}
             title="New folder at root"
-            className="p-1.5 text-slate-300 hover:text-orange-300 hover:bg-white/[0.06] rounded-md transition-colors"
+            style={headerIconBtn(false)}
           >
-            <FolderPlus className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={onOpenFolder}
-            title="Open root folder"
-            className="p-1.5 text-slate-300 hover:text-orange-300 hover:bg-white/[0.06] rounded-md transition-colors"
-          >
-            <FolderOpen className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={onOpenFiles}
-            title="Open files / ZIP"
-            className="p-1.5 text-slate-300 hover:text-white hover:bg-white/[0.06] rounded-md transition-colors"
-          >
-            <Upload className="w-3.5 h-3.5" />
+            <FolderPlus className="w-[15px] h-[15px]" />
           </button>
           {allPaths.length > 0 && (
             <button
               type="button"
               onClick={handleToggleAll}
               title={isAllExpanded ? 'Collapse all' : 'Expand all'}
-              className="p-1.5 text-slate-400 hover:text-white hover:bg-white/[0.06] rounded-md transition-colors"
+              style={headerIconBtn(false)}
             >
-              {isAllExpanded ? (
-                <ChevronsDownUp className="w-3.5 h-3.5" />
-              ) : (
-                <ChevronsUpDown className="w-3.5 h-3.5" />
-              )}
+              {isAllExpanded ? <ChevronsDownUp className="w-[15px] h-[15px]" /> : <ChevronsUpDown className="w-[15px] h-[15px]" />}
             </button>
           )}
           <button
             type="button"
             onClick={onCollapse}
+            aria-label="Collapse folder column"
             title="Hide folder sidebar"
-            className="p-1.5 text-slate-400 hover:text-white hover:bg-white/[0.06] rounded-md transition-colors"
+            style={headerIconBtn(false)}
           >
-            <PanelLeftClose className="w-3.5 h-3.5" />
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18" /></svg>
           </button>
         </div>
       </div>
 
-      {/* Search & Mode Filter */}
-      <div className="p-2.5 border-b border-white/[0.06] space-y-2 shrink-0">
-        <div className="relative">
-          <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter files, folders..."
-            className="w-full pl-8 pr-7 py-1.5 text-xs bg-[#171B24] border border-white/10 rounded-md text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-orange-500/60"
-          />
-          {search && (
-            <button
-              type="button"
-              onClick={() => setSearch('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200"
-              aria-label="Clear filter"
-            >
-              <X className="w-3 h-3" />
-            </button>
-          )}
-        </div>
-
-        <div className="grid grid-cols-2 gap-1 p-0.5 bg-[#171B24] border border-white/[0.08] rounded-md">
+      {/* Search */}
+      <div style={{ position: 'relative', flex: 'none' }}>
+        <svg style={{ position: 'absolute', left: 10, top: 9 }} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder={onlySpine ? 'Search skeletons…' : 'Search files, folders…'}
+          aria-label="Search skeletons"
+          style={{ width: '100%', boxSizing: 'border-box', height: 30, padding: '0 26px 0 30px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#F1F5F9', fontSize: 12, outline: 'none' }}
+        />
+        {search && (
           <button
             type="button"
-            onClick={() => setFilterMode('all')}
-            className={`py-1 text-[11px] rounded transition-colors ${
-              filterMode === 'all'
-                ? 'bg-white/15 text-white font-medium'
-                : 'text-slate-400 hover:text-white'
-            }`}
+            onClick={() => setSearch('')}
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200"
+            aria-label="Clear filter"
           >
-            All Files
+            <X className="w-3 h-3" />
           </button>
-          <button
-            type="button"
-            onClick={() => setFilterMode('spine-only')}
-            onMouseEnter={(e) => openSpineBtnPreview(e.currentTarget)}
-            onMouseLeave={scheduleCloseSpineBtnPreview}
-            className={`py-1 text-[11px] rounded transition-colors ${
-              filterMode === 'spine-only'
-                ? 'bg-orange-500/20 text-orange-200 font-medium'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            Spine Only ({tree.skeletonCount})
-          </button>
-        </div>
+        )}
       </div>
 
       {/* Hierarchy Tree / Windows Large Thumbnails */}
@@ -2448,11 +2411,12 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
           if (dropTargetFolder === '') setDropTargetFolder(null);
         }}
         onDrop={(e) => handleDropOnFolder(e, '')}
-        className={`flex-1 overflow-y-auto py-1.5 transition-colors ${
+        className={`flex-1 min-h-0 overflow-y-auto transition-colors rounded-md ${
           dropTargetFolder === '' ? 'bg-orange-500/[0.06] ring-1 ring-inset ring-orange-500/50' : ''
         }`}
       >
-        {/* Favorite Folders Quick Access */}
+        {/* Favorite Folders Quick Access (shown once a folder is starred) */}
+        {favoriteFolders.length > 0 && (
         <div className="mb-1.5 pb-1.5 border-b border-white/[0.06]">
           <button
             type="button"
@@ -2552,6 +2516,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
             </div>
           )}
         </div>
+        )}
 
         {viewMode === 'large-thumbnails' && onlySpine ? (
           filteredSpineFiles.length > 0 && (
@@ -2669,101 +2634,32 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
         />
       )}
 
-      {/* Footer Folder Switcher + Corner View Toggle directly above Open Root Folder */}
-      <div className="px-3 pt-2 pb-2.5 border-t border-white/[0.06] bg-[#0E1117] shrink-0 space-y-2">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] font-mono text-slate-500 truncate">
-            {isGeneratingThumbnails && allSpineFiles.length > 0
-              ? `Thumbs ${readyThumbCount}/${allSpineFiles.length}`
-              : viewMode === 'large-thumbnails'
-                ? 'Large Thumbnails'
-                : 'List View'}
-          </span>
-
-          <div
-            className="inline-flex items-center p-0.5 rounded-md bg-[#171B24] border border-white/[0.08] shrink-0"
-            role="group"
-            aria-label="Explorer view mode"
-          >
-            <button
-              type="button"
-              onClick={() => setViewMode('list')}
-              title="List View"
-              className={`p-1 rounded transition-colors ${
-                viewMode === 'list'
-                  ? 'bg-orange-500/25 text-orange-200'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <List className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('large-thumbnails')}
-              title="Large Thumbnails (Windows style)"
-              className={`p-1 rounded transition-colors ${
-                viewMode === 'large-thumbnails'
-                  ? 'bg-orange-500/25 text-orange-200'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-            </button>
+      {/* RECENT (JsonQueue board) */}
+      {recentFolders.length > 0 && (
+        <div style={{ borderTop: '1px solid rgba(255,255,255,.08)', paddingTop: 8, flex: 'none' }}>
+          <div style={{ display: 'flex', alignItems: 'center', fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: '#94A3B8', padding: '0 8px 4px' }}>
+            RECENT
+            {isGeneratingThumbnails && allSpineFiles.length > 0 && (
+              <span style={{ marginLeft: 'auto', fontFamily: "'JetBrains Mono',monospace", fontWeight: 400, letterSpacing: 0 }}>
+                Thumbs {readyThumbCount}/{allSpineFiles.length}
+              </span>
+            )}
           </div>
-        </div>
-
-        {onChooseDefaultFolder &&
-          (defaultFolderName ? (
-            <div className="flex items-center gap-1 rounded-md bg-amber-500/10 border border-amber-500/30 px-2 py-1">
-              <button
-                type="button"
-                onClick={onOpenDefaultFolder}
-                title={`Load default folder "${defaultFolderName}"`}
-                className="flex-1 min-w-0 flex items-center gap-1.5 text-left text-[11px] font-medium text-amber-200 hover:text-white"
-              >
-                <Pin className="w-3 h-3 text-amber-400 shrink-0" />
-                <span className="truncate">Default: {defaultFolderName}</span>
-              </button>
-              <button
-                type="button"
-                onClick={onChooseDefaultFolder}
-                title="Change Default Folder"
-                className="p-0.5 text-amber-300/80 hover:text-white rounded shrink-0"
-              >
-                <Pencil className="w-3 h-3" />
-              </button>
-              {onClearDefaultFolder && (
-                <button
-                  type="button"
-                  onClick={onClearDefaultFolder}
-                  title="Clear Default Folder"
-                  className="p-0.5 text-amber-300/70 hover:text-rose-400 rounded shrink-0"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              )}
-            </div>
-          ) : (
+          {recentFolders.slice(0, 3).map((r) => (
             <button
+              key={r.id}
               type="button"
-              onClick={onChooseDefaultFolder}
-              title="Choose a default folder path to auto-load on startup"
-              className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#171B24] hover:bg-amber-500/15 text-amber-200 border border-amber-500/25 rounded-md transition-colors"
+              onClick={() => onOpenRecent?.(r.id)}
+              title={`Open ${r.name}${r.isDefault ? ' (default folder)' : ''}`}
+              className="hover:bg-white/[0.05] hover:text-slate-200"
+              style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, height: 28, padding: '0 8px', color: '#94A3B8', fontSize: 12, background: 'transparent', border: 0, borderRadius: 6, cursor: 'pointer', textAlign: 'left' }}
             >
-              <Pin className="w-3.5 h-3.5 text-amber-400" />
-              Set Default Folder
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={r.isDefault ? '#FBBF24' : '#64748B'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+              <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontFamily: "'JetBrains Mono',monospace" }}>{r.name}</span>
             </button>
           ))}
-
-        <button
-          type="button"
-          onClick={onOpenFolder}
-          className="w-full flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#171B24] hover:bg-white/10 text-slate-200 border border-white/10 rounded-md transition-colors"
-        >
-          <FolderOpen className="w-3.5 h-3.5 text-orange-400" />
-          Open Root Folder
-        </button>
-      </div>
+        </div>
+      )}
 
       {/* Right-Click Context Menu */}
       {contextMenu && (

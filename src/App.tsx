@@ -2,8 +2,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Download,
   ExternalLink,
   Film,
@@ -18,8 +16,6 @@ import {
   Pin,
   Play,
   RefreshCw,
-  Repeat,
-  RotateCcw,
   Search,
   SlidersHorizontal,
   Star,
@@ -38,6 +34,7 @@ import { BatchExportModal } from './components/BatchExportModal';
 import { SpineStageCanvas, type SpineStageHandle } from './components/SpineStageCanvas';
 import AnimationLibraryApp from './library/AnimationLibraryApp';
 import { RenderQueuePanel } from './library/RenderQueuePanel';
+import { getSourceModified, readAssetThumbs, resolveFolderHandle } from './library/thumbFs';
 import { getBundleKey, makeMarkKey, type RenderMark } from './library/types';
 import {
   generateThumbnailsSequentially,
@@ -102,6 +99,18 @@ type MainAppTab = 'spine' | 'library';
 
 const RENDER_MARKS_STORAGE_KEY = 'spinestage_render_marks_v1';
 
+function transportBtn(active: boolean): React.CSSProperties {
+  return {
+    display: 'flex',
+    padding: 7,
+    borderRadius: 8,
+    cursor: 'pointer',
+    background: active ? 'rgba(249,115,22,.15)' : '#171B24',
+    border: active ? '1px solid rgba(249,115,22,.5)' : '1px solid rgba(255,255,255,.12)',
+    color: active ? '#FED7AA' : '#E2E8F0',
+  };
+}
+
 export default function App() {
   const [mainApp, setMainApp] = useState<MainAppTab>(() => {
     if (typeof window !== 'undefined') {
@@ -148,7 +157,15 @@ export default function App() {
   const [animSearch, setAnimSearch] = useState('');
 
   // Animations ticked to be rendered as library thumbnails (kept across sessions)
-  const [queueOpen, setQueueOpen] = useState(false);
+  const [queueCollapsed, setQueueCollapsed] = useState(
+    () => localStorage.getItem('spinestage_queue_collapsed') === '1'
+  );
+  useEffect(() => {
+    localStorage.setItem('spinestage_queue_collapsed', queueCollapsed ? '1' : '0');
+  }, [queueCollapsed]);
+  /** Bumped after a thumbnail render so the animation status dots re-read `_thumbs`. */
+  const [thumbRefresh, setThumbRefresh] = useState(0);
+  const [zoomPct, setZoomPct] = useState(100);
   const [moreOpen, setMoreOpen] = useState(false);
   const [renderMarks, setRenderMarks] = useState<RenderMark[]>(() => {
     try {
@@ -185,7 +202,7 @@ export default function App() {
     flipX: false,
     flipY: false,
     scale: 1,
-    backgroundMode: 'checker',
+    backgroundMode: 'dark',
     customBgColor: '#1e293b',
     customBgImageUrl: null,
     customBgImageFit: 'cover',
@@ -1226,6 +1243,63 @@ export default function App() {
     [activeBundle, effectiveSkin]
   );
 
+  const setAllRenderMarks = useCallback(
+    (names: string[], on: boolean) => {
+      if (!activeBundle) return;
+      const bundleKey = getBundleKey(activeBundle);
+      setRenderMarks((prev) => {
+        const keys = new Set(names.map((n) => makeMarkKey(bundleKey, effectiveSkin, n)));
+        if (!on) return prev.filter((m) => !keys.has(m.key));
+        const have = new Set(prev.map((m) => m.key));
+        const added = names
+          .filter((n) => !have.has(makeMarkKey(bundleKey, effectiveSkin, n)))
+          .map((n) => ({
+            key: makeMarkKey(bundleKey, effectiveSkin, n),
+            bundleKey,
+            bundleName: activeBundle.name,
+            folderPath: activeBundle.folderPath ?? '',
+            skeletonFileName: activeBundle.skeletonFileName,
+            animation: n,
+            skin: effectiveSkin,
+          }));
+        return [...prev, ...added];
+      });
+    },
+    [activeBundle, effectiveSkin]
+  );
+  const allFilteredMarked =
+    filteredAnimations.length > 0 &&
+    filteredAnimations.every((a) => markedKeys.has(makeMarkKey(activeBundleKey, effectiveSkin, a.name)));
+
+  // Rendered / stale state of each animation's thumbnail for the current skin (status dots).
+  const [thumbStatus, setThumbStatus] = useState<Record<string, 'done' | 'stale'>>({});
+  useEffect(() => {
+    let cancelled = false;
+    setThumbStatus({});
+    if (!activeBundle || !currentRootHandle) return;
+    void (async () => {
+      try {
+        const dir = await resolveFolderHandle(currentRootHandle, activeBundle.folderPath ?? '');
+        const asset = await readAssetThumbs(dir, activeBundle.skeletonFileName);
+        if (!asset) return;
+        const modified = await getSourceModified(dir, activeBundle.skeletonFileName);
+        const next: Record<string, 'done' | 'stale'> = {};
+        for (const t of asset.thumbs) {
+          if (t.skin !== effectiveSkin) continue;
+          next[t.animation] = modified > t.sourceModified ? 'stale' : 'done';
+        }
+        if (!cancelled) setThumbStatus(next);
+      } catch {
+        // folder not readable: no dots
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [activeBundle, currentRootHandle, effectiveSkin, thumbRefresh]);
+
+  const timelinePct = duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
+
   const totalFramesAtFps = Math.max(1, Math.round(duration * timelineFps));
   const currentFrameAtFps = Math.min(
     totalFramesAtFps,
@@ -1794,6 +1868,11 @@ export default function App() {
             onChooseDefaultFolder={() => void handleChooseDefaultFolder()}
             onOpenDefaultFolder={() => void handleReloadDefaultFolder()}
             onClearDefaultFolder={() => void handleClearDefaultFolder()}
+            recentFolders={recentFolders}
+            onOpenRecent={(id) => {
+              const rec = recentFolders.find((r) => r.id === id);
+              if (rec) void handleOpenRecentEntry(rec);
+            }}
           />
         )}
 
@@ -1857,35 +1936,43 @@ export default function App() {
 
         {activeBundle && (
           <div className="flex-1 flex min-w-0 min-h-0 overflow-hidden">
-            {/* Inner Left Sidebar: Skins & Animation List */}
+            {/* Inner Left Sidebar: Skins & Animation List (JsonQueue board) */}
             <aside
               onDragStart={(e) => e.preventDefault()}
-              className="w-56 xl:w-64 border-r border-white/[0.08] bg-[#11141B] flex flex-col shrink-0 select-none"
+              className="select-none"
+              style={{ width: 240, flex: 'none', boxSizing: 'border-box', background: '#0E1117', borderRight: '1px solid rgba(255,255,255,.08)', display: 'flex', flexDirection: 'column', lineHeight: 'normal', fontSize: 13, color: '#F1F5F9', minHeight: 0 }}
             >
             {/* Skins Section */}
             {skins.length > 0 && (
-              <div className="p-4 border-b border-white/[0.06] space-y-2">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-semibold text-slate-300">
-                    Skins ({skins.length})
-                  </h2>
+              <div style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,.08)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+                  <span style={{ fontWeight: 700 }}>
+                    Skins <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8' }}>({skins.length})</span>
+                  </span>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                   {skins.map((skin) => {
-                    const selected =
-                      activeSkin === skin ||
-                      (!activeSkin &&
-                        skin === (skins.find((s) => s !== 'default') || skins[0]));
+                    const selected = skin === effectiveSkin;
                     return (
                       <button
                         key={skin}
                         type="button"
                         onClick={() => setActiveSkin(skin)}
-                        className={`px-2.5 py-1 text-xs rounded-md border transition-colors whitespace-nowrap shrink-0 ${
-                          selected
-                            ? 'bg-orange-500/15 border-orange-500 text-orange-200 font-medium'
-                            : 'bg-[#171B24] border-white/[0.08] text-slate-300 hover:border-white/20'
-                        }`}
+                        className="lib-btn"
+                        style={{
+                          padding: '5px 11px',
+                          borderRadius: 8,
+                          background: selected ? 'rgba(249,115,22,.15)' : '#171B24',
+                          border: selected ? '1px solid rgba(249,115,22,.5)' : '1px solid rgba(255,255,255,.1)',
+                          color: selected ? '#FED7AA' : '#CBD5E1',
+                          fontWeight: 600,
+                          fontSize: 12,
+                          cursor: 'pointer',
+                          maxWidth: '100%',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                        }}
                       >
                         {skin}
                       </button>
@@ -1895,74 +1982,90 @@ export default function App() {
               </div>
             )}
 
-            {/* Animation Search */}
-            <div className="p-4 pb-2.5 space-y-2.5">
-              <div className="flex items-center gap-1 text-xs font-semibold">
-                <span className="px-2 py-1 text-white">Animations ({animations.length})</span>
+            {/* Animations header */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 14px 6px' }}>
+              <span style={{ fontWeight: 700 }}>
+                Animations <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8' }}>({animations.length})</span>
+              </span>
+              {filteredAnimations.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => setQueueOpen((o) => !o)}
-                  title="Animations ticked for thumbnail rendering"
-                  className={`ml-auto px-2 py-1 rounded-md transition-colors ${
-                    queueOpen ? 'bg-orange-500/20 text-orange-200' : 'text-slate-400 hover:text-slate-200'
-                  }`}
+                  onClick={() => setAllRenderMarks(filteredAnimations.map((a) => a.name), !allFilteredMarked)}
+                  title={`Tick every animation for the Render Queue (skin ${effectiveSkin})`}
+                  style={{ padding: '3px 8px', background: 'transparent', border: 0, borderRadius: 6, color: '#FB923C', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
                 >
-                  Render Queue ({renderMarks.length})
+                  {allFilteredMarked ? 'Clear all' : 'Select all'}
                 </button>
-              </div>
-              {(
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={animSearch}
-                    onChange={(e) => setAnimSearch(e.target.value)}
-                    placeholder="Filter animations..."
-                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#171B24] border border-white/10 rounded-lg text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-orange-500/60"
-                  />
-                </div>
               )}
             </div>
+            {animations.length > 8 && (
+              <div style={{ position: 'relative', padding: '0 14px 8px' }}>
+                <Search className="w-3.5 h-3.5 text-slate-500 absolute pointer-events-none" style={{ left: 24, top: 8 }} />
+                <input
+                  type="text"
+                  value={animSearch}
+                  onChange={(e) => setAnimSearch(e.target.value)}
+                  placeholder="Filter animations…"
+                  aria-label="Filter animations"
+                  style={{ width: '100%', boxSizing: 'border-box', height: 30, padding: '0 10px 0 30px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#F1F5F9', fontSize: 12, outline: 'none' }}
+                />
+              </div>
+            )}
 
-            {false ? null : (
-            /* Animation Items */
-            <div className="flex-1 overflow-y-auto px-2 pb-3 space-y-0.5">
+            {/* Animation Items */}
+            <div style={{ padding: '0 8px', flex: 1, minHeight: 0, overflowY: 'auto' }}>
               {filteredAnimations.map((anim) => {
                 const isActive = activeAnimation === anim.name;
                 const isMarked = markedKeys.has(
                   makeMarkKey(activeBundleKey, effectiveSkin, anim.name)
                 );
+                const st = thumbStatus[anim.name];
+                const dot = st === 'done' ? '#4ADE80' : st === 'stale' ? '#FBBF24' : '#475569';
                 return (
-                  <div key={anim.name} className="flex items-center gap-1">
-                    <input
-                      type="checkbox"
-                      checked={isMarked}
-                      onChange={() => toggleRenderMark(anim.name)}
-                      title={`Render thumbnail (skin: ${effectiveSkin})`}
-                      className="ml-1 w-3.5 h-3.5 shrink-0 cursor-pointer accent-orange-500"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
+                  <div
+                    key={anim.name}
+                    role="button"
+                    tabIndex={0}
+                    data-active={isActive}
+                    className="anim-row"
+                    onClick={() => {
+                      setActiveAnimation(anim.name);
+                      setSetupPosePreview(false);
+                      setIsPlaying(true);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
                         setActiveAnimation(anim.name);
                         setSetupPosePreview(false);
                         setIsPlaying(true);
+                      } else if (e.key === ' ') {
+                        e.preventDefault();
+                        toggleRenderMark(anim.name);
+                      }
+                    }}
+                    style={{ display: 'flex', alignItems: 'center', gap: 10, height: 40, boxSizing: 'border-box', padding: '0 8px', borderRadius: 8, marginBottom: 2, background: isActive ? 'rgba(249,115,22,.12)' : 'transparent', color: isActive ? '#fff' : '#CBD5E1', fontWeight: isActive ? 700 : 500, cursor: 'pointer', outline: 'none' }}
+                  >
+                    <span
+                      role="checkbox"
+                      aria-checked={isMarked}
+                      aria-label={`Render thumbnail for ${anim.name}`}
+                      title={`Render thumbnail (skin: ${effectiveSkin})`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleRenderMark(anim.name);
                       }}
-                      className={`flex-1 min-w-0 flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition-colors ${
-                        isActive
-                          ? 'bg-orange-500/15 text-white border border-orange-500/40'
-                          : 'text-slate-300 hover:bg-white/[0.04] border border-transparent'
-                      }`}
+                      style={{ flex: 'none', width: 16, height: 16, borderRadius: 4, boxSizing: 'border-box', border: `1.5px solid ${isMarked ? '#F97316' : '#64748B'}`, background: isMarked ? '#F97316' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     >
-                      <span className="text-sm truncate font-medium">{anim.name}</span>
-                      <span
-                        className={`text-xs font-mono shrink-0 ${
-                          isActive ? 'text-orange-300' : 'text-slate-500'
-                        }`}
-                      >
-                        {anim.duration.toFixed(2)}s
-                      </span>
-                    </button>
+                      {isMarked && (
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0B0D11" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
+                      )}
+                    </span>
+                    <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={anim.name}>{anim.name}</span>
+                    <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8', fontWeight: 400 }}>{anim.duration.toFixed(2)}s</span>
+                    <span
+                      title={st === 'done' ? 'Thumbnail rendered' : st === 'stale' ? 'Thumbnail is older than the skeleton' : 'No thumbnail'}
+                      style={{ width: 8, height: 8, borderRadius: '50%', background: dot, flex: 'none' }}
+                    />
                   </div>
                 );
               })}
@@ -1973,21 +2076,15 @@ export default function App() {
                 </p>
               )}
             </div>
-            )}
 
-            {/* Mix Duration Footer */}
-            <div className="p-4 border-t border-white/[0.06]">
-              <StudioSlider
-                variant="spine"
-                label="Transition Mix"
-                value={mixDuration}
-                min={0}
-                max={0.6}
-                step={0.05}
-                decimals={2}
-                unit="s"
-                onChange={setMixDuration}
-              />
+            {/* Legend */}
+            <div style={{ padding: '10px 14px', borderTop: '1px solid rgba(255,255,255,.08)', display: 'flex', flexDirection: 'column', gap: 6, fontSize: 11, color: '#94A3B8' }}>
+              <div style={{ display: 'flex', gap: 12 }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#4ADE80' }} />Rendered</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#FBBF24' }} />Stale</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#475569' }} />None</span>
+              </div>
+              <div>Tick to add to Render Queue; applies to skin <b style={{ color: '#E2E8F0' }}>{effectiveSkin}</b>.</div>
             </div>
           </aside>
 
@@ -2083,155 +2180,198 @@ export default function App() {
                   setDuration(dur);
                 }}
                 onAnimationCompleted={() => setIsPlaying(false)}
-              />
-            </div>
-
-            {/* Timeline Transport Bar */}
-            <div
-              onDragStart={(e) => e.preventDefault()}
-              className="border-t border-white/[0.08] bg-[#11141B] px-5 py-3 flex flex-col gap-2.5 shrink-0 select-none"
-            >
-              <div className="flex items-center gap-3">
-                <StudioSlider
-                  variant="spine"
-                  layout="inline"
-                  value={Math.min(currentTime, Math.max(0.01, duration))}
-                  min={0}
-                  max={Math.max(0.01, duration)}
-                  step={0.005}
-                  decimals={2}
-                  unit="s"
-                  inputWidthClass="w-14"
-                  ariaLabel="Timeline time"
-                  onChange={(nextTime) => {
-                    setSetupPosePreview(false);
-                    setIsPlaying(false);
-                    setCurrentTime(nextTime);
-                    stageRef.current?.seekTo(nextTime);
-                  }}
-                />
-                <span className="text-xs font-mono text-slate-400 w-28 text-right shrink-0">
-                  {duration.toFixed(2)}s · {currentFrameAtFps}/{totalFramesAtFps}f
-                </span>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSetupPosePreview(false);
-                      setIsPlaying(false);
-                      stageRef.current?.stepFrame(-1, timelineFps);
-                    }}
-                    title="Previous frame [←]"
-                    className="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSetupPosePreview(false);
-                      setIsPlaying((p) => !p);
-                    }}
-                    className="flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold bg-orange-500 hover:bg-orange-400 text-white rounded-lg transition-colors whitespace-nowrap shrink-0"
-                  >
-                    {isPlaying ? (
+                boardChrome
+                onZoomChange={setZoomPct}
+                breadcrumb={
+                  <>
+                    <b style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500, color: '#F1F5F9', overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeBundle.skeletonFileName}</b>
+                    <span style={{ color: '#475569' }}>/</span>
+                    <span style={{ color: '#CBD5E1' }}>{effectiveSkin}</span>
+                    {activeAnimation && (
                       <>
-                        <Pause className="w-3.5 h-3.5" />
-                        Pause
-                      </>
-                    ) : (
-                      <>
-                        <Play className="w-3.5 h-3.5" />
-                        Play
+                        <span style={{ color: '#475569' }}>/</span>
+                        <span style={{ color: '#FED7AA', fontWeight: 600 }}>{activeAnimation}</span>
                       </>
                     )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSetupPosePreview(false);
-                      setIsPlaying(false);
-                      stageRef.current?.stepFrame(1, timelineFps);
-                    }}
-                    title="Next frame [→]"
-                    className="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSetupPosePreview(false);
-                      stageRef.current?.seekTo(0);
-                      setIsPlaying(true);
-                    }}
-                    title="Restart animation"
-                    className="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
-                  >
-                    <RotateCcw className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setLoop((l) => !l)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
-                      loop
-                        ? 'bg-white/10 border-white/20 text-white'
-                        : 'border-white/[0.08] text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    <Repeat className="w-3.5 h-3.5" />
-                    Loop
-                  </button>
-                </div>
-
-                {/* FPS & Speed Controls */}
-                <div className="flex items-center gap-2 flex-wrap">
-                  <div
-                    title="Frame step rate (FPS)"
-                    className="flex items-center gap-0.5 bg-[#171B24] border border-white/[0.08] rounded-lg p-0.5"
-                  >
-                    {([12, 24, 30, 60] as const).map((f) => (
-                      <button
-                        key={f}
-                        type="button"
-                        onClick={() => setTimelineFps(f)}
-                        className={`px-2 py-1 text-[11px] font-mono rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                          timelineFps === f
-                            ? 'bg-orange-500/20 text-orange-200 font-semibold'
-                            : 'text-slate-400 hover:text-white'
-                        }`}
-                      >
-                        {f}f
-                      </button>
-                    ))}
+                  </>
+                }
+              >
+                {/* Floating transport (JsonQueue board) */}
+                <div
+                  onDragStart={(e) => e.preventDefault()}
+                  className="absolute z-30 select-none"
+                  style={{ left: '50%', bottom: 14, transform: 'translateX(-50%)', width: 'min(560px, calc(100% - 28px))', boxSizing: 'border-box', padding: '10px 12px', borderRadius: 12, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(255,255,255,.12)', display: 'flex', flexDirection: 'column', gap: 8, lineHeight: 'normal' }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <div style={{ flex: 1, height: 14, position: 'relative', display: 'flex', alignItems: 'center' }}>
+                      <div style={{ position: 'absolute', left: 0, right: 0, height: 6, borderRadius: 3, background: '#2A3040' }} />
+                      <div style={{ position: 'absolute', left: 0, width: `${timelinePct}%`, height: 6, borderRadius: 3, background: '#FB923C' }} />
+                      <div style={{ position: 'absolute', left: `${timelinePct}%`, width: 14, height: 14, marginLeft: -7, borderRadius: '50%', background: '#F1F5F9', pointerEvents: 'none' }} />
+                      <input
+                        type="range"
+                        aria-label="Timeline time"
+                        min={0}
+                        max={Math.max(0.01, duration)}
+                        step={0.005}
+                        value={Math.min(currentTime, Math.max(0.01, duration))}
+                        onChange={(e) => {
+                          const nextTime = Number(e.target.value);
+                          setSetupPosePreview(false);
+                          setIsPlaying(false);
+                          setCurrentTime(nextTime);
+                          stageRef.current?.seekTo(nextTime);
+                        }}
+                        style={{ position: 'absolute', inset: 0, width: '100%', height: 14, margin: 0, opacity: 0, cursor: 'pointer' }}
+                      />
+                    </div>
+                    <span
+                      title={`Frame ${currentFrameAtFps} / ${totalFramesAtFps} at ${timelineFps} fps`}
+                      style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#CBD5E1', whiteSpace: 'nowrap' }}
+                    >
+                      {Math.min(currentTime, duration).toFixed(2)} / {duration.toFixed(2)} s
+                    </span>
                   </div>
-
-                  <div className="flex items-center gap-1 bg-[#171B24] border border-white/[0.08] rounded-lg p-0.5">
-                    {[0.25, 0.5, 1, 1.5, 2].map((s) => (
-                      <button
-                        key={s}
-                        type="button"
-                        onClick={() => setSpeed(s)}
-                        className={`px-2.5 py-1 text-xs font-mono rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                          speed === s
-                            ? 'bg-white/15 text-white font-semibold'
-                            : 'text-slate-400 hover:text-white'
-                        }`}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <button
+                      type="button"
+                      aria-label="Previous frame"
+                      title="Previous frame [←]"
+                      className="lib-btn"
+                      onClick={() => {
+                        setSetupPosePreview(false);
+                        setIsPlaying(false);
+                        stageRef.current?.stepFrame(-1, timelineFps);
+                      }}
+                      style={transportBtn(false)}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={isPlaying ? 'Pause' : 'Play'}
+                      title={isPlaying ? 'Pause [Space]' : 'Play [Space]'}
+                      className="lib-btn"
+                      onClick={() => {
+                        setSetupPosePreview(false);
+                        setIsPlaying((p) => !p);
+                      }}
+                      style={transportBtn(true)}
+                    >
+                      {isPlaying ? (
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+                      ) : (
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next frame"
+                      title="Next frame [→]"
+                      className="lib-btn"
+                      onClick={() => {
+                        setSetupPosePreview(false);
+                        setIsPlaying(false);
+                        stageRef.current?.stepFrame(1, timelineFps);
+                      }}
+                      style={transportBtn(false)}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Restart animation"
+                      title="Restart animation"
+                      className="lib-btn"
+                      onClick={() => {
+                        setSetupPosePreview(false);
+                        stageRef.current?.seekTo(0);
+                        setIsPlaying(true);
+                      }}
+                      style={transportBtn(false)}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+                    </button>
+                    <label
+                      title="Frame step rate (FPS)"
+                      className="lib-btn"
+                      style={{ position: 'relative', padding: '6px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600, color: '#CBD5E1', cursor: 'pointer', whiteSpace: 'nowrap' }}
+                    >
+                      {timelineFps} fps ▾
+                      <select
+                        aria-label="Frame step rate"
+                        value={timelineFps}
+                        onChange={(e) => setTimelineFps(Number(e.target.value) as 12 | 24 | 30 | 60)}
+                        style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}
                       >
-                        {s}x
+                        {[12, 24, 30, 60].map((f) => (
+                          <option key={f} value={f}>{f} fps</option>
+                        ))}
+                      </select>
+                    </label>
+                    <button
+                      type="button"
+                      aria-pressed={loop}
+                      onClick={() => setLoop((l) => !l)}
+                      className="lib-btn"
+                      style={{ padding: '6px 10px', borderRadius: 8, background: loop ? 'rgba(249,115,22,.15)' : '#171B24', border: loop ? '1px solid rgba(249,115,22,.5)' : '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600, color: loop ? '#FED7AA' : '#CBD5E1', cursor: 'pointer' }}
+                    >
+                      Loop
+                    </button>
+                    <div style={{ display: 'flex', padding: 3, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
+                      {[0.5, 1, 2].map((sp) => (
+                        <button
+                          key={sp}
+                          type="button"
+                          aria-pressed={speed === sp}
+                          onClick={() => setSpeed(sp)}
+                          style={{ padding: '4px 10px', borderRadius: 6, border: 0, background: speed === sp ? 'rgba(249,115,22,.2)' : 'transparent', color: speed === sp ? '#FED7AA' : '#94A3B8', fontSize: 12, fontWeight: speed === sp ? 700 : 600, cursor: 'pointer' }}
+                        >
+                          {sp}x
+                        </button>
+                      ))}
+                    </div>
+                    <span style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
+                      <button
+                        type="button"
+                        title="Fit to viewport [F]"
+                        className="lib-btn"
+                        onClick={() => stageRef.current?.fitToView()}
+                        style={{ padding: '6px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600, color: '#CBD5E1', cursor: 'pointer' }}
+                      >
+                        Fit
                       </button>
-                    ))}
+                      <button
+                        type="button"
+                        title="Reset zoom to 100% [R]"
+                        onClick={() => stageRef.current?.resetView()}
+                        style={{ padding: '6px 8px', fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8', alignSelf: 'center', background: 'transparent', border: 0, cursor: 'pointer' }}
+                      >
+                        {zoomPct}%
+                      </button>
+                    </span>
                   </div>
                 </div>
-              </div>
+              </SpineStageCanvas>
             </div>
+
+            {renderMarks.length > 0 && (
+              <RenderQueuePanel
+                marks={renderMarks}
+                bundles={bundles}
+                rootHandle={currentRootHandle}
+                versionPref={versionPref}
+                onRemove={(key) => setRenderMarks((prev) => prev.filter((m) => m.key !== key))}
+                onClear={() => setRenderMarks([])}
+                collapsed={queueCollapsed}
+                onToggleCollapsed={() => setQueueCollapsed((v) => !v)}
+                onRendered={() => setThumbRefresh((n) => n + 1)}
+                estimateSec={(m) =>
+                  m.bundleKey === activeBundleKey
+                    ? animations.find((a) => a.name === m.animation)?.duration
+                    : undefined
+                }
+              />
+            )}
           </main>
 
           {/* Right Inspector: Debug, Background, Transform, Runtime (hidden until Inspector button clicked) */}
@@ -2492,6 +2632,21 @@ export default function App() {
               </div>
             </div>
 
+            {/* Transition mix between animations */}
+            <div className="p-4">
+              <StudioSlider
+                variant="spine"
+                label="Transition Mix"
+                value={mixDuration}
+                min={0}
+                max={0.6}
+                step={0.05}
+                decimals={2}
+                unit="s"
+                onChange={setMixDuration}
+              />
+            </div>
+
             {/* Spine Runtime Version Override */}
             <div className="p-4 space-y-2">
               <div className="flex items-center justify-between">
@@ -2539,24 +2694,6 @@ export default function App() {
           flipY={transformOptions.flipY}
           onExportCompleted={() => {}}
         />
-      )}
-      {queueOpen && (
-        <div className="shrink-0 h-72 border-t border-white/[0.08] bg-[#0E1117] flex flex-col min-h-0">
-          <div className="flex items-center px-4 py-1.5 text-xs text-slate-300 border-b border-white/[0.06]">
-            <span className="font-semibold">Render Queue ({renderMarks.length})</span>
-            <button type="button" onClick={() => setQueueOpen(false)} className="ml-auto p-1 text-slate-400 hover:text-white" title="Hide">
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-          <RenderQueuePanel
-            marks={renderMarks}
-            bundles={bundles}
-            rootHandle={currentRootHandle}
-            versionPref={versionPref}
-            onRemove={(key) => setRenderMarks((prev) => prev.filter((m) => m.key !== key))}
-            onClear={() => setRenderMarks([])}
-          />
-        </div>
       )}
       </div>
       )}

@@ -133,3 +133,19 @@
   background: rgba(255, 255, 255, 0.05) !important;
   color: #ffffff !important;
 }
+
+/* JSON Preview render queue: the per-row Render button shows on hover only. */
+.rq-row .rq-hover {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.rq-row:hover .rq-hover,
+.rq-row .rq-hover:focus-visible {
+  opacity: 1;
+}
+.anim-row {
+  transition: background-color 0.12s ease;
+}
+.anim-row:not([data-active='true']):hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}

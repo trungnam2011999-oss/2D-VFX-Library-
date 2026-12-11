@@ -96,7 +96,7 @@ async def flow(pg):
     import io
     best = None
     for i in range(6):   # several frames over one loop: the effect fades out near the end
-        im = Image.open(io.BytesIO(await pg.screenshot())).convert('RGB').crop((512, 176, 1440, 800))
+        im = Image.open(io.BytesIO(await pg.screenshot())).convert('RGB').crop((500, 106, 1440, 800))
         W, H = im.size; px = im.load(); xs = []; ys = []
         for y in range(0, H, 3):
             for x in range(0, W, 3):
@@ -111,16 +111,19 @@ async def flow(pg):
     has_anim = await pg.get_by_text('action', exact=True).count() > 0
     check('JSON Preview loads the skeleton from the folder', has_anim)
     # 2. Render queue
-    await pg.locator('input[type=checkbox]').first.check(); await pg.wait_for_timeout(500)
-    await pg.get_by_text('Render Queue', exact=False).first.click(); await pg.wait_for_timeout(1500)
+    await pg.get_by_role('checkbox').first.click(); await pg.wait_for_timeout(1500)
+    check('ticking an animation opens the Render Queue panel', await pg.get_by_text('Render Queue', exact=True).count() > 0)
+    await snap(pg, 'queue')
     btn = pg.get_by_role('button', name='Render all (1)')
     check('queue offers Render all (1)', await btn.count() > 0)
     if await btn.count():
         await btn.first.click()
         for _ in range(90):
             await pg.wait_for_timeout(1000)
-            if await pg.get_by_text('Rendered', exact=True).count() or await pg.get_by_text('Error', exact=True).count(): break
+            if await pg.get_by_text('Done', exact=True).count() or await pg.get_by_text('Error', exact=True).count(): break
+        await pg.wait_for_timeout(1500)
         await snap(pg, 'queue_done')
+        check('animation shows the Rendered (green) dot', await pg.locator('span[title="Thumbnail rendered"]').count() > 0)
     meta = await pg.evaluate(READ_META, ASSET)
     check('thumbnail written to _thumbs/meta.json', bool(meta), (json.loads(meta)['assets'][0]['thumbs'][0]['file'] if meta else 'no meta'))
     if meta:

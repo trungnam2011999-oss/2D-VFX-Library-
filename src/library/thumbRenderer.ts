@@ -90,6 +90,8 @@ export async function renderThumbnailWebM(
     versionPref?: SpineVersionTag;
     fps?: number;
     isCancelled?: () => boolean;
+    /** 0..1 while frames are recorded. */
+    onProgress?: (fraction: number) => void;
   }
 ): Promise<RenderedThumb> {
   if (typeof MediaRecorder === 'undefined') {
@@ -171,6 +173,7 @@ export async function renderThumbnailWebM(
           instance.seek(animInfo.name, f / fps, false);
           instance.draw(THUMB_BG);
           ctx.drawImage(glCanvas, 0, 0);
+          options.onProgress?.((f + 1) / totalFrames);
           // Drift-compensated pacing: MediaRecorder timestamps frames in real time.
           const wait = startedAt + (f + 1) * frameMs - performance.now();
           await new Promise((r) => setTimeout(r, Math.max(0, wait)));

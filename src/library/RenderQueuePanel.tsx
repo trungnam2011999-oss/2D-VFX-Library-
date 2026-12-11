@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Loader2, Trash2, X } from 'lucide-react';
 import type { SpineBundleFiles, SpineVersionTag } from '../types/spine';
 import { renderThumbnailWebM } from './thumbRenderer';
 import {
+  THUMBS_DIR,
   ensurePermission,
   getSourceModified,
   readAssetThumbs,
   resolveFolderHandle,
   saveThumbnail,
 } from './thumbFs';
-import { getBundleKey, type RenderMark, type RenderStatus } from './types';
+import { getBundleKey, type RenderMark, type RenderStatus, type ThumbEntry } from './types';
+import './library.css';
 
 interface Props {
   marks: RenderMark[];
@@ -19,30 +20,75 @@ interface Props {
   versionPref: SpineVersionTag;
   onRemove: (key: string) => void;
   onClear: () => void;
+  /** Collapsed to the header bar (board: "Hide"). */
+  collapsed: boolean;
+  onToggleCollapsed: () => void;
+  /** Called after a thumbnail was written, so other views can refresh their status. */
+  onRendered?: () => void;
+  /** Animation length in seconds, when known, for the ETA. */
+  estimateSec?: (mark: RenderMark) => number | undefined;
 }
 
 interface StatusInfo {
   status: RenderStatus;
   message?: string;
+  progress?: number;
+  entry?: ThumbEntry;
 }
 
-const STATUS_LABEL: Record<RenderStatus, string> = {
-  pending: 'Not rendered',
-  rendering: 'Rendering…',
-  done: 'Rendered',
-  stale: 'Needs re-render',
-  error: 'Error',
-  unavailable: 'File not loaded',
-};
+const MONO = "'JetBrains Mono',monospace";
+const X_ICON = (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
 
-const STATUS_CLASS: Record<RenderStatus, string> = {
-  pending: 'text-slate-400 bg-white/[0.05]',
-  rendering: 'text-orange-200 bg-orange-500/20',
-  done: 'text-emerald-300 bg-emerald-500/15',
-  stale: 'text-amber-300 bg-amber-500/15',
-  error: 'text-red-300 bg-red-500/15',
-  unavailable: 'text-slate-500 bg-white/[0.04]',
-};
+function statusView(info: StatusInfo): { label: string; color: string; bar: string; width: number } {
+  switch (info.status) {
+    case 'done':
+      return { label: 'Done', color: '#4ADE80', bar: '#4ADE80', width: 100 };
+    case 'rendering': {
+      const pct = Math.round((info.progress ?? 0) * 100);
+      return { label: `Rendering ${pct}%`, color: '#FDBA74', bar: '#F97316', width: pct };
+    }
+    case 'stale':
+      return { label: 'Needs re-render', color: '#FBBF24', bar: '#FBBF24', width: 100 };
+    case 'error':
+      return { label: 'Error', color: '#F87171', bar: '#F87171', width: 100 };
+    case 'unavailable':
+      return { label: 'File not loaded', color: '#64748B', bar: '#475569', width: 0 };
+    default:
+      return { label: 'Queued', color: '#94A3B8', bar: '#475569', width: 0 };
+  }
+}
+
+/** Common folder of the queued skeletons, shown as "…/<last>/_thumbs". */
+function targetLabel(marks: RenderMark[]): string {
+  if (marks.length === 0) return `${THUMBS_DIR}`;
+  const parts = marks.map((m) => m.folderPath.split('/').filter(Boolean));
+  const common: string[] = [];
+  for (let i = 0; i < parts[0].length; i++) {
+    const seg = parts[0][i];
+    if (parts.every((p) => p[i] === seg)) common.push(seg);
+    else break;
+  }
+  const allSame = parts.every((p) => p.length === common.length);
+  const last = common[common.length - 1];
+  const head = last ? `…/${last}` : '…';
+  return allSame ? `${head}/${THUMBS_DIR}` : `${head}/*/${THUMBS_DIR}`;
+}
+
+function Thumb({ file }: { file: File | null }) {
+  const url = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
+  useEffect(() => () => {
+    if (url) URL.revokeObjectURL(url);
+  }, [url]);
+  return (
+    <div style={{ width: 52, height: 30, flex: 'none', borderRadius: 6, background: '#0B0D11', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+      {url && <video src={url} muted loop autoPlay playsInline style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
+    </div>
+  );
+}
 
 export function RenderQueuePanel({
   marks,
@@ -51,8 +97,13 @@ export function RenderQueuePanel({
   versionPref,
   onRemove,
   onClear,
+  collapsed,
+  onToggleCollapsed,
+  onRendered,
+  estimateSec,
 }: Props) {
   const [statuses, setStatuses] = useState<Record<string, StatusInfo>>({});
+  const [files, setFiles] = useState<Record<string, File | null>>({});
   const [running, setRunning] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const cancelRef = useRef(false);
@@ -66,6 +117,22 @@ export function RenderQueuePanel({
   const setStatus = useCallback((key: string, info: StatusInfo) => {
     setStatuses((prev) => ({ ...prev, [key]: info }));
   }, []);
+
+  /** Reads the rendered thumbnail for a mark, for the row preview. */
+  const loadThumb = useCallback(
+    async (mark: RenderMark, entry: ThumbEntry | undefined) => {
+      if (!entry || !rootHandle) return;
+      try {
+        const dir = await resolveFolderHandle(rootHandle, mark.folderPath);
+        const thumbs = await dir.getDirectoryHandle(THUMBS_DIR);
+        const file = await (await thumbs.getFileHandle(entry.file)).getFile();
+        setFiles((prev) => (prev[mark.key] && prev[mark.key]!.lastModified === file.lastModified ? prev : { ...prev, [mark.key]: file }));
+      } catch {
+        // no preview
+      }
+    },
+    [rootHandle]
+  );
 
   /** Work out pending / done / stale for each mark by reading `_thumbs/meta.json`. */
   const refreshStatuses = useCallback(async () => {
@@ -86,7 +153,8 @@ export function RenderQueuePanel({
           next[mark.key] = { status: 'pending' };
         } else {
           const modified = await getSourceModified(dir, mark.skeletonFileName);
-          next[mark.key] = { status: modified > entry.sourceModified ? 'stale' : 'done' };
+          next[mark.key] = { status: modified > entry.sourceModified ? 'stale' : 'done', entry };
+          void loadThumb(mark, entry);
         }
       } catch {
         next[mark.key] = { status: 'unavailable' };
@@ -100,7 +168,7 @@ export function RenderQueuePanel({
       }
       return merged;
     });
-  }, [marks, bundleByKey, rootHandle]);
+  }, [marks, bundleByKey, rootHandle, loadThumb]);
 
   useEffect(() => {
     void refreshStatuses();
@@ -133,13 +201,20 @@ export function RenderQueuePanel({
             setStatus(mark.key, { status: 'unavailable' });
             continue;
           }
-          setStatus(mark.key, { status: 'rendering' });
+          setStatus(mark.key, { status: 'rendering', progress: 0 });
+          let lastPct = -1;
           try {
             const result = await renderThumbnailWebM(bundle, {
               animation: mark.animation,
               skin: mark.skin,
               versionPref,
               isCancelled: () => cancelRef.current,
+              onProgress: (f) => {
+                const pct = Math.floor(f * 100);
+                if (pct === lastPct) return;
+                lastPct = pct;
+                setStatus(mark.key, { status: 'rendering', progress: f });
+              },
             });
             const dir = await resolveFolderHandle(rootHandle, mark.folderPath);
             await saveThumbnail(dir, {
@@ -152,7 +227,13 @@ export function RenderQueuePanel({
               fps: result.fps,
               durationSec: result.durationSec,
             });
-            setStatus(mark.key, { status: 'done' });
+            const asset = await readAssetThumbs(dir, mark.skeletonFileName);
+            const entry = asset?.thumbs.find(
+              (t) => t.animation === mark.animation && t.skin === mark.skin
+            );
+            setStatus(mark.key, { status: 'done', entry });
+            void loadThumb(mark, entry);
+            onRendered?.();
           } catch (err) {
             if (err instanceof DOMException && err.name === 'AbortError') {
               setStatus(mark.key, { status: 'pending' });
@@ -168,122 +249,166 @@ export function RenderQueuePanel({
         setRunning(false);
       }
     },
-    [bundleByKey, rootHandle, running, setStatus, versionPref]
+    [bundleByKey, rootHandle, running, setStatus, versionPref, loadThumb, onRendered]
   );
-
-  const grouped = useMemo(() => {
-    const map = new Map<string, { name: string; marks: RenderMark[] }>();
-    for (const m of marks) {
-      const g = map.get(m.bundleKey) ?? { name: m.bundleName, marks: [] };
-      g.marks.push(m);
-      map.set(m.bundleKey, g);
-    }
-    return [...map.entries()];
-  }, [marks]);
 
   const toRender = marks.filter((m) => {
     const s = statuses[m.key]?.status ?? 'pending';
     return s === 'pending' || s === 'stale' || s === 'error';
   });
 
+  // Rendering is real time (one frame per frame interval) plus ~0.4 s to load the skeleton.
+  const etaSec = useMemo(() => {
+    const left = marks.filter((m) => {
+      const s = statuses[m.key]?.status ?? 'pending';
+      return running ? s === 'pending' || s === 'rendering' : s === 'pending' || s === 'stale' || s === 'error';
+    });
+    if (left.length === 0) return null;
+    let total = 0;
+    for (const m of left) {
+      const dur = Math.max(0.5, estimateSec?.(m) ?? 1);
+      const info = statuses[m.key];
+      const done = info?.status === 'rendering' ? info.progress ?? 0 : 0;
+      total += dur * (1 - done) + (done > 0 ? 0 : 0.4);
+    }
+    return total;
+  }, [marks, statuses, running, estimateSec]);
+
+  const header = (
+    <div style={{ height: 44, flex: 'none', boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px', borderBottom: collapsed ? 0 : '1px solid rgba(255,255,255,.08)' }}>
+      <button
+        type="button"
+        aria-label={collapsed ? 'Show Render Queue' : 'Hide Render Queue'}
+        onClick={onToggleCollapsed}
+        className="lib-btn"
+        style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d={collapsed ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'} />
+        </svg>
+        {collapsed ? 'Show' : 'Hide'}
+      </button>
+      <span style={{ fontFamily: 'Outfit,sans-serif', fontWeight: 600, fontSize: 15, color: '#F1F5F9' }}>Render Queue</span>
+      <span style={{ fontFamily: MONO, fontSize: 11, color: '#94A3B8', padding: '2px 7px', background: '#171B24', borderRadius: 10 }}>{marks.length}</span>
+      <span
+        title={`Thumbnails are written to the _thumbs folder next to each skeleton`}
+        style={{ fontFamily: MONO, fontSize: 11, color: '#CBD5E1', padding: '3px 8px', background: '#171B24', border: '1px solid rgba(255,255,255,.08)', borderRadius: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, maxWidth: 260 }}
+      >
+        {targetLabel(marks)}
+      </span>
+      {notice && (
+        <span title={notice} style={{ fontSize: 11, color: '#FCD34D', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, flex: '0 1 auto' }}>
+          {notice}
+        </span>
+      )}
+      <span style={{ marginLeft: 'auto', fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap' }}>
+        ETA <b style={{ fontFamily: MONO, color: '#E2E8F0' }}>{etaSec == null ? '–' : `${etaSec.toFixed(1)} s`}</b>
+      </span>
+      <button
+        type="button"
+        disabled={running || marks.length === 0}
+        onClick={onClear}
+        title="Unmark all"
+        className="lib-btn"
+        style={{ padding: '6px 12px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600, cursor: 'pointer', opacity: running || marks.length === 0 ? 0.45 : 1 }}
+      >
+        Clear
+      </button>
+      {running ? (
+        <button
+          type="button"
+          onClick={() => {
+            cancelRef.current = true;
+          }}
+          className="lib-btn"
+          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', background: 'rgba(239,68,68,.15)', border: '1px solid rgba(248,113,113,.5)', borderRadius: 8, color: '#FECACA', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" /></svg>
+          Stop
+        </button>
+      ) : (
+        <button
+          type="button"
+          disabled={toRender.length === 0}
+          onClick={() => void renderMarks(toRender)}
+          className="lib-btn"
+          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 12, fontWeight: 700, cursor: 'pointer', opacity: toRender.length === 0 ? 0.45 : 1 }}
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+          Render all ({toRender.length})
+        </button>
+      )}
+    </div>
+  );
+
   return (
-    <div className="flex-1 min-h-0 flex flex-col">
-      <div className="flex-1 overflow-y-auto px-2 pb-2 space-y-3">
-        {grouped.length === 0 && (
-          <p className="text-xs text-slate-500 text-center py-8 px-3">
-            No animation is marked yet. Tick the checkbox next to an animation in the
-            Animations tab to add it to the queue.
-          </p>
-        )}
-
-        {grouped.map(([bundleKey, group]) => (
-          <div key={bundleKey} className="space-y-0.5">
-            <p className="px-2 text-[11px] font-semibold text-slate-400 truncate" title={bundleKey}>
-              {group.name}
+    <div
+      style={{ height: collapsed ? 44 : 236, flex: 'none', display: 'flex', flexDirection: 'column', background: '#11141B', borderTop: '1px solid rgba(255,255,255,.14)', boxShadow: '0 -8px 24px rgba(0,0,0,.35)', lineHeight: 'normal', fontSize: 13, color: '#F1F5F9' }}
+    >
+      {header}
+      {!collapsed && (
+        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px' }}>
+          {marks.length === 0 && (
+            <p style={{ fontSize: 12, color: '#64748B', textAlign: 'center', padding: '28px 12px' }}>
+              No animation is queued. Tick the checkbox next to an animation to add it.
             </p>
-            {group.marks.map((m) => {
-              const info = statuses[m.key] ?? { status: 'pending' as RenderStatus };
-              return (
-                <div
-                  key={m.key}
-                  className="flex items-center gap-1.5 px-2 py-1.5 rounded-md hover:bg-white/[0.04]"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs text-slate-200 truncate">{m.animation}</p>
-                    <p className="text-[10px] text-slate-500 truncate">skin: {m.skin}</p>
-                    {info.message && (
-                      <p className="text-[10px] text-red-300/80 truncate" title={info.message}>
-                        {info.message}
-                      </p>
-                    )}
+          )}
+          {marks.map((m) => {
+            const info = statuses[m.key] ?? { status: 'pending' as RenderStatus };
+            const v = statusView(info);
+            const canRender = !running && (info.status === 'pending' || info.status === 'stale' || info.status === 'error');
+            const size = info.status === 'done' && info.entry ? `${info.entry.width}×${info.entry.height}` : '–';
+            return (
+              <div
+                key={m.key}
+                className="rq-row"
+                title={info.message ?? `${m.bundleName} · ${m.animation}`}
+                style={{ height: 44, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 14, padding: '0 14px', borderRadius: 10, background: '#171B24', border: '1px solid rgba(255,255,255,.08)', marginBottom: 6 }}
+              >
+                <Thumb file={files[m.key] ?? null} />
+                <div style={{ width: 180, flex: 'none', minWidth: 0 }}>
+                  <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.animation}</div>
+                  <div style={{ fontSize: 11, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    skin {m.skin}
+                    {new Set(marks.map((x) => x.bundleKey)).size > 1 ? ` · ${m.bundleName}` : ''}
                   </div>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded whitespace-nowrap ${STATUS_CLASS[info.status]}`}
-                  >
-                    {info.status === 'rendering' && (
-                      <Loader2 className="w-3 h-3 inline mr-1 animate-spin" />
-                    )}
-                    {STATUS_LABEL[info.status]}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={running || info.status === 'unavailable'}
-                    onClick={() => void renderMarks([m])}
-                    className="text-[10px] px-1.5 py-0.5 rounded border border-white/10 text-slate-300 hover:border-orange-500/60 disabled:opacity-40"
-                    title="Render this item"
-                  >
-                    Render
-                  </button>
-                  <button
-                    type="button"
-                    disabled={running}
-                    onClick={() => onRemove(m.key)}
-                    className="text-slate-500 hover:text-red-300 disabled:opacity-40"
-                    title="Unmark"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
                 </div>
-              );
-            })}
-          </div>
-        ))}
-      </div>
-
-      <div className="p-3 border-t border-white/[0.06] space-y-2">
-        {notice && <p className="text-[11px] text-amber-300 leading-snug">{notice}</p>}
-        {running ? (
-          <button
-            type="button"
-            onClick={() => {
-              cancelRef.current = true;
-            }}
-            className="w-full py-2 text-xs font-semibold rounded-lg border border-red-400/40 text-red-200 hover:bg-red-500/10"
-          >
-            Stop
-          </button>
-        ) : (
-          <div className="flex gap-2">
-            <button
-              type="button"
-              disabled={toRender.length === 0}
-              onClick={() => void renderMarks(toRender)}
-              className="flex-1 py-2 text-xs font-semibold rounded-lg bg-orange-500 hover:bg-orange-400 disabled:opacity-40 text-white"
-            >
-              Render all ({toRender.length})
-            </button>
-            <button
-              type="button"
-              disabled={marks.length === 0}
-              onClick={onClear}
-              title="Unmark all"
-              className="px-3 rounded-lg border border-white/10 text-slate-300 hover:border-red-400/50 disabled:opacity-40"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
-      </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ height: 6, borderRadius: 3, background: '#2A3040', overflow: 'hidden' }}>
+                    <div style={{ width: `${v.width}%`, height: 6, background: v.bar, transition: 'width .15s linear' }} />
+                  </div>
+                </div>
+                <span style={{ width: 140, flex: 'none', display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 600, color: v.color, whiteSpace: 'nowrap' }}>
+                  <span style={{ width: 7, height: 7, borderRadius: '50%', background: v.color, flex: 'none' }} />
+                  {v.label}
+                </span>
+                <span style={{ width: 70, flex: 'none', textAlign: 'right', fontFamily: MONO, fontSize: 11, color: '#94A3B8' }}>{size}</span>
+                <button
+                  type="button"
+                  aria-label="Render this item"
+                  title="Render this item"
+                  disabled={!canRender}
+                  onClick={() => void renderMarks([m])}
+                  className="rq-hover"
+                  style={{ display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: '#FB923C', cursor: 'pointer', visibility: canRender ? undefined : 'hidden' }}
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Remove from queue"
+                  title="Remove from queue"
+                  disabled={running}
+                  onClick={() => onRemove(m.key)}
+                  style={{ display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: '#94A3B8', cursor: 'pointer', opacity: running ? 0.4 : 1 }}
+                >
+                  {X_ICON}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
