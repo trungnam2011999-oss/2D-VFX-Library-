@@ -1,23 +1,29 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
+import { CardTitle } from './CardTitle';
 import { getThumbFile } from './thumbFs';
 import type { LibraryItem } from './types';
 
 interface Props {
   item: LibraryItem;
+  label: string;
   selected: boolean;
   /** False while the Animation Library tab is hidden, so videos stop decoding. */
   tabActive: boolean;
   width?: number;
-  onSelect: () => void;
-  onContextMenu: (e: React.MouseEvent) => void;
-  onDragStart: (e: React.DragEvent) => void;
+  editing: boolean;
+  onSelect: (id: string) => void;
+  onContextMenu: (e: React.MouseEvent, id: string) => void;
+  onDragStart: (e: React.DragEvent, id: string) => void;
+  onStartRename: (id: string) => void;
+  onCommitRename: (id: string, name: string) => string | null;
+  onCancelRename: () => void;
 }
 
 /**
  * Fixed-size card. The WebM keeps its own aspect ratio (object-contain, never stretched).
  * The video is loaded lazily and only plays while it is on screen.
  */
-export function ThumbCard({ item, selected, tabActive, width = 168, onSelect, onContextMenu, onDragStart }: Props) {
+function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
@@ -74,10 +80,12 @@ export function ThumbCard({ item, selected, tabActive, width = 168, onSelect, on
   return (
     <div
       draggable
-      onDragStart={onDragStart}
-      onContextMenu={onContextMenu}
-      onClick={onSelect}
-      title={`${item.label}${skinLabel}\n${item.entry.width}×${item.entry.height}px · ${item.entry.durationSec.toFixed(2)}s`}
+      className="lib-card"
+      data-selected={selected}
+      onDragStart={(e) => onDragStart(e, item.id)}
+      onContextMenu={(e) => onContextMenu(e, item.id)}
+      onClick={() => onSelect(item.id)}
+      title={`${label}${skinLabel}\n${item.entry.width}×${item.entry.height}px · ${item.entry.durationSec.toFixed(2)}s`}
       style={{
         flex: `0 0 ${width}px`,
         width,
@@ -110,7 +118,7 @@ export function ThumbCard({ item, selected, tabActive, width = 168, onSelect, on
         </span>
       </div>
       <div style={{ padding: '8px 10px 9px' }}>
-        <div style={{ fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.label}</div>
+        <CardTitle value={label} editing={editing} onStart={() => onStartRename(item.id)} onCommit={(n) => onCommitRename(item.id, n)} onCancel={onCancelRename} />
         <div style={{ marginTop: 2, fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {item.entry.animation} · {item.entry.skin}
         </div>
@@ -118,3 +126,5 @@ export function ThumbCard({ item, selected, tabActive, width = 168, onSelect, on
     </div>
   );
 }
+
+export const ThumbCard = memo(ThumbCardImpl);

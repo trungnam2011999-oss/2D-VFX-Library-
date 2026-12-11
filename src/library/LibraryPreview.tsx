@@ -277,7 +277,7 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview }: 
   const border = '1px solid rgba(255,255,255,.08)';
 
   return (
-    <aside style={{ width: 440, flex: 'none', boxSizing: 'border-box', background: '#11141B', borderLeft: border, display: 'flex', flexDirection: 'column', minHeight: 0, overflowY: 'auto' }}>
+    <aside style={{ width: '100%', flex: 'none', boxSizing: 'border-box', background: '#11141B', borderLeft: border, display: 'flex', flexDirection: 'column', minHeight: 0, overflowY: 'auto' }}>
       <div style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: border, flex: 'none' }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 16 }} className="truncate">

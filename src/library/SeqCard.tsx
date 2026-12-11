@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import type { VfxSequence } from '../vfxStudio/types/vfx';
+import { CardTitle } from './CardTitle';
 
 interface Props {
+  id: string;
   seq: VfxSequence;
   label?: string;
   selected: boolean;
@@ -9,22 +11,61 @@ interface Props {
   /** Small card used in the Split drawer. */
   compact?: boolean;
   width?: number;
-  onSelect: () => void;
-  onContextMenu?: (e: React.MouseEvent) => void;
-  onDragStart?: (e: React.DragEvent) => void;
+  editing?: boolean;
+  onSelect: (id: string) => void;
+  onContextMenu?: (e: React.MouseEvent, id: string) => void;
+  onDragStart?: (e: React.DragEvent, id: string) => void;
+  onStartRename?: (id: string) => void;
+  onCommitRename?: (id: string, name: string) => string | null;
+  onCancelRename?: () => void;
 }
 
-const MAX_PLAY_FRAMES = 36;
-const PLAY_FPS = 16;
+const MAX_PLAY_FRAMES = 18;
+const PLAY_FPS = 12;
 const PLAY_FPS_NOMINAL = 25;
 
+// One shared timer drives every visible card instead of one interval per card.
+const subscribers = new Set<() => void>();
+let timer: number | undefined;
+function subscribe(fn: () => void): () => void {
+  subscribers.add(fn);
+  if (timer === undefined) {
+    timer = window.setInterval(() => subscribers.forEach((f) => f()), 1000 / PLAY_FPS);
+  }
+  return () => {
+    subscribers.delete(fn);
+    if (subscribers.size === 0 && timer !== undefined) {
+      window.clearInterval(timer);
+      timer = undefined;
+    }
+  };
+}
+
+// Frames are fetched a few at a time so opening a big folder never blocks the UI thread.
+let active = 0;
+const waiting: Array<() => void> = [];
+async function limited<T>(job: () => Promise<T>): Promise<T> {
+  if (active >= 4) await new Promise<void>((r) => waiting.push(r));
+  active++;
+  try {
+    return await job();
+  } finally {
+    active--;
+    waiting.shift()?.();
+  }
+}
+
 /** Image-sequence card: frames are loaded lazily when visible and auto-played in a loop. */
-export function SeqCard({ seq, label, selected, tabActive, compact, width = 168, onSelect, onContextMenu, onDragStart }: Props) {
+function SeqCardImpl({
+  id, seq, label, selected, tabActive, compact, width = 168, editing = false,
+  onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename,
+}: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const [visible, setVisible] = useState(false);
   const [urls, setUrls] = useState<string[]>([]);
-  const [idx, setIdx] = useState(0);
   const [failed, setFailed] = useState(false);
+  const idx = useRef(0);
   const isSingle = seq.frames.length === 1;
 
   useEffect(() => {
@@ -45,12 +86,15 @@ export function SeqCard({ seq, label, selected, tabActive, compact, width = 168,
       try {
         const n = seq.frames.length;
         const step = Math.max(1, Math.ceil(n / MAX_PLAY_FRAMES));
-        for (let i = 0; i < n; i += step) {
+        const picks: number[] = [];
+        for (let i = 0; i < n; i += step) picks.push(i);
+        for (const i of picks) {
+          if (cancelled) return;
           const f = seq.frames[i];
-          const file = f.file ?? (await f.fileHandle?.getFile());
+          const file = await limited(async () => f.file ?? (await f.fileHandle?.getFile()));
           if (!file) continue;
           created.push(URL.createObjectURL(file));
-          if (cancelled) return;
+          if (created.length === 1) setUrls(created.slice()); // first frame shows right away
         }
         if (!cancelled) setUrls(created.slice());
       } catch {
@@ -69,22 +113,28 @@ export function SeqCard({ seq, label, selected, tabActive, compact, width = 168,
     [urls]
   );
 
+  // Frame swap is done on the <img> directly: no React re-render per frame.
   useEffect(() => {
     if (urls.length < 2 || !visible || !tabActive) return;
-    const t = window.setInterval(() => setIdx((i) => (i + 1) % urls.length), 1000 / PLAY_FPS);
-    return () => window.clearInterval(t);
+    return subscribe(() => {
+      idx.current = (idx.current + 1) % urls.length;
+      if (imgRef.current) imgRef.current.src = urls[idx.current];
+    });
   }, [urls, visible, tabActive]);
 
   const mono = "'JetBrains Mono', monospace";
   const w = compact ? 132 : width;
   const dur = (seq.frames.length / PLAY_FPS_NOMINAL).toFixed(2);
+  const name = label ?? seq.name;
   return (
     <div
-      draggable={!!onDragStart}
-      onDragStart={onDragStart}
-      onContextMenu={onContextMenu}
-      onClick={onSelect}
-      title={`${label ?? seq.name}\n${isSingle ? 'Single image' : `${seq.frames.length} frames`}`}
+      className="lib-card"
+      data-selected={selected}
+      draggable={!!onDragStart && !editing}
+      onDragStart={(e) => onDragStart?.(e, id)}
+      onContextMenu={(e) => onContextMenu?.(e, id)}
+      onClick={() => onSelect(id)}
+      title={`${name}\n${isSingle ? 'Single image' : `${seq.frames.length} frames`}`}
       style={{
         flex: `0 0 ${w}px`,
         width: w,
@@ -99,6 +149,7 @@ export function SeqCard({ seq, label, selected, tabActive, compact, width = 168,
     >
       <div
         ref={boxRef}
+        className={urls.length === 0 && !failed ? 'lib-shimmer' : undefined}
         style={{
           position: 'relative',
           height: compact ? 84 : Math.round((w * 104) / 168),
@@ -109,10 +160,10 @@ export function SeqCard({ seq, label, selected, tabActive, compact, width = 168,
         }}
       >
         {urls.length > 0 ? (
-          <img src={urls[idx % urls.length]} alt="" draggable={false} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
-        ) : (
-          <span style={{ fontSize: 11, color: '#475569' }}>{failed ? 'Cannot read file' : '…'}</span>
-        )}
+          <img ref={imgRef} src={urls[0]} alt="" draggable={false} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+        ) : failed ? (
+          <span style={{ fontSize: 11, color: '#475569' }}>Cannot read file</span>
+        ) : null}
         {!isSingle && (
           <span style={{ position: 'absolute', right: 6, top: 6, padding: '2px 6px', borderRadius: 5, background: 'rgba(249,115,22,.92)', color: '#0B0D11', fontFamily: mono, fontSize: 11, fontWeight: 600 }}>
             SEQ {seq.frames.length}f
@@ -125,7 +176,17 @@ export function SeqCard({ seq, label, selected, tabActive, compact, width = 168,
         )}
       </div>
       <div style={{ padding: '8px 10px 9px' }}>
-        <div style={{ fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label ?? seq.name}</div>
+        {onStartRename && onCommitRename && onCancelRename ? (
+          <CardTitle
+            value={name}
+            editing={editing}
+            onStart={() => onStartRename(id)}
+            onCommit={(n) => onCommitRename(id, n)}
+            onCancel={onCancelRename}
+          />
+        ) : (
+          <div style={{ fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{name}</div>
+        )}
         <div style={{ marginTop: 2, fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {isSingle ? 'image' : `PNG seq · ${seq.frames.length} frame`}
         </div>
@@ -133,3 +194,5 @@ export function SeqCard({ seq, label, selected, tabActive, compact, width = 168,
     </div>
   );
 }
+
+export const SeqCard = memo(SeqCardImpl);

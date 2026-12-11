@@ -90,6 +90,8 @@ export interface LibraryData {
   tags: LibraryTag[];
   /** item id -> tag ids */
   items: Record<string, string[]>;
+  /** item id -> display name chosen by the user (double-click rename). Files on disk are never renamed. */
+  labels?: Record<string, string>;
 }
 
 /** Stable key of a loaded bundle (bundle.id changes every session). */

@@ -1,0 +1,105 @@
+/* Hover / motion polish for the Animation Library. Kept light: only transform, opacity and colour transitions. */
+.lib-card {
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: 168px 150px;
+}
+.lib-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.lib-card[data-selected='true']:hover {
+  border-color: #f97316 !important;
+}
+.lib-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+.lib-row {
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.lib-row:not([data-active='true']):hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  color: #fff !important;
+}
+.lib-btn {
+  transition: filter 0.12s ease, background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+.lib-btn:hover:not(:disabled) {
+  filter: brightness(1.25);
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+.lib-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.lib-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+}
+.lib-pill {
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+.lib-pill:hover {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  transform: translateY(-1px);
+}
+.lib-swatch {
+  transition: transform 0.12s ease;
+}
+.lib-swatch:hover {
+  transform: scale(1.18);
+}
+.lib-pane {
+  transition: width 0.2s ease;
+}
+.lib-dragging .lib-pane {
+  transition: none;
+}
+.lib-splitter .lib-grip {
+  transition: background-color 0.12s ease, transform 0.12s ease;
+}
+.lib-splitter:hover .lib-grip,
+.lib-dragging .lib-splitter .lib-grip {
+  background-color: #f97316 !important;
+}
+.lib-splitter .lib-line {
+  transition: background-color 0.12s ease;
+}
+.lib-splitter:hover .lib-line {
+  background-color: rgba(249, 115, 22, 0.6) !important;
+}
+.lib-fade-in {
+  animation: lib-fade 0.18s ease both;
+}
+@keyframes lib-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.lib-shimmer {
+  background: linear-gradient(90deg, #11141b 0%, #1b2030 50%, #11141b 100%);
+  background-size: 200% 100%;
+  animation: lib-shimmer 1.2s linear infinite;
+}
+@keyframes lib-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.lib-title:hover {
+  text-decoration: underline dotted rgba(255, 255, 255, 0.4);
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lib-card,
+  .lib-pane,
+  .lib-fade-in {
+    transition: none !important;
+    animation: none !important;
+  }
+}

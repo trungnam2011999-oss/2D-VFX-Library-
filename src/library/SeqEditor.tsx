@@ -139,17 +139,19 @@ export function SeqEditor({ seq, root, isActive, existingNames, onChanged, onClo
 
   return (
     <div className="flex-1 min-w-0 min-h-0 flex flex-col relative">
-      <div className="flex items-center gap-2 px-3 py-1.5 border-b border-white/[0.08] bg-[#0E1117] text-xs shrink-0">
-        <span className="text-slate-400">Edit</span>
-        <span className="text-white truncate flex-1" title={seq.relativePath}>
+      <div className="flex items-center gap-2 px-4 shrink-0 border-b border-white/[0.08]" style={{ minHeight: 60 }}>
+        <span className="text-white font-semibold" style={{ fontFamily: "'Outfit', sans-serif", fontSize: 16 }}>Edit</span>
+        <span className="text-slate-400 text-xs truncate flex-1 font-mono" title={seq.relativePath}>
           {seq.name}
         </span>
         <button
           type="button"
           onClick={onClose}
-          className="px-2 py-0.5 rounded border border-white/10 text-slate-300 hover:bg-white/10"
+          aria-label="Close Edit"
+          title="Close Edit"
+          className="lib-btn p-1.5 rounded-lg border border-white/10 text-slate-300"
         >
-          Back to preview
+          ×
         </button>
       </div>
       {error && (

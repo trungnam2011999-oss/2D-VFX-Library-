@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import './library.css';
 import { createPortal } from 'react-dom';
 import {
   Check,
@@ -19,6 +20,8 @@ import {
 import { LibraryPreview } from './LibraryPreview';
 import { SeqCard } from './SeqCard';
 import { SeqEditor } from './SeqEditor';
+import { SeqPreviewPane } from './SeqPreviewPane';
+import { Splitter } from './Splitter';
 import { loadFolderSequences, scanImageSequences } from './seqScan';
 import type { VfxSequence } from '../vfxStudio/types/vfx';
 import { thumbnailCache } from '../vfxStudio/utils/lruMediaCache';
@@ -141,7 +144,24 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const [deletingFolder, setDeletingFolder] = useState<string | null>(null);
   const [absRoot, setAbsRootState] = useState(() => getAbsRoot(kind));
   const [seqItems, setSeqItems] = useState<SeqItem[]>([]);
-  const [editSeq, setEditSeq] = useState<VfxSequence | null>(null);
+  const [activeSeq, setActiveSeq] = useState<VfxSequence | null>(null);
+  const [editOpen, setEditOpen] = useState(false);
+  const [renamingItem, setRenamingItem] = useState<string | null>(null);
+  const [renamingTag, setRenamingTag] = useState<{ id: string; draft: string; err?: string } | null>(null);
+  const readW = (k: string, d: number) => {
+    try {
+      const v = Number(localStorage.getItem(`spinestage_lib_${k}`));
+      return v > 0 ? v : d;
+    } catch {
+      return d;
+    }
+  };
+  const [leftW, setLeftW] = useState(() => readW('leftW', 280));
+  const [rightW, setRightW] = useState(() => readW('rightW', 440));
+  const [leftCollapsed, setLeftCollapsed] = useState(false);
+  const [rightCollapsed, setRightCollapsed] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const dSearch = useDeferredValue(search);
   const [split, setSplit] = useState<{ item: LibraryItem; seqs: VfxSequence[] } | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(true);
   const [splitFilter, setSplitFilter] = useState<'all' | 'seq' | 'single'>('all');
@@ -304,16 +324,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   );
 
   const renameTag = useCallback(
-    (id: string, name: string) => {
+    (id: string, name: string): string | null => {
       const n = name.trim();
       const cur = dataRef.current;
-      if (!n) return;
-      if (cur.tags.some((t) => t.id !== id && t.name.toLowerCase() === n.toLowerCase())) {
-        setError(`Tag "${n}" đã tồn tại.`);
-        return;
-      }
-      setError(null);
+      if (!n) return "Name can't be empty";
+      if (cur.tags.some((t) => t.id !== id && t.name.toLowerCase() === n.toLowerCase())) return 'Name already exists';
       commitData({ ...cur, tags: cur.tags.map((t) => (t.id === id ? { ...t, name: n } : t)) });
+      return null;
     },
     [commitData]
   );
@@ -474,7 +491,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       setSplit({ item, seqs });
       setDrawerOpen(true);
       setSelectedId(item.id);
-      setEditSeq(null);
+      setActiveSeq(null);
+      setEditOpen(false);
       if (!silent && seqs.length === 0) showToast('No images found in this asset folder.');
     } catch (err) {
       setError(`Split failed: ${errorText(err)}`);
@@ -523,7 +541,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const everyItem = useMemo<AnyItem[]>(() => [...allItems, ...seqItems], [allItems, seqItems]);
 
   const visibleItems = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = dSearch.trim().toLowerCase();
     return everyItem.filter((it) => {
       if (folder) {
         const p = (isSeqItem(it) ? it.relPath : it.asset.relPath).join('/');
@@ -534,14 +552,15 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         if (!ids.some((t) => tagFilter.has(t))) return false;
       }
       if (!q) return true;
-      if (isSeqItem(it)) return it.label.toLowerCase().includes(q);
+      const lb = (data.labels?.[it.id] ?? it.label).toLowerCase();
+      if (isSeqItem(it)) return lb.includes(q);
       return (
-        it.label.toLowerCase().includes(q) ||
+        lb.includes(q) ||
         it.entry.animation.toLowerCase().includes(q) ||
         it.entry.skin.toLowerCase().includes(q)
       );
     });
-  }, [everyItem, folder, search, tagView, tagFilter, data.items]);
+  }, [everyItem, folder, dSearch, tagView, tagFilter, data.items, data.labels]);
 
   const rows = useMemo(() => {
     const onlySel = tagView === 'selected' && tagFilter.size > 0;
@@ -556,9 +575,18 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   }, [data, visibleItems, tagView, tagFilter]);
 
   const selectedItem = useMemo(
-    () => allItems.find((it) => it.id === selectedId) ?? null,
-    [allItems, selectedId]
+    () => everyItem.find((it) => it.id === selectedId) ?? null,
+    [everyItem, selectedId]
   );
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('spinestage_lib_leftW', String(leftW));
+      localStorage.setItem('spinestage_lib_rightW', String(rightW));
+    } catch {
+      /* ignore */
+    }
+  }, [leftW, rightW]);
 
   // ---------- Context menu ----------
   useEffect(() => {
@@ -587,9 +615,61 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       else next.add(id);
       return next;
     });
-  const selectItem = (item: AnyItem) => {
-    setSelectedId(item.id);
-    setEditSeq(isSeqItem(item) ? item.seq : null);
+  const everyRef = useRef<AnyItem[]>([]);
+  everyRef.current = everyItem;
+  const labelsRef = useRef<Record<string, string>>({});
+  labelsRef.current = data.labels ?? {};
+  const selectById = useCallback((id: string) => {
+    const item = everyRef.current.find((it) => it.id === id);
+    if (!item) return;
+    setSelectedId(id);
+    setRenamingItem(null);
+    if (isSeqItem(item)) setActiveSeq(item.seq);
+    else {
+      setActiveSeq(null);
+      setEditOpen(false);
+    }
+  }, []);
+  const tagIdFromEvent = (e: React.SyntheticEvent) =>
+    (e.currentTarget as HTMLElement).closest('[data-tag-id]')?.getAttribute('data-tag-id') ?? undefined;
+  const openMenuFor = useCallback((e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    const tagId = tagIdFromEvent(e);
+    setFolderMenu(null);
+    setMenuSub(false);
+    setMenu({ x: e.clientX, y: e.clientY, itemId: id, tagId });
+  }, []);
+  const dragItem = useCallback((e: React.DragEvent, id: string) => {
+    e.dataTransfer.setData(DRAG_MIME, id);
+    e.dataTransfer.effectAllowed = 'copy';
+  }, []);
+  const startRenameItem = useCallback((id: string) => setRenamingItem(id), []);
+  const cancelRenameItem = useCallback(() => setRenamingItem(null), []);
+  /** Label-only rename: the files on disk are never touched. */
+  const commitRenameItem = useCallback(
+    (id: string, name: string): string | null => {
+      const n = name.trim();
+      if (!n) return "Name can't be empty";
+      const cur = dataRef.current;
+      const labels = cur.labels ?? {};
+      const dup = everyRef.current.some((it) => it.id !== id && (labels[it.id] ?? it.label).toLowerCase() === n.toLowerCase() && sameFolder(it, id));
+      if (dup) return 'Name already exists';
+      const base = everyRef.current.find((it) => it.id === id)?.label;
+      const next = { ...labels };
+      if (n === base) delete next[id];
+      else next[id] = n;
+      commitData({ ...cur, labels: next });
+      setRenamingItem(null);
+      return null;
+    },
+    [commitData]
+  );
+  const sameFolder = (it: AnyItem, id: string) => {
+    const other = everyRef.current.find((x) => x.id === id);
+    if (!other) return true;
+    const pa = (isSeqItem(it) ? it.relPath : it.asset.relPath).join('/');
+    const pb = (isSeqItem(other) ? other.relPath : other.asset.relPath).join('/');
+    return pa === pb;
   };
 
   const tagOf = (id: string) => data.tags.find((t) => t.id === id);
@@ -600,40 +680,55 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       : everyItem.filter((it) => data.items[it.id]?.includes(id)).length;
 
   const renderCard = (item: AnyItem, tagId?: string) => {
-    const open = (e: React.MouseEvent) => {
-      e.preventDefault();
-      setFolderMenu(null);
-      setMenuSub(false);
-      setMenu({ x: e.clientX, y: e.clientY, itemId: item.id, tagId });
-    };
-    const drag = (e: React.DragEvent) => {
-      e.dataTransfer.setData(DRAG_MIME, item.id);
-      e.dataTransfer.effectAllowed = 'copy';
-    };
+    const label = labelsRef.current[item.id] ?? item.label;
     return isSeqItem(item) ? (
       <SeqCard
         key={`${tagId ?? ''}${item.id}`}
+        id={item.id}
         seq={item.seq}
+        label={label}
         selected={item.id === selectedId}
         tabActive={isActive}
         width={cardSize}
-        onSelect={() => selectItem(item)}
-        onContextMenu={open}
-        onDragStart={drag}
+        editing={renamingItem === item.id}
+        onSelect={selectById}
+        onContextMenu={openMenuFor}
+        onDragStart={dragItem}
+        onStartRename={startRenameItem}
+        onCommitRename={commitRenameItem}
+        onCancelRename={cancelRenameItem}
       />
     ) : (
       <ThumbCard
         key={`${tagId ?? ''}${item.id}`}
         item={item}
+        label={label}
         selected={item.id === selectedId}
         tabActive={isActive}
         width={cardSize}
-        onSelect={() => selectItem(item)}
-        onContextMenu={open}
-        onDragStart={drag}
+        editing={renamingItem === item.id}
+        onSelect={selectById}
+        onContextMenu={openMenuFor}
+        onDragStart={dragItem}
+        onStartRename={startRenameItem}
+        onCommitRename={commitRenameItem}
+        onCancelRename={cancelRenameItem}
       />
     );
   };
+
+  // F2 renames the selected thumbnail (when no text field has focus)
+  useEffect(() => {
+    if (!isActive) return;
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (e.key !== 'F2' || !selectedId || el?.closest('input,textarea,select')) return;
+      e.preventDefault();
+      setRenamingItem(selectedId);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isActive, selectedId]);
 
   const sel = tagView === 'selected' && tagFilter.size > 0;
   const folderCount = useMemo(() => {
@@ -895,14 +990,83 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     setColorPop({ id, x: Math.min(r.left, window.innerWidth - 260), y: Math.min(r.bottom + 6, window.innerHeight - 220) });
   };
 
+  const leftRail = leftCollapsed || editOpen;
   const currentItemTags = selectedItem ? data.items[selectedItem.id] ?? [] : [];
+
+  const tagsBlock = (withImport: boolean) => (
+    <>
+            {selectedItem && (
+              <div style={{ padding: '12px 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: '#94A3B8' }}>{selectedItem && isSeqItem(selectedItem) ? "THIS PNG SEQ'S TAGS" : "THIS THUMBNAIL'S TAGS"}</div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {currentItemTags.map((tid) => {
+                    const t = tagOf(tid);
+                    if (!t) return null;
+                    return (
+                      <span key={tid} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 6px 4px 9px', borderRadius: 14, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600 }}>
+                        <span style={{ width: 8, height: 8, borderRadius: 2, background: t.color ?? '#94A3B8' }} />
+                        {t.name}
+                        <button type="button" onClick={() => setItemTag(selectedItem.id, tid, false)} style={{ color: '#94A3B8' }} aria-label={`Remove ${t.name}`}>
+                          ×
+                        </button>
+                      </span>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      setMenuSub(true);
+                      setMenu({ x: e.clientX, y: e.clientY, itemId: selectedItem.id });
+                      e.stopPropagation();
+                    }}
+                    style={{ padding: '4px 10px', borderRadius: 14, background: 'transparent', border: '1px dashed rgba(255,255,255,.25)', color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}
+                  >
+                    + Add tag
+                  </button>
+                </div>
+                {withImport && (
+                  <>
+                <button
+                  type="button"
+                  onClick={() => { if (!isSeqItem(selectedItem)) void importToSpine(selectedItem); }}
+                  style={{ marginTop: 8, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 13, fontWeight: 700 }}
+                >
+                  <Download className="w-4 h-4" />
+                  Import to Spine
+                </button>
+                <div style={{ fontSize: 11, color: '#94A3B8', lineHeight: 1.45 }}>
+                  Copies the path and reveals the skeleton file so you can drop it into the Spine Editor window.
+                </div>
+                  </>
+                )}
+              </div>
+            )}
+    </>
+  );
 
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, background: '#0B0D11', color: '#F1F5F9', fontSize: 13, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
       {statusBar}
-      <div style={{ flex: 1, display: 'flex', minWidth: 0, minHeight: 0 }}>
+      <div className={dragging ? 'lib-dragging' : undefined} style={{ flex: 1, display: 'flex', minWidth: 0, minHeight: 0 }}>
         {/* Pane 1: Folders | Tag */}
-        <aside style={{ width: 280, flex: 'none', boxSizing: 'border-box', background: '#11141B', borderRight: border, display: 'flex', flexDirection: 'column', padding: '12px 10px', gap: 10, minHeight: 0 }}>
+        {leftRail ? (
+          <aside className="lib-pane lib-fade-in" style={{ width: 56, flex: 'none', boxSizing: 'border-box', background: '#11141B', borderRight: border, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '12px 0', gap: 8, minHeight: 0 }}>
+            <button type="button" className="lib-btn" title="Expand sidebar" aria-label="Expand sidebar" onClick={() => { setLeftCollapsed(false); setEditOpen(false); }} style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0' }}>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            <button type="button" className="lib-btn" title="Folders" aria-label="Folders" onClick={() => { setLeftMode('folders'); setLeftCollapsed(false); setEditOpen(false); }} style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: leftMode === 'folders' ? 'rgba(249,115,22,.18)' : 'transparent', border: 0, borderRadius: 8, color: leftMode === 'folders' ? '#FED7AA' : '#94A3B8' }}>
+              <FolderIcon className="w-4 h-4" />
+            </button>
+            <button type="button" className="lib-btn" title="Tags" aria-label="Tags" onClick={() => { setLeftMode('tags'); setLeftCollapsed(false); setEditOpen(false); }} style={{ position: 'relative', width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: leftMode === 'tags' ? 'rgba(249,115,22,.18)' : 'transparent', border: 0, borderRadius: 8, color: leftMode === 'tags' ? '#FED7AA' : '#94A3B8' }}>
+              <TagIcon className="w-4 h-4" />
+              {tagFilter.size > 0 && <span style={{ position: 'absolute', top: 2, right: 2, minWidth: 14, height: 14, borderRadius: 7, background: '#F97316', color: '#0B0D11', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{tagFilter.size}</span>}
+            </button>
+            {[...tagFilter].slice(0, 8).map((id) => (
+              <span key={id} title={tagOf(id)?.name ?? 'Untagged'} style={{ width: 14, height: 14, borderRadius: 4, background: tagOf(id)?.color ?? '#64748B', border: '1px solid rgba(255,255,255,.3)' }} />
+            ))}
+          </aside>
+        ) : (
+        <aside className="lib-pane" style={{ width: leftW, flex: 'none', boxSizing: 'border-box', background: '#11141B', borderRight: border, display: 'flex', flexDirection: 'column', padding: '12px 10px', gap: 10, minHeight: 0 }}>
           <div style={{ display: 'flex', padding: 3, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 10 }}>
             {(['folders', 'tags'] as const).map((m) => (
               <button
@@ -1002,11 +1166,26 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             </>
           )}
         </aside>
+        )}
+        <Splitter
+          side="left"
+          label="sidebar"
+          width={leftW}
+          min={200}
+          max={460}
+          collapsed={leftRail}
+          onResize={setLeftW}
+          onDragging={setDragging}
+          onToggle={() => {
+            if (editOpen) setEditOpen(false);
+            setLeftCollapsed((c) => (editOpen ? false : !c));
+          }}
+        />
 
         {/* Pane 2: library */}
         <section style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', background: '#0E1117' }}>
           <div style={{ height: 56, flex: 'none', display: 'flex', alignItems: 'center', gap: 12, padding: '0 20px', borderBottom: border }}>
-            <div style={{ position: 'relative', width: 250 }}>
+            <div style={{ position: 'relative', flex: '1 1 250px', minWidth: 120, maxWidth: 250 }}>
               <Search className="w-3.5 h-3.5" style={{ position: 'absolute', left: 11, top: 9, color: '#94A3B8' }} />
               <input
                 type="text"
@@ -1022,13 +1201,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   key={g}
                   type="button"
                   onClick={() => setGroupMode(g)}
-                  style={{ padding: '5px 12px', borderRadius: 6, border: 0, background: groupMode === g ? 'rgba(255,255,255,.1)' : 'transparent', color: groupMode === g ? '#fff' : '#94A3B8', fontSize: 12, fontWeight: 600 }}
+                  style={{ padding: '5px 12px', borderRadius: 6, border: 0, background: groupMode === g ? 'rgba(255,255,255,.1)' : 'transparent', color: groupMode === g ? '#fff' : '#94A3B8', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
                 >
                   {g === 'tag' ? 'Group by tag' : 'Grid'}
                 </button>
               ))}
             </div>
-            <span style={{ marginLeft: 'auto', fontSize: 12, color: '#94A3B8' }}>Card size</span>
+            <span style={{ marginLeft: 'auto', fontSize: 12, whiteSpace: 'nowrap', display: leftRail && rightW > 0 ? 'none' : undefined, color: '#94A3B8' }}>Card size</span>
             <input
               type="range"
               min={120}
@@ -1124,73 +1303,47 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         </section>
 
         {/* Pane 3: preview / edit */}
-        {editSeq && root ? (
-          <div style={{ width: 440, flex: 'none', display: 'flex', minHeight: 0, background: '#11141B', borderLeft: border }}>
-            <SeqEditor
-              key={editSeq.id}
-              seq={editSeq}
-              root={root}
-              isActive={isActive}
-              existingNames={
-                new Set(
-                  (split?.seqs ?? seqItems.map((q) => q.seq))
-                    .filter((q) => q.folderPath === editSeq.folderPath)
-                    .map((q) => q.name)
-                )
-              }
-              onChanged={(msg) => {
-                thumbnailCache.invalidatePrefix(`${editSeq.id}|`);
-                showToast(msg);
-                void scan(root).then(() => split && void openSplit(split.item, true));
-              }}
-              onClose={() => setEditSeq(null)}
-            />
-          </div>
-        ) : (
-          <LibraryPreview item={selectedItem} isActive={isActive} onOpenJsonPreview={onOpenJsonPreview}>
-            {selectedItem && (
-              <div style={{ padding: '12px 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: '#94A3B8' }}>THIS THUMBNAIL&apos;S TAGS</div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                  {currentItemTags.map((tid) => {
-                    const t = tagOf(tid);
-                    if (!t) return null;
-                    return (
-                      <span key={tid} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 6px 4px 9px', borderRadius: 14, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600 }}>
-                        <span style={{ width: 8, height: 8, borderRadius: 2, background: t.color ?? '#94A3B8' }} />
-                        {t.name}
-                        <button type="button" onClick={() => setItemTag(selectedItem.id, tid, false)} style={{ color: '#94A3B8' }} aria-label={`Remove ${t.name}`}>
-                          ×
-                        </button>
-                      </span>
-                    );
-                  })}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      setMenuSub(true);
-                      setMenu({ x: e.clientX, y: e.clientY, itemId: selectedItem.id });
-                      e.stopPropagation();
-                    }}
-                    style={{ padding: '4px 10px', borderRadius: 14, background: 'transparent', border: '1px dashed rgba(255,255,255,.25)', color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}
-                  >
-                    + Add tag
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => void importToSpine(selectedItem)}
-                  style={{ marginTop: 8, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 13, fontWeight: 700 }}
-                >
-                  <Download className="w-4 h-4" />
-                  Import to Spine
-                </button>
-                <div style={{ fontSize: 11, color: '#94A3B8', lineHeight: 1.45 }}>
-                  Copies the path and reveals the skeleton file so you can drop it into the Spine Editor window.
-                </div>
+        {activeSeq && root ? (
+          <>
+            <Splitter side="right" label="preview" width={rightW} min={320} max={720} collapsed={rightCollapsed} onResize={setRightW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
+            <div className="lib-pane lib-fade-in" style={{ width: rightCollapsed ? 0 : editOpen ? 400 : rightW, flex: 'none', display: 'flex', minHeight: 0, overflow: 'hidden', borderLeft: rightCollapsed ? 0 : border }}>
+              <SeqPreviewPane key={activeSeq.id} seq={activeSeq} isActive={isActive && !rightCollapsed} editing={editOpen} onToggleEdit={() => setEditOpen((v) => !v)}>
+                {selectedItem && isSeqItem(selectedItem) ? tagsBlock(false) : null}
+              </SeqPreviewPane>
+            </div>
+            {editOpen && (
+              <div className="lib-fade-in" style={{ width: 420, flex: 'none', display: 'flex', minHeight: 0, background: '#11141B', borderLeft: border }}>
+                <SeqEditor
+                  key={activeSeq.id}
+                  seq={activeSeq}
+                  root={root}
+                  isActive={isActive}
+                  existingNames={
+                    new Set(
+                      (split?.seqs ?? seqItems.map((q) => q.seq))
+                        .filter((q) => q.folderPath === activeSeq.folderPath)
+                        .map((q) => q.name)
+                    )
+                  }
+                  onChanged={(msg) => {
+                    thumbnailCache.invalidatePrefix(`${activeSeq.id}|`);
+                    showToast(msg);
+                    void scan(root).then(() => split && void openSplit(split.item, true));
+                  }}
+                  onClose={() => setEditOpen(false)}
+                />
               </div>
             )}
-          </LibraryPreview>
+          </>
+        ) : (
+          <>
+            <Splitter side="right" label="preview" width={rightW} min={320} max={720} collapsed={rightCollapsed} onResize={setRightW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
+            <div className="lib-pane" style={{ width: rightCollapsed ? 0 : rightW, flex: 'none', display: 'flex', minHeight: 0, overflow: 'hidden' }}>
+              <LibraryPreview item={selectedItem && !isSeqItem(selectedItem) ? selectedItem : null} isActive={isActive && !rightCollapsed} onOpenJsonPreview={onOpenJsonPreview}>
+                {selectedItem && !isSeqItem(selectedItem) ? tagsBlock(true) : null}
+              </LibraryPreview>
+            </div>
+          </>
         )}
       </div>
 
@@ -1433,7 +1586,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 .filter((q) => splitFilter === 'all' || (splitFilter === 'seq') === q.frames.length > 1)
                 .sort((a, b) => Number(a.frames.length === 1) - Number(b.frames.length === 1))
                 .map((q) => (
-                  <SeqCard key={q.id} seq={q} compact selected={editSeq?.id === q.id} tabActive={isActive} onSelect={() => setEditSeq(q)} />
+                  <SeqCard key={q.id} id={q.id} seq={q} compact selected={activeSeq?.id === q.id} tabActive={isActive} onSelect={() => { setActiveSeq(q); setEditOpen(false); }} />
                 ))}
             </div>
           )}
