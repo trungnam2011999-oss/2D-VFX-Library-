@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library first run</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:960px;height:600px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#0E1117;color:#F1F5F9;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;overflow:hidden">
+<div style="width:700px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
+<div style="width:64px;height:64px;border-radius:16px;background:rgba(249,115,22,.14);border:1px solid rgba(249,115,22,.45);display:flex;align-items:center;justify-content:center">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+</div>
+<div>
+<h2 style="margin:0 0 8px;font-family:'Outfit',sans-serif;font-weight:700;font-size:26px">Choose your VFX root folder</h2>
+<p style="margin:0;color:#94A3B8;font-size:14px;line-height:1.55">Thumbnails are saved next to the source files in <span style="font-family:'JetBrains Mono',monospace;color:#CBD5E1">_thumbs</span>, tags are saved in <span style="font-family:'JetBrains Mono',monospace;color:#CBD5E1">_library/library.json</span>. Nothing is stored outside this folder.</p>
+</div>
+<div style="display:flex;gap:10px">
+<button type="button" style="padding:11px 20px;background:#F97316;border:0;border-radius:10px;color:#0B0D11;font-size:14px;font-weight:700">Choose folder…</button>
+<button type="button" style="padding:11px 20px;background:#171B24;border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#E2E8F0;font-size:14px;font-weight:600">Reconnect D:\GameArt\VFX_Source</button>
+</div>
+<div style="width:100%;display:flex;gap:12px;margin-top:6px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+<div style="flex:1;box-sizing:border-box;padding:14px;border-radius:12px;background:#11141B;border:1px solid rgba(255,255,255,.08);text-align:left">
+<div style="width:24px;height:24px;border-radius:50%;background:#171B24;border:1px solid rgba(249,115,22,.5);color:#FDBA74;font-family:'JetBrains Mono',monospace;font-size:12px;display:flex;align-items:center;justify-content:center;margin-bottom:10px">{{ s.n }}</div>
+<div style="font-weight:700;margin-bottom:4px">{{ s.title }}</div>
+<div style="font-size:12px;color:#94A3B8;line-height:1.5">{{ s.body }}</div>
+</div>
+</sc-for>
+</div>
+<div style="font-size:12px;color:#94A3B8">Write access to the folder is required: the browser asks once on the first Render.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":600}}'>
+class Component extends DCLogic {
+renderVals() {
+return { steps: [
+{ n: 1, title: 'Mark in JSON Preview', body: 'Open a Spine file and tick the box next to each animation that needs a thumbnail.' },
+{ n: 2, title: 'Render Queue', body: 'Click Render all. WebM thumbnails loop forever and keep the VFX aspect ratio.' },
+{ n: 3, title: 'Rescan library', body: 'Come back to this tab: thumbnails appear and can be tagged and searched.' }
+] };
+}
+}
+</script>
+</body>
+</html>

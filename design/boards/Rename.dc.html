@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library rename in place</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Outfit:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer;white-space:nowrap}
+input,select{font-family:inherit}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:900px;box-sizing:border-box;display:flex;flex-direction:column;background:#0B0D11;color:#F1F5F9;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;overflow:hidden">
+
+<!-- App header -->
+<header style="height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#11141B;border-bottom:1px solid rgba(255,255,255,.08)">
+<div style="font-family:'Outfit',sans-serif;font-weight:700;font-size:18px">SpineStage Studio</div>
+<nav style="display:flex;gap:28px;font-weight:600;font-size:14px">
+<span style="padding:6px 0;color:#94A3B8">JSON Preview</span>
+<span style="padding:6px 0;color:#fff;border-bottom:2px solid #F97316">Animation Library</span>
+</nav>
+<button type="button" style="display:flex;align-items:center;gap:6px;padding:8px 12px;background:#171B24;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#E2E8F0;font-size:12px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>New Window</button>
+</header>
+
+<!-- Sub tabs + source status -->
+<div style="height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#0E1117;border-bottom:1px solid rgba(255,255,255,.08)">
+<div style="display:flex;gap:6px">
+<button type="button" style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:8px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.5);color:#FED7AA;font-size:13px;font-weight:700">VFX<span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:#FDBA74">128</span></button>
+<button type="button" style="display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:8px;background:transparent;border:1px solid transparent;color:#94A3B8;font-size:13px;font-weight:600">Animation<span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500">54</span></button>
+</div>
+<div style="display:flex;align-items:center;gap:10px;font-size:12px;color:#94A3B8">
+<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ADE80"></span>
+<span>Connected</span>
+<span style="font-family:'JetBrains Mono',monospace;color:#CBD5E1;padding:5px 10px;background:#171B24;border:1px solid rgba(255,255,255,.08);border-radius:6px">D:\GameArt\VFX_Source</span>
+<button type="button" style="display:flex;align-items:center;gap:6px;padding:6px 10px;background:#171B24;border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#E2E8F0;font-size:12px;font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>Rescan</button>
+<button type="button" style="padding:6px 10px;background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:6px;color:#CBD5E1;font-size:12px;font-weight:600">Change folder</button>
+</div>
+</div>
+
+<!-- 3 panes -->
+<div style="flex:1;min-height:0;display:flex">
+
+<!-- Pane 1: folders / tags (switch) -->
+<aside style="width:280px;flex:none;box-sizing:border-box;background:#11141B;border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;padding:12px 10px;gap:10px">
+<div style="display:flex;padding:3px;background:#0B0D11;border:1px solid rgba(255,255,255,.1);border-radius:10px">
+<button type="button" style="flex:1;height:32px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:8px;background:transparent;color:#94A3B8;font-size:13px;font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Folders</button>
+<button type="button" style="flex:1;height:32px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:8px;background:rgba(249,115,22,.18);color:#FED7AA;font-size:13px;font-weight:700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20 4 12V4h8z"></path></svg>Tag<span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500">14</span></button>
+</div>
+<div style="position:relative">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:10px;top:9px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="text" placeholder="Search tags…" aria-label="Search tags" style="width:100%;box-sizing:border-box;height:30px;padding:0 10px 0 30px;background:#171B24;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#F1F5F9;font-size:12px">
+</div>
+<div style="flex:1;min-height:0;overflow:hidden">
+<sc-for list="{{ tags }}" as="t" hint-placeholder-count="14">
+<div style="display:flex;align-items:center;gap:10px;height:40px;box-sizing:border-box;padding:0 8px;border-radius:8px;margin-bottom:2px;background:{{ t.bg }};color:{{ t.color }};font-weight:{{ t.weight }}">
+<span style="flex:none;width:16px;height:16px;border-radius:4px;box-sizing:border-box;border:1.5px solid {{ t.cbBorder }};background:{{ t.cbBg }};display:flex;align-items:center;justify-content:center">
+<sc-if value="{{ t.checked }}" hint-placeholder-val="{{ true }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0B0D11" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg></sc-if>
+</span>
+<button type="button" aria-label="Change tag color {{ t.name }}" style="flex:none;width:16px;height:16px;padding:0;border-radius:5px;border:1px solid rgba(255,255,255,.35);background:{{ t.dot }}"></button>
+<sc-if value="{{ t.view }}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ t.name }}</span></sc-if><sc-if value="{{ t.editing }}"><input value="Skill" aria-label="Rename" style="flex:1;min-width:0;height:26px;box-sizing:border-box;padding:0 8px;background:#0B0D11;border:1px solid #F97316;border-radius:6px;color:#F1F5F9;font-family:inherit;font-size:13px;font-weight:600;box-shadow:0 0 0 3px rgba(249,115,22,.22)"></sc-if>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#94A3B8">{{ t.count }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px">
+<button type="button" style="flex:1;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;background:#171B24;border:1px dashed rgba(255,255,255,.25);border-radius:8px;color:#E2E8F0;font-size:12px;font-weight:600"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New tag</button>
+<button type="button" style="height:34px;padding:0 12px;background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:8px;color:#CBD5E1;font-size:12px;font-weight:600">Clear all</button>
+</div>
+<div style="font-size:11px;line-height:1.5;color:#94A3B8">Click the small square to change a tag color. Drag a thumbnail onto a tag to assign it.</div>
+</aside>
+
+<!-- Pane 2: library -->
+<section style="position:relative;flex:1;min-width:0;display:flex;flex-direction:column;background:#0E1117">
+<div style="height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid rgba(255,255,255,.08)">
+<div style="position:relative;width:250px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:10px;top:9px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="text" placeholder="Search name, animation, skin…" aria-label="Search" style="width:100%;box-sizing:border-box;height:32px;padding:0 10px 0 32px;background:#171B24;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#F1F5F9;font-size:12px">
+</div>
+<div style="display:flex;padding:3px;background:#171B24;border:1px solid rgba(255,255,255,.1);border-radius:8px">
+<button type="button" style="padding:5px 12px;border-radius:6px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:12px;font-weight:600">Group by tag</button>
+<button type="button" style="padding:5px 12px;border-radius:6px;border:0;background:transparent;color:#94A3B8;font-size:12px;font-weight:600">Grid</button>
+</div>
+
+<span style="margin-left:auto;font-size:12px;color:#94A3B8">Card size</span>
+<div style="width:90px;height:4px;border-radius:2px;background:#2A3040;position:relative"><div style="position:absolute;left:0;top:0;width:55%;height:4px;border-radius:2px;background:#FB923C"></div><div style="position:absolute;left:50%;top:-5px;width:14px;height:14px;border-radius:50%;background:#F1F5F9"></div></div>
+</div>
+
+<!-- Quick tag bar -->
+<div style="height:52px;flex:none;display:flex;align-items:center;gap:6px;padding:0 16px;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.08);background:#11141B">
+<span style="flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;color:#94A3B8;margin-right:2px">TAG</span>
+<sc-for list="{{ qtags }}" as="t" hint-placeholder-count="6">
+<button type="button" title="{{ t.full }}" style="flex:none;display:flex;align-items:center;gap:6px;height:28px;padding:0 9px;border-radius:14px;background:{{ t.bg }};border:1px solid {{ t.border }};color:{{ t.color }};font-size:12px;font-weight:600;white-space:nowrap">
+<span style="width:9px;height:9px;border-radius:3px;background:{{ t.dot }}"></span>{{ t.name }}<span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#94A3B8">{{ t.count }}</span>
+</button>
+</sc-for>
+<button type="button" aria-label="New tag" style="flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:14px;background:transparent;border:1px dashed rgba(255,255,255,.25);color:#CBD5E1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<div style="flex:none;margin-left:auto;display:flex;padding:3px;background:#171B24;border:1px solid rgba(255,255,255,.1);border-radius:8px">
+<button type="button" title="Show all tags" style="padding:4px 9px;border-radius:6px;border:0;background:transparent;color:#94A3B8;font-size:12px;font-weight:600;white-space:nowrap">All</button>
+<button type="button" title="Show selected tags only" style="padding:4px 9px;border-radius:6px;border:0;background:rgba(249,115,22,.2);color:#FED7AA;font-size:12px;font-weight:700;white-space:nowrap">Selected 2</button>
+</div>
+</div>
+
+<div style="flex:1;min-height:0;overflow:hidden;padding:16px 20px;display:flex;flex-direction:column;gap:18px">
+<sc-for list="{{ sections }}" as="sec" hint-placeholder-count="3">
+<div>
+<div style="display:flex;align-items:center;gap:8px;height:30px;margin-bottom:8px">
+<span style="width:10px;height:10px;border-radius:3px;background:{{ sec.dot }}"></span>
+<sc-if value="{{ sec.view }}"><h3 style="margin:0;font-family:'Outfit',sans-serif;font-weight:600;font-size:16px">{{ sec.name }}</h3></sc-if><sc-if value="{{ sec.editing }}"><input value="Hit" aria-label="Rename" style="width:160px;flex:none;min-width:0;height:26px;box-sizing:border-box;padding:0 8px;background:#0B0D11;border:1px solid #F97316;border-radius:6px;color:#F1F5F9;font-family:'Outfit',sans-serif;font-size:16px;font-weight:600;box-shadow:0 0 0 3px rgba(249,115,22,.22)"></sc-if>
+<span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#94A3B8;padding:2px 7px;background:#171B24;border-radius:10px">{{ sec.count }}</span>
+<sc-if value="{{ sec.editable }}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-label="Rename tag" style="display:flex;padding:5px;background:transparent;border:0;border-radius:6px;color:#94A3B8"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button>
+<button type="button" aria-label="Delete tag" style="display:flex;padding:5px;background:transparent;border:0;border-radius:6px;color:#94A3B8"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="m6 6 1 14h10l1-14"></path></svg></button>
+</sc-if>
+<button type="button" style="margin-left:auto;display:flex;align-items:center;gap:4px;padding:4px 8px;background:transparent;border:0;border-radius:6px;color:#FB923C;font-size:12px;font-weight:600">View all ({{ sec.count }})<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+</div>
+<div style="display:flex;gap:12px;overflow:hidden;mask-image:linear-gradient(90deg,#000 94%,transparent)">
+<sc-for list="{{ sec.cards }}" as="c" hint-placeholder-count="5">
+<div style="flex:0 0 168px;box-sizing:border-box;border-radius:12px;overflow:hidden;background:#11141B;border:1px solid {{ c.border }};box-shadow:{{ c.glow }}">
+<div style="position:relative;height:104px;background:#0B0D11;display:flex;align-items:center;justify-content:center">
+<div style="width:{{ c.w }}px;height:{{ c.h }}px;background:{{ c.art }}"></div>
+<sc-if value="{{ c.seq }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;right:6px;top:6px;padding:2px 6px;border-radius:5px;background:rgba(249,115,22,.92);color:#0B0D11;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600">SEQ {{ c.frames }}f</span></sc-if>
+<sc-if value="{{ c.stale }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:6px;top:6px;padding:2px 7px;border-radius:5px;background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.45);color:#FCD34D;font-size:11px;font-weight:600">Needs re-render</span></sc-if>
+<span style="position:absolute;right:6px;bottom:6px;padding:1px 6px;border-radius:4px;background:rgba(0,0,0,.6);color:#CBD5E1;font-family:'JetBrains Mono',monospace;font-size:11px">{{ c.dur }}</span>
+</div>
+<div style="padding:8px 10px 9px">
+<sc-if value="{{ c.view }}"><div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</div></sc-if><sc-if value="{{ c.editing }}"><input value="Fire_Hit" aria-label="Rename item" style="width:100%;box-sizing:border-box;height:24px;padding:0 6px;background:#0B0D11;border:1px solid #EF4444;border-radius:6px;color:#F1F5F9;font-family:inherit;font-size:13px;font-weight:600;box-shadow:0 0 0 3px rgba(239,68,68,.22)"><div style="margin-top:3px;font-size:11px;color:#FCA5A5">Name already exists</div></sc-if>
+<div style="margin-top:2px;font-size:12px;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.anim }} · {{ c.skin }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="position:absolute;left:20px;right:20px;bottom:18px;padding:14px 16px;border-radius:12px;background:#171B24;border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:7px;font-size:12px;line-height:1.5"><div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;margin-bottom:2px">Rename in place · double-click a name</div><div style="display:flex;gap:10px"><span style="flex:none;width:92px;font-weight:700;color:#FED7AA">Tag</span><span style="color:#CBD5E1">Tag list row, tag chip title and the section header all edit the same name.</span></div><div style="display:flex;gap:10px"><span style="flex:none;width:92px;font-weight:700;color:#FED7AA">Folder</span><span style="color:#CBD5E1">Double-click a folder in the Folders tree, or press F2. The folder is renamed on disk.</span></div><div style="display:flex;gap:10px"><span style="flex:none;width:92px;font-weight:700;color:#FED7AA">Item</span><span style="color:#CBD5E1">Double-click the title on a thumbnail or PNG seq card. Renames the label shown in the library.</span></div><div style="display:flex;gap:10px"><span style="flex:none;width:92px;font-weight:700;color:#FED7AA">Keys</span><span style="color:#CBD5E1">Enter saves · Esc cancels · clicking elsewhere saves.</span></div><div style="display:flex;gap:10px"><span style="flex:none;width:92px;font-weight:700;color:#FED7AA">Errors</span><span style="color:#CBD5E1">Empty or duplicate names keep the field open with a red outline and a one-line reason.</span></div></div></section>
+
+<!-- Pane 3: preview -->
+<aside style="width:440px;flex:none;box-sizing:border-box;background:#11141B;border-left:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column">
+<div style="padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08)">
+<div style="flex:1;min-width:0">
+<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:16px">Fire_Hit</div>
+<div style="font-size:12px;color:#94A3B8;font-family:'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Fire / Fire_Hit / fire_hit.json</div>
+</div>
+<button type="button" style="display:flex;align-items:center;gap:6px;padding:7px 10px;background:#171B24;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#E2E8F0;font-size:12px;font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Open JSON Preview</button>
+</div>
+
+<div style="position:relative;height:270px;flex:none;background-color:#0B0D11;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:24px 24px;display:flex;align-items:center;justify-content:center">
+<div style="width:210px;height:210px;background:radial-gradient(circle at 50% 62%, #fff1b8 0%, #ffb347 16%, #ff6a1a 34%, rgba(220,40,0,.45) 56%, transparent 74%)"></div>
+<span style="position:absolute;left:12px;top:12px;padding:3px 8px;border-radius:5px;background:rgba(0,0,0,.6);color:#CBD5E1;font-size:11px;font-weight:600">Playing original · full res</span>
+<span style="position:absolute;right:12px;bottom:12px;padding:3px 8px;border-radius:5px;background:rgba(0,0,0,.6);color:#CBD5E1;font-family:'JetBrains Mono',monospace;font-size:11px">100%</span>
+</div>
+
+<div style="padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px">
+<button type="button" aria-label="Pause" style="display:flex;padding:7px;background:#171B24;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#E2E8F0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg></button>
+<button type="button" aria-label="Restart" style="display:flex;padding:7px;background:#171B24;border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#E2E8F0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+<span style="display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:8px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.5);color:#FED7AA;font-size:12px;font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg>Loop</span>
+<span style="padding:6px 10px;border-radius:8px;background:#171B24;border:1px solid rgba(255,255,255,.1);font-size:12px;font-weight:600;color:#CBD5E1">1x ▾</span>
+</div>
+<div style="display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:10px;background:rgba(17,20,27,.94);border:1px solid rgba(255,255,255,.12)"><span style="font-size:11px;font-weight:700;letter-spacing:.06em;color:#94A3B8;margin-right:2px">BG</span><button type="button" aria-label="Background Dark" title="Dark" style="flex:none;width:22px;height:22px;padding:0;border-radius:6px;background:#0B0D11;border:2px solid #F97316;box-shadow:0 0 0 2px rgba(249,115,22,.25)"></button><button type="button" aria-label="Background Slate" title="Slate" style="flex:none;width:22px;height:22px;padding:0;border-radius:6px;background:#1E293B;border:1px solid rgba(255,255,255,.3);box-shadow:none"></button><button type="button" aria-label="Background Light" title="Light" style="flex:none;width:22px;height:22px;padding:0;border-radius:6px;background:#E2E8F0;border:1px solid rgba(255,255,255,.3);box-shadow:none"></button><button type="button" aria-label="Background Green" title="Green" style="flex:none;width:22px;height:22px;padding:0;border-radius:6px;background:#00B140;border:1px solid rgba(255,255,255,.3);box-shadow:none"></button><span style="width:1px;height:16px;background:rgba(255,255,255,.14);margin:0 2px"></span><button type="button" aria-label="Background Transparent" title="Transparent" style="flex:none;width:22px;height:22px;padding:0;border-radius:6px;background-color:#1B1F28;background-image:conic-gradient(#3A4150 25%,#1B1F28 0 50%,#3A4150 0 75%,#1B1F28 0);background-size:8px 8px;border:1px solid rgba(255,255,255,.3);box-shadow:none"></button><button type="button" aria-label="Pick custom background color" style="flex:none;width:22px;height:22px;padding:0;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:conic-gradient(#ef4444,#eab308,#22c55e,#06b6d4,#6366f1,#ec4899,#ef4444)"></button><span style="font-family:JetBrains Mono,monospace;font-size:11px;color:#E2E8F0;padding:3px 7px;background:#0B0D11;border:1px solid rgba(255,255,255,.14);border-radius:6px">#0B0D11</span></div>
+<div style="display:flex;gap:8px">
+<div style="flex:1;padding:7px 10px;border-radius:8px;background:#171B24;border:1px solid rgba(255,255,255,.1)"><div style="font-size:11px;color:#94A3B8">Animation</div><div style="font-size:13px;font-weight:600">hit_big ▾</div></div>
+<div style="flex:1;padding:7px 10px;border-radius:8px;background:#171B24;border:1px solid rgba(255,255,255,.1)"><div style="font-size:11px;color:#94A3B8">Skin</div><div style="font-size:13px;font-weight:600">default ▾</div></div>
+</div>
+</div>
+
+<div style="padding:12px 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;border-bottom:1px solid rgba(255,255,255,.08)">
+<div><div style="font-size:11px;color:#94A3B8">Spine</div><div style="font-family:'JetBrains Mono',monospace;font-size:12px">4.1.24</div></div>
+<div><div style="font-size:11px;color:#94A3B8">Thumbnail</div><div style="font-family:'JetBrains Mono',monospace;font-size:12px">166×200 px</div></div>
+<div><div style="font-size:11px;color:#94A3B8">Duration</div><div style="font-family:'JetBrains Mono',monospace;font-size:12px">1.20 s · 20 fps</div></div>
+<div><div style="font-size:11px;color:#94A3B8">File size</div><div style="font-family:'JetBrains Mono',monospace;font-size:12px">38 KB</div></div>
+</div>
+
+<div style="padding:12px 18px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#94A3B8">THIS THUMBNAIL'S TAGS</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="display:flex;align-items:center;gap:6px;padding:4px 6px 4px 9px;border-radius:14px;background:#171B24;border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:600"><span style="width:8px;height:8px;border-radius:2px;background:#F97316"></span>Hit<span aria-hidden="true" style="color:#94A3B8">×</span></span>
+<span style="display:flex;align-items:center;gap:6px;padding:4px 6px 4px 9px;border-radius:14px;background:#171B24;border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:600"><span style="width:8px;height:8px;border-radius:2px;background:#38BDF8"></span>Skill<span aria-hidden="true" style="color:#94A3B8">×</span></span>
+<button type="button" style="padding:4px 10px;border-radius:14px;background:transparent;border:1px dashed rgba(255,255,255,.25);color:#CBD5E1;font-size:12px;font-weight:600">+ Add tag</button>
+</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button type="button" style="grid-column:span 2;height:36px;display:flex;align-items:center;justify-content:center;gap:8px;background:#F97316;border:0;border-radius:8px;color:#0B0D11;font-size:13px;font-weight:700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Import to Spine</button>
+
+
+</div>
+<div style="font-size:11px;color:#94A3B8;line-height:1.45">Import creates a new skeleton inside the Spine file currently open in Spine Editor.</div>
+</div>
+</aside>
+</div>
+
+<!-- Status bar -->
+<footer style="height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#0E1117;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:#94A3B8">
+<span>128 thumbnails · 11 folders · <span style="color:#FCD34D">2 need re-render</span></span>
+<span style="display:flex;align-items:center;gap:6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg>Tags saved at 12:04 · <span style="font-family:'JetBrains Mono',monospace">_library/library.json</span></span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const ART = {
+fire: 'radial-gradient(circle at 50% 62%, #fff1b8 0%, #ffb347 16%, #ff6a1a 34%, rgba(220,40,0,.45) 56%, transparent 74%)',
+ice: 'radial-gradient(circle at 50% 50%, #f0fdff 0%, #7fe3ff 22%, #2f9bff 44%, rgba(40,80,255,.35) 62%, transparent 76%)',
+bolt: 'conic-gradient(from 20deg at 50% 50%, transparent 0 8%, #e9d5ff 9% 11%, transparent 12% 30%, #a78bfa 31% 33%, transparent 34% 58%, #c4b5fd 59% 61%, transparent 62% 82%, #8b5cf6 83% 85%, transparent 86%), radial-gradient(circle, rgba(139,92,246,.55) 0%, transparent 62%)',
+heal: 'radial-gradient(circle at 50% 50%, #eaffef 0%, #86efac 24%, #22c55e 44%, rgba(22,163,74,.3) 64%, transparent 78%)',
+poison: 'radial-gradient(circle at 40% 55%, #d9f99d 0%, #84cc16 30%, rgba(77,124,15,.5) 58%, transparent 76%), radial-gradient(circle at 68% 38%, #bef264 0%, rgba(101,163,13,.5) 30%, transparent 55%)',
+slash: 'radial-gradient(ellipse at 50% 120%, transparent 52%, #ffe9c2 55%, #ff9d3a 60%, rgba(255,90,20,.4) 68%, transparent 76%)',
+ring: 'radial-gradient(circle, transparent 38%, #7dd3fc 41%, #38bdf8 46%, rgba(56,189,248,.25) 56%, transparent 66%)',
+smoke: 'radial-gradient(circle at 45% 55%, #cbd5e1 0%, rgba(148,163,184,.6) 34%, transparent 70%)',
+burst: 'radial-gradient(circle, #fff 0%, #fde68a 14%, #fb923c 32%, rgba(239,68,68,.4) 54%, transparent 72%)'
+};
+// [label, anim, skin, duration, art, w, h, stale, selected]
+const mk = (rows) => rows.map((r) => ({
+view: !(r[0] === 'Fire_Hit' && r[8] === 1), editing: r[0] === 'Fire_Hit' && r[8] === 1, seq: r[9] > 0, frames: r[9] || 0, label: r[0], anim: r[1], skin: r[2], dur: r[3], art: ART[r[4]], w: r[5], h: r[6], stale: r[7] === 1,
+border: r[8] ? '#F97316' : 'rgba(255,255,255,.08)',
+glow: r[8] ? '0 0 0 1px rgba(249,115,22,.6), 0 8px 24px rgba(249,115,22,.18)' : 'none'
+}));
+const sections = [
+{ view: false, editing: true, name: 'Hit', dot: '#F97316', count: 14, editable: true, cards: mk([
+['Fire_Hit','hit_big','default','1.20s','fire',92,92,0,1],
+['Fire_Hit','hit_small','default','0.80s','burst',68,68,0,0],
+['fire_loop_####','PNG seq','24 frame','0.96s','fire',84,84,0,0,24],
+['Ice_Hit','impact','frost','0.90s','ring',94,94,0,0],
+['Slash_Hit','slash_a','default','0.60s','slash',130,72,0,0],
+['Thunder_Hit','zap','default','0.70s','bolt',84,84,0,0],
+['Poison_Hit','splash','default','1.00s','poison',90,90,0,0]].slice(0,6)) },
+{ view: true, editing: false, name: 'Skill', dot: '#38BDF8', count: 41, editable: true, cards: mk([
+['Meteor_Fall','fall','default','2.40s','fire',66,92,0,0],
+['smoke_seq_####','PNG seq','16 frame','0.64s','smoke',90,70,0,0,16],
+['Ice_Nova','cast','frost','1.60s','ring',96,96,0,0],
+['Chain_Lightning','chain','default','1.10s','bolt',134,62,1,0],
+['Heal_Aura','loop','default','3.00s','heal',88,88,0,0],
+['Poison_Cloud','cloud','default','2.00s','poison',112,80,0,0],
+['Fire_Wall','wall','default','2.20s','fire',134,54,0,0]].slice(0,6)) },
+{ view: true, editing: false, name: 'Untagged', dot: '#64748B', count: 32, editable: false, cards: mk([
+['Spark_01','idle','default','0.50s','burst',58,58,0,0],
+['Smoke_Puff','puff','default','1.40s','ice',90,70,0,0],
+['Shield_Pop','pop','gold','0.80s','ring',90,90,1,0],
+['Coin_Burst','burst','default','0.70s','burst',80,80,0,0],
+['Rain_Drop','loop','default','1.00s','ice',54,92,0,0],
+['Glow_Orb','idle','default','2.00s','heal',84,84,0,0]]) }
+];
+const row = (name, count, depth, st, active) => ({
+name, count, pad: 8 + depth * 16,
+open: st === 'open', closed: st === 'closed',
+bg: active ? 'rgba(249,115,22,.15)' : 'transparent',
+color: active ? '#FFFFFF' : '#CBD5E1', weight: active ? 700 : 500
+});
+const _unused = [
+row('VFX_Source', 128, 0, 'open', false),
+row('Fire', 34, 1, 'open', false),
+row('Fire_Hit', 6, 2, '', true),
+row('Fire_Ball', 8, 2, '', false),
+row('Fire_Wall', 20, 2, '', false),
+row('Ice', 22, 1, 'closed', false),
+row('Lightning', 31, 1, 'closed', false),
+row('Heal', 18, 1, 'closed', false),
+row('Ambient', 23, 1, 'closed', false)
+];
+const TG = [['Hit',14,'#F97316',1],['Skill',41,'#38BDF8',1],['Buff',18,'#4ADE80',0],['Debuff',9,'#EF4444',0],['Ambient',23,'#C084FC',0],['Projectile',12,'#EAB308',0],['Explosion',16,'#FB923C',0],['Aura',11,'#14B8A6',0],['Heal',7,'#86EFAC',0],['Boss',6,'#EC4899',0],['UI',10,'#3B82F6',0],['Environment',8,'#84CC16',0],['Untagged',32,'#64748B',0]];
+const tags = TG.map((t) => ({ view: t[0] !== 'Skill', editing: t[0] === 'Skill', name: t[0], count: t[1], dot: t[2], checked: t[3] === 1,
+bg: t[3] ? 'rgba(255,255,255,.07)' : 'transparent', color: t[3] ? '#FFFFFF' : '#CBD5E1', weight: t[3] ? 700 : 500,
+cbBorder: t[3] ? '#F97316' : '#64748B', cbBg: t[3] ? '#F97316' : 'transparent' }));
+const q = (name, count, dot, sel) => ({ name: name, full: name, count, dot,
+bg: sel ? 'rgba(255,255,255,.1)' : 'transparent',
+border: sel ? dot : 'rgba(255,255,255,.14)',
+color: sel ? '#FFFFFF' : '#CBD5E1' });
+const qtags = [q('Hit', 14, '#F97316', true), q('Skill', 41, '#38BDF8', true), q('Buff', 18, '#4ADE80', false), q('Ambient', 23, '#C084FC', false), q('Untagged', 32, '#64748B', false)];
+const sw = ['#F97316','#EF4444','#F59E0B','#EAB308','#84CC16','#4ADE80','#14B8A6','#38BDF8','#3B82F6','#8B5CF6','#C084FC','#EC4899'];
+const swatches = sw.map((c) => ({ c, border: c === '#38BDF8' ? '2px solid #FFFFFF' : '1px solid rgba(255,255,255,.2)' }));
+const mi = (label, hint, path, hl, gap, danger) => ({ label, hint, path, gap,
+bg: hl ? 'rgba(249,115,22,.15)' : 'transparent',
+color: danger ? '#FCA5A5' : (hl ? '#FFFFFF' : '#E2E8F0'),
+icon: hl ? '#FB923C' : '#94A3B8' });
+const menu = [
+mi('Split images', '', 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z', true, 0),
+mi('Import to Spine', '', 'M12 3v12M7 10l5 5 5-5M5 21h14', false, 0),
+mi('Open in Explorer', '', 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', false, 0),
+mi('Assign tag', '▸', 'M20 12 12 20 4 12V4h8z', false, 6),
+mi('Re-render thumbnail', '', 'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5', false, 0),
+mi('Remove from this tag', '', 'M6 6l12 12M18 6 6 18', false, 6, true)
+];
+return { sections: sections.slice(0, 2), tags, qtags, swatches, menu };
+}
+}
+</script>
+</body>
+</html>
