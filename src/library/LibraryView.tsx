@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Check,
   ChevronDown,
   ChevronRight,
   Folder as FolderIcon,
+  Download,
   FolderOpen,
+  LayoutGrid,
   Tag as TagIcon,
   Pencil,
   Plus,
@@ -98,9 +101,13 @@ interface Props {
   kind: LibraryKind;
   /** True only while this sub-tab and the Animation Library tab are visible. */
   isActive: boolean;
+  /** Element in the sub-tab bar where the connection status / Rescan / Change folder are rendered. */
+  statusSlot?: HTMLElement | null;
+  onCount?: (n: number) => void;
+  onOpenJsonPreview?: () => void;
 }
 
-export function LibraryView({ kind, isActive }: Props) {
+export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPreview }: Props) {
   const kindLabel = kind === 'vfx' ? 'VFX' : 'Animation';
 
   const [access, setAccess] = useState<Access>('checking');
@@ -117,7 +124,13 @@ export function LibraryView({ kind, isActive }: Props) {
   const [newTagOpen, setNewTagOpen] = useState(false);
   const [newTagName, setNewTagName] = useState('');
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
-  const [menu, setMenu] = useState<{ x: number; y: number; itemId: string } | null>(null);
+  const [menu, setMenu] = useState<{ x: number; y: number; itemId: string; tagId?: string } | null>(null);
+  const [menuSub, setMenuSub] = useState(false);
+  const [groupMode, setGroupMode] = useState<'tag' | 'grid'>('tag');
+  const [cardSize, setCardSize] = useState(168);
+  const [colorPop, setColorPop] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [hexDraft, setHexDraft] = useState('');
+  const [lastSaved, setLastSaved] = useState<string>('');
   const [leftMode, setLeftMode] = useState<'folders' | 'tags'>('folders');
   const [tagFilter, setTagFilter] = useState<Set<string>>(new Set());
   const [tagView, setTagView] = useState<'all' | 'selected'>('all');
@@ -246,7 +259,9 @@ export function LibraryView({ kind, isActive }: Props) {
       if (!root) return;
       window.clearTimeout(saveTimer.current);
       saveTimer.current = window.setTimeout(() => {
-        writeLibraryData(root, dataRef.current).catch((err) =>
+        writeLibraryData(root, dataRef.current)
+          .then(() => setLastSaved(new Date().toTimeString().slice(0, 5)))
+          .catch((err) =>
           setError(`Could not save tags: ${errorText(err)}`)
         );
       }, 300);
@@ -554,47 +569,87 @@ export function LibraryView({ kind, isActive }: Props) {
       else next.add(id);
       return next;
     });
-
   const selectItem = (item: AnyItem) => {
     setSelectedId(item.id);
     setEditSeq(isSeqItem(item) ? item.seq : null);
   };
 
-  const renderCard = (item: AnyItem) =>
-    isSeqItem(item) ? (
+  const tagOf = (id: string) => data.tags.find((t) => t.id === id);
+  const UNTAGGED = '__untagged';
+  const tagCount = (id: string) =>
+    id === UNTAGGED
+      ? everyItem.filter((it) => !data.items[it.id]?.length).length
+      : everyItem.filter((it) => data.items[it.id]?.includes(id)).length;
+
+  const renderCard = (item: AnyItem, tagId?: string) => {
+    const open = (e: React.MouseEvent) => {
+      e.preventDefault();
+      setFolderMenu(null);
+      setMenuSub(false);
+      setMenu({ x: e.clientX, y: e.clientY, itemId: item.id, tagId });
+    };
+    const drag = (e: React.DragEvent) => {
+      e.dataTransfer.setData(DRAG_MIME, item.id);
+      e.dataTransfer.effectAllowed = 'copy';
+    };
+    return isSeqItem(item) ? (
       <SeqCard
-        key={item.id}
+        key={`${tagId ?? ''}${item.id}`}
         seq={item.seq}
         selected={item.id === selectedId}
         tabActive={isActive}
+        width={cardSize}
         onSelect={() => selectItem(item)}
-        onContextMenu={(e) => {
-          e.preventDefault();
-          setFolderMenu(null);
-          setMenu({ x: e.clientX, y: e.clientY, itemId: item.id });
-        }}
-        onDragStart={(e) => {
-          e.dataTransfer.setData(DRAG_MIME, item.id);
-          e.dataTransfer.effectAllowed = 'copy';
-        }}
+        onContextMenu={open}
+        onDragStart={drag}
       />
     ) : (
-    <ThumbCard
-      key={item.id}
-      item={item}
-      selected={item.id === selectedId}
-      tabActive={isActive}
-      onSelect={() => selectItem(item)}
-      onContextMenu={(e) => {
-        e.preventDefault();
-        setMenu({ x: e.clientX, y: e.clientY, itemId: item.id });
-      }}
-      onDragStart={(e) => {
-        e.dataTransfer.setData(DRAG_MIME, item.id);
-        e.dataTransfer.effectAllowed = 'copy';
-      }}
-    />
-  );
+      <ThumbCard
+        key={`${tagId ?? ''}${item.id}`}
+        item={item}
+        selected={item.id === selectedId}
+        tabActive={isActive}
+        width={cardSize}
+        onSelect={() => selectItem(item)}
+        onContextMenu={open}
+        onDragStart={drag}
+      />
+    );
+  };
+
+  const sel = tagView === 'selected' && tagFilter.size > 0;
+  const folderCount = useMemo(() => {
+    let n = 0;
+    const walk = (t: TreeNode) => {
+      for (const c of t.children) {
+        n++;
+        walk(c);
+      }
+    };
+    walk(tree);
+    return n;
+  }, [tree]);
+
+  // Sections shown in the library (Group by tag)
+  const sections = useMemo(() => {
+    const out: Array<{ id: string; name: string; color: string; items: AnyItem[]; real: boolean }> = [];
+    for (const { tag, items } of rows.tagged) {
+      out.push({ id: tag.id, name: tag.name, color: tag.color ?? '#94A3B8', items, real: true });
+    }
+    const showUntagged = sel ? tagFilter.has(UNTAGGED) : true;
+    if (showUntagged) {
+      const items = visibleItems.filter((it) => !data.items[it.id]?.length);
+      if (items.length > 0 || (!sel && data.tags.length === 0)) {
+        out.push({ id: UNTAGGED, name: 'Untagged', color: '#64748B', items, real: false });
+      }
+    }
+    return out;
+  }, [rows, sel, tagFilter, visibleItems, data]);
+
+  useEffect(() => {
+    onCount?.(everyItem.length);
+  }, [everyItem.length, onCount]);
+
 
   // ---------- Empty / connect states ----------
   if (access !== 'ready') {
@@ -657,20 +712,56 @@ export function LibraryView({ kind, isActive }: Props) {
     );
   }
 
-  // ---------- Main 3-pane layout ----------
+  // ---------- Main layout (matches the Animation Library design) ----------
+  const mono = "'JetBrains Mono', monospace";
+  const border = '1px solid rgba(255,255,255,.08)';
+  const panelStyle: React.CSSProperties = {
+    boxSizing: 'border-box',
+    padding: 6,
+    borderRadius: 12,
+    background: '#171B24',
+    border: '1px solid rgba(255,255,255,.16)',
+    boxShadow: '0 12px 32px rgba(0,0,0,.5)',
+  };
+  const menuRow = (hl = false, danger = false): React.CSSProperties => ({
+    display: 'flex',
+    alignItems: 'center',
+    gap: 10,
+    height: 32,
+    width: '100%',
+    boxSizing: 'border-box',
+    padding: '0 10px',
+    borderRadius: 8,
+    border: 0,
+    background: hl ? 'rgba(249,115,22,.15)' : 'transparent',
+    color: danger ? '#FCA5A5' : hl ? '#FFFFFF' : '#E2E8F0',
+    fontWeight: 600,
+    fontSize: 13,
+    textAlign: 'left',
+  });
+
   const renderTree = (node: TreeNode, depth: number): React.ReactNode => {
     const isCollapsed = collapsed.has(node.path);
     const hasChildren = node.children.length > 0;
     const isRenaming = renamingFolder?.path === node.path && depth > 0;
+    const active = folder === node.path;
     return (
       <div key={node.path || '__root'}>
         <div
-          className={`flex items-center gap-1 pr-2 py-1 rounded-md cursor-pointer text-xs ${
-            folder === node.path
-              ? 'bg-orange-500/15 text-white'
-              : 'text-slate-300 hover:bg-white/[0.05]'
-          }`}
-          style={{ paddingLeft: 6 + depth * 12 }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 6,
+            height: 36,
+            paddingLeft: 8 + depth * 16,
+            paddingRight: 8,
+            borderRadius: 8,
+            cursor: 'pointer',
+            background: active ? 'rgba(249,115,22,.15)' : 'transparent',
+            color: active ? '#FFFFFF' : '#CBD5E1',
+            fontWeight: active ? 700 : 500,
+            marginBottom: 2,
+          }}
           onClick={() => setFolder(node.path)}
           onDoubleClick={() => depth > 0 && setRenamingFolder({ path: node.path, draft: node.name })}
           onContextMenu={(e) => {
@@ -681,7 +772,7 @@ export function LibraryView({ kind, isActive }: Props) {
         >
           <button
             type="button"
-            className={`w-4 h-4 shrink-0 text-slate-500 ${hasChildren ? '' : 'invisible'}`}
+            style={{ width: 16, height: 16, flex: 'none', color: '#94A3B8', visibility: hasChildren ? 'visible' : 'hidden' }}
             onClick={(e) => {
               e.stopPropagation();
               setCollapsed((prev) => {
@@ -705,14 +796,14 @@ export function LibraryView({ kind, isActive }: Props) {
                 if (e.key === 'Escape') setRenamingFolder(null);
               }}
               onBlur={() => void doRenameFolder()}
-              className="flex-1 min-w-0 px-1 py-0.5 text-xs bg-[#171B24] border border-orange-500/60 rounded text-white focus:outline-none"
+              style={{ flex: 1, minWidth: 0, height: 26, padding: '0 8px', background: '#0B0D11', border: '1px solid #F97316', borderRadius: 6, color: '#F1F5F9', fontSize: 13 }}
             />
           ) : (
-            <span className="truncate flex-1" title={node.path || node.name}>
-              {depth === 0 ? `${node.name} (all)` : node.name}
+            <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={node.path || node.name}>
+              {depth === 0 ? node.name || 'All' : node.name}
             </span>
           )}
-          <span className="text-[10px] text-slate-500 shrink-0">{node.count}</span>
+          <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{node.count}</span>
         </div>
         {hasChildren && !isCollapsed && node.children.map((c) => renderTree(c, depth + 1))}
       </div>
@@ -720,380 +811,549 @@ export function LibraryView({ kind, isActive }: Props) {
   };
 
   const menuItem = menu ? everyItem.find((it) => it.id === menu.itemId) : null;
+  const statusBar =
+    statusSlot &&
+    isActive &&
+    createPortal(
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12, color: '#94A3B8' }}>
+        <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#4ADE80' }} />
+        <span>Connected</span>
+        <span style={{ fontFamily: mono, color: '#CBD5E1', padding: '5px 10px', background: '#171B24', border, borderRadius: 6 }}>
+          {absRoot || rootName || 'Library root'}
+        </span>
+        <button
+          type="button"
+          onClick={() => root && void scan(root)}
+          disabled={scanning}
+          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 6, color: '#E2E8F0', fontSize: 12, fontWeight: 600 }}
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${scanning ? 'animate-spin' : ''}`} />
+          Rescan
+        </button>
+        <button
+          type="button"
+          onClick={() => void chooseFolder()}
+          style={{ padding: '6px 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.1)', borderRadius: 6, color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}
+        >
+          Change folder
+        </button>
+        {native && (
+          <button
+            type="button"
+            onClick={() => void linkExplorerPath()}
+            title="Link the real path of this folder so Explorer actions work"
+            style={{ padding: '6px 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.1)', borderRadius: 6, color: absRoot ? '#4ADE80' : '#FCD34D', fontSize: 12, fontWeight: 600 }}
+          >
+            {absRoot ? 'Explorer linked' : 'Link Explorer path'}
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => void forgetFolder()}
+          title="Disconnect folder (files are kept)"
+          style={{ padding: 6, background: 'transparent', border: 0, color: '#64748B' }}
+        >
+          <X className="w-3.5 h-3.5" />
+        </button>
+      </div>,
+      statusSlot
+    );
+
+  const pill = (active: boolean): React.CSSProperties => ({
+    padding: '4px 9px',
+    borderRadius: 6,
+    border: 0,
+    background: active ? 'rgba(249,115,22,.2)' : 'transparent',
+    color: active ? '#FED7AA' : '#94A3B8',
+    fontSize: 12,
+    fontWeight: active ? 700 : 600,
+    whiteSpace: 'nowrap',
+  });
+
+  const openColor = (e: React.MouseEvent, id: string, color: string) => {
+    e.stopPropagation();
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    setHexDraft(color);
+    setColorPop({ id, x: Math.min(r.left, window.innerWidth - 260), y: Math.min(r.bottom + 6, window.innerHeight - 220) });
+  };
+
+  const currentItemTags = selectedItem ? data.items[selectedItem.id] ?? [] : [];
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 min-h-0">
-    <div className="flex-1 flex min-w-0 min-h-0">
-      {/* Pane 1: Folders | Tags (one column, switchable) */}
-      <aside className="w-60 shrink-0 border-r border-white/[0.08] bg-[#11141B] flex flex-col min-h-0">
-        <div className="p-3 border-b border-white/[0.06] space-y-2">
-          <p className="text-[11px] uppercase tracking-wide text-slate-500">{kindLabel} source</p>
-          <p className="text-sm text-white truncate" title={rootName}>
-            {rootName}
-          </p>
-          <div className="flex gap-1.5">
-            <button
-              type="button"
-              onClick={() => root && void scan(root)}
-              disabled={scanning}
-              className="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 text-xs rounded-md bg-[#171B24] border border-white/10 text-slate-200 hover:border-orange-500/60 disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${scanning ? 'animate-spin' : ''}`} />
-              Rescan
-            </button>
-            <button
-              type="button"
-              onClick={() => void chooseFolder()}
-              className="px-2 py-1.5 text-xs rounded-md bg-[#171B24] border border-white/10 text-slate-200 hover:border-orange-500/60"
-              title="Choose another source folder"
-            >
-              Change
-            </button>
-            <button
-              type="button"
-              onClick={() => void forgetFolder()}
-              className="px-2 py-1.5 text-xs rounded-md bg-[#171B24] border border-white/10 text-slate-400 hover:border-red-400/50"
-              title="Disconnect folder (files are kept)"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          {scanMsg && <p className="text-[11px] text-slate-500">{scanMsg}</p>}
-          {native && (
-            <button
-              type="button"
-              onClick={() => void linkExplorerPath()}
-              className="w-full text-left text-[11px] text-slate-500 hover:text-slate-300 truncate"
-              title={absRoot || 'Link the real path of this folder so Explorer actions work'}
-            >
-              {absRoot ? `Explorer: ${absRoot}` : 'Link Explorer path…'}
-            </button>
-          )}
-        </div>
-
-        <div className="p-2 border-b border-white/[0.06]">
-          <div className="flex rounded-lg bg-[#0E1117] p-0.5 text-xs">
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, background: '#0B0D11', color: '#F1F5F9', fontSize: 13, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+      {statusBar}
+      <div style={{ flex: 1, display: 'flex', minWidth: 0, minHeight: 0 }}>
+        {/* Pane 1: Folders | Tag */}
+        <aside style={{ width: 280, flex: 'none', boxSizing: 'border-box', background: '#11141B', borderRight: border, display: 'flex', flexDirection: 'column', padding: '12px 10px', gap: 10, minHeight: 0 }}>
+          <div style={{ display: 'flex', padding: 3, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 10 }}>
             {(['folders', 'tags'] as const).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setLeftMode(m)}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-1 rounded-md ${
-                  leftMode === m ? 'bg-[#232938] text-white' : 'text-slate-400 hover:text-slate-200'
-                }`}
+                style={{ flex: 1, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, border: 0, borderRadius: 8, fontSize: 13, background: leftMode === m ? 'rgba(249,115,22,.18)' : 'transparent', color: leftMode === m ? '#FED7AA' : '#94A3B8', fontWeight: leftMode === m ? 700 : 600 }}
               >
                 {m === 'folders' ? <FolderIcon className="w-3.5 h-3.5" /> : <TagIcon className="w-3.5 h-3.5" />}
-                {m === 'folders' ? 'Folders' : `Tags ${data.tags.length}`}
+                {m === 'folders' ? 'Folders' : 'Tag'}
+                {m === 'tags' && <span style={{ fontFamily: mono, fontSize: 11, opacity: 0.8 }}>{data.tags.length}</span>}
               </button>
             ))}
           </div>
-        </div>
 
-        {leftMode === 'folders' ? (
-          <div className="flex-1 overflow-y-auto p-2">{renderTree(tree, 0)}</div>
-        ) : (
-          <div className="flex-1 min-h-0 flex flex-col">
-            <div className="p-2 space-y-1.5">
-              <input
-                value={tagSearch}
-                onChange={(e) => setTagSearch(e.target.value)}
-                placeholder="Search tags…"
-                className="w-full px-2 py-1 text-xs bg-[#171B24] border border-white/10 rounded-md text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-orange-500/60"
-              />
-              <div className="flex items-center justify-between text-[11px] text-slate-500">
-                <span>{tagFilter.size} selected</span>
+          {leftMode === 'folders' ? (
+            <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>{renderTree(tree, 0)}</div>
+          ) : (
+            <>
+              <div style={{ position: 'relative' }}>
+                <Search className="w-3.5 h-3.5" style={{ position: 'absolute', left: 10, top: 8, color: '#94A3B8' }} />
+                <input
+                  value={tagSearch}
+                  onChange={(e) => setTagSearch(e.target.value)}
+                  placeholder="Search tags…"
+                  style={{ width: '100%', boxSizing: 'border-box', height: 30, padding: '0 10px 0 30px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#F1F5F9', fontSize: 12 }}
+                />
+              </div>
+              <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
+                {[...data.tags.map((t) => ({ id: t.id, name: t.name, color: t.color ?? '#94A3B8', real: true })), { id: UNTAGGED, name: 'Untagged', color: '#64748B', real: false }]
+                  .filter((t) => t.name.toLowerCase().includes(tagSearch.trim().toLowerCase()))
+                  .map((t) => {
+                    const on = tagFilter.has(t.id);
+                    return (
+                      <div
+                        key={t.id}
+                        onClick={() => toggleTagFilter(t.id)}
+                        style={{ display: 'flex', alignItems: 'center', gap: 10, height: 40, boxSizing: 'border-box', padding: '0 8px', borderRadius: 8, marginBottom: 2, cursor: 'pointer', background: on ? 'rgba(255,255,255,.07)' : 'transparent', color: on ? '#FFFFFF' : '#CBD5E1', fontWeight: on ? 700 : 500 }}
+                      >
+                        <span style={{ flex: 'none', width: 16, height: 16, borderRadius: 4, boxSizing: 'border-box', border: `1.5px solid ${on ? '#F97316' : '#64748B'}`, background: on ? '#F97316' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          {on && <Check className="w-3 h-3" color="#0B0D11" strokeWidth={4} />}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label={`Change tag color ${t.name}`}
+                          onClick={(e) => (t.real ? openColor(e, t.id, t.color) : e.stopPropagation())}
+                          style={{ flex: 'none', width: 16, height: 16, padding: 0, borderRadius: 5, border: '1px solid rgba(255,255,255,.35)', background: t.color }}
+                        />
+                        <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</span>
+                        <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{tagCount(t.id)}</span>
+                      </div>
+                    );
+                  })}
+              </div>
+              <div style={{ display: 'flex', gap: 8 }}>
+                {newTagOpen ? (
+                  <form
+                    style={{ flex: 1, display: 'flex', gap: 6 }}
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (addTag(newTagName)) {
+                        setNewTagName('');
+                        setNewTagOpen(false);
+                      }
+                    }}
+                  >
+                    <input
+                      autoFocus
+                      value={newTagName}
+                      onChange={(e) => setNewTagName(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Escape' && (setNewTagOpen(false), setNewTagName(''))}
+                      placeholder="New tag name"
+                      style={{ flex: 1, minWidth: 0, height: 34, padding: '0 8px', background: '#0B0D11', border: '1px solid #F97316', borderRadius: 8, color: '#F1F5F9', fontSize: 12 }}
+                    />
+                  </form>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setNewTagOpen(true)}
+                    style={{ flex: 1, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#171B24', border: '1px dashed rgba(255,255,255,.25)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600 }}
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    New tag
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setTagFilter(new Set())}
-                  className="hover:text-slate-200"
+                  style={{ height: 34, padding: '0 12px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}
                 >
-                  Clear
+                  Clear all
                 </button>
               </div>
-            </div>
-            <div className="flex-1 overflow-y-auto px-2 pb-2 space-y-0.5">
-              {data.tags.length === 0 && (
-                <p className="text-xs text-slate-600 px-1 py-2">No tags yet. Use “+ Tag”.</p>
-              )}
-              {data.tags
-                .filter((t) => t.name.toLowerCase().includes(tagSearch.trim().toLowerCase()))
-                .map((t) => {
-                  const count = everyItem.filter((it) => data.items[it.id]?.includes(t.id)).length;
-                  const color = t.color ?? '#94a3b8';
-                  return (
-                    <div key={t.id} className="relative">
-                      <div className="flex items-center gap-2 px-1.5 py-1 rounded-md hover:bg-white/[0.05] text-xs text-slate-200">
-                        <input
-                          type="checkbox"
-                          checked={tagFilter.has(t.id)}
-                          onChange={() => toggleTagFilter(t.id)}
-                          className="accent-orange-500"
-                        />
-                        <button
-                          type="button"
-                          title="Change colour"
-                          onClick={() => setColorFor(colorFor === t.id ? null : t.id)}
-                          className="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20"
-                          style={{ background: color }}
-                        />
-                        <span className="truncate flex-1">{t.name}</span>
-                        <span className="text-[10px] text-slate-500">{count}</span>
-                      </div>
-                      {colorFor === t.id && (
-                        <div className="absolute left-6 top-7 z-30 p-2 rounded-lg border border-white/10 bg-[#171B24] shadow-xl flex flex-wrap gap-1.5 w-40">
-                          {TAG_COLORS.map((c) => (
-                            <button
-                              key={c}
-                              type="button"
-                              onClick={() => {
-                                setTagColor(t.id, c);
-                                setColorFor(null);
-                              }}
-                              className="w-5 h-5 rounded-full border border-white/20"
-                              style={{ background: c }}
-                            />
-                          ))}
-                          <input
-                            type="color"
-                            value={color}
-                            onChange={(e) => setTagColor(t.id, e.target.value)}
-                            className="w-5 h-5 p-0 bg-transparent border-0"
-                            title="Custom colour"
-                          />
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-            </div>
-          </div>
-        )}
-      </aside>
-
-      {/* Pane 2: thumbnail library grouped by tag */}
-      <section className="flex-1 min-w-0 flex flex-col min-h-0">
-        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-white/[0.08] bg-[#0E1117] shrink-0">
-          <div className="relative w-64 max-w-full">
-            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search name, animation, skin…"
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#171B24] border border-white/10 rounded-lg text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-orange-500/60"
-            />
-          </div>
-          {newTagOpen ? (
-            <form
-              className="flex items-center gap-1"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (addTag(newTagName)) {
-                  setNewTagName('');
-                  setNewTagOpen(false);
-                }
-              }}
-            >
-              <input
-                autoFocus
-                value={newTagName}
-                onChange={(e) => setNewTagName(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Escape') {
-                    setNewTagOpen(false);
-                    setNewTagName('');
-                  }
-                }}
-                placeholder="New tag name"
-                className="w-40 px-2 py-1.5 text-xs bg-[#171B24] border border-orange-500/60 rounded-lg text-slate-100 focus:outline-none"
-              />
-              <button type="submit" className="p-1.5 rounded-md text-emerald-300 hover:bg-white/10" title="Add tag">
-                <Check className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setNewTagOpen(false);
-                  setNewTagName('');
-                }}
-                className="p-1.5 rounded-md text-slate-400 hover:bg-white/10"
-                title="Cancel"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </form>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setNewTagOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171B24] border border-white/10 text-slate-200 hover:border-orange-500/60"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Tag
-            </button>
+              <div style={{ fontSize: 11, lineHeight: 1.5, color: '#94A3B8' }}>
+                Click the small square to change a tag color. Drag a thumbnail onto a tag to assign it.
+              </div>
+            </>
           )}
-          <span className="ml-auto text-xs text-slate-500">
-            {visibleItems.length} / {everyItem.length} items
-          </span>
-        </div>
+        </aside>
 
-        {data.tags.length > 0 && (
-          <div className="flex items-center gap-2 px-4 py-1.5 border-b border-white/[0.06] bg-[#0E1117] shrink-0 overflow-hidden whitespace-nowrap">
-            <span className="text-[10px] uppercase tracking-wide text-slate-500 shrink-0">Tag</span>
-            <div className="flex rounded-md bg-[#171B24] p-0.5 text-[11px] shrink-0">
-              {(['all', 'selected'] as const).map((v) => (
+        {/* Pane 2: library */}
+        <section style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', background: '#0E1117' }}>
+          <div style={{ height: 56, flex: 'none', display: 'flex', alignItems: 'center', gap: 12, padding: '0 20px', borderBottom: border }}>
+            <div style={{ position: 'relative', width: 250 }}>
+              <Search className="w-3.5 h-3.5" style={{ position: 'absolute', left: 11, top: 9, color: '#94A3B8' }} />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search name, animation, skin…"
+                style={{ width: '100%', boxSizing: 'border-box', height: 32, padding: '0 10px 0 32px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#F1F5F9', fontSize: 12 }}
+              />
+            </div>
+            <div style={{ display: 'flex', padding: 3, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
+              {(['tag', 'grid'] as const).map((g) => (
                 <button
-                  key={v}
+                  key={g}
                   type="button"
-                  onClick={() => setTagView(v)}
-                  className={`px-2 py-0.5 rounded ${tagView === v ? 'bg-[#232938] text-white' : 'text-slate-400'}`}
+                  onClick={() => setGroupMode(g)}
+                  style={{ padding: '5px 12px', borderRadius: 6, border: 0, background: groupMode === g ? 'rgba(255,255,255,.1)' : 'transparent', color: groupMode === g ? '#fff' : '#94A3B8', fontSize: 12, fontWeight: 600 }}
                 >
-                  {v === 'all' ? 'All' : `Selected ${tagFilter.size}`}
+                  {g === 'tag' ? 'Group by tag' : 'Grid'}
                 </button>
               ))}
             </div>
-            <div className="flex gap-1.5 overflow-hidden min-w-0">
-              {data.tags.map((t) => {
-                const on = tagFilter.has(t.id);
-                const color = t.color ?? '#94a3b8';
-                return (
+            <span style={{ marginLeft: 'auto', fontSize: 12, color: '#94A3B8' }}>Card size</span>
+            <input
+              type="range"
+              min={120}
+              max={240}
+              value={cardSize}
+              onChange={(e) => setCardSize(Number(e.target.value))}
+              style={{ width: 90, accentColor: '#FB923C' }}
+              aria-label="Card size"
+            />
+          </div>
+
+          {/* Quick tag bar */}
+          <div style={{ height: 52, flex: 'none', display: 'flex', alignItems: 'center', gap: 6, padding: '0 16px', overflow: 'hidden', whiteSpace: 'nowrap', borderBottom: border, background: '#11141B' }}>
+            <span style={{ flex: 'none', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', marginRight: 2 }}>TAG</span>
+            {[...data.tags.map((t) => ({ id: t.id, name: t.name, color: t.color ?? '#94A3B8' })), { id: UNTAGGED, name: 'Untagged', color: '#64748B' }].map((t) => {
+              const on = tagFilter.has(t.id);
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  title={t.name}
+                  onClick={() => toggleTagFilter(t.id)}
+                  style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 28, padding: '0 9px', borderRadius: 14, background: on ? 'rgba(255,255,255,.1)' : 'transparent', border: `1px solid ${on ? t.color : 'rgba(255,255,255,.14)'}`, color: on ? '#FFFFFF' : '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                >
+                  <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color }} />
+                  {t.name}
+                  <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{tagCount(t.id)}</span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              aria-label="New tag"
+              onClick={() => {
+                setLeftMode('tags');
+                setNewTagOpen(true);
+              }}
+              style={{ flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 28, height: 28, borderRadius: 14, background: 'transparent', border: '1px dashed rgba(255,255,255,.25)', color: '#CBD5E1' }}
+            >
+              <Plus className="w-3.5 h-3.5" />
+            </button>
+            <div style={{ flex: 'none', marginLeft: 'auto', display: 'flex', padding: 3, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
+              <button type="button" title="Show all tags" onClick={() => setTagView('all')} style={pill(tagView === 'all')}>
+                All
+              </button>
+              <button type="button" title="Show selected tags only" onClick={() => setTagView('selected')} style={pill(tagView === 'selected')}>
+                Selected {tagFilter.size}
+              </button>
+            </div>
+          </div>
+
+          {error && (
+            <div className="px-4 py-2 text-xs text-red-300 bg-red-500/10 border-b border-red-500/20 flex items-center gap-2">
+              <span className="flex-1">{error}</span>
+              <button type="button" onClick={() => setError(null)} className="text-red-300/70 hover:text-red-200">
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
+          <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+            {everyItem.length === 0 && !scanning && (
+              <div className="max-w-lg mx-auto text-center py-16 space-y-2">
+                <p className="text-sm text-slate-300">No thumbnails in this folder yet.</p>
+                <p className="text-xs text-slate-500">
+                  Open a file in JSON Preview, tick the checkbox next to the animations you want, then open the Render Queue and press
+                  Render. Thumbnails are written to a <code>_thumbs</code> folder next to the spine file; press Rescan afterwards.
+                </p>
+              </div>
+            )}
+
+            {groupMode === 'grid' ? (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>{visibleItems.map((it) => renderCard(it))}</div>
+            ) : (
+              sections.map((sec) => (
+                <Section
+                  key={sec.id}
+                  id={sec.id}
+                  title={sec.name}
+                  color={sec.color}
+                  items={sec.items}
+                  real={sec.real}
+                  expanded={expandedRows.has(sec.id)}
+                  onToggleExpanded={() => toggleRow(sec.id)}
+                  onRename={(name) => renameTag(sec.id, name)}
+                  onDelete={() => deleteTag(sec.id)}
+                  onDropItem={sec.real ? (itemId) => setItemTag(itemId, sec.id, true) : undefined}
+                  renderCard={(it) => renderCard(it, sec.real ? sec.id : undefined)}
+                />
+              ))
+            )}
+          </div>
+        </section>
+
+        {/* Pane 3: preview / edit */}
+        {editSeq && root ? (
+          <div style={{ width: 440, flex: 'none', display: 'flex', minHeight: 0, background: '#11141B', borderLeft: border }}>
+            <SeqEditor
+              key={editSeq.id}
+              seq={editSeq}
+              root={root}
+              isActive={isActive}
+              existingNames={
+                new Set(
+                  (split?.seqs ?? seqItems.map((q) => q.seq))
+                    .filter((q) => q.folderPath === editSeq.folderPath)
+                    .map((q) => q.name)
+                )
+              }
+              onChanged={(msg) => {
+                thumbnailCache.invalidatePrefix(`${editSeq.id}|`);
+                showToast(msg);
+                void scan(root).then(() => split && void openSplit(split.item, true));
+              }}
+              onClose={() => setEditSeq(null)}
+            />
+          </div>
+        ) : (
+          <LibraryPreview item={selectedItem} isActive={isActive} onOpenJsonPreview={onOpenJsonPreview}>
+            {selectedItem && (
+              <div style={{ padding: '12px 18px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: '#94A3B8' }}>THIS THUMBNAIL&apos;S TAGS</div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {currentItemTags.map((tid) => {
+                    const t = tagOf(tid);
+                    if (!t) return null;
+                    return (
+                      <span key={tid} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 6px 4px 9px', borderRadius: 14, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600 }}>
+                        <span style={{ width: 8, height: 8, borderRadius: 2, background: t.color ?? '#94A3B8' }} />
+                        {t.name}
+                        <button type="button" onClick={() => setItemTag(selectedItem.id, tid, false)} style={{ color: '#94A3B8' }} aria-label={`Remove ${t.name}`}>
+                          ×
+                        </button>
+                      </span>
+                    );
+                  })}
                   <button
-                    key={t.id}
                     type="button"
-                    onClick={() => toggleTagFilter(t.id)}
-                    className={`flex-none flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] border ${
-                      on ? 'text-white' : 'text-slate-400 border-white/10 hover:text-slate-200'
-                    }`}
-                    style={on ? { borderColor: color, background: `${color}33` } : undefined}
+                    onClick={(e) => {
+                      setMenuSub(true);
+                      setMenu({ x: e.clientX, y: e.clientY, itemId: selectedItem.id });
+                      e.stopPropagation();
+                    }}
+                    style={{ padding: '4px 10px', borderRadius: 14, background: 'transparent', border: '1px dashed rgba(255,255,255,.25)', color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}
                   >
-                    <span className="w-2 h-2 rounded-full" style={{ background: color }} />
-                    {t.name}
+                    + Add tag
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void importToSpine(selectedItem)}
+                  style={{ marginTop: 8, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 13, fontWeight: 700 }}
+                >
+                  <Download className="w-4 h-4" />
+                  Import to Spine
+                </button>
+                <div style={{ fontSize: 11, color: '#94A3B8', lineHeight: 1.45 }}>
+                  Copies the path and reveals the skeleton file so you can drop it into the Spine Editor window.
+                </div>
+              </div>
+            )}
+          </LibraryPreview>
+        )}
+      </div>
+
+      <footer style={{ height: 28, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', background: '#0E1117', borderTop: border, fontSize: 12, color: '#94A3B8' }}>
+        <span>
+          {allItems.length} thumbnails · {seqItems.length} sequences · {folderCount} folders
+          {scanning ? ' · scanning…' : ''}
+        </span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <Check className="w-3.5 h-3.5" color="#4ADE80" />
+          {lastSaved ? `Tags saved at ${lastSaved} · ` : 'Tags stored in '}
+          <span style={{ fontFamily: mono }}>_library/library.json</span>
+        </span>
+      </footer>
+
+      {/* Tag colour popover */}
+      {colorPop && (() => {
+        const t = tagOf(colorPop.id);
+        if (!t) return null;
+        return (
+          <div
+            style={{ ...panelStyle, position: 'fixed', left: colorPop.x, top: colorPop.y, width: 236, padding: 12, zIndex: 60 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+              <span style={{ width: 10, height: 10, borderRadius: 3, background: t.color ?? '#94A3B8' }} />
+              <span style={{ fontWeight: 700 }}>Tag color · {t.name}</span>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6,1fr)', gap: 8 }}>
+              {TAG_COLORS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-label={`Pick color ${c}`}
+                  onClick={() => {
+                    setHexDraft(c);
+                    setTagColor(t.id, c);
+                  }}
+                  style={{ width: 28, height: 28, borderRadius: 8, background: c, padding: 0, border: (t.color ?? '').toLowerCase() === c.toLowerCase() ? '2px solid #FFFFFF' : '1px solid rgba(255,255,255,.2)' }}
+                />
+              ))}
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 }}>
+              <span style={{ fontSize: 12, color: '#94A3B8' }}>HEX</span>
+              <input
+                value={hexDraft}
+                onChange={(e) => setHexDraft(e.target.value)}
+                style={{ flex: 1, minWidth: 0, height: 28, boxSizing: 'border-box', padding: '0 8px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.14)', borderRadius: 6, color: '#F1F5F9', fontFamily: mono, fontSize: 12 }}
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  if (/^#[0-9a-fA-F]{6}$/.test(hexDraft.trim())) setTagColor(t.id, hexDraft.trim());
+                  setColorPop(null);
+                }}
+                style={{ height: 28, padding: '0 12px', background: '#F97316', border: 0, borderRadius: 6, color: '#0B0D11', fontSize: 12, fontWeight: 700 }}
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* Thumbnail context menu */}
+      {menu && menuItem && (
+        <div
+          style={{ ...panelStyle, position: 'fixed', zIndex: 60, width: 232, left: Math.min(menu.x, window.innerWidth - 480), top: Math.min(menu.y, window.innerHeight - 280) }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {!isSeqItem(menuItem) && (
+            <>
+              <button type="button" style={menuRow(true)} onClick={() => void openSplit(menuItem)}>
+                <LayoutGrid className="w-4 h-4" color="#FB923C" />
+                <span style={{ flex: 1 }}>Split images</span>
+              </button>
+              <button type="button" style={menuRow()} onClick={() => void importToSpine(menuItem)}>
+                <Download className="w-4 h-4" color="#94A3B8" />
+                <span style={{ flex: 1 }}>Import to Spine</span>
+              </button>
+            </>
+          )}
+          <button
+            type="button"
+            style={menuRow()}
+            onClick={() =>
+              isSeqItem(menuItem)
+                ? void revealInExplorer(menuItem.relPath, menuItem.seq.frames[0]?.name)
+                : void revealInExplorer(menuItem.asset.relPath, menuItem.asset.skeletonFile)
+            }
+          >
+            <FolderOpen className="w-4 h-4" color="#94A3B8" />
+            <span style={{ flex: 1 }}>Open in Explorer</span>
+          </button>
+          <button type="button" style={{ ...menuRow(menuSub), marginTop: 6 }} onClick={() => setMenuSub((v) => !v)}>
+            <TagIcon className="w-4 h-4" color="#94A3B8" />
+            <span style={{ flex: 1 }}>Assign tag</span>
+            <span style={{ fontSize: 11, color: '#94A3B8' }}>▸</span>
+          </button>
+          {menu.tagId && (
+            <button
+              type="button"
+              style={{ ...menuRow(false, true), marginTop: 6 }}
+              onClick={() => {
+                setItemTag(menuItem.id, menu.tagId!, false);
+                setMenu(null);
+              }}
+            >
+              <X className="w-4 h-4" />
+              <span style={{ flex: 1 }}>Remove from this tag</span>
+            </button>
+          )}
+          {(data.items[menuItem.id]?.length ?? 0) > 0 && !menu.tagId && (
+            <button
+              type="button"
+              style={{ ...menuRow(false, true), marginTop: 6 }}
+              onClick={() => {
+                clearItemTags(menuItem.id);
+                setMenu(null);
+              }}
+            >
+              <X className="w-4 h-4" />
+              <span style={{ flex: 1 }}>Remove all tags</span>
+            </button>
+          )}
+          {menuSub && (
+            <div style={{ ...panelStyle, position: 'absolute', left: 238, top: 0, width: 200, maxHeight: 260, overflowY: 'auto' }}>
+              {data.tags.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: '#94A3B8' }}>No tags yet.</p>}
+              {data.tags.map((t) => {
+                const on = data.items[menuItem.id]?.includes(t.id) ?? false;
+                return (
+                  <button key={t.id} type="button" style={menuRow()} onClick={() => setItemTag(menuItem.id, t.id, !on)}>
+                    <span style={{ width: 12, flex: 'none' }}>{on && <Check className="w-3.5 h-3.5" color="#FB923C" />}</span>
+                    <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? '#94A3B8', flex: 'none' }} />
+                    <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.name}</span>
                   </button>
                 );
               })}
             </div>
-          </div>
-        )}
-
-        {error && (
-          <div className="px-4 py-2 text-xs text-red-300 bg-red-500/10 border-b border-red-500/20 flex items-center gap-2">
-            <span className="flex-1">{error}</span>
-            <button type="button" onClick={() => setError(null)} className="text-red-300/70 hover:text-red-200">
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        )}
-
-        <div className="flex-1 overflow-y-auto p-4 space-y-6">
-          {everyItem.length === 0 && !scanning && (
-            <div className="max-w-lg mx-auto text-center py-16 space-y-2">
-              <p className="text-sm text-slate-300">No thumbnails in this folder yet.</p>
-              <p className="text-xs text-slate-500">
-                Open a file in JSON Preview, tick the checkbox next to the animations you want, then
-                open the Render Queue and press Render. Thumbnails are written to a{' '}
-                <code>_thumbs</code> folder next to the spine file; press Rescan here afterwards.
-              </p>
-            </div>
-          )}
-
-          {rows.tagged.map(({ tag, items }) => (
-            <TagRow
-              key={tag.id}
-              title={tag.name}
-              color={tag.color}
-              items={items}
-              expanded={expandedRows.has(tag.id)}
-              onToggleExpanded={() => toggleRow(tag.id)}
-              onRename={(name) => renameTag(tag.id, name)}
-              onDelete={() => deleteTag(tag.id)}
-              onDropItem={(itemId) => setItemTag(itemId, tag.id, true)}
-              renderCard={renderCard}
-            />
-          ))}
-
-          {(rows.untagged.length > 0 || data.tags.length === 0) && everyItem.length > 0 && (
-            <TagRow
-              title="Untagged"
-              items={rows.untagged}
-              expanded={expandedRows.has('__untagged')}
-              onToggleExpanded={() => toggleRow('__untagged')}
-              renderCard={renderCard}
-            />
           )}
         </div>
-      </section>
-
-      {/* Pane 3: preview of the original spine files */}
-      <div className="w-[26rem] xl:w-[34rem] shrink-0 border-l border-white/[0.08] flex min-h-0">
-        {editSeq && root ? (
-          <SeqEditor
-            key={editSeq.id}
-            seq={editSeq}
-            root={root}
-            isActive={isActive}
-            existingNames={
-              new Set(
-                (split?.seqs ?? seqItems.map((q) => q.seq))
-                  .filter((q) => q.folderPath === editSeq.folderPath)
-                  .map((q) => q.name)
-              )
-            }
-            onChanged={(msg) => {
-              thumbnailCache.invalidatePrefix(`${editSeq.id}|`);
-              showToast(msg);
-              void scan(root).then(() => split && void openSplit(split.item, true));
-            }}
-            onClose={() => setEditSeq(null)}
-          />
-        ) : (
-          <LibraryPreview item={selectedItem} isActive={isActive} />
-        )}
-      </div>
+      )}
 
       {folderMenu && (
         <div
-          className="fixed z-50 min-w-[12rem] rounded-lg border border-white/10 bg-[#171B24] shadow-xl py-1 text-xs"
-          style={{ left: Math.min(folderMenu.x, window.innerWidth - 220), top: Math.min(folderMenu.y, window.innerHeight - 220) }}
+          style={{ ...panelStyle, position: 'fixed', zIndex: 60, width: 232, left: Math.min(folderMenu.x, window.innerWidth - 250), top: Math.min(folderMenu.y, window.innerHeight - 260) }}
           onClick={(e) => e.stopPropagation()}
         >
-          {[
-            ['Reveal in Explorer', () => void revealInExplorer(folderMenu.path.split('/').filter(Boolean))],
-            ['New subfolder…', () => void doNewSubfolder(folderMenu.path)],
-            ['Rescan this folder', () => root && void scan(root)],
-          ].map(([label, fn]) => (
-            <button
-              key={label as string}
-              type="button"
-              onClick={() => {
-                (fn as () => void)();
-                setFolderMenu(null);
-              }}
-              className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
-            >
-              {label as string}
+          {(
+            [
+              ['Reveal in Explorer', () => void revealInExplorer(folderMenu.path.split('/').filter(Boolean))],
+              ['New subfolder…', () => void doNewSubfolder(folderMenu.path)],
+              ['Rescan this folder', () => root && void scan(root)],
+            ] as Array<[string, () => void]>
+          ).map(([lbl, fn]) => (
+            <button key={lbl} type="button" style={menuRow()} onClick={() => { fn(); setFolderMenu(null); }}>
+              <span style={{ flex: 1 }}>{lbl}</span>
             </button>
           ))}
           {folderMenu.path && (
             <>
               <button
                 type="button"
+                style={menuRow()}
                 onClick={() => {
                   setRenamingFolder({ path: folderMenu.path, draft: folderMenu.path.split('/').pop() ?? '' });
                   setFolderMenu(null);
                 }}
-                className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
               >
-                Rename
+                <span style={{ flex: 1 }}>Rename</span>
+                <span style={{ fontSize: 11, color: '#94A3B8' }}>F2</span>
               </button>
               <button
                 type="button"
+                style={{ ...menuRow(false, true), marginTop: 6 }}
                 onClick={() => {
                   setDeletingFolder(folderMenu.path);
                   setFolderMenu(null);
                 }}
-                className="w-full px-3 py-1.5 text-left text-red-300 hover:bg-white/10 border-t border-white/[0.06] mt-1"
               >
-                Delete…
+                <span style={{ flex: 1 }}>Delete…</span>
               </button>
             </>
           )}
@@ -1102,18 +1362,20 @@ export function LibraryView({ kind, isActive }: Props) {
 
       {deletingFolder && (
         <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center" onClick={() => setDeletingFolder(null)}>
-          <div className="w-96 rounded-xl border border-white/10 bg-[#171B24] p-5 space-y-3" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-sm font-semibold text-white">Delete folder “{deletingFolder.split('/').pop()}”?</h3>
-            <p className="text-xs text-slate-400">
+          <div style={{ ...panelStyle, width: 400, padding: 20 }} onClick={(e) => e.stopPropagation()}>
+            <h3 style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 16, marginBottom: 8 }}>
+              Delete folder “{deletingFolder.split('/').pop()}”?
+            </h3>
+            <p style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.5, marginBottom: 14 }}>
               {native && absRoot
                 ? 'The folder and everything inside it moves to the Recycle Bin.'
                 : 'The folder and everything inside it is deleted permanently (link the Explorer path in the desktop app to use the Recycle Bin).'}
             </p>
-            <div className="flex justify-end gap-2 text-xs">
-              <button type="button" onClick={() => setDeletingFolder(null)} className="px-3 py-1.5 rounded-md border border-white/10 text-slate-200 hover:bg-white/10">
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+              <button type="button" onClick={() => setDeletingFolder(null)} style={{ height: 32, padding: '0 14px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600 }}>
                 Cancel
               </button>
-              <button type="button" onClick={() => void doDeleteFolder(deletingFolder)} className="px-3 py-1.5 rounded-md bg-red-500/80 text-white hover:bg-red-500">
+              <button type="button" onClick={() => void doDeleteFolder(deletingFolder)} style={{ height: 32, padding: '0 14px', background: '#DC2626', border: 0, borderRadius: 8, color: '#fff', fontSize: 12, fontWeight: 700 }}>
                 {native && absRoot ? 'Move to Recycle Bin' : 'Delete'}
               </button>
             </div>
@@ -1122,129 +1384,40 @@ export function LibraryView({ kind, isActive }: Props) {
       )}
 
       {toast && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg bg-[#232938] border border-white/10 text-xs text-slate-100 shadow-xl">
-          {toast}
-        </div>
+        <div style={{ ...panelStyle, position: 'fixed', bottom: 44, left: '50%', transform: 'translateX(-50%)', zIndex: 60, padding: '8px 16px', fontSize: 12 }}>{toast}</div>
       )}
-    </div>
 
-    {split && (
-      <div className="shrink-0 border-t border-white/[0.08] bg-[#0E1117] flex flex-col" style={{ maxHeight: drawerOpen ? '17rem' : undefined }}>
-        <div className="flex items-center gap-2 px-3 py-1.5 text-xs">
-          <button type="button" onClick={() => setDrawerOpen((o) => !o)} className="flex items-center gap-1 text-slate-200 hover:text-white">
-            {drawerOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-            Images · {split.item.label}
-          </button>
-          <span className="text-slate-500">
-            {split.seqs.filter((q) => q.frames.length > 1).length} seq · {split.seqs.filter((q) => q.frames.length === 1).length} single
-          </span>
-          <div className="flex rounded-md bg-[#171B24] p-0.5 ml-2">
-            {(['all', 'seq', 'single'] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                onClick={() => setSplitFilter(v)}
-                className={`px-2 py-0.5 rounded ${splitFilter === v ? 'bg-[#232938] text-white' : 'text-slate-400'}`}
-              >
-                {v === 'all' ? 'All' : v === 'seq' ? 'Sequences' : 'Singles'}
-              </button>
-            ))}
-          </div>
-          <button type="button" onClick={() => setSplit(null)} className="ml-auto p-1 text-slate-400 hover:text-white" title="Close Split">
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-        {drawerOpen && (
-          <div className="flex gap-3 overflow-x-auto px-3 pb-3 pt-1">
-            {split.seqs.length === 0 && <p className="text-xs text-slate-600 py-4">No images found.</p>}
-            {split.seqs
-              .filter((q) => splitFilter === 'all' || (splitFilter === 'seq') === q.frames.length > 1)
-              .sort((a, b) => Number(a.frames.length === 1) - Number(b.frames.length === 1))
-              .map((q) => (
-                <SeqCard
-                  key={q.id}
-                  seq={q}
-                  compact
-                  selected={editSeq?.id === q.id}
-                  tabActive={isActive}
-                  onSelect={() => {
-                    setEditSeq(q);
-                  }}
-                />
-              ))}
-          </div>
-        )}
-      </div>
-    )}
-
-      {menu && menuItem && (
-        <div
-          className="fixed z-50 min-w-[11rem] max-h-72 overflow-y-auto rounded-lg border border-white/10 bg-[#171B24] shadow-xl py-1 text-xs"
-          style={{
-            left: Math.min(menu.x, window.innerWidth - 200),
-            top: Math.min(menu.y, window.innerHeight - 300),
-          }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          {!isSeqItem(menuItem) && (
-            <>
-              <button
-                type="button"
-                onClick={() => void openSplit(menuItem)}
-                className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
-              >
-                Split images
-              </button>
-              <button
-                type="button"
-                onClick={() => void importToSpine(menuItem)}
-                className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
-              >
-                Import to Spine
-              </button>
-            </>
-          )}
-          <button
-            type="button"
-            onClick={() =>
-              isSeqItem(menuItem)
-                ? void revealInExplorer(menuItem.relPath, menuItem.seq.frames[0]?.name)
-                : void revealInExplorer(menuItem.asset.relPath, menuItem.asset.skeletonFile)
-            }
-            className="w-full px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
-          >
-            Open in Explorer
-          </button>
-          <div className="border-t border-white/[0.06] my-1" />
-          <p className="px-3 py-1 text-[10px] uppercase tracking-wide text-slate-500">Assign tag</p>
-          {data.tags.length === 0 && (
-            <p className="px-3 py-1.5 text-slate-500">No tags yet. Press “+ Tag” to create one.</p>
-          )}
-          {data.tags.map((tag: LibraryTag) => {
-            const on = data.items[menuItem.id]?.includes(tag.id) ?? false;
-            return (
-              <button
-                key={tag.id}
-                type="button"
-                onClick={() => setItemTag(menuItem.id, tag.id, !on)}
-                className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-slate-200 hover:bg-white/10"
-              >
-                <span className="w-3.5 shrink-0">{on && <Check className="w-3.5 h-3.5 text-orange-400" />}</span>
-                <span className="truncate">{tag.name}</span>
-              </button>
-            );
-          })}
-          {(data.items[menuItem.id]?.length ?? 0) > 0 && (
-            <button
-              type="button"
-              onClick={() => {
-                clearItemTags(menuItem.id);
-                setMenu(null);
-              }}
-              className="w-full px-3 py-1.5 text-left text-slate-400 hover:bg-white/10 border-t border-white/[0.06] mt-1"
-            >
-              Remove all tags
+      {split && (
+        <div style={{ position: 'fixed', left: 0, right: 0, bottom: 28, zIndex: 40, background: '#0E1117', borderTop: border, display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 16px', fontSize: 12 }}>
+            <button type="button" onClick={() => setDrawerOpen((o) => !o)} style={{ display: 'flex', alignItems: 'center', gap: 6, height: 30, padding: '0 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#E2E8F0', fontWeight: 600 }}>
+              {drawerOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+              {drawerOpen ? 'Hide' : 'Show'}
             </button>
+            <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 15 }}>Images folder</span>
+            {(['all', 'seq', 'single'] as const).map((v) => {
+              const n = split.seqs.filter((q) => (v === 'all' ? true : (v === 'seq') === q.frames.length > 1)).length;
+              return (
+                <button key={v} type="button" onClick={() => setSplitFilter(v)} style={{ height: 26, padding: '0 10px', borderRadius: 13, fontSize: 12, fontWeight: 600, background: splitFilter === v ? 'rgba(255,255,255,.1)' : 'transparent', border: `1px solid ${splitFilter === v ? '#CBD5E1' : 'rgba(255,255,255,.14)'}`, color: splitFilter === v ? '#fff' : '#CBD5E1' }}>
+                  {v === 'all' ? 'All' : v === 'seq' ? 'Sequence' : 'Singles'} {n}
+                </button>
+              );
+            })}
+            <span style={{ marginLeft: 'auto', color: '#94A3B8' }}>Consecutively numbered files are grouped into a sequence and autoplay</span>
+            <button type="button" onClick={() => setSplit(null)} style={{ padding: 4, color: '#94A3B8' }} title="Close Split">
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          {drawerOpen && (
+            <div style={{ display: 'flex', gap: 12, overflowX: 'auto', padding: '4px 16px 14px' }}>
+              {split.seqs.length === 0 && <p style={{ fontSize: 12, color: '#64748B', padding: '16px 0' }}>No images found.</p>}
+              {split.seqs
+                .filter((q) => splitFilter === 'all' || (splitFilter === 'seq') === q.frames.length > 1)
+                .sort((a, b) => Number(a.frames.length === 1) - Number(b.frames.length === 1))
+                .map((q) => (
+                  <SeqCard key={q.id} seq={q} compact selected={editSeq?.id === q.id} tabActive={isActive} onSelect={() => setEditSeq(q)} />
+                ))}
+            </div>
           )}
         </div>
       )}
@@ -1252,46 +1425,32 @@ export function LibraryView({ kind, isActive }: Props) {
   );
 }
 
-interface TagRowProps {
+interface SectionProps {
+  id: string;
   title: string;
-  color?: string;
+  color: string;
   items: AnyItem[];
+  real: boolean;
   expanded: boolean;
   onToggleExpanded: () => void;
-  /** Present only for real tags (not the "untagged" row). */
-  onRename?: (name: string) => void;
-  onDelete?: () => void;
+  onRename: (name: string) => void;
+  onDelete: () => void;
   onDropItem?: (itemId: string) => void;
   renderCard: (item: AnyItem) => React.ReactNode;
 }
 
-function TagRow({
-  title,
-  color,
-  items,
-  expanded,
-  onToggleExpanded,
-  onRename,
-  onDelete,
-  onDropItem,
-  renderCard,
-}: TagRowProps) {
+function Section({ title, color, items, real, expanded, onToggleExpanded, onRename, onDelete, onDropItem, renderCard }: SectionProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(title);
-  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [dragOver, setDragOver] = useState(false);
-
-  const finishRename = () => {
-    if (draft.trim() && draft.trim() !== title) onRename?.(draft);
-    setEditing(false);
-  };
+  const iconBtn: React.CSSProperties = { display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: '#94A3B8' };
 
   return (
     <div
       onDragOver={(e) => {
         if (onDropItem && e.dataTransfer.types.includes(DRAG_MIME)) {
           e.preventDefault();
-          e.dataTransfer.dropEffect = 'copy';
           setDragOver(true);
         }
       }}
@@ -1304,102 +1463,58 @@ function TagRow({
           onDropItem(id);
         }
       }}
-      className={`rounded-xl border p-3 transition-colors ${
-        dragOver ? 'border-orange-500 bg-orange-500/10' : 'border-white/[0.06] bg-white/[0.015]'
-      }`}
+      style={{ borderRadius: 12, outline: dragOver ? '2px dashed #F97316' : 'none', outlineOffset: 4 }}
     >
-      <div className="flex items-center gap-2 mb-2.5 min-h-[1.75rem]">
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 30, marginBottom: 8 }}>
+        <span style={{ width: 10, height: 10, borderRadius: 3, background: color }} />
         {editing ? (
-          <form
-            className="flex items-center gap-1"
-            onSubmit={(e) => {
-              e.preventDefault();
-              finishRename();
+          <input
+            autoFocus
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                if (draft.trim() && draft.trim() !== title) onRename(draft);
+                setEditing(false);
+              }
+              if (e.key === 'Escape') setEditing(false);
             }}
-          >
-            <input
-              autoFocus
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Escape') setEditing(false);
-              }}
-              onBlur={finishRename}
-              className="w-44 px-2 py-1 text-sm bg-[#171B24] border border-orange-500/60 rounded-md text-white focus:outline-none"
-            />
-          </form>
+            onBlur={() => setEditing(false)}
+            style={{ height: 26, padding: '0 8px', background: '#0B0D11', border: '1px solid #F97316', borderRadius: 6, color: '#fff', fontSize: 14 }}
+          />
         ) : (
-          <h3 className="text-sm font-semibold text-white truncate flex items-center gap-2">
-            {color && <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: color }} />}
-            {title}
-          </h3>
+          <h3 style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 16 }}>{title}</h3>
         )}
-        <span className="text-xs text-slate-500">{items.length}</span>
-
-        {onRename && !editing && !confirmingDelete && (
-          <button
-            type="button"
-            onClick={() => {
-              setDraft(title);
-              setEditing(true);
-            }}
-            className="p-1 rounded text-slate-500 hover:text-slate-200 hover:bg-white/10"
-            title="Rename tag"
-          >
-            <Pencil className="w-3.5 h-3.5" />
-          </button>
+        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: '#94A3B8', padding: '2px 7px', background: '#171B24', borderRadius: 10 }}>{items.length}</span>
+        {real && !editing && !confirming && (
+          <>
+            <button type="button" aria-label="Rename tag" style={iconBtn} onClick={() => { setDraft(title); setEditing(true); }}>
+              <Pencil className="w-3.5 h-3.5" />
+            </button>
+            <button type="button" aria-label="Delete tag" style={iconBtn} onClick={() => setConfirming(true)}>
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+          </>
         )}
-        {onDelete && !editing && !confirmingDelete && (
-          <button
-            type="button"
-            onClick={() => setConfirmingDelete(true)}
-            className="p-1 rounded text-slate-500 hover:text-red-300 hover:bg-white/10"
-            title="Delete tag (files are kept)"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-          </button>
-        )}
-        {confirmingDelete && (
-          <span className="flex items-center gap-1.5 text-xs text-slate-300">
+        {confirming && (
+          <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#CBD5E1' }}>
             Delete this tag? Files are kept.
-            <button
-              type="button"
-              onClick={() => {
-                setConfirmingDelete(false);
-                onDelete?.();
-              }}
-              className="px-2 py-0.5 rounded bg-red-500/20 text-red-200 hover:bg-red-500/30"
-            >
-              Delete
-            </button>
-            <button
-              type="button"
-              onClick={() => setConfirmingDelete(false)}
-              className="px-2 py-0.5 rounded border border-white/10 hover:bg-white/10"
-            >
-              Cancel
-            </button>
+            <button type="button" onClick={() => { setConfirming(false); onDelete(); }} style={{ padding: '2px 8px', borderRadius: 6, background: 'rgba(239,68,68,.2)', color: '#FCA5A5', border: 0 }}>Delete</button>
+            <button type="button" onClick={() => setConfirming(false)} style={{ padding: '2px 8px', borderRadius: 6, border: '1px solid rgba(255,255,255,.14)', background: 'transparent', color: '#CBD5E1' }}>Cancel</button>
           </span>
         )}
-
         {items.length > 0 && (
-          <button
-            type="button"
-            onClick={onToggleExpanded}
-            className="ml-auto text-xs text-slate-400 hover:text-white"
-          >
-            {expanded ? 'Collapse' : 'Show all'}
+          <button type="button" onClick={onToggleExpanded} style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', background: 'transparent', border: 0, borderRadius: 6, color: '#FB923C', fontSize: 12, fontWeight: 600 }}>
+            {expanded ? 'Collapse' : `View all (${items.length})`}
+            <ChevronRight className="w-3.5 h-3.5" />
           </button>
         )}
       </div>
-
       {items.length === 0 ? (
-        <p className="text-xs text-slate-600 py-3">
-          {onDropItem ? 'Drag thumbnails here, or right-click a thumbnail to assign this tag.' : 'Empty.'}
-        </p>
+        <p style={{ fontSize: 12, color: '#64748B', padding: '8px 0' }}>{real ? 'Drag thumbnails here, or right-click a thumbnail to assign this tag.' : 'Empty.'}</p>
       ) : (
-        <div className={expanded ? 'flex flex-wrap gap-3' : 'flex gap-3 overflow-x-auto pb-2'}>
-          {items.map(renderCard)}
+        <div style={expanded ? { display: 'flex', flexWrap: 'wrap', gap: 12 } : { display: 'flex', gap: 12, overflow: 'hidden', maskImage: 'linear-gradient(90deg,#000 94%,transparent)' }}>
+          {items.map((it) => renderCard(it))}
         </div>
       )}
     </div>

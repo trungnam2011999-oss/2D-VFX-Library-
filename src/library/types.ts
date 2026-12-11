@@ -70,15 +70,18 @@ export interface LibraryTag {
 }
 
 export const TAG_COLORS = [
-  '#f97316',
-  '#ef4444',
-  '#eab308',
-  '#22c55e',
-  '#14b8a6',
-  '#3b82f6',
-  '#8b5cf6',
-  '#ec4899',
-  '#94a3b8',
+  '#F97316',
+  '#EF4444',
+  '#F59E0B',
+  '#EAB308',
+  '#84CC16',
+  '#4ADE80',
+  '#14B8A6',
+  '#38BDF8',
+  '#3B82F6',
+  '#8B5CF6',
+  '#C084FC',
+  '#EC4899',
 ];
 
 /** `<root>/_library/library.json` */

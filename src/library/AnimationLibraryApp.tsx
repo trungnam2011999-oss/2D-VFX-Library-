@@ -12,31 +12,72 @@ const SUB_TABS: Array<{ kind: LibraryKind; label: string }> = [
  * each with its own source folder and its own tags. Both stay mounted so scan results,
  * selection and tags survive switching tabs.
  */
-export default function AnimationLibraryApp({ isActive }: { isActive: boolean }) {
+export default function AnimationLibraryApp({
+  isActive,
+  onOpenJsonPreview,
+}: {
+  isActive: boolean;
+  onOpenJsonPreview?: () => void;
+}) {
   const [kind, setKind] = useState<LibraryKind>('vfx');
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [counts, setCounts] = useState<Record<LibraryKind, number>>({ vfx: 0, animation: 0 });
 
   return (
     <div className="flex-1 flex flex-col min-w-0 min-h-0">
-      <div className="flex items-center gap-1 px-6 py-2 border-b border-white/[0.08] bg-[#0E1117] shrink-0">
-        {SUB_TABS.map((t) => (
-          <button
-            key={t.kind}
-            type="button"
-            onClick={() => setKind(t.kind)}
-            className={`px-4 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-              kind === t.kind
-                ? 'bg-orange-500/15 text-orange-200 border border-orange-500/40'
-                : 'text-slate-400 hover:text-slate-100 border border-transparent'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
+      <div
+        style={{
+          height: 48,
+          flex: 'none',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '0 24px',
+          background: '#0E1117',
+          borderBottom: '1px solid rgba(255,255,255,.08)',
+        }}
+      >
+        <div style={{ display: 'flex', gap: 6 }}>
+          {SUB_TABS.map((t) => {
+            const on = kind === t.kind;
+            return (
+              <button
+                key={t.kind}
+                type="button"
+                onClick={() => setKind(t.kind)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '7px 14px',
+                  borderRadius: 8,
+                  background: on ? 'rgba(249,115,22,.15)' : 'transparent',
+                  border: `1px solid ${on ? 'rgba(249,115,22,.5)' : 'transparent'}`,
+                  color: on ? '#FED7AA' : '#94A3B8',
+                  fontSize: 13,
+                  fontWeight: on ? 700 : 600,
+                }}
+              >
+                {t.label}
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, opacity: 0.85 }}>
+                  {counts[t.kind]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div ref={setSlot} />
       </div>
 
       {SUB_TABS.map((t) => (
         <div key={t.kind} className={kind === t.kind ? 'flex-1 flex min-h-0' : 'hidden'}>
-          <LibraryView kind={t.kind} isActive={isActive && kind === t.kind} />
+          <LibraryView
+            kind={t.kind}
+            isActive={isActive && kind === t.kind}
+            statusSlot={slot}
+            onCount={(n) => setCounts((c) => (c[t.kind] === n ? c : { ...c, [t.kind]: n }))}
+            onOpenJsonPreview={onOpenJsonPreview}
+          />
         </div>
       ))}
     </div>

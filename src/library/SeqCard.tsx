@@ -8,6 +8,7 @@ interface Props {
   tabActive: boolean;
   /** Small card used in the Split drawer. */
   compact?: boolean;
+  width?: number;
   onSelect: () => void;
   onContextMenu?: (e: React.MouseEvent) => void;
   onDragStart?: (e: React.DragEvent) => void;
@@ -15,9 +16,10 @@ interface Props {
 
 const MAX_PLAY_FRAMES = 36;
 const PLAY_FPS = 16;
+const PLAY_FPS_NOMINAL = 25;
 
 /** Image-sequence card: frames are loaded lazily when visible and auto-played in a loop. */
-export function SeqCard({ seq, label, selected, tabActive, compact, onSelect, onContextMenu, onDragStart }: Props) {
+export function SeqCard({ seq, label, selected, tabActive, compact, width = 168, onSelect, onContextMenu, onDragStart }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [urls, setUrls] = useState<string[]>([]);
@@ -73,6 +75,9 @@ export function SeqCard({ seq, label, selected, tabActive, compact, onSelect, on
     return () => window.clearInterval(t);
   }, [urls, visible, tabActive]);
 
+  const mono = "'JetBrains Mono', monospace";
+  const w = compact ? 132 : width;
+  const dur = (seq.frames.length / PLAY_FPS_NOMINAL).toFixed(2);
   return (
     <div
       draggable={!!onDragStart}
@@ -80,23 +85,50 @@ export function SeqCard({ seq, label, selected, tabActive, compact, onSelect, on
       onContextMenu={onContextMenu}
       onClick={onSelect}
       title={`${label ?? seq.name}\n${isSingle ? 'Single image' : `${seq.frames.length} frames`}`}
-      className={`shrink-0 ${compact ? 'w-32' : 'w-52'} cursor-pointer rounded-xl border overflow-hidden bg-[#0B0D11] ${
-        selected ? 'border-orange-500 ring-1 ring-orange-500/60' : 'border-white/[0.08] hover:border-white/25'
-      }`}
+      style={{
+        flex: `0 0 ${w}px`,
+        width: w,
+        boxSizing: 'border-box',
+        borderRadius: 12,
+        overflow: 'hidden',
+        background: '#11141B',
+        cursor: 'pointer',
+        border: `1px solid ${selected ? '#F97316' : 'rgba(255,255,255,.08)'}`,
+        boxShadow: selected ? '0 0 0 1px rgba(249,115,22,.6), 0 8px 24px rgba(249,115,22,.18)' : 'none',
+      }}
     >
-      <div ref={boxRef} className={`${compact ? 'h-24' : 'h-36'} flex items-center justify-center bg-[#0B0D11] relative`}>
+      <div
+        ref={boxRef}
+        style={{
+          position: 'relative',
+          height: compact ? 84 : Math.round((w * 104) / 168),
+          background: '#0B0D11',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
         {urls.length > 0 ? (
-          <img src={urls[idx % urls.length]} alt="" draggable={false} className="max-w-full max-h-full object-contain" />
+          <img src={urls[idx % urls.length]} alt="" draggable={false} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
         ) : (
-          <span className="text-[11px] text-slate-600">{failed ? 'Cannot read file' : '…'}</span>
+          <span style={{ fontSize: 11, color: '#475569' }}>{failed ? 'Cannot read file' : '…'}</span>
         )}
-        <span className="absolute top-1 left-1 px-1.5 rounded bg-black/60 text-[9px] font-semibold text-sky-300">
-          {isSingle ? 'IMG' : 'SEQ'}
-        </span>
+        {!isSingle && (
+          <span style={{ position: 'absolute', right: 6, top: 6, padding: '2px 6px', borderRadius: 5, background: 'rgba(249,115,22,.92)', color: '#0B0D11', fontFamily: mono, fontSize: 11, fontWeight: 600 }}>
+            SEQ {seq.frames.length}f
+          </span>
+        )}
+        {!isSingle && !compact && (
+          <span style={{ position: 'absolute', right: 6, bottom: 6, padding: '1px 6px', borderRadius: 4, background: 'rgba(0,0,0,.6)', color: '#CBD5E1', fontFamily: mono, fontSize: 11 }}>
+            {dur}s
+          </span>
+        )}
       </div>
-      <div className="px-2 py-1 bg-[#11141B] border-t border-white/[0.06]">
-        <p className="text-xs text-slate-200 truncate">{label ?? seq.name}</p>
-        <p className="text-[10px] text-slate-500">{isSingle ? 'image' : `${seq.frames.length}f`}</p>
+      <div style={{ padding: '8px 10px 9px' }}>
+        <div style={{ fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label ?? seq.name}</div>
+        <div style={{ marginTop: 2, fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {isSingle ? 'image' : `PNG seq · ${seq.frames.length} frame`}
+        </div>
       </div>
     </div>
   );

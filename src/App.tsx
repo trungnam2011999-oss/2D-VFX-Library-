@@ -1253,7 +1253,22 @@ export default function App() {
         </nav>
 
         <div className="flex items-center justify-end gap-2 shrink-0 min-w-[110px]">
-          <div className="relative shrink-0">
+          {mainApp === 'library' && (
+            <a
+              href={(() => {
+                const url = new URL(window.location.href);
+                url.searchParams.set('tab', 'library');
+                return url.toString();
+              })()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold bg-[#171B24] hover:bg-white/10 text-slate-200 border border-white/10 rounded-lg whitespace-nowrap shrink-0"
+            >
+              <ExternalLink className="w-3.5 h-3.5 text-orange-400" />
+              New Window
+            </a>
+          )}
+          <div className={`relative shrink-0 ${mainApp === 'library' ? 'hidden' : ''}`}>
             <button
               type="button"
               onClick={() => setMoreOpen((o) => !o)}
@@ -2548,7 +2563,7 @@ export default function App() {
             : 'hidden'
         }
       >
-        <AnimationLibraryApp isActive={mainApp === 'library'} />
+        <AnimationLibraryApp isActive={mainApp === 'library'} onOpenJsonPreview={() => setMainApp('spine')} />
       </div>
 
       {/* Global Drag & Drop Overlay (SpineStage Tab) */}

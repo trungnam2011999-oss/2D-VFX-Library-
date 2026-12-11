@@ -144,7 +144,7 @@ export const ConflictRenameModal: React.FC<ConflictRenameModalProps> = ({
                       value={item.proposedName}
                       onChange={(e) => updateDraft(item.id, { proposedName: e.target.value })}
                       className={`w-full h-8 px-3 rounded-md bg-[#0D0F13] border text-xs font-mono text-[#F3F6FC] focus:outline-none ${
-                        err ? 'border-red-400' : 'border-[#252B37] focus:border-[#3B82F6]'
+                        err ? 'border-red-400' : 'border-[#252B37] focus:border-[#F97316]'
                       }`}
                     />
                     {err && <p className="text-[11px] text-red-400">{err}</p>}
@@ -173,7 +173,7 @@ export const ConflictRenameModal: React.FC<ConflictRenameModalProps> = ({
             type="button"
             disabled={hasAnyError}
             onClick={() => onConfirm(drafts)}
-            className="h-8 px-4 rounded-md bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-semibold disabled:opacity-40 transition-colors"
+            className="h-8 px-4 rounded-md bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold disabled:opacity-40 transition-colors"
           >
             Confirm &amp; Import
           </button>
@@ -247,7 +247,7 @@ export const TextInputModal: React.FC<TextInputModalProps> = ({
       >
         <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-[#1F242E]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#1D3557]/60 border border-[#3B82F6]/40 flex items-center justify-center text-[#60A5FA]">
+            <div className="w-8 h-8 rounded-lg bg-[#1D3557]/60 border border-[#F97316]/40 flex items-center justify-center text-[#FB923C]">
               {icon === 'folder' ? <FolderPlus className="w-4 h-4" /> : <Pencil className="w-4 h-4" />}
             </div>
             <div>
@@ -273,7 +273,7 @@ export const TextInputModal: React.FC<TextInputModalProps> = ({
             value={value}
             onChange={(e) => setValue(e.target.value)}
             className={`w-full h-9 px-3 rounded-md bg-[#0D0F13] border text-xs font-mono text-[#F3F6FC] focus:outline-none ${
-              error ? 'border-red-400' : 'border-[#252B37] focus:border-[#3B82F6]'
+              error ? 'border-red-400' : 'border-[#252B37] focus:border-[#F97316]'
             }`}
           />
           {error && <p className="text-[11px] text-red-400">{error}</p>}
@@ -290,7 +290,7 @@ export const TextInputModal: React.FC<TextInputModalProps> = ({
           <button
             type="submit"
             disabled={!!error}
-            className="h-8 px-4 rounded-md bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-semibold disabled:opacity-40 transition-colors"
+            className="h-8 px-4 rounded-md bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold disabled:opacity-40 transition-colors"
           >
             {confirmLabel}
           </button>
@@ -371,7 +371,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             className={`h-8 px-4 rounded-md text-xs font-semibold transition-colors ${
               destructive
                 ? 'bg-red-600 text-white hover:bg-red-500'
-                : 'bg-[#3B82F6] text-white hover:bg-[#2563EB]'
+                : 'bg-[#F97316] text-white hover:bg-[#EA580C]'
             }`}
           >
             {confirmLabel}
@@ -408,7 +408,7 @@ export const OverwriteConfirmModal: React.FC<OverwriteConfirmModalProps> = ({
       <div className="w-full max-w-md rounded-xl border border-[#262C38] bg-[#11141B] shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1F242E]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#3B82F6]/15 border border-[#3B82F6]/35 flex items-center justify-center text-[#60A5FA]">
+            <div className="w-8 h-8 rounded-lg bg-[#F97316]/15 border border-[#F97316]/35 flex items-center justify-center text-[#FB923C]">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
@@ -493,7 +493,7 @@ export const OverwriteConfirmModal: React.FC<OverwriteConfirmModalProps> = ({
           <button
             type="button"
             onClick={onConfirm}
-            className="h-8 px-4 rounded-md bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-semibold text-white transition-colors"
+            className="h-8 px-4 rounded-md bg-[#F97316] hover:bg-[#EA580C] text-xs font-semibold text-white transition-colors"
           >
             Backup &amp; Overwrite
           </button>

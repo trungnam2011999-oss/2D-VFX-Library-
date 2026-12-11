@@ -7,6 +7,7 @@ interface Props {
   selected: boolean;
   /** False while the Animation Library tab is hidden, so videos stop decoding. */
   tabActive: boolean;
+  width?: number;
   onSelect: () => void;
   onContextMenu: (e: React.MouseEvent) => void;
   onDragStart: (e: React.DragEvent) => void;
@@ -16,7 +17,7 @@ interface Props {
  * Fixed-size card. The WebM keeps its own aspect ratio (object-contain, never stretched).
  * The video is loaded lazily and only plays while it is on screen.
  */
-export function ThumbCard({ item, selected, tabActive, onSelect, onContextMenu, onDragStart }: Props) {
+export function ThumbCard({ item, selected, tabActive, width = 168, onSelect, onContextMenu, onDragStart }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
@@ -69,6 +70,7 @@ export function ThumbCard({ item, selected, tabActive, onSelect, onContextMenu, 
 
   const skinLabel = item.entry.skin !== 'default' ? ` · ${item.entry.skin}` : '';
 
+  const mono = "'JetBrains Mono', monospace";
   return (
     <div
       draggable
@@ -76,13 +78,19 @@ export function ThumbCard({ item, selected, tabActive, onSelect, onContextMenu, 
       onContextMenu={onContextMenu}
       onClick={onSelect}
       title={`${item.label}${skinLabel}\n${item.entry.width}×${item.entry.height}px · ${item.entry.durationSec.toFixed(2)}s`}
-      className={`shrink-0 w-52 cursor-pointer rounded-xl border overflow-hidden bg-[#0B0D11] transition-colors ${
-        selected
-          ? 'border-orange-500 ring-1 ring-orange-500/60'
-          : 'border-white/[0.08] hover:border-white/25'
-      }`}
+      style={{
+        flex: `0 0 ${width}px`,
+        width,
+        boxSizing: 'border-box',
+        borderRadius: 12,
+        overflow: 'hidden',
+        background: '#11141B',
+        cursor: 'pointer',
+        border: `1px solid ${selected ? '#F97316' : 'rgba(255,255,255,.08)'}`,
+        boxShadow: selected ? '0 0 0 1px rgba(249,115,22,.6), 0 8px 24px rgba(249,115,22,.18)' : 'none',
+      }}
     >
-      <div ref={boxRef} className="h-36 flex items-center justify-center bg-[#0B0D11]">
+      <div ref={boxRef} style={{ position: 'relative', height: Math.round((width * 104) / 168), background: '#0B0D11', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {url ? (
           <video
             ref={videoRef}
@@ -92,18 +100,20 @@ export function ThumbCard({ item, selected, tabActive, onSelect, onContextMenu, 
             playsInline
             autoPlay
             draggable={false}
-            className="max-w-full max-h-full object-contain"
+            style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
           />
         ) : (
-          <span className="text-[11px] text-slate-600">{failed ? 'Cannot read file' : '…'}</span>
+          <span style={{ fontSize: 11, color: '#475569' }}>{failed ? 'Cannot read file' : '…'}</span>
         )}
+        <span style={{ position: 'absolute', right: 6, bottom: 6, padding: '1px 6px', borderRadius: 4, background: 'rgba(0,0,0,.6)', color: '#CBD5E1', fontFamily: mono, fontSize: 11 }}>
+          {item.entry.durationSec.toFixed(2)}s
+        </span>
       </div>
-      <div className="px-2.5 py-1.5 bg-[#11141B] border-t border-white/[0.06]">
-        <p className="text-xs text-slate-200 truncate">{item.label}</p>
-        <p className="text-[10px] text-slate-500 truncate">
-          {item.entry.animation}
-          {skinLabel}
-        </p>
+      <div style={{ padding: '8px 10px 9px' }}>
+        <div style={{ fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.label}</div>
+        <div style={{ marginTop: 2, fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {item.entry.animation} · {item.entry.skin}
+        </div>
       </div>
     </div>
   );

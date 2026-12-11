@@ -233,7 +233,7 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
               }${isDup ? ' [Duplicate]' : ''}${isEmpty ? ' [Empty]' : ''} — Drag to reorder`}
               className={`relative w-11 h-12 shrink-0 rounded border overflow-hidden cursor-pointer transition-all select-none bg-checkerboard-thumb ${
                 isCurrent
-                  ? 'border-[#3B82F6] ring-1 ring-[#3B82F6]/60'
+                  ? 'border-[#F97316] ring-1 ring-[#F97316]/60'
                   : isDup
                   ? 'border-amber-500/70'
                   : isEmpty
@@ -274,7 +274,7 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
           type="button"
           onClick={handleDuplicateCurrent}
           title="Duplicate current frame"
-          className="h-6 px-1.5 rounded bg-[#161A22] border border-[#252B37] hover:border-[#3B82F6]/60 text-[10px] text-[#C8D0DF] flex items-center justify-center gap-1"
+          className="h-6 px-1.5 rounded bg-[#161A22] border border-[#252B37] hover:border-[#F97316]/60 text-[10px] text-[#C8D0DF] flex items-center justify-center gap-1"
         >
           <Copy className="w-2.5 h-2.5" />
           Dup
@@ -284,7 +284,7 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
           onClick={handleInterpolateNext}
           disabled={currentFrameIndex >= frameOps.length - 1}
           title="Insert 50/50 blended frame between current and next frame"
-          className="h-6 px-1.5 rounded bg-[#161A22] border border-[#252B37] hover:border-[#3B82F6]/60 text-[10px] text-[#C8D0DF] disabled:opacity-40 flex items-center justify-center gap-1"
+          className="h-6 px-1.5 rounded bg-[#161A22] border border-[#252B37] hover:border-[#F97316]/60 text-[10px] text-[#C8D0DF] disabled:opacity-40 flex items-center justify-center gap-1"
         >
           <Sparkles className="w-2.5 h-2.5" />
           Blend
@@ -293,7 +293,7 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
           type="button"
           onClick={handleReverseSelectedRange}
           title="Reverse frame order inside Trim In–Out range"
-          className="h-6 px-1.5 rounded bg-[#161A22] border border-[#252B37] hover:border-[#3B82F6]/60 text-[10px] text-[#C8D0DF] flex items-center justify-center gap-1"
+          className="h-6 px-1.5 rounded bg-[#161A22] border border-[#252B37] hover:border-[#F97316]/60 text-[10px] text-[#C8D0DF] flex items-center justify-center gap-1"
         >
           <ArrowLeftRight className="w-2.5 h-2.5" />
           Rev Range
@@ -320,7 +320,7 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
               onClick={handleApplyTrimRange}
               disabled={effectiveIn === 0 && effectiveOut === frameOps.length - 1}
               title="Cut sequence down to selected In–Out range"
-              className="inline-flex items-center gap-0.5 text-[#60A5FA] hover:text-white disabled:opacity-35"
+              className="inline-flex items-center gap-0.5 text-[#FB923C] hover:text-white disabled:opacity-35"
             >
               <Scissors className="w-2.5 h-2.5" />
               Cut

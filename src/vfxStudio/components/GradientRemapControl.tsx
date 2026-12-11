@@ -181,7 +181,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
             onClick={() => onChange({ ...value, enabled: !value.enabled })}
             className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
               value.enabled
-                ? 'bg-[#3B82F6] text-white'
+                ? 'bg-[#F97316] text-white'
                 : 'bg-[#171B24] border border-[#252B37] text-[#7E8799] hover:text-white'
             }`}
           >
@@ -197,7 +197,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
               title="Pick color from preview canvas into active gradient stop"
               className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors ${
                 eyedropperActive
-                  ? 'bg-[#3B82F6] border-[#60A5FA] text-white'
+                  ? 'bg-[#F97316] border-[#FB923C] text-white'
                   : 'bg-[#161A22] border-[#252B37] text-[#9BA3B4] hover:text-white'
               }`}
             >
@@ -246,7 +246,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
             type="button"
             onClick={() => handleApplyPreset(preset.stops)}
             title={`Apply ${preset.label} gradient preset`}
-            className="group inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#14171F] border border-[#232834] hover:border-[#3B82F6]/70 text-[10px] text-[#AEB6C6] hover:text-white transition-colors"
+            className="group inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#14171F] border border-[#232834] hover:border-[#F97316]/70 text-[10px] text-[#AEB6C6] hover:text-white transition-colors"
           >
             <span
               className="w-4 h-2 rounded-[2px] border border-white/15 shrink-0 preserve-true-color"
@@ -297,7 +297,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
                 title={`Stop ${stop.position}% (${stop.color}) — drag to move`}
                 className={`absolute top-full -translate-x-1/2 -mt-1.5 w-3.5 h-3.5 rounded-sm border-2 transition-transform cursor-ew-resize ${
                   isSelected
-                    ? 'border-white ring-2 ring-[#3B82F6] scale-110 z-20'
+                    ? 'border-white ring-2 ring-[#F97316] scale-110 z-20'
                     : 'border-[#0D0F13] hover:scale-110 z-10'
                 }`}
               >
@@ -340,7 +340,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
               max={100}
               value={activeStop.position}
               onChange={(e) => handleStopPositionChange(Number(e.target.value))}
-              className="w-12 h-6 px-1.5 rounded bg-[#0F1218] border border-[#252B37] text-[11px] font-mono text-[#E6EAF2] focus:outline-none focus:border-[#3B82F6]"
+              className="w-12 h-6 px-1.5 rounded bg-[#0F1218] border border-[#252B37] text-[11px] font-mono text-[#E6EAF2] focus:outline-none focus:border-[#F97316]"
             />
             <span className="text-[10px] text-[#7E8799]">%</span>
           </div>
