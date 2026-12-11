@@ -314,3 +314,10 @@ diff 7.3%, the rest is data: effect art, animation count, recent folder names).
 - tools/select_move_test.py 20/20; show_all_test 9/9; real_test 15/15; queue_all PASS.
 - Tag tab: Select all next to Clear all (ticks every tag, or the ones matching the tag search). Tag bar keeps the TAG
   label and its buttons on one row while the chips wrap. select_move_test 22/22.
+
+## Re-render overwrites the original thumbnail file (user request)
+- saveThumbnail writes into the file meta.json already points to for that animation + skin (any older naming), and
+  removes the previous file if the name ever differs: no second copy is left in `_thumbs`. Used by Re-render, bulk
+  Re-render and the Render Queue.
+- real_test 16/16: new check renames the thumbnail to an old-style name first; after Re-render `_thumbs` holds only
+  that file + meta.json. The same check fails on the previous code (a second .webm was added).

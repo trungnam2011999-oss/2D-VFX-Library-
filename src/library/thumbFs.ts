@@ -191,8 +191,18 @@ export async function saveThumbnail(
     meta.assets.push(asset);
   }
 
-  const file = thumbFileName(input.skeletonFile, input.animation, input.skin);
+  // Re-render overwrites the thumbnail's existing file (the one meta.json points to), so no second copy is left behind.
+  const previous = asset.thumbs.find((t) => t.animation === input.animation && t.skin === input.skin);
+  const keep = previous && /^[^\\/:*?"<>|]+\.webm$/i.test(previous.file) ? previous.file : null;
+  const file = keep ?? thumbFileName(input.skeletonFile, input.animation, input.skin);
   await writeBlob(thumbsDir, file, input.blob);
+  if (previous && previous.file !== file) {
+    try {
+      await thumbsDir.removeEntry(previous.file);
+    } catch {
+      /* already gone */
+    }
+  }
 
   const entry: ThumbEntry = {
     animation: input.animation,

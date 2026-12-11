@@ -71,6 +71,21 @@ async ([path, file]) => { let d = await navigator.storage.getDirectory();
   }
   v.remove(); return {w: c.width, h: c.height, bytes: f.size, litPercent: out}; }'''
 
+RENAME_THUMB = '''
+async (path) => { let d = await navigator.storage.getDirectory(); for (const p of path.split('/')) d = await d.getDirectoryHandle(p);
+  const th = await d.getDirectoryHandle('_thumbs'); const mh = await th.getFileHandle('meta.json');
+  const meta = JSON.parse(await (await mh.getFile()).text()); const t = meta.assets[0].thumbs[0];
+  const data = await (await th.getFileHandle(t.file)).getFile();
+  const w = await (await th.getFileHandle('old_name.webm', {create: true})).createWritable(); await w.write(data); await w.close();
+  await th.removeEntry(t.file); t.file = 'old_name.webm';
+  const mw = await mh.createWritable(); await mw.write(JSON.stringify(meta)); await mw.close(); return t; }'''
+
+THUMB_STATE = '''
+async (path) => { let d = await navigator.storage.getDirectory(); for (const p of path.split('/')) d = await d.getDirectoryHandle(p);
+  const th = await d.getDirectoryHandle('_thumbs'); const files = []; for await (const [n] of th.entries()) files.push(n);
+  const t = JSON.parse(await (await (await th.getFileHandle('meta.json')).getFile()).text()).assets[0].thumbs[0];
+  return {files: files.sort(), file: t.file, renderedAt: t.renderedAt}; }'''
+
 ASSET = f'VFX/Arrow_FX/{SAMPLE_NAME}'
 results = []
 def check(name, ok, info=''):
@@ -158,6 +173,9 @@ async def flow(pg):
     await pg.get_by_role('button', name='Rescan').first.click(); await pg.wait_for_timeout(3000)
     check('Needs re-render badge after the skeleton changes', await pg.get_by_text('Needs re-render', exact=True).count() > 0)
     await snap(pg, 'stale')
+    # The thumbnail file gets an old-style name first: re-render must overwrite that file, not add a second one.
+    renamed = await pg.evaluate(RENAME_THUMB, ASSET)
+    await pg.get_by_role('button', name='Rescan').first.click(); await pg.wait_for_timeout(3000)
     await pg.get_by_text('action · default').first.click(button='right'); await pg.wait_for_timeout(300)
     await pg.get_by_role('button', name='Re-render thumbnail').click()
     for _ in range(90):
@@ -165,6 +183,10 @@ async def flow(pg):
         if await pg.get_by_text('Thumbnail re-rendered', exact=False).count() or await pg.get_by_text('Re-render failed', exact=False).count(): break
     await pg.wait_for_timeout(2500)
     await snap(pg, 'rerendered')
+    after = await pg.evaluate(THUMB_STATE, ASSET)
+    check('Re-render overwrites the original thumbnail file (no second copy)',
+          after['files'] == sorted(['meta.json', 'old_name.webm']) and after['file'] == 'old_name.webm' and after['renderedAt'] > renamed['renderedAt'],
+          json.dumps(after['files']))
     check('Re-render thumbnail clears the badge', await pg.get_by_text('Needs re-render', exact=True).count() == 0,
           'error shown' if await pg.get_by_text('Re-render failed', exact=False).count() else '')
 
