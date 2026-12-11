@@ -35,6 +35,9 @@ import {
 import { BatchExportModal } from './components/BatchExportModal';
 import { SpineStageCanvas, type SpineStageHandle } from './components/SpineStageCanvas';
 import VfxStudioApp from './vfxStudio/VfxStudioApp';
+import AnimationLibraryApp from './library/AnimationLibraryApp';
+import { RenderQueuePanel } from './library/RenderQueuePanel';
+import { getBundleKey, makeMarkKey, type RenderMark } from './library/types';
 import {
   generateThumbnailsSequentially,
   renderBundleThumbnail,
@@ -94,13 +97,16 @@ import {
   SPINESTAGE_XWIN_DRAG_MIME,
 } from './utils/crossWindowTransfer';
 
-type MainAppTab = 'spine' | 'vfx';
+type MainAppTab = 'spine' | 'vfx' | 'library';
+
+const RENDER_MARKS_STORAGE_KEY = 'spinestage_render_marks_v1';
 
 export default function App() {
   const [mainApp, setMainApp] = useState<MainAppTab>(() => {
     if (typeof window !== 'undefined') {
       const tab = new URLSearchParams(window.location.search).get('tab');
       if (tab === 'vfx') return 'vfx';
+      if (tab === 'library') return 'library';
     }
     return 'spine';
   });
@@ -140,6 +146,25 @@ export default function App() {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [animSearch, setAnimSearch] = useState('');
+
+  // Animations ticked to be rendered as library thumbnails (kept across sessions)
+  const [sidebarTab, setSidebarTab] = useState<'animations' | 'queue'>('animations');
+  const [renderMarks, setRenderMarks] = useState<RenderMark[]>(() => {
+    try {
+      const raw = localStorage.getItem(RENDER_MARKS_STORAGE_KEY);
+      const parsed = raw ? (JSON.parse(raw) as RenderMark[]) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(RENDER_MARKS_STORAGE_KEY, JSON.stringify(renderMarks));
+    } catch {
+      // storage unavailable
+    }
+  }, [renderMarks]);
 
   // Inspector state
   const [versionPref, setVersionPref] = useState<SpineVersionTag>('auto');
@@ -1148,6 +1173,40 @@ export default function App() {
       : animations;
   }, [animations, animSearch]);
 
+  // The skin the stage is really showing (matches the fallback used by SpineStageCanvas)
+  const effectiveSkin = useMemo(() => {
+    if (activeSkin && skins.includes(activeSkin)) return activeSkin;
+    return skins.find((s) => s !== 'default') || skins[0] || 'default';
+  }, [activeSkin, skins]);
+
+  const activeBundleKey = activeBundle ? getBundleKey(activeBundle) : '';
+  const markedKeys = useMemo(() => new Set(renderMarks.map((m) => m.key)), [renderMarks]);
+
+  const toggleRenderMark = useCallback(
+    (animationName: string) => {
+      if (!activeBundle) return;
+      const bundleKey = getBundleKey(activeBundle);
+      const key = makeMarkKey(bundleKey, effectiveSkin, animationName);
+      setRenderMarks((prev) =>
+        prev.some((m) => m.key === key)
+          ? prev.filter((m) => m.key !== key)
+          : [
+              ...prev,
+              {
+                key,
+                bundleKey,
+                bundleName: activeBundle.name,
+                folderPath: activeBundle.folderPath ?? '',
+                skeletonFileName: activeBundle.skeletonFileName,
+                animation: animationName,
+                skin: effectiveSkin,
+              },
+            ]
+      );
+    },
+    [activeBundle, effectiveSkin]
+  );
+
   const totalFramesAtFps = Math.max(1, Math.round(duration * timelineFps));
   const currentFrameAtFps = Math.min(
     totalFramesAtFps,
@@ -1191,6 +1250,17 @@ export default function App() {
             }`}
           >
             VFX Sequence
+          </button>
+          <button
+            type="button"
+            onClick={() => setMainApp('library')}
+            className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+              mainApp === 'library'
+                ? 'border-orange-500 text-white'
+                : 'border-transparent text-slate-400 hover:text-slate-100'
+            }`}
+          >
+            Animation Library
           </button>
         </nav>
 
@@ -1804,51 +1874,94 @@ export default function App() {
 
             {/* Animation Search */}
             <div className="p-4 pb-2.5 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xs font-semibold text-slate-300">
+              <div className="flex items-center gap-1 text-xs font-semibold">
+                <button
+                  type="button"
+                  onClick={() => setSidebarTab('animations')}
+                  className={`px-2 py-1 rounded-md transition-colors ${
+                    sidebarTab === 'animations'
+                      ? 'bg-white/10 text-white'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
                   Animations ({animations.length})
-                </h2>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSidebarTab('queue')}
+                  title="Animation đã tick để render thumbnail"
+                  className={`px-2 py-1 rounded-md transition-colors ${
+                    sidebarTab === 'queue'
+                      ? 'bg-white/10 text-white'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  Render Queue ({renderMarks.length})
+                </button>
               </div>
-              <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={animSearch}
-                  onChange={(e) => setAnimSearch(e.target.value)}
-                  placeholder="Filter animations..."
-                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#171B24] border border-white/10 rounded-lg text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-orange-500/60"
-                />
-              </div>
+              {sidebarTab === 'animations' && (
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={animSearch}
+                    onChange={(e) => setAnimSearch(e.target.value)}
+                    placeholder="Filter animations..."
+                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#171B24] border border-white/10 rounded-lg text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-orange-500/60"
+                  />
+                </div>
+              )}
             </div>
 
-            {/* Animation Items */}
+            {sidebarTab === 'queue' ? (
+              <RenderQueuePanel
+                marks={renderMarks}
+                bundles={bundles}
+                rootHandle={currentRootHandle}
+                versionPref={versionPref}
+                onRemove={(key) => setRenderMarks((prev) => prev.filter((m) => m.key !== key))}
+                onClear={() => setRenderMarks([])}
+              />
+            ) : (
+            /* Animation Items */
             <div className="flex-1 overflow-y-auto px-2 pb-3 space-y-0.5">
               {filteredAnimations.map((anim) => {
                 const isActive = activeAnimation === anim.name;
+                const isMarked = markedKeys.has(
+                  makeMarkKey(activeBundleKey, effectiveSkin, anim.name)
+                );
                 return (
-                  <button
-                    key={anim.name}
-                    type="button"
-                    onClick={() => {
-                      setActiveAnimation(anim.name);
-                      setSetupPosePreview(false);
-                      setIsPlaying(true);
-                    }}
-                    className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-left transition-colors ${
-                      isActive
-                        ? 'bg-orange-500/15 text-white border border-orange-500/40'
-                        : 'text-slate-300 hover:bg-white/[0.04] border border-transparent'
-                    }`}
-                  >
-                    <span className="text-sm truncate font-medium">{anim.name}</span>
-                    <span
-                      className={`text-xs font-mono shrink-0 ${
-                        isActive ? 'text-orange-300' : 'text-slate-500'
+                  <div key={anim.name} className="flex items-center gap-1">
+                    <input
+                      type="checkbox"
+                      checked={isMarked}
+                      onChange={() => toggleRenderMark(anim.name)}
+                      title={`Render thumbnail (skin: ${effectiveSkin})`}
+                      className="ml-1 w-3.5 h-3.5 shrink-0 cursor-pointer accent-orange-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveAnimation(anim.name);
+                        setSetupPosePreview(false);
+                        setIsPlaying(true);
+                      }}
+                      className={`flex-1 min-w-0 flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left transition-colors ${
+                        isActive
+                          ? 'bg-orange-500/15 text-white border border-orange-500/40'
+                          : 'text-slate-300 hover:bg-white/[0.04] border border-transparent'
                       }`}
                     >
-                      {anim.duration.toFixed(2)}s
-                    </span>
-                  </button>
+                      <span className="text-sm truncate font-medium">{anim.name}</span>
+                      <span
+                        className={`text-xs font-mono shrink-0 ${
+                          isActive ? 'text-orange-300' : 'text-slate-500'
+                        }`}
+                      >
+                        {anim.duration.toFixed(2)}s
+                      </span>
+                    </button>
+                  </div>
                 );
               })}
 
@@ -1858,6 +1971,7 @@ export default function App() {
                 </p>
               )}
             </div>
+            )}
 
             {/* Mix Duration Footer */}
             <div className="p-4 border-t border-white/[0.06]">
@@ -2436,6 +2550,17 @@ export default function App() {
         }
       >
         <VfxStudioApp isActive={mainApp === 'vfx'} />
+      </div>
+
+      {/* Animation Library (kept mounted so scanned folders, tags and previews persist across tab switches) */}
+      <div
+        className={
+          mainApp === 'library'
+            ? 'flex-1 flex min-h-0 overflow-hidden'
+            : 'hidden'
+        }
+      >
+        <AnimationLibraryApp isActive={mainApp === 'library'} />
       </div>
 
       {/* Global Drag & Drop Overlay (SpineStage Tab) */}

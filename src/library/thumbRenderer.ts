@@ -1,0 +1,164 @@
+/**
+ * Renders one (animation + skin) of a spine bundle to a looping WebM thumbnail.
+ *
+ * Size rule (never stretches the VFX, aspect ratio is kept):
+ *   1. Union the skeleton bounds over every sampled frame of the animation.
+ *   2. scale = min(0.5, 499 / longestSide) -> 50% of the source size, longest side < 500px.
+ *   3. Width/height are rounded to even numbers (video codec requirement).
+ *
+ * Background: fixed dark color. WebM alpha is not reliable through MediaRecorder and additive/screen
+ * blended VFX turn the wrong color on a transparent background, so the dark background is baked in.
+ */
+import { createSpineInstance } from '../engine/spineRuntime';
+import { measureAnimationBounds } from '../engine/batchRenderer';
+import type { SpineBundleFiles, SpineVersionTag } from '../types/spine';
+
+export const THUMB_FPS = 20;
+export const THUMB_MAX_SIDE = 499;
+export const THUMB_SCALE = 0.5;
+const THUMB_PADDING = 0.03;
+const THUMB_BG: [number, number, number, number] = [11 / 255, 13 / 255, 17 / 255, 1];
+
+export interface RenderedThumb {
+  blob: Blob;
+  width: number;
+  height: number;
+  fps: number;
+  durationSec: number;
+}
+
+/** Rounds DOWN to an even number so the 499px cap can never be pushed up to 500. */
+function evenSize(value: number): number {
+  return Math.max(16, Math.floor(value / 2) * 2);
+}
+
+/** Pure size rule, exported so it can be tested without WebGL. */
+export function computeThumbSize(boundsW: number, boundsH: number): {
+  width: number;
+  height: number;
+  scale: number;
+} {
+  const w = Math.max(1, boundsW);
+  const h = Math.max(1, boundsH);
+  const scale = Math.min(THUMB_SCALE, THUMB_MAX_SIDE / Math.max(w, h));
+  return { width: evenSize(w * scale), height: evenSize(h * scale), scale };
+}
+
+function pickMimeType(): string {
+  const candidates = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+  return candidates.find((m) => MediaRecorder.isTypeSupported(m)) ?? 'video/webm';
+}
+
+export async function renderThumbnailWebM(
+  bundle: SpineBundleFiles,
+  options: {
+    animation: string;
+    skin: string;
+    versionPref?: SpineVersionTag;
+    fps?: number;
+    isCancelled?: () => boolean;
+  }
+): Promise<RenderedThumb> {
+  if (typeof MediaRecorder === 'undefined') {
+    throw new Error('MediaRecorder is not available in this environment.');
+  }
+  const fps = options.fps ?? THUMB_FPS;
+  const glCanvas = document.createElement('canvas');
+  glCanvas.width = 256;
+  glCanvas.height = 256;
+
+  const instance = await createSpineInstance(glCanvas, bundle, {
+    versionPref: options.versionPref ?? 'auto',
+    pmaMode: 'auto',
+    preserveDrawingBuffer: true,
+    isCancelled: options.isCancelled,
+  });
+
+  try {
+    const animInfo = instance.animations.find((a) => a.name === options.animation);
+    if (!animInfo) throw new Error(`Animation "${options.animation}" not found.`);
+
+    if (instance.skins.includes(options.skin)) {
+      instance.setSkin(options.skin);
+    }
+
+    // 1. Largest bounds over the whole animation (not the json width/height, VFX often leave the setup frame).
+    const b = measureAnimationBounds(instance, animInfo.name, animInfo.duration, 32);
+    const boundsW = b.maxX - b.minX;
+    const boundsH = b.maxY - b.minY;
+
+    // 2. Pixel size from the 50% / <500px rule.
+    const padW = boundsW * (1 + THUMB_PADDING * 2);
+    const padH = boundsH * (1 + THUMB_PADDING * 2);
+    const size = computeThumbSize(padW, padH);
+
+    glCanvas.width = size.width;
+    glCanvas.height = size.height;
+
+    const cam = instance.renderer.camera;
+    cam.position.x = b.minX + boundsW / 2;
+    cam.position.y = b.minY + boundsH / 2;
+    // zoom = world units per pixel; max() guarantees nothing is cropped after the even rounding.
+    cam.zoom = Math.max(padW / size.width, padH / size.height);
+    cam.viewportWidth = size.width;
+    cam.viewportHeight = size.height;
+    cam.update();
+
+    // 3. Record. A separate 2D canvas gives MediaRecorder clean opaque frames.
+    const recCanvas = document.createElement('canvas');
+    recCanvas.width = size.width;
+    recCanvas.height = size.height;
+    const ctx = recCanvas.getContext('2d');
+    if (!ctx) throw new Error('2D canvas unavailable.');
+
+    const mimeType = pickMimeType();
+    const stream = recCanvas.captureStream(fps);
+    // ~0.15 bit per pixel: small files, good enough for a 500px preview.
+    const bitrate = Math.round(Math.min(2_500_000, Math.max(250_000, size.width * size.height * fps * 0.15)));
+    const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: bitrate });
+    const chunks: BlobPart[] = [];
+    recorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) chunks.push(e.data);
+    };
+    const stopped = new Promise<Blob>((resolve) => {
+      recorder.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' }));
+    });
+
+    const durationSec = Math.max(0.5, animInfo.duration);
+    // Last frame is strictly before `duration` so the loop restarts without a duplicated frame.
+    const totalFrames = Math.max(2, Math.round(durationSec * fps));
+    const frameMs = 1000 / fps;
+
+    recorder.start();
+    const startedAt = performance.now();
+    try {
+      for (let f = 0; f < totalFrames; f++) {
+        if (options.isCancelled?.()) throw new DOMException('Cancelled', 'AbortError');
+        instance.seek(animInfo.name, f / fps, false);
+        instance.draw(THUMB_BG);
+        ctx.drawImage(glCanvas, 0, 0);
+        // Drift-compensated pacing: MediaRecorder timestamps frames in real time.
+        const wait = startedAt + (f + 1) * frameMs - performance.now();
+        await new Promise((r) => setTimeout(r, Math.max(0, wait)));
+      }
+    } finally {
+      if (recorder.state !== 'inactive') recorder.stop();
+      stream.getTracks().forEach((t) => t.stop());
+    }
+
+    const blob = await stopped;
+    if (blob.size === 0) throw new Error('Recorded video is empty.');
+    return { blob, width: size.width, height: size.height, fps, durationSec };
+  } finally {
+    try {
+      instance.dispose();
+    } catch {
+      // ignore
+    }
+    try {
+      instance.gl.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch {
+      // ignore
+    }
+  }
+}

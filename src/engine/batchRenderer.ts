@@ -41,7 +41,7 @@ function yieldFrame(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
-function measureAnimationBounds(
+export function measureAnimationBounds(
   instance: LoadedSpineInstance,
   animName: string,
   duration: number,
