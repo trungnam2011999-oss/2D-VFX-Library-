@@ -148,6 +148,11 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const [colorFor, setColorFor] = useState<string | null>(null);
   const [folderMenu, setFolderMenu] = useState<{ x: number; y: number; path: string } | null>(null);
   const [renamingFolder, setRenamingFolder] = useState<{ path: string; draft: string } | null>(null);
+  /** Inline "new folder" row shown inside the tree (Electron has no window.prompt). */
+  const [newFolder, setNewFolder] = useState<{ parent: string; draft: string } | null>(null);
+  const [folderSearch, setFolderSearch] = useState('');
+  /** Explorer sync: items that appeared in the last automatic rescan (window focus). */
+  const [syncNew, setSyncNew] = useState(0);
   const [deletingFolder, setDeletingFolder] = useState<string | null>(null);
   const [absRoot, setAbsRootState] = useState(() => getAbsRoot(kind));
   const [seqItems, setSeqItems] = useState<SeqItem[]>([]);
@@ -476,9 +481,20 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     }
   };
 
-  const doNewSubfolder = async (parent: string) => {
-    if (!root) return;
-    const name = window.prompt('New subfolder name');
+  const doNewSubfolder = (parent: string) => {
+    setCollapsed((prev) => {
+      const next = new Set(prev);
+      next.delete(parent);
+      return next;
+    });
+    setRenamingFolder(null);
+    setNewFolder({ parent, draft: 'New folder' });
+  };
+  const commitNewFolder = async () => {
+    if (!root || !newFolder) return;
+    const { parent, draft } = newFolder;
+    setNewFolder(null);
+    const name = draft.trim();
     if (!name) return;
     try {
       await createSubfolder(root, parent, name);
@@ -550,6 +566,28 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   }, [assets, rootName]);
 
   const everyItem = useMemo<AnyItem[]>(() => [...allItems, ...seqItems], [allItems, seqItems]);
+
+  // Explorer sync: rescan when the window gets focus again (files may have changed in Explorer meanwhile)
+  // and count the items that were not there before.
+  const syncSnapshot = useRef<Set<string> | null>(null);
+  const everyIdsRef = useRef<string[]>([]);
+  everyIdsRef.current = everyItem.map((it) => it.id);
+  const lastSyncAt = useRef(0);
+  useEffect(() => {
+    if (!isActive || !root) return;
+    const onFocus = () => {
+      if (scanning || Date.now() - lastSyncAt.current < 3000) return;
+      lastSyncAt.current = Date.now();
+      syncSnapshot.current = new Set(everyIdsRef.current);
+      void scan(root);
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [isActive, root, scanning, scan]);
+  useEffect(() => {
+    const snap = syncSnapshot.current;
+    if (snap) setSyncNew(everyItem.filter((it) => !snap.has(it.id)).length);
+  }, [everyItem]);
 
   // Stale thumbnails: the skeleton file is newer than when the thumbnail was rendered.
   const [staleIds, setStaleIds] = useState<Set<string>>(() => new Set());
@@ -916,74 +954,146 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     textAlign: 'left',
   });
 
+  const folderIcon = (color: string) => (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}>
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    </svg>
+  );
+  /** Board style inline editor row (new folder and rename). */
+  const editRow = (depth: number, value: string, label: string, onChange: (v: string) => void, onCommit: () => void, onCancel: () => void) => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6, height: 32, boxSizing: 'border-box', padding: `0 6px 0 ${8 + depth * 16}px`, borderRadius: 6, background: '#0B0D11', border: '1px solid #F97316' }}>
+      <span style={{ width: 14, flex: 'none' }} />
+      {folderIcon('#FB923C')}
+      <input
+        autoFocus
+        value={value}
+        aria-label={label}
+        onFocus={(e) => e.currentTarget.select()}
+        onClick={(e) => e.stopPropagation()}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          e.stopPropagation();
+          if (e.key === 'Enter') onCommit();
+          if (e.key === 'Escape') onCancel();
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node | null)) onCommit();
+        }}
+        style={{ flex: 1, minWidth: 0, height: 22, boxSizing: 'border-box', padding: '0 6px', background: 'transparent', border: 0, color: '#F1F5F9', fontSize: 13, fontWeight: 600, outline: 'none' }}
+      />
+      <button type="button" aria-label="Confirm" onMouseDown={(e) => e.preventDefault()} onClick={onCommit} style={{ display: 'flex', padding: 3, border: 0, background: 'rgba(74,222,128,.15)', borderRadius: 5, color: '#4ADE80' }}>
+        <Check className="w-[13px] h-[13px]" strokeWidth={2.5} />
+      </button>
+      <button type="button" aria-label="Cancel" onMouseDown={(e) => e.preventDefault()} onClick={onCancel} style={{ display: 'flex', padding: 3, border: 0, background: 'transparent', borderRadius: 5, color: '#94A3B8' }}>
+        <X className="w-[13px] h-[13px]" />
+      </button>
+    </div>
+  );
+  const folderQuery = folderSearch.trim().toLowerCase();
+  const nodeMatches = (node: TreeNode): boolean =>
+    !folderQuery || node.name.toLowerCase().includes(folderQuery) || node.children.some(nodeMatches);
+
   const renderTree = (node: TreeNode, depth: number): React.ReactNode => {
-    const isCollapsed = collapsed.has(node.path);
-    const hasChildren = node.children.length > 0;
+    if (depth > 0 && !nodeMatches(node)) return null;
+    const isCollapsed = collapsed.has(node.path) && !folderQuery;
+    const hasChildren = node.children.length > 0 || newFolder?.parent === node.path;
     const isRenaming = renamingFolder?.path === node.path && depth > 0;
     const active = folder === node.path;
+    const menuOpen = folderMenu?.path === node.path;
     return (
       <div key={node.path || '__root'}>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 6,
-            height: 36,
-            paddingLeft: 8 + depth * 16,
-            paddingRight: 8,
-            borderRadius: 8,
-            cursor: 'pointer',
-            background: active ? 'rgba(249,115,22,.15)' : 'transparent',
-            color: active ? '#FFFFFF' : '#CBD5E1',
-            fontWeight: active ? 700 : 500,
-            marginBottom: 2,
-          }}
-          onClick={() => setFolder(node.path)}
-          onDoubleClick={() => depth > 0 && setRenamingFolder({ path: node.path, draft: node.name })}
-          onContextMenu={(e) => {
-            e.preventDefault();
-            setMenu(null);
-            setFolderMenu({ x: e.clientX, y: e.clientY, path: node.path });
-          }}
-        >
-          <button
-            type="button"
-            style={{ width: 16, height: 16, flex: 'none', color: '#94A3B8', visibility: hasChildren ? 'visible' : 'hidden' }}
-            onClick={(e) => {
-              e.stopPropagation();
-              setCollapsed((prev) => {
-                const next = new Set(prev);
-                if (next.has(node.path)) next.delete(node.path);
-                else next.add(node.path);
-                return next;
-              });
+        {isRenaming ? (
+          editRow(
+            depth,
+            renamingFolder.draft,
+            'Folder name',
+            (v) => setRenamingFolder({ path: node.path, draft: v }),
+            () => void doRenameFolder(),
+            () => setRenamingFolder(null)
+          )
+        ) : (
+          <div
+            className="lib-folder-row"
+            data-active={active}
+            data-menu={menuOpen}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              height: 32,
+              boxSizing: 'border-box',
+              padding: `0 8px 0 ${8 + depth * 16}px`,
+              borderRadius: 6,
+              cursor: 'pointer',
+              background: active ? 'rgba(249,115,22,.15)' : menuOpen ? 'rgba(255,255,255,.08)' : 'transparent',
+              color: active || menuOpen ? '#FFFFFF' : '#CBD5E1',
+              fontWeight: active ? 700 : 500,
+            }}
+            onClick={() => setFolder(node.path)}
+            onDoubleClick={() => depth > 0 && setRenamingFolder({ path: node.path, draft: node.name })}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              setMenu(null);
+              setFolderMenu({ x: e.clientX, y: e.clientY, path: node.path });
             }}
           >
-            {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
-          {isRenaming ? (
-            <input
-              autoFocus
-              value={renamingFolder.draft}
-              onClick={(e) => e.stopPropagation()}
-              onChange={(e) => setRenamingFolder({ path: node.path, draft: e.target.value })}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') void doRenameFolder();
-                if (e.key === 'Escape') setRenamingFolder(null);
+            <span
+              role={hasChildren ? 'button' : undefined}
+              aria-label={hasChildren ? (isCollapsed ? 'Expand' : 'Collapse') : undefined}
+              style={{ width: 14, flex: 'none', display: 'flex', color: '#94A3B8' }}
+              onClick={(e) => {
+                if (!hasChildren) return;
+                e.stopPropagation();
+                setCollapsed((prev) => {
+                  const next = new Set(prev);
+                  if (next.has(node.path)) next.delete(node.path);
+                  else next.add(node.path);
+                  return next;
+                });
               }}
-              onBlur={() => void doRenameFolder()}
-              style={{ flex: 1, minWidth: 0, height: 26, padding: '0 8px', background: '#0B0D11', border: '1px solid #F97316', borderRadius: 6, color: '#F1F5F9', fontSize: 13 }}
-            />
-          ) : (
-            <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={node.path || node.name}>
-              {depth === 0 ? node.name || 'All' : node.name}
+            >
+              {hasChildren && (isCollapsed ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />)}
             </span>
+            {folderIcon(active ? '#FB923C' : '#94A3B8')}
+            <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={node.path || node.name}>
+              {depth === 0 ? node.name || rootName || 'All' : node.name}
+            </span>
+            <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8', fontWeight: 400 }}>{node.count}</span>
+          </div>
+        )}
+        {!isCollapsed && newFolder?.parent === node.path &&
+          editRow(
+            depth + 1,
+            newFolder.draft,
+            'New folder name',
+            (v) => setNewFolder({ parent: node.path, draft: v }),
+            () => void commitNewFolder(),
+            () => setNewFolder(null)
           )}
-          <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{node.count}</span>
-        </div>
-        {hasChildren && !isCollapsed && node.children.map((c) => renderTree(c, depth + 1))}
+        {node.children.length > 0 && !isCollapsed && node.children.map((c) => renderTree(c, depth + 1))}
       </div>
     );
+  };
+
+  const copyFolderPath = async (path: string) => {
+    const rel = path.split('/').filter(Boolean);
+    const text = absOf(rel) ?? [rootName, ...rel].join('/');
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(`Copied: ${text}`);
+    } catch {
+      showToast('Could not copy to the clipboard.');
+    }
+  };
+  const onTreeKey = (e: React.KeyboardEvent) => {
+    if (!folder || renamingFolder || newFolder) return;
+    if (e.key === 'F2') {
+      e.preventDefault();
+      setRenamingFolder({ path: folder, draft: folder.split('/').pop() ?? '' });
+    } else if (e.key === 'Delete') {
+      e.preventDefault();
+      setDeletingFolder(folder);
+    }
   };
 
   const menuItem = menu ? everyItem.find((it) => it.id === menu.itemId) : null;
@@ -1142,13 +1252,60 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
               >
                 {m === 'folders' ? <FolderIcon className="w-3.5 h-3.5" /> : <TagIcon className="w-3.5 h-3.5" />}
                 {m === 'folders' ? 'Folders' : 'Tag'}
-                {m === 'tags' && <span style={{ fontFamily: mono, fontSize: 11, opacity: 0.8 }}>{data.tags.length}</span>}
+                {leftMode === m && (
+                  <span style={{ fontFamily: mono, fontSize: 11, fontWeight: 500 }}>{m === 'tags' ? data.tags.length : folderCount}</span>
+                )}
               </button>
             ))}
           </div>
 
           {leftMode === 'folders' ? (
-            <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>{renderTree(tree, 0)}</div>
+            <>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <div style={{ position: 'relative', flex: 1 }}>
+                  <Search className="w-[13px] h-[13px]" style={{ position: 'absolute', left: 10, top: 9.5, color: '#94A3B8' }} />
+                  <input
+                    value={folderSearch}
+                    onChange={(e) => setFolderSearch(e.target.value)}
+                    placeholder="Search folders…"
+                    aria-label="Search folders"
+                    style={{ width: '100%', boxSizing: 'border-box', height: 32, padding: '0 10px 0 30px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#F1F5F9', fontSize: 12 }}
+                  />
+                </div>
+                <button
+                  type="button"
+                  aria-label="New folder"
+                  title={`New folder inside ${folder ? folder.split('/').pop() : rootName || 'the library root'}`}
+                  className="lib-btn"
+                  onClick={() => doNewSubfolder(folder)}
+                  style={{ height: 32, padding: '0 10px', display: 'flex', alignItems: 'center', gap: 5, background: '#171B24', border: '1px dashed rgba(255,255,255,.25)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600 }}
+                >
+                  <Plus className="w-3 h-3" />
+                  New
+                </button>
+              </div>
+              <button
+                type="button"
+                title="Folders rescan when you come back to the app. Click to rescan now."
+                onClick={() => {
+                  if (!root) return;
+                  syncSnapshot.current = new Set(everyIdsRef.current);
+                  lastSyncAt.current = Date.now();
+                  void scan(root);
+                }}
+                style={{ display: 'flex', alignItems: 'center', gap: 8, height: 30, boxSizing: 'border-box', padding: '0 10px', borderRadius: 8, background: 'rgba(74,222,128,.08)', border: '1px solid rgba(74,222,128,.3)', fontSize: 12, color: '#BBF7D0', cursor: 'pointer', textAlign: 'left' }}
+              >
+                <span style={{ width: 8, height: 8, borderRadius: '50%', background: scanning ? '#FCD34D' : '#4ADE80' }} />
+                <span style={{ flex: 1 }}>Explorer sync</span>
+                <span style={{ color: '#86EFAC' }}>{scanning ? 'scanning…' : syncNew > 0 ? `${syncNew} new` : 'up to date'}</span>
+              </button>
+              <div tabIndex={0} onKeyDown={onTreeKey} style={{ flex: 1, minHeight: 0, overflowY: 'auto', outline: 'none' }}>
+                {renderTree(tree, 0)}
+              </div>
+              <div style={{ fontSize: 11, lineHeight: 1.5, color: '#94A3B8' }}>
+                Rename, delete and create apply directly to the real folders on disk. Changes made in Explorer update here automatically.
+              </div>
+            </>
           ) : (
             <>
               <div style={{ position: 'relative' }}>
@@ -1600,44 +1757,39 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
       {folderMenu && (
         <div
-          style={{ ...panelStyle, position: 'fixed', zIndex: 60, width: 232, left: Math.min(folderMenu.x, window.innerWidth - 250), top: Math.min(folderMenu.y, window.innerHeight - 260) }}
+          style={{ ...panelStyle, position: 'fixed', zIndex: 60, width: 226, left: Math.min(folderMenu.x, window.innerWidth - 240), top: Math.min(folderMenu.y, window.innerHeight - 240) }}
           onClick={(e) => e.stopPropagation()}
         >
           {(
             [
-              ['Reveal in Explorer', () => void revealInExplorer(folderMenu.path.split('/').filter(Boolean))],
-              ['New subfolder…', () => void doNewSubfolder(folderMenu.path)],
-              ['Rescan this folder', () => root && void scan(root)],
-            ] as Array<[string, () => void]>
-          ).map(([lbl, fn]) => (
-            <button key={lbl} type="button" style={menuRow()} onClick={() => { fn(); setFolderMenu(null); }}>
-              <span style={{ flex: 1 }}>{lbl}</span>
-            </button>
-          ))}
+              ['Reveal in Explorer', <path key="a" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 11v5M9.5 13.5 12 11l2.5 2.5" />, '', () => void revealInExplorer(folderMenu.path.split('/').filter(Boolean)), true],
+              ['Rename', <path key="b" d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />, 'F2', () => setRenamingFolder({ path: folderMenu.path, draft: folderMenu.path.split('/').pop() ?? '' }), !!folderMenu.path],
+              ['New subfolder', <path key="c" d="M12 5v14M5 12h14" />, '', () => doNewSubfolder(folderMenu.path), true],
+              ['Copy path', <g key="d"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></g>, '', () => void copyFolderPath(folderMenu.path), true],
+              ['Rescan this folder', <path key="e" d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" />, '', () => root && void scan(root), true],
+            ] as Array<[string, React.ReactNode, string, () => void, boolean]>
+          )
+            .filter(([, , , , show]) => show)
+            .map(([lbl, icon, key, fn]) => (
+              <button key={lbl} type="button" style={menuRow()} onClick={() => { fn(); setFolderMenu(null); }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}>{icon}</svg>
+                <span style={{ flex: 1 }}>{lbl}</span>
+                <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8', fontWeight: 400 }}>{key}</span>
+              </button>
+            ))}
           {folderMenu.path && (
-            <>
-              <button
-                type="button"
-                style={menuRow()}
-                onClick={() => {
-                  setRenamingFolder({ path: folderMenu.path, draft: folderMenu.path.split('/').pop() ?? '' });
-                  setFolderMenu(null);
-                }}
-              >
-                <span style={{ flex: 1 }}>Rename</span>
-                <span style={{ fontSize: 11, color: '#94A3B8' }}>F2</span>
-              </button>
-              <button
-                type="button"
-                style={{ ...menuRow(false, true), marginTop: 6 }}
-                onClick={() => {
-                  setDeletingFolder(folderMenu.path);
-                  setFolderMenu(null);
-                }}
-              >
-                <span style={{ flex: 1 }}>Delete…</span>
-              </button>
-            </>
+            <button
+              type="button"
+              style={{ ...menuRow(false, true), marginTop: 6 }}
+              onClick={() => {
+                setDeletingFolder(folderMenu.path);
+                setFolderMenu(null);
+              }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}><path d="M3 6h18M8 6V4h8v2m-10 0 1 14h10l1-14" /></svg>
+              <span style={{ flex: 1 }}>Delete…</span>
+              <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8', fontWeight: 400 }}>Del</span>
+            </button>
           )}
         </div>
       )}

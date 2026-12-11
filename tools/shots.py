@@ -83,6 +83,10 @@ async def Main(pg):
 @screen
 async def MainFolders(pg):
     await pg.get_by_role('button', name='Folders').first.click(); await pg.wait_for_timeout(300)
+    await pg.locator('aside').get_by_text('Fire_Hit', exact=True).first.click(); await pg.wait_for_timeout(300)
+    await pg.get_by_text('hit_big · default').first.click(); await pg.wait_for_timeout(800)
+    await shot(pg, 'MainFolders_nomenu')
+    await pg.locator('aside').get_by_text('Ice', exact=True).first.click(button='right'); await pg.wait_for_timeout(300)
     await shot(pg, 'MainFolders')
 
 @screen

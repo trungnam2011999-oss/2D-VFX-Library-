@@ -106,3 +106,16 @@ entered, so commits are **local only**; run `git push origin feature/animation-l
 - Still different: the board's "Tag color · Skill" popover is an illustrated state (opened by clicking a tag square,
   not shot); spine preview shows "Original spine file not found" because the seed skeleton is a dummy; the import
   hint text is the browser fallback text (Electron shows its own).
+
+## 4b. MainFolders — DONE
+- Folders column rebuilt to the board: folder count on the active tab, "Search folders…" + dashed **New** button,
+  green **Explorer sync** strip, 32px tree rows with chevron + folder icon (orange when selected), menu-target row
+  highlight, footer note. Compare: `design/compare/MainFolders.png` / `_crop.png` (sidebar now aligned).
+- New folder / rename use the board's inline row (orange border, ✓ / ✕ buttons). Decision: this replaces
+  `window.prompt`, which Electron does not support (the old "New subfolder…" did nothing in the desktop app).
+- Folder menu: icons, order Reveal / Rename F2 / New subfolder / **Copy path** (new: absolute path when the Explorer
+  path is linked, else relative) / Rescan / Delete… Del. F2 and Delete keys work on the selected folder.
+- Explorer sync (decision): there is no file watcher, so the library rescans when the app window gets focus again
+  (at most every 3 s) and the strip shows "N new" items found by that rescan ("up to date" otherwise); click = rescan.
+- Still different: root row shows "All" in the browser test (OPFS root has no name; Electron shows the real folder
+  name); tag groups / counts are seed data.
