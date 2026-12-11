@@ -176,3 +176,18 @@ entered, so commits are **local only**; run `git push origin feature/animation-l
   bottom Render Queue panel. Reason: these need a real Spine skeleton + atlas to render and check, and the repo has
   no sample spine file; the headless test can only show the empty state. Rewriting them blind risked breaking the
   JSON Preview / render queue logic the rules say to keep.
+
+## Windows build
+- `npx electron-builder --win zip --x64 -c.directories.output=out` → **`D:\SPINE\2D-VFX-Library-\out\SpineStage Studio-1.0.0-win.zip`**
+  (117.5 MB, built 2026-12-11). `out/` added to `.gitignore`.
+- Smoke test: `out\win-unpacked\SpineStage Studio.exe` started, stayed running 8 s (4 processes), window title
+  "SpineStage Studio — JSON Preview & VFX Sequence", then I closed it. Nothing was clicked: fonts, preload IPC
+  (Explorer bridge, Recycle Bin), folder picking and drag/drop inside Electron are still NOT verified.
+
+## Summary of what is verified
+- Verified in headless Chromium (vite preview + seeded private file system): every screen listed above, by
+  board-vs-app screenshots in `design/compare/`. tsc and vite build clean after every step.
+- Not verified: Electron runtime behaviour, real Spine skeleton rendering (spine Split, Re-render thumbnail, JSON
+  Preview body), real Explorer/Recycle Bin paths.
+- Git: 11 local commits on `feature/animation-library`, **not pushed** (push waits for a GitHub login in Git
+  Credential Manager; no credentials were entered). Run `git push origin feature/animation-library`.
