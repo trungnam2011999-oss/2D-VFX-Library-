@@ -3622,6 +3622,734 @@
     "fenghuang",
     "luoxuan"
    ]
+  },
+  "1/lrsc86": {
+   "items": [
+    {
+     "id": "5f190bfc-1315-4555-9287-46693f8080de::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "1_lrsc86__action__default.png",
+     "dur": 1.2000000476837158
+    }
+   ],
+   "hints": []
+  },
+  "1/lrsc89": {
+   "items": [
+    {
+     "id": "3c2450d8-fff4-4507-9917-4f7c5e17cc84::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "1_lrsc89__action__default.png",
+     "dur": 2.3666999340057373
+    }
+   ],
+   "hints": [
+    "tx"
+   ]
+  },
+  "1/lrsc91": {
+   "items": [
+    {
+     "id": "a696747e-9033-4b9c-b0f1-5a2eb8603c21::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "1_lrsc91__action__default.png",
+     "dur": 1.2000000476837158
+    }
+   ],
+   "hints": []
+  },
+  "1/lrsc94": {
+   "items": [
+    {
+     "id": "adf34eb3-5964-4b81-8104-be8c267ef402::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "1_lrsc94__action1__default.png",
+     "dur": 1.333299994468689
+    },
+    {
+     "id": "adf34eb3-5964-4b81-8104-be8c267ef402::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "1_lrsc94__action2__default.png",
+     "dur": 1.0666999816894531
+    }
+   ],
+   "hints": [
+    "canfeng",
+    "difeng",
+    "diquan",
+    "fengxi",
+    "guangyun",
+    "quana",
+    "quanfeng"
+   ]
+  },
+  "1/lrsc97": {
+   "items": [
+    {
+     "id": "b7fd5553-cd46-4053-b508-99bdb85f121a::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "1_lrsc97__action__default.png",
+     "dur": 3
+    }
+   ],
+   "hints": [
+    "fazhena",
+    "guangquan",
+    "guangyuna",
+    "lizi",
+    "sheguang",
+    "xuanhuoyan"
+   ]
+  },
+  "2/lrsc1000": {
+   "items": [
+    {
+     "id": "03ed166b-3b9d-4340-bcf9-dec280ec7afb::default::in1",
+     "anim": "in1",
+     "skin": "default",
+     "tile": "2_lrsc1000__in1__default.png",
+     "dur": 2
+    },
+    {
+     "id": "03ed166b-3b9d-4340-bcf9-dec280ec7afb::default::in2",
+     "anim": "in2",
+     "skin": "default",
+     "tile": "2_lrsc1000__in2__default.png",
+     "dur": 2
+    },
+    {
+     "id": "03ed166b-3b9d-4340-bcf9-dec280ec7afb::default::in3",
+     "anim": "in3",
+     "skin": "default",
+     "tile": "2_lrsc1000__in3__default.png",
+     "dur": 1.4333000183105469
+    },
+    {
+     "id": "03ed166b-3b9d-4340-bcf9-dec280ec7afb::default::in4",
+     "anim": "in4",
+     "skin": "default",
+     "tile": "2_lrsc1000__in4__default.png",
+     "dur": 1.5
+    },
+    {
+     "id": "03ed166b-3b9d-4340-bcf9-dec280ec7afb::default::in5",
+     "anim": "in5",
+     "skin": "default",
+     "tile": "2_lrsc1000__in5__default.png",
+     "dur": 1.233299970626831
+    },
+    {
+     "id": "03ed166b-3b9d-4340-bcf9-dec280ec7afb::default::in6",
+     "anim": "in6",
+     "skin": "default",
+     "tile": "2_lrsc1000__in6__default.png",
+     "dur": 1.233299970626831
+    },
+    {
+     "id": "03ed166b-3b9d-4340-bcf9-dec280ec7afb::default::in7",
+     "anim": "in7",
+     "skin": "default",
+     "tile": "2_lrsc1000__in7__default.png",
+     "dur": 0.833299994468689
+    },
+    {
+     "id": "03ed166b-3b9d-4340-bcf9-dec280ec7afb::default::in8",
+     "anim": "in8",
+     "skin": "default",
+     "tile": "2_lrsc1000__in8__default.png",
+     "dur": 0.8999999761581421
+    },
+    {
+     "id": "03ed166b-3b9d-4340-bcf9-dec280ec7afb::default::in9",
+     "anim": "in9",
+     "skin": "default",
+     "tile": "2_lrsc1000__in9__default.png",
+     "dur": 1.233299970626831
+    },
+    {
+     "id": "03ed166b-3b9d-4340-bcf9-dec280ec7afb::default::in10",
+     "anim": "in10",
+     "skin": "default",
+     "tile": "2_lrsc1000__in10__default.png",
+     "dur": 1.233299970626831
+    }
+   ],
+   "hints": [
+    "bagua",
+    "baodian",
+    "bowen",
+    "jianguang",
+    "jianqie",
+    "liang",
+    "qiedian",
+    "quan",
+    "tj",
+    "wp",
+    "wu",
+    "yan"
+   ]
+  },
+  "2/lrsc503": {
+   "items": [
+    {
+     "id": "4563f76a-5631-4c76-afba-f15d779a42ae::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "2_lrsc503__in__default.png",
+     "dur": 15.33329963684082
+    }
+   ],
+   "hints": [
+    "bg",
+    "cloud",
+    "fangshexing",
+    "starglow",
+    "starmove",
+    "tise",
+    "zoubg"
+   ]
+  },
+  "2/lrsc506": {
+   "items": [
+    {
+     "id": "357a93e3-1925-4a42-88f0-51b8c763e133::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "2_lrsc506__animation__default.png",
+     "dur": 1.4666999578475952
+    }
+   ],
+   "hints": [
+    "slh0.",
+    "slst"
+   ]
+  },
+  "2/lrsc509": {
+   "items": [
+    {
+     "id": "57c8f532-ca43-4354-9fb3-e861cba44e93::default::down",
+     "anim": "down",
+     "skin": "default",
+     "tile": "2_lrsc509__down__default.png",
+     "dur": 1.766700029373169
+    },
+    {
+     "id": "57c8f532-ca43-4354-9fb3-e861cba44e93::default::up",
+     "anim": "up",
+     "skin": "default",
+     "tile": "2_lrsc509__up__default.png",
+     "dur": 1.766700029373169
+    }
+   ],
+   "hints": [
+    "ssbh",
+    "sssp",
+    "ssyc",
+    "xybd0."
+   ]
+  },
+  "2/lrsc512": {
+   "items": [
+    {
+     "id": "6e5a8872-0173-4a10-9340-fd26c34b9673::default::huangse",
+     "anim": "huangse",
+     "skin": "default",
+     "tile": "2_lrsc512__huangse__default.png",
+     "dur": 1.2999999523162842
+    },
+    {
+     "id": "6e5a8872-0173-4a10-9340-fd26c34b9673::default::lanse",
+     "anim": "lanse",
+     "skin": "default",
+     "tile": "2_lrsc512__lanse__default.png",
+     "dur": 1.2999999523162842
+    }
+   ],
+   "hints": [
+    "js",
+    "kb"
+   ]
+  },
+  "2/lrsc515": {
+   "items": [
+    {
+     "id": "7aeb782f-e77c-418e-b241-08704f36907b::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "2_lrsc515__animation__default.png",
+     "dur": 0.699999988079071
+    }
+   ],
+   "hints": [
+    "2sh0."
+   ]
+  },
+  "2/lrsc518": {
+   "items": [
+    {
+     "id": "d4e4818d-c23c-41dc-96d3-218e83aa07d0::default::cx1",
+     "anim": "cx1",
+     "skin": "default",
+     "tile": "2_lrsc518__cx1__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "d4e4818d-c23c-41dc-96d3-218e83aa07d0::default::cx2",
+     "anim": "cx2",
+     "skin": "default",
+     "tile": "2_lrsc518__cx2__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "d4e4818d-c23c-41dc-96d3-218e83aa07d0::default::cx3",
+     "anim": "cx3",
+     "skin": "default",
+     "tile": "2_lrsc518__cx3__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "cxsd",
+    "zjxz"
+   ]
+  },
+  "2/lrsc521": {
+   "items": [
+    {
+     "id": "3ac91978-d94b-41d4-b45b-7565c2b5f74c::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "2_lrsc521__animation__default.png",
+     "dur": 1.600000023841858
+    }
+   ],
+   "hints": [
+    "splz",
+    "szx"
+   ]
+  },
+  "2/lrsc524": {
+   "items": [
+    {
+     "id": "183e149c-29ef-49fb-a8d4-ba48c0f08c7d::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "2_lrsc524__animation__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "bg"
+   ]
+  },
+  "2/lrsc527": {
+   "items": [
+    {
+     "id": "9376a550-4c45-467b-8f00-e9f3ec0e151e::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc527__eff__default.png",
+     "dur": 0.8999999761581421
+    }
+   ],
+   "hints": [
+    "zzdw"
+   ]
+  },
+  "2/lrsc530": {
+   "items": [
+    {
+     "id": "9fc42d09-3873-4d1b-a380-b177dd2d6f46::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc530__eff__default.png",
+     "dur": 0.9333000183105469
+    }
+   ],
+   "hints": [
+    "xiong"
+   ]
+  },
+  "2/lrsc533": {
+   "items": [
+    {
+     "id": "7497ac4e-e942-45f3-ae37-ae732789c21d::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc533__eff__default.png",
+     "dur": 1.7999999523162842
+    }
+   ],
+   "hints": [
+    "bei",
+    "my"
+   ]
+  },
+  "2/lrsc536": {
+   "items": [
+    {
+     "id": "5c3f855c-f0bf-42fe-b557-75691db9c0bd::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc536__eff__default.png",
+     "dur": 0.9333000183105469
+    }
+   ],
+   "hints": [
+    "givepowe",
+    "givepowe_a"
+   ]
+  },
+  "2/lrsc539": {
+   "items": [
+    {
+     "id": "ef179ce2-c978-4c28-b3b2-6e1f894754dd::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc539__eff__default.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "sixue"
+   ]
+  },
+  "2/lrsc542": {
+   "items": [
+    {
+     "id": "2d4fbc67-7485-4ace-9528-60cc8cfa7e72::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc542__eff__default.png",
+     "dur": 1.2000000476837158
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc545": {
+   "items": [
+    {
+     "id": "a6a92686-8bb4-4006-b2a4-0434b3f2c91f::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc545__eff__default.png",
+     "dur": 0.8666999936103821
+    }
+   ],
+   "hints": [
+    "zhuaji"
+   ]
+  },
+  "2/lrsc548": {
+   "items": [
+    {
+     "id": "e49e7966-70da-428a-bbac-61100c761058::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc548__eff__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc551": {
+   "items": [
+    {
+     "id": "05e20a8c-b396-406c-9c37-858542e48744::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc551__eff__default.png",
+     "dur": 2.266700029373169
+    }
+   ],
+   "hints": [
+    "animation_bomb",
+    "ty"
+   ]
+  },
+  "2/lrsc554": {
+   "items": [
+    {
+     "id": "89ea34ee-6aef-4985-a6be-34441bbacf85::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc554__eff__default.png",
+     "dur": 1.833299994468689
+    }
+   ],
+   "hints": [
+    "emt"
+   ]
+  },
+  "2/lrsc557": {
+   "items": [
+    {
+     "id": "9cf53997-8042-43f0-9a4c-9cb610037163::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc557__eff__default.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "qing"
+   ]
+  },
+  "2/lrsc560": {
+   "items": [
+    {
+     "id": "63738c9b-c959-4d7f-90f6-c96000858498::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc560__eff__default.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "qing"
+   ]
+  },
+  "2/lrsc563": {
+   "items": [
+    {
+     "id": "10d9c5bb-3fc8-4003-b661-acf3659a4af5::default::eff1",
+     "anim": "eff1",
+     "skin": "default",
+     "tile": "2_lrsc563__eff1__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "10d9c5bb-3fc8-4003-b661-acf3659a4af5::default::eff2",
+     "anim": "eff2",
+     "skin": "default",
+     "tile": "2_lrsc563__eff2__default.png",
+     "dur": 1.0666999816894531
+    }
+   ],
+   "hints": [
+    "dan",
+    "qing"
+   ]
+  },
+  "2/lrsc566": {
+   "items": [
+    {
+     "id": "68d2a0fb-2c4e-4be0-84b0-d3bdb4d0a254::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc566__eff__default.png",
+     "dur": 1.0666999816894531
+    }
+   ],
+   "hints": [
+    "qing"
+   ]
+  },
+  "2/lrsc569": {
+   "items": [
+    {
+     "id": "2dee88e3-7392-4f41-bc5e-f30ab2da613a::default::in",
+     "anim": "in",
+     "skin": "default",
+     "tile": "2_lrsc569__in__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "2dee88e3-7392-4f41-bc5e-f30ab2da613a::default::loop",
+     "anim": "loop",
+     "skin": "default",
+     "tile": "2_lrsc569__loop__default.png",
+     "dur": 0.800000011920929
+    },
+    {
+     "id": "2dee88e3-7392-4f41-bc5e-f30ab2da613a::default::out",
+     "anim": "out",
+     "skin": "default",
+     "tile": "2_lrsc569__out__default.png",
+     "dur": 0.800000011920929
+    }
+   ],
+   "hints": [
+    "honghuo"
+   ]
+  },
+  "2/lrsc572": {
+   "items": [
+    {
+     "id": "1945e448-bd74-4300-a474-6dc43f9d4bfe::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc572__eff__default.png",
+     "dur": 1.0666999816894531
+    }
+   ],
+   "hints": [
+    "feichuan"
+   ]
+  },
+  "2/lrsc575": {
+   "items": [
+    {
+     "id": "e9589746-3de9-45d9-8f13-aeed436736db::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc575__eff__default.png",
+     "dur": 1.100000023841858
+    }
+   ],
+   "hints": [
+    "gonji",
+    "sayudaodan"
+   ]
+  },
+  "2/lrsc578": {
+   "items": [
+    {
+     "id": "58ca2a49-9285-4cc0-bbf9-a2bd6e4fa336::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc578__eff__default.png",
+     "dur": 1.1332999467849731
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc581": {
+   "items": [
+    {
+     "id": "eda3901d-4193-47ad-af30-63658913bd06::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc581__eff__default.png",
+     "dur": 0.833299994468689
+    }
+   ],
+   "hints": [
+    "baofa",
+    "guangzhu",
+    "guangzhuxx",
+    "suishi"
+   ]
+  },
+  "2/lrsc584": {
+   "items": [
+    {
+     "id": "040b9bed-a5c2-4100-a958-960b8522d7e2::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc584__eff__default.png",
+     "dur": 1.166700005531311
+    }
+   ],
+   "hints": [
+    "light",
+    "particle",
+    "shock",
+    "starlight",
+    "twistglow"
+   ]
+  },
+  "2/lrsc587": {
+   "items": [
+    {
+     "id": "f6cf4cb0-b8b7-4d7e-beac-4599631f85ab::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc587__eff__default.png",
+     "dur": 1.6332999467849731
+    }
+   ],
+   "hints": [
+    "cj_0000",
+    "cj_0001",
+    "cj_0002",
+    "cj_0003",
+    "cj_0004",
+    "cj_0005",
+    "cj_0006",
+    "cj_0007",
+    "cj_0008",
+    "emcj",
+    "gy",
+    "xl_dilie_a_e"
+   ]
+  },
+  "2/lrsc590": {
+   "items": [
+    {
+     "id": "289454d6-931a-4169-89a7-5e5640ddfade::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc590__eff__default.png",
+     "dur": 1.4666999578475952
+    }
+   ],
+   "hints": [
+    "shoulei",
+    "shuang"
+   ]
+  },
+  "2/lrsc593": {
+   "items": [
+    {
+     "id": "2c6b1ef3-d454-4434-a1cc-6604cd024061::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc593__eff__default.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "1 (2)",
+    "spell_magic_swordfall",
+    "spell_magic_tornado_a",
+    "spell_magic_tornado_b",
+    "spell_magic_tornado_d"
+   ]
+  },
+  "2/lrsc596": {
+   "items": [
+    {
+     "id": "07237a4e-5b33-46d7-9637-6e29ea462da5::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc596__eff__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "dian"
+   ]
+  },
+  "2/lrsc599": {
+   "items": [
+    {
+     "id": "25b5b718-f14d-46b6-8395-115f4ac176bc::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "2_lrsc599__animation__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc602": {
+   "items": [
+    {
+     "id": "da34235d-7583-4046-ac1a-4a66d8335b16::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "2_lrsc602__animation__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
   }
  },
  "errors": {}
