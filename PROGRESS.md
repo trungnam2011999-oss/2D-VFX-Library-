@@ -163,3 +163,16 @@ entered, so commits are **local only**; run `git push origin feature/animation-l
   again, so a first start shows only "Choose folder…").
 - Comparison: `design/compare/Empty.png` (board left, app centre crop right; shot `design/shots/Empty.png`,
   taken with no seeded library). Matches; the app crop is 1–3 px lower because the pane is taller than the board.
+
+## 4g. JsonQueue (JSON Preview tab) — PARTLY DONE
+- Done and verified (`design/compare/JsonQueue.png`, `_crop.png`): header right side is now
+  New Window · Export All (orange, dark text) · "···" (Windows download menu), so the tabs sit where the board puts
+  them; toolbar is 48+1 px with **Open Folder**, **Open Files**, amber `Default: <folder> ×` chip, `Skeleton
+  <file> ▾` selector (always shown when a skeleton is open), mono stats `Spine x · n anims · n bones · n slots`
+  and the Inspector button. All old functions kept (Recent menu stays as a toolbar button: decision, the board
+  moves Recent into the sidebar, not done).
+- NOT done / not verified: the Folders sidebar (board: skeleton rows with thumbnails + version, RECENT list), the
+  Skins / Animations column with render checkboxes and status dots, the floating viewer transport and the
+  bottom Render Queue panel. Reason: these need a real Spine skeleton + atlas to render and check, and the repo has
+  no sample spine file; the headless test can only show the empty state. Rewriting them blind risked breaking the
+  JSON Preview / render queue logic the rules say to keep.

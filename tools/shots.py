@@ -173,6 +173,11 @@ async def DeleteFolder(pg):
 async def Empty(pg):
     await shot(pg, 'Empty')
 
+@screen
+async def JsonQueue(pg):
+    await pg.get_by_text('JSON Preview', exact=True).first.click(); await pg.wait_for_timeout(1200)
+    await shot(pg, 'JsonQueue')
+
 async def main():
     names = sys.argv[1:] or list(SCREENS)
     async with async_playwright() as p:

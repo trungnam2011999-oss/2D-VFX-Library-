@@ -26,6 +26,8 @@ import {
   Trash2,
   Upload,
   X,
+  MoreHorizontal,
+  File as FileIcon,
 } from 'lucide-react';
 import {
   FolderExplorerSidebar,
@@ -1253,29 +1255,46 @@ export default function App() {
         </nav>
 
         <div className="flex items-center justify-end gap-2 shrink-0 min-w-[110px]">
-          {mainApp === 'library' && (
-            <a
-              href={(() => {
-                const url = new URL(window.location.href);
-                url.searchParams.set('tab', 'library');
-                return url.toString();
-              })()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold bg-[#171B24] hover:bg-white/10 text-slate-200 border border-white/10 rounded-lg whitespace-nowrap shrink-0"
+          <a
+            href={(() => {
+              const url = new URL(window.location.href);
+              url.searchParams.set('tab', mainApp);
+              return url.toString();
+            })()}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open a second window to drag & drop folders or files between windows"
+            className="lib-btn"
+            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 12px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
+          >
+            <ExternalLink className="w-3.5 h-3.5 text-orange-400" />
+            New Window
+          </a>
+          {mainApp === 'spine' && (
+            <button
+              type="button"
+              disabled={!activeBundle || animations.length === 0}
+              onClick={() => {
+                setBatchInitialSelected(undefined);
+                setBatchModalOpen(true);
+              }}
+              className="disabled:opacity-40"
+              style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 12px', background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap', flex: 'none' }}
             >
-              <ExternalLink className="w-3.5 h-3.5 text-orange-400" />
-              New Window
-            </a>
+              <Film className="w-3.5 h-3.5" />
+              Export All
+            </button>
           )}
           <div className={`relative shrink-0 ${mainApp === 'library' ? 'hidden' : ''}`}>
             <button
               type="button"
               onClick={() => setMoreOpen((o) => !o)}
-              title="More"
-              className="px-2.5 py-2 text-xs font-bold bg-[#171B24] hover:bg-white/10 text-slate-200 border border-white/10 rounded-lg"
+              aria-label="More"
+              title={isRunningInElectron ? 'More' : 'Download Windows App (.zip)'}
+              className="lib-btn"
+              style={{ display: 'flex', padding: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#E2E8F0' }}
             >
-              …
+              <MoreHorizontal className="w-3.5 h-3.5" />
             </button>
             {moreOpen && (
               <div className="absolute right-0 top-full mt-2 z-50 w-64 p-2 rounded-lg border border-white/10 bg-[#171B24] shadow-xl flex flex-col gap-1.5" onClick={() => setMoreOpen(false)}>
@@ -1321,38 +1340,10 @@ export default function App() {
               )}
             </div>
           )}
-          <a
-            href={(() => {
-              if (typeof window === 'undefined') return '?tab=spine';
-              const url = new URL(window.location.href);
-              url.searchParams.set('tab', mainApp);
-              return url.toString();
-            })()}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Open a second window to drag & drop folders or files between windows"
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#171B24] hover:bg-white/10 text-slate-200 border border-white/10 rounded-lg transition-colors whitespace-nowrap shrink-0"
-          >
-            <ExternalLink className="w-3.5 h-3.5 text-orange-400" />
-            New Window
-          </a>
+          {isRunningInElectron && <p className="px-2 py-1.5 text-xs text-slate-400">Nothing else here in the desktop app.</p>}
               </div>
             )}
           </div>
-          {mainApp === 'spine' && (
-            <button
-              type="button"
-              disabled={!activeBundle || animations.length === 0}
-              onClick={() => {
-                setBatchInitialSelected(undefined);
-                setBatchModalOpen(true);
-              }}
-              className="flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-orange-500 hover:bg-orange-400 disabled:opacity-40 text-white rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <Film className="w-3.5 h-3.5" />
-              Export All
-            </button>
-          )}
         </div>
       </header>
 
@@ -1360,8 +1351,8 @@ export default function App() {
       {mainApp === 'spine' && (
       <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
       {/* Workspace File Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-2.5 border-b border-white/[0.08] bg-[#0E1117] shrink-0">
-        <div className="flex items-center gap-2 flex-wrap">
+      <div style={{ height: 48, boxSizing: 'content-box', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '0 24px', background: '#0E1117', borderBottom: '1px solid rgba(255,255,255,.08)', lineHeight: 'normal', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, overflow: 'hidden' }}>
           {!explorerOpen && (
             <button
               type="button"
@@ -1375,19 +1366,23 @@ export default function App() {
           )}
           <button
             type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#171B24] hover:bg-white/10 text-slate-100 border border-white/10 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            onClick={() => void handleOpenRootFolder()}
+            title="Open a root folder of Spine projects"
+            className="lib-btn"
+            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
           >
-            <Upload className="w-3.5 h-3.5 text-orange-400" />
-            Open Spine Files / ZIP
+            <FolderOpen className="w-3.5 h-3.5 text-orange-400" />
+            Open Folder
           </button>
           <button
             type="button"
-            onClick={() => void handleOpenRootFolder()}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#171B24] hover:bg-white/10 text-slate-200 border border-white/10 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            onClick={() => fileInputRef.current?.click()}
+            title="Open Spine files (.json / .skel / .atlas / images) or a .zip"
+            className="lib-btn"
+            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
           >
-            <FolderOpen className="w-3.5 h-3.5 text-slate-400" />
-            Open Root Folder
+            <FileIcon className="w-3.5 h-3.5 text-orange-400" />
+            Open Files
           </button>
 
           {/* Open Recent & Default Folder Menu (matching VFX Sequence) */}
@@ -1542,7 +1537,7 @@ export default function App() {
           )}
 
           {defaultFolder ? (
-            <div className="flex items-center rounded-lg bg-amber-500/10 border border-amber-500/35 overflow-hidden shrink-0">
+            <div className="flex items-center overflow-hidden shrink-0" style={{ borderRadius: 8, background: 'rgba(245,158,11,.1)', border: '1px solid rgba(245,158,11,.35)' }}>
               <button
                 type="button"
                 onClick={() => void handleReloadDefaultFolder()}
@@ -1551,10 +1546,11 @@ export default function App() {
                     ? `Sync live disk changes from default folder "${defaultFolder.folderName}"`
                     : `Load default folder "${defaultFolder.folderName}"`
                 }
-                className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-500/15 transition-colors whitespace-nowrap"
+                className="flex items-center gap-1.5 hover:bg-amber-500/15 transition-colors whitespace-nowrap"
+                style={{ padding: '5px 6px 5px 10px', color: '#FCD34D', fontSize: 12, fontWeight: 600 }}
               >
-                <Pin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span className="max-w-[140px] truncate">
+                <Pin className="w-3.5 h-3.5 shrink-0" style={{ color: '#FCD34D' }} />
+                <span className="max-w-[180px] truncate">
                   Default: {defaultFolder.folderName}
                 </span>
                 {defaultFolderNeedsSync && defaultFolder.handle && (
@@ -1590,35 +1586,35 @@ export default function App() {
             </button>
           )}
 
-          {!explorerOpen && bundles.length > 1 && activeBundle && (
-            <div className="flex items-center gap-2 ml-2 pl-3 border-l border-white/10">
-              <span className="text-xs text-slate-400">Skeleton:</span>
-              <select
-                value={activeBundle.id}
-                onChange={(e) => handleSelectBundle(e.target.value)}
-                className="px-2.5 py-1 text-xs bg-[#171B24] border border-white/10 rounded-md text-slate-100 focus:outline-none"
-              >
-                {bundles.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.name} ({b.skeletonFileName})
-                  </option>
-                ))}
-              </select>
-            </div>
+          {activeBundle && (
+            <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 8, fontSize: 12, color: '#94A3B8', flex: 'none' }}>
+              Skeleton
+              <label title={activeBundle.sourcePath || activeBundle.name} style={{ position: 'relative', height: 30, boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', color: '#F1F5F9', cursor: bundles.length > 1 ? 'pointer' : 'default', whiteSpace: 'nowrap', maxWidth: 220 }}>
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeBundle.skeletonFileName}</span>
+                {bundles.length > 1 && <span style={{ marginLeft: 4 }}>▾</span>}
+                {bundles.length > 1 && (
+                  <select
+                    value={activeBundle.id}
+                    aria-label="Skeleton"
+                    onChange={(e) => handleSelectBundle(e.target.value)}
+                    style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}
+                  >
+                    {bundles.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.name} ({b.skeletonFileName})
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </label>
+            </span>
           )}
         </div>
 
         {/* Clean Unboxed File Metadata + Right Inspector Toggle */}
-        <div className="flex items-center gap-3 flex-wrap">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, flex: 'none' }}>
           {activeBundle ? (
-            <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
-              <span
-                className="text-slate-200 font-sans font-medium truncate max-w-[240px]"
-                title={activeBundle.sourcePath || activeBundle.name}
-              >
-                {activeBundle.sourcePath || activeBundle.name}
-              </span>
-              <span aria-hidden="true">·</span>
+            <div title={activeBundle.sourcePath || activeBundle.name} style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap' }}>
               <span>Spine {spineVersion || activeRuntimeVersion}</span>
               <span aria-hidden="true">·</span>
               <span>{animations.length} anims</span>
@@ -1638,18 +1634,10 @@ export default function App() {
               type="button"
               onClick={() => setInspectorOpen((v) => !v)}
               title={inspectorOpen ? 'Hide Inspector & Controls' : 'Show Inspector & Controls'}
-              className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
-                inspectorOpen
-                  ? 'bg-orange-500/20 border-orange-500/60 text-orange-200'
-                  : 'bg-[#171B24] hover:bg-white/10 border-white/10 text-slate-200'
-              }`}
+              className="lib-btn"
+              style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: inspectorOpen ? 'rgba(249,115,22,.18)' : '#171B24', border: inspectorOpen ? '1px solid rgba(249,115,22,.6)' : '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: inspectorOpen ? '#FED7AA' : '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
             >
-              {inspectorOpen ? (
-                <PanelRightClose className="w-3.5 h-3.5 text-orange-400" />
-              ) : (
-                <PanelRightOpen className="w-3.5 h-3.5 text-orange-400" />
-              )}
-              <SlidersHorizontal className="w-3 h-3 opacity-80" />
+              {inspectorOpen ? <PanelRightClose className="w-3.5 h-3.5" /> : <PanelRightOpen className="w-3.5 h-3.5" />}
               Inspector
             </button>
           )}
