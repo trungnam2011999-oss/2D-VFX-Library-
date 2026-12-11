@@ -4350,6 +4350,580 @@
     }
    ],
    "hints": []
+  },
+  "2/lrsc605": {
+   "items": [
+    {
+     "id": "5d271403-0113-4885-8607-b559dd69775b::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc605__eff__default.png",
+     "dur": 2.3333001136779785
+    }
+   ],
+   "hints": [
+    "baige",
+    "banbai",
+    "daodan",
+    "lizi",
+    "nitu",
+    "tubanyuan",
+    "yuandi",
+    "zadanweiba"
+   ]
+  },
+  "2/lrsc608": {
+   "items": [
+    {
+     "id": "191f0dc7-e127-4b22-8a7a-19695247c087::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc608__eff__default.png",
+     "dur": 1.0666999816894531
+    }
+   ],
+   "hints": [
+    "yinbi"
+   ]
+  },
+  "2/lrsc611": {
+   "items": [
+    {
+     "id": "34f896a6-dc85-4335-a4c3-a871d7fd5227::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc611__eff__default.png",
+     "dur": 1.666700005531311
+    }
+   ],
+   "hints": [
+    "particle"
+   ]
+  },
+  "2/lrsc614": {
+   "items": [
+    {
+     "id": "4c435c3e-8825-4318-ba84-6e409b71dcc6::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc614__eff__default.png",
+     "dur": 2.1333000659942627
+    }
+   ],
+   "hints": [
+    "baozha",
+    "sayudaodan"
+   ]
+  },
+  "2/lrsc617": {
+   "items": [
+    {
+     "id": "883153d9-4e7a-42fa-b808-214941bfd1ee::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc617__eff__default.png",
+     "dur": 1.8667000532150269
+    }
+   ],
+   "hints": [
+    "-a",
+    "huohua (1)",
+    "huohua (2)",
+    "huohua (3)",
+    "huohua (4)",
+    "\u5d14\u5b50",
+    "\u661f\u661f",
+    "\u98de\u6e85"
+   ]
+  },
+  "2/lrsc620": {
+   "items": [
+    {
+     "id": "6e8ccd40-e604-4c71-83a6-c387d83e2d22::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc620__eff__default.png",
+     "dur": 1.7999999523162842
+    }
+   ],
+   "hints": [
+    "baiwu",
+    "baoxiang",
+    "jianlusan"
+   ]
+  },
+  "2/lrsc623": {
+   "items": [
+    {
+     "id": "66dbfae0-b577-4aba-8291-46f33aca85ce::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc623__eff__default.png",
+     "dur": 1.166700005531311
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc626": {
+   "items": [
+    {
+     "id": "bafb43aa-46db-4e6f-becd-8f8c2e104594::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc626__eff__default.png",
+     "dur": 1.833299994468689
+    }
+   ],
+   "hints": [
+    "spell_active_icezone"
+   ]
+  },
+  "2/lrsc629": {
+   "items": [
+    {
+     "id": "1e35ee69-1a88-4297-9a9d-847d36fe4e36::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc629__eff__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc632": {
+   "items": [
+    {
+     "id": "639c27ab-5bac-4d02-9a2d-b033d799925b::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc632__eff__default.png",
+     "dur": 2.0332999229431152
+    }
+   ],
+   "hints": [
+    "bz_0000",
+    "bz_0001",
+    "bz_0002",
+    "bz_0003",
+    "bz_0004",
+    "bz_0005",
+    "bz_0006",
+    "bz_0007",
+    "bz_0008",
+    "bz_0009",
+    "bz_0010",
+    "bz_0011"
+   ]
+  },
+  "2/lrsc635": {
+   "items": [
+    {
+     "id": "3ba60c18-5015-498f-ab49-5080e8752cb1::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc635__eff__default.png",
+     "dur": 1.233299970626831
+    }
+   ],
+   "hints": [
+    "yh"
+   ]
+  },
+  "2/lrsc638": {
+   "items": [
+    {
+     "id": "9c8c58ed-feca-4cdc-b179-ba2b18fa81c6::default::death",
+     "anim": "death",
+     "skin": "default",
+     "tile": "2_lrsc638__death__default.png",
+     "dur": 1.0333000421524048
+    }
+   ],
+   "hints": [
+    "element_tomb"
+   ]
+  },
+  "2/lrsc641": {
+   "items": [
+    {
+     "id": "2b98bd66-f5b6-4a5f-b797-7363dfe9674a::default::eff",
+     "anim": "eff",
+     "skin": "default",
+     "tile": "2_lrsc641__eff__default.png",
+     "dur": 1.2999999523162842
+    }
+   ],
+   "hints": [
+    "heianjian"
+   ]
+  },
+  "2/lrsc644": {
+   "items": [
+    {
+     "id": "6db08a87-9789-49ab-80ef-efaa6621999f::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc644__action__default.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "shouji"
+   ]
+  },
+  "2/lrsc647": {
+   "items": [
+    {
+     "id": "bf31b777-9827-47b5-bf69-d9775320aa34::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc647__action__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "hit"
+   ]
+  },
+  "2/lrsc650": {
+   "items": [
+    {
+     "id": "7806b3f1-a8a1-446b-8908-7c2d76061395::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc650__action__default.png",
+     "dur": 0.800000011920929
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc653": {
+   "items": [
+    {
+     "id": "645dba6a-ea94-4225-85b5-c20bc27b4d2d::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc653__action__default.png",
+     "dur": 0.6000000238418579
+    }
+   ],
+   "hints": [
+    "shuiji"
+   ]
+  },
+  "2/lrsc656": {
+   "items": [
+    {
+     "id": "59d0cf8b-6bfa-4077-a447-b9b452742c93::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc656__action__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "hit"
+   ]
+  },
+  "2/lrsc659": {
+   "items": [
+    {
+     "id": "d365d83d-331f-4723-81af-342040090ceb::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc659__action__default.png",
+     "dur": 1.3667000532150269
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc662": {
+   "items": [
+    {
+     "id": "38563a0c-124a-453a-9de0-00c7f6921346::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc662__action__default.png",
+     "dur": 0.833299994468689
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc665": {
+   "items": [
+    {
+     "id": "de2cdf15-a64f-4df9-8d85-ce7f648e86ca::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc665__action__default.png",
+     "dur": 0.699999988079071
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc668": {
+   "items": [
+    {
+     "id": "2d6f578b-3798-47d1-82cb-7603b0937b69::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc668__action__default.png",
+     "dur": 0.800000011920929
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc671": {
+   "items": [
+    {
+     "id": "722d20e8-f2cc-4d09-9752-9be8c8d43c78::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc671__action__default.png",
+     "dur": 1.1332999467849731
+    }
+   ],
+   "hints": [
+    "gongji",
+    "shouji"
+   ]
+  },
+  "2/lrsc674": {
+   "items": [
+    {
+     "id": "091cb7cd-122c-4651-83c2-dc25d707a1d4::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc674__action__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "lhit"
+   ]
+  },
+  "2/lrsc677": {
+   "items": [
+    {
+     "id": "eabb4383-f2e4-4306-bf95-8cdf019a0f09::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc677__action__default.png",
+     "dur": 1.2999999523162842
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc680": {
+   "items": [
+    {
+     "id": "dfa59f74-8970-424a-af0c-4ad95fe467f6::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc680__action__default.png",
+     "dur": 0.6333000063896179
+    }
+   ],
+   "hints": [
+    "shouji"
+   ]
+  },
+  "2/lrsc683": {
+   "items": [
+    {
+     "id": "89cc65d6-7ada-4e7d-8398-3888782aad31::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "2_lrsc683__action1__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "quanquan",
+    "shouji"
+   ]
+  },
+  "2/lrsc686": {
+   "items": [
+    {
+     "id": "0d06e6c5-4e75-4f7a-a4c7-ee25a7a646e3::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc686__action__default.png",
+     "dur": 1.899999976158142
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc689": {
+   "items": [
+    {
+     "id": "da477dc9-8010-46e5-b8c5-7f7bb3dc1297::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "2_lrsc689__action1__default.png",
+     "dur": 1.766700029373169
+    },
+    {
+     "id": "da477dc9-8010-46e5-b8c5-7f7bb3dc1297::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "2_lrsc689__action2__default.png",
+     "dur": 1.6332999467849731
+    },
+    {
+     "id": "da477dc9-8010-46e5-b8c5-7f7bb3dc1297::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "2_lrsc689__action3__default.png",
+     "dur": 0.96670001745224
+    }
+   ],
+   "hints": [
+    "baoqi",
+    "bingbao",
+    "bingzhen",
+    "hanqi"
+   ]
+  },
+  "2/lrsc692": {
+   "items": [
+    {
+     "id": "c0b19090-72b4-4f5a-98e9-d2c2e6d3989d::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc692__action__default.png",
+     "dur": 1.399999976158142
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc695": {
+   "items": [
+    {
+     "id": "429cdc87-4f36-4533-9d62-566ba94b8211::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc695__action__default.png",
+     "dur": 0.96670001745224
+    },
+    {
+     "id": "429cdc87-4f36-4533-9d62-566ba94b8211::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "2_lrsc695__action2__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc698": {
+   "items": [
+    {
+     "id": "9633f93c-eafd-448a-9579-1166c8a49b8f::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc698__action__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc701": {
+   "items": [
+    {
+     "id": "97cbabab-e73a-458c-8a4e-795fc1b3b0e2::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc701__action__default.png",
+     "dur": 1.2000000476837158
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc704": {
+   "items": [
+    {
+     "id": "bc537b7e-d819-4c72-8828-1b1ed9dfd022::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc704__action__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc707": {
+   "items": [
+    {
+     "id": "a8e68b29-97e5-42aa-ae82-68e73baabb21::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc707__action__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc710": {
+   "items": [
+    {
+     "id": "379205fd-d670-4422-9cad-b22e6815309c::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc710__action__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc713": {
+   "items": [
+    {
+     "id": "46c91f44-c1c8-4345-9ee0-36f258c88ec3::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc713__action__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc716": {
+   "items": [
+    {
+     "id": "fbb98dee-0548-4d97-8ee8-0edfc7cd4e0c::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc716__action__default.png",
+     "dur": 0.766700029373169
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc719": {
+   "items": [
+    {
+     "id": "dba79fa3-2712-4588-a968-7287b1e12ac2::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc719__action__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "2/lrsc722": {
+   "items": [
+    {
+     "id": "0f74972c-23e6-4b17-a9fe-01db6bcf1a34::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "2_lrsc722__action__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
   }
  },
  "errors": {}
