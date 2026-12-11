@@ -95,14 +95,20 @@ async def MainFolders(pg):
 @screen
 async def SeqPreview(pg):
     # Board state: Tag mode, Hit + Skill selected, a PNG seq tagged Hit selected in the grid.
+    # Collapsed tag rows only show the cards that fit, so find the seq card in Grid mode.
+    await pg.get_by_role('button', name='Grid', exact=True).click(); await pg.wait_for_timeout(300)
     await pg.get_by_text('burst', exact=True).first.click(button='right'); await pg.wait_for_timeout(200)
     await pg.get_by_role('button', name='Assign tag').click(); await pg.wait_for_timeout(150)
     await pg.locator('button', has_text='Hit').last.click(); await pg.wait_for_timeout(300)
     await pg.keyboard.press('Escape'); await pg.mouse.click(700, 860); await pg.wait_for_timeout(200)
+    await pg.get_by_role('button', name='Group by tag').click(); await pg.wait_for_timeout(300)
     await pg.get_by_role('button', name='Tag').first.click(); await pg.wait_for_timeout(200)
     for t in ['Hit', 'Skill']:
         await pg.locator('aside').get_by_text(t, exact=True).first.click(); await pg.wait_for_timeout(150)
     await pg.get_by_title('Show selected tags only').click(); await pg.wait_for_timeout(200)
+    hit_all = pg.get_by_role('button', name='View all (').first
+    if not await pg.get_by_text('burst', exact=True).count() and await hit_all.count():
+        await hit_all.click(); await pg.wait_for_timeout(200)
     await pg.get_by_text('burst', exact=True).first.click(); await pg.wait_for_timeout(1500)
     await shot(pg, 'SeqPreview')
 
@@ -190,4 +196,5 @@ async def main():
                 print('FAILED', n, str(e)[:300])
             await pg.close()
         await b.close()
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -139,6 +139,35 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const [menuSub, setMenuSub] = useState(false);
   const [groupMode, setGroupMode] = useState<'tag' | 'grid'>('tag');
   const [cardSize, setCardSize] = useState(168);
+  // Columns of the thumbnail grid: 0 = Auto (as many as fit at the card size), else 1..5. Max 5 either way.
+  const [cols, setCols] = useState<number>(() => {
+    const v = Number(localStorage.getItem('spinestage_lib_cols'));
+    return v >= 1 && v <= 5 ? v : 0;
+  });
+  useEffect(() => {
+    localStorage.setItem('spinestage_lib_cols', String(cols));
+  }, [cols]);
+  // Width available to the cards, so they are sized to fill the columns and are never cut off.
+  const [gridW, setGridW] = useState(0);
+  const gridObsRef = useRef<ResizeObserver | null>(null);
+  const gridBoxRef = useCallback((el: HTMLDivElement | null) => {
+    gridObsRef.current?.disconnect();
+    gridObsRef.current = null;
+    if (!el) return;
+    const measure = () => {
+      const cs = getComputedStyle(el);
+      setGridW(Math.max(0, el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    gridObsRef.current = ro;
+  }, []);
+  const GRID_GAP = 12;
+  const colCount = cols || Math.min(5, Math.max(1, Math.floor((gridW + GRID_GAP) / (cardSize + GRID_GAP))));
+  // A fixed column count fills the width; Auto keeps the chosen card size (only shrinks when one card does not fit).
+  const fillW = gridW > 0 ? Math.max(60, Math.floor((gridW - GRID_GAP * (colCount - 1)) / colCount)) : cardSize;
+  const cardW = cols ? fillW : Math.min(cardSize, fillW);
   const [colorPop, setColorPop] = useState<{ id: string; x: number; y: number } | null>(null);
   const [hexDraft, setHexDraft] = useState('');
   const [lastSaved, setLastSaved] = useState<string>('');
@@ -811,7 +840,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         label={label}
         selected={item.id === selectedId}
         tabActive={isActive}
-        width={cardSize}
+        width={cardW}
         editing={renamingItem === item.id}
         onSelect={selectById}
         onContextMenu={openMenuFor}
@@ -828,7 +857,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         label={label}
         selected={item.id === selectedId}
         tabActive={isActive}
-        width={cardSize}
+        width={cardW}
         editing={renamingItem === item.id}
         onSelect={selectById}
         onContextMenu={openMenuFor}
@@ -888,6 +917,24 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
 
   // ---------- Empty / connect states (Empty board) ----------
+  // Keep the library column at least MIN_MID wide: the side panes may not push it under that.
+  const MIN_MID = 300;
+  const [winW, setWinW] = useState(() => window.innerWidth);
+  useEffect(() => {
+    const onResize = () => setWinW(window.innerWidth);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  const rightUsed = rightCollapsed ? 0 : activeSeq ? (editOpen ? 400 + editW : seqW) : rightW;
+  const leftUsed = leftCollapsed || editOpen ? 56 : leftW;
+  const maxLeft = Math.max(200, Math.min(460, winW - rightUsed - MIN_MID));
+  const maxRight = Math.max(320, Math.min(720, winW - leftUsed - MIN_MID));
+  useEffect(() => {
+    if (!(leftCollapsed || editOpen) && leftW > maxLeft) setLeftW(maxLeft);
+    if (!rightCollapsed && !activeSeq && rightW > maxRight) setRightW(maxRight);
+    if (!rightCollapsed && activeSeq && !editOpen && seqW > maxRight) setSeqW(maxRight);
+  }, [leftCollapsed, leftW, maxLeft, rightCollapsed, activeSeq, editOpen, rightW, seqW, maxRight]);
+
   if (access !== 'ready') {
     const monoFont = "'JetBrains Mono', monospace";
     const steps = [
@@ -1436,7 +1483,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           subtle={plainEdges}
           width={leftW}
           min={200}
-          max={460}
+          max={maxLeft}
           collapsed={leftRail}
           onResize={setLeftW}
           onDragging={setDragging}
@@ -1448,8 +1495,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
         {/* Pane 2: library */}
         <section style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', background: '#0E1117' }}>
-          <div style={{ height: 56, boxSizing: 'content-box', flex: 'none', display: 'flex', alignItems: 'center', gap: 12, padding: '0 20px', borderBottom: border }}>
-            <div style={{ position: 'relative', flex: '1 1 250px', minWidth: 120, maxWidth: 250 }}>
+          <div style={{ minHeight: 56, boxSizing: 'content-box', flex: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 12, rowGap: 8, padding: '0 20px', borderBottom: border, ...(gridW > 0 && gridW < 520 ? { padding: '10px 20px', minHeight: 36 } : {}) }}>
+            <div style={{ position: 'relative', flex: '1 1 160px', minWidth: 120, maxWidth: 250 }}>
               <Search className="w-3.5 h-3.5" style={{ position: 'absolute', left: 11, top: 9, color: '#94A3B8' }} />
               <input
                 type="text"
@@ -1471,9 +1518,36 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 </button>
               ))}
             </div>
-            {!editOpen && (
-              <>
-                <span style={{ marginLeft: 'auto', fontSize: 12, whiteSpace: 'nowrap', color: '#94A3B8' }}>Card size</span>
+            <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', rowGap: 8 }}>
+            {gridW > 0 && gridW < 860 ? (
+              <label title="Number of columns (Auto fits as many as the card size allows, up to 5)" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, fontSize: 12, fontWeight: 600, color: '#CBD5E1', whiteSpace: 'nowrap', cursor: 'pointer' }}>
+                Cols {cols === 0 ? `Auto (${colCount})` : cols} ▾
+                <select aria-label="Columns" value={cols} onChange={(e) => setCols(Number(e.target.value))} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
+                  {[0, 1, 2, 3, 4, 5].map((n) => (
+                    <option key={n} value={n}>{n === 0 ? 'Auto' : `${n} column${n > 1 ? 's' : ''}`}</option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+            <div role="group" aria-label="Columns" title="Number of columns (Auto fits as many as the card size allows, up to 5)" style={{ display: 'flex', alignItems: 'center', padding: 3, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#64748B', padding: '0 6px 0 5px' }}>COLS</span>
+              {[0, 1, 2, 3, 4, 5].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  aria-pressed={cols === n}
+                  onClick={() => setCols(n)}
+                  title={n === 0 ? `Auto (${colCount} now)` : `${n} column${n > 1 ? 's' : ''}`}
+                  style={{ minWidth: 24, padding: '5px 7px', borderRadius: 6, border: 0, background: cols === n ? 'rgba(255,255,255,.1)' : 'transparent', color: cols === n ? '#fff' : '#94A3B8', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' }}
+                >
+                  {n === 0 ? 'Auto' : n}
+                </button>
+              ))}
+            </div>
+            )}
+            {!editOpen && cols === 0 && !(gridW > 0 && gridW < 420) && (
+              <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <span style={{ fontSize: 12, whiteSpace: 'nowrap', color: '#94A3B8' }}>Card size</span>
                 <input
                   type="range"
                   min={120}
@@ -1484,14 +1558,15 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   style={{ width: 90, flex: 'none', ['--pct' as string]: `${((cardSize - 120) / 120) * 100}%` } as React.CSSProperties}
                   aria-label="Card size"
                 />
-              </>
+              </span>
             )}
+            </div>
           </div>
 
           {/* Quick tag bar */}
-          <div style={{ height: 52, boxSizing: 'content-box', flex: 'none', display: 'flex', alignItems: 'center', gap: 6, padding: '0 16px', overflow: 'hidden', whiteSpace: 'nowrap', borderBottom: border, background: '#11141B' }}>
+          <div style={{ minHeight: 52, boxSizing: 'content-box', flex: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '0 16px', whiteSpace: 'nowrap', borderBottom: border, background: '#11141B' }}>
             <span style={{ flex: 'none', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', marginRight: 2 }}>TAG</span>
-            <div style={{ flex: '0 1 auto', minWidth: 0, display: 'flex', alignItems: 'center', gap: 6, overflow: 'hidden' }}>
+            <div style={{ flex: '0 1 auto', minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '9px 0' }}>
             {[...data.tags.map((t) => ({ id: t.id, name: t.name, color: t.color ?? '#94A3B8' })), { id: UNTAGGED, name: 'Untagged', color: '#64748B' }].map((t) => {
               const on = tagFilter.has(t.id);
               return (
@@ -1539,7 +1614,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             </div>
           )}
 
-          <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div ref={gridBoxRef} style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', scrollbarGutter: 'stable', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
             {everyItem.length === 0 && !scanning && (
               <div className="max-w-lg mx-auto text-center py-16 space-y-2">
                 <p className="text-sm text-slate-300">No thumbnails in this folder yet.</p>
@@ -1551,7 +1626,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             )}
 
             {groupMode === 'grid' ? (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>{visibleItems.map((it) => renderCard(it))}</div>
+              <div style={{ display: 'grid', gridTemplateColumns: `repeat(${colCount}, ${cardW}px)`, gap: GRID_GAP }}>{visibleItems.map((it) => renderCard(it))}</div>
             ) : (
               sections.map((sec) => (
                 <Section
@@ -1562,6 +1637,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   items={sec.items}
                   real={sec.real}
                   expanded={expandedRows.has(sec.id)}
+                  cols={colCount}
+                  cardW={cardW}
                   onToggleExpanded={() => toggleRow(sec.id)}
                   onRename={(name) => renameTag(sec.id, name)}
                   onDelete={() => deleteTag(sec.id)}
@@ -1584,7 +1661,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         {/* Pane 3: preview / edit */}
         {activeSeq && root && !split ? (
           <>
-            <Splitter side="right" label="preview" width={seqW} min={320} max={720} collapsed={rightCollapsed} onResize={setSeqW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
+            <Splitter side="right" label="preview" width={seqW} min={320} max={maxRight} collapsed={rightCollapsed} onResize={setSeqW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
             <div className="lib-pane lib-fade-in" style={{ width: rightCollapsed ? 0 : editOpen ? 400 : seqW, flex: 'none', display: 'flex', minHeight: 0, overflow: 'hidden' }}>
               <SeqPreviewPane
                 key={activeSeq.id}
@@ -1633,7 +1710,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           </>
         ) : (
           <>
-            <Splitter side="right" label="preview" subtle width={rightW} min={320} max={720} collapsed={rightCollapsed} onResize={setRightW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
+            <Splitter side="right" label="preview" subtle width={rightW} min={320} max={maxRight} collapsed={rightCollapsed} onResize={setRightW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
             <div className="lib-pane" style={{ width: rightCollapsed ? 0 : rightW - 1, flex: 'none', display: 'flex', minHeight: 0, overflow: 'hidden' }}>
               <LibraryPreview item={selectedItem && !isSeqItem(selectedItem) ? selectedItem : null} isActive={isActive && !rightCollapsed} onOpenJsonPreview={onOpenJsonPreview}>
                 {selectedItem && !isSeqItem(selectedItem) ? tagsBlock(true) : null}
@@ -1947,9 +2024,11 @@ interface SectionProps {
   onDelete: () => void;
   onDropItem?: (itemId: string) => void;
   renderCard: (item: AnyItem) => React.ReactNode;
+  cols: number;
+  cardW: number;
 }
 
-function Section({ title, color, items, real, expanded, onToggleExpanded, onRename, onDelete, onDropItem, renderCard }: SectionProps) {
+function Section({ title, color, items, real, expanded, onToggleExpanded, onRename, onDelete, onDropItem, renderCard, cols, cardW }: SectionProps) {
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [dragOver, setDragOver] = useState(false);
@@ -2015,7 +2094,7 @@ function Section({ title, color, items, real, expanded, onToggleExpanded, onRena
             <button type="button" onClick={() => setConfirming(false)} style={{ padding: '2px 8px', borderRadius: 6, border: '1px solid rgba(255,255,255,.14)', background: 'transparent', color: '#CBD5E1' }}>Cancel</button>
           </span>
         )}
-        {items.length > 0 && (
+        {items.length > cols && (
           <button type="button" onClick={onToggleExpanded} style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', background: 'transparent', border: 0, borderRadius: 6, color: '#FB923C', fontSize: 12, fontWeight: 600 }}>
             {expanded ? 'Collapse' : `View all (${items.length})`}
             <ChevronRight className="w-3.5 h-3.5" />
@@ -2025,8 +2104,9 @@ function Section({ title, color, items, real, expanded, onToggleExpanded, onRena
       {items.length === 0 ? (
         <p style={{ fontSize: 12, color: '#64748B', padding: '8px 0' }}>{real ? 'Drag thumbnails here, or right-click a thumbnail to assign this tag.' : 'Empty.'}</p>
       ) : (
-        <div style={expanded ? { display: 'flex', flexWrap: 'wrap', gap: 12 } : { display: 'flex', gap: 12, overflow: 'hidden', maskImage: 'linear-gradient(90deg,#000 94%,transparent)' }}>
-          {items.map((it) => renderCard(it))}
+        // One full row when collapsed, every item when expanded; cards are sized to the columns so none is cut off.
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, ${cardW}px)`, gap: 12 }}>
+          {(expanded ? items : items.slice(0, cols)).map((it) => renderCard(it))}
         </div>
       )}
     </div>

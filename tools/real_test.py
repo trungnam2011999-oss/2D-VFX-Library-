@@ -122,6 +122,8 @@ async def flow(pg):
             await pg.wait_for_timeout(1000)
             if await pg.get_by_text('Done', exact=True).count() or await pg.get_by_text('Error', exact=True).count(): break
         await pg.wait_for_timeout(1500)
+        if await pg.get_by_text('Error', exact=True).count():
+            print('  render error:', await pg.locator('.rq-row').first.get_attribute('title'))
         await snap(pg, 'queue_done')
         check('animation shows the Rendered (green) dot', await pg.locator('span[title="Thumbnail rendered"]').count() > 0)
     meta = await pg.evaluate(READ_META, ASSET)
@@ -193,4 +195,5 @@ async def main():
         if ELECTRON:
             import subprocess; subprocess.run(['taskkill', '/T', '/F', '/PID', str(proc.pid)], capture_output=True)
         else: await b.close()
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

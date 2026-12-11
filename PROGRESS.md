@@ -230,3 +230,16 @@ diff 7.3%, the rest is data: effect art, animation count, recent folder names).
   the rendered WebM, progress bar with real %, status, size, remove; per-row Render on hover. Appears when an
   animation is ticked.
 - `tools/real_test.py` updated: 13/13 pass in the browser.
+
+## Library: no hidden cards when panes are resized, column control (user request, 2026-12-11)
+- Toolbar and tag bar wrap instead of overflowing under the preview pane (search, Group by tag/Grid, columns, Card size
+  used to spill over the right pane when the side panes were wide).
+- New column control: Auto (as many as fit at the card size), 1, 2, 3, 4, 5 columns, max 5, remembered. Under 860 px
+  it is a compact "Cols ▾" menu. A fixed count sizes the cards to fill the width; Auto keeps the card size and only
+  shrinks when one card does not fit. Card size slider only in Auto.
+- Collapsed tag rows show exactly one full row (no card cut at the right edge any more; the board drew a cut 4th
+  card, the user asked for nothing to be covered); "View all" only when there are more cards than columns.
+- Side panes can no longer squeeze the library column under 300 px (limits follow the window width).
+- Found while testing: on some runs the first thumbnail recording of a page was empty (0/110 bytes) even with the
+  VP8 retry. The recorder now waits for its start event, frames are pushed with requestFrame(), and an empty result is
+  retried up to 3 times; the error message now says why (size, frames, chunks, track state). real_test 13/13 x3.

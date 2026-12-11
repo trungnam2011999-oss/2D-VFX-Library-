@@ -155,17 +155,32 @@ export async function renderThumbnailWebM(
     const bitrate = Math.round(Math.min(2_500_000, Math.max(250_000, size.width * size.height * fps * 0.15)));
     const frameMs = 1000 / fps;
 
+    let diag = '';
     const record = async (mimeType: string): Promise<Blob> => {
-      const stream = recCanvas.captureStream(fps);
+      // captureStream(0) + requestFrame(): every drawn frame is pushed to the encoder explicitly. With an automatic
+      // frame rate a busy or throttled page sometimes delivers no frame at all (the file is just a ~110 byte header).
+      const stream = recCanvas.captureStream(0);
+      const track = stream.getVideoTracks()[0] as MediaStreamTrack & { requestFrame?: () => void };
       const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: bitrate });
       const chunks: BlobPart[] = [];
       recorder.ondataavailable = (e) => {
         if (e.data && e.data.size > 0) chunks.push(e.data);
       };
+      let recError = '';
+      recorder.onerror = (e) => {
+        recError = String((e as unknown as { error?: { message?: string } }).error?.message ?? 'recorder error');
+      };
       const stopped = new Promise<Blob>((resolve) => {
         recorder.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' }));
       });
-      recorder.start();
+      // The first recording of a page can start its encoder later than a short clip lasts, and every frame is
+      // dropped: wait for the recorder to really start (and give the encoder a moment) before drawing.
+      const started = new Promise<void>((resolve) => {
+        recorder.onstart = () => resolve();
+        setTimeout(resolve, 1500);
+      });
+      recorder.start(250);
+      await started;
       const startedAt = performance.now();
       try {
         for (let f = 0; f < totalFrames; f++) {
@@ -173,6 +188,7 @@ export async function renderThumbnailWebM(
           instance.seek(animInfo.name, f / fps, false);
           instance.draw(THUMB_BG);
           ctx.drawImage(glCanvas, 0, 0);
+          track.requestFrame?.();
           options.onProgress?.((f + 1) / totalFrames);
           // Drift-compensated pacing: MediaRecorder timestamps frames in real time.
           const wait = startedAt + (f + 1) * frameMs - performance.now();
@@ -184,18 +200,31 @@ export async function renderThumbnailWebM(
       // Stop the tracks only after the recorder has flushed: stopping them right after stop() drops the
       // frames (the file is just a ~110 byte header).
       try {
-        return await stopped;
+        const blob = await stopped;
+        let tainted = '';
+        try {
+          recCanvas.getContext('2d')?.getImageData(0, 0, 1, 1);
+        } catch {
+          tainted = ', canvas tainted';
+        }
+        diag = `${mimeType.split('=')[1] ?? mimeType} ${recCanvas.width}x${recCanvas.height}, ${totalFrames} frames in ${Math.round(performance.now() - startedAt)} ms, ${chunks.length} chunks, state ${recorder.state}, track ${track?.readyState ?? 'none'}${tainted}${recError ? `, ${recError}` : ''}`;
+        return blob;
       } finally {
         stream.getTracks().forEach((t) => t.stop());
       }
     };
 
+    // An empty result (no frame reached the encoder) is retried: first with VP8, which starts faster, then once more.
     const first = pickMimeType();
-    let blob = await record(first);
-    // The VP9 encoder sometimes produces no frames for the first short clip of a page; VP8 is reliable.
     const vp8 = 'video/webm;codecs=vp8';
-    if (blob.size < 1024 && first !== vp8 && MediaRecorder.isTypeSupported(vp8)) blob = await record(vp8);
-    if (blob.size < 1024) throw new Error(`Recorded video is empty (${blob.size} bytes).`);
+    const attempts = MediaRecorder.isTypeSupported(vp8) ? [first, vp8, vp8] : [first, first];
+    let blob = new Blob();
+    for (const mime of attempts) {
+      if (options.isCancelled?.()) throw new DOMException('Cancelled', 'AbortError');
+      blob = await record(mime);
+      if (blob.size >= 1024) break;
+    }
+    if (blob.size < 1024) throw new Error(`Recorded video is empty (${blob.size} bytes; ${diag}).`);
     return { blob, width: size.width, height: size.height, fps, durationSec };
   } finally {
     try {
