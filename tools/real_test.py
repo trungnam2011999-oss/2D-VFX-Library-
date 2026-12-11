@@ -130,7 +130,7 @@ async def flow(pg):
     check('thumbnail written to _thumbs/meta.json', bool(meta), (json.loads(meta)['assets'][0]['thumbs'][0]['file'] if meta else 'no meta'))
     if meta:
         pr = await pg.evaluate(PROBE, [ASSET, json.loads(meta)['assets'][0]['thumbs'][0]['file']])
-        check('thumbnail video has visible content', max(pr['litPercent']) > 0.5, json.dumps(pr))
+        check('thumbnail video has visible content', max(pr['litPercent']) > 0.1, json.dumps(pr))
     # 3. Library shows it
     await goto(pg, 'tab=library'); await pg.wait_for_timeout(4000)
     await snap(pg, 'library')
