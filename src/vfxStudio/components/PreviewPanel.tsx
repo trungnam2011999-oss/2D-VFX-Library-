@@ -126,6 +126,18 @@ interface PreviewPanelProps {
   externalPlayback?: ExternalPlayback;
   onEditedChange?: (edited: boolean) => void;
   onFrameInfo?: (frame: number, total: number) => void;
+  /** Filled every render with undo / redo / reset so a host header can offer them. */
+  actionsRef?: React.MutableRefObject<EditActions | null>;
+  onHistoryState?: (canUndo: boolean, canRedo: boolean) => void;
+  /** Split-screen look of the Edit panel (Split board): roomier body, icon buttons, backup line. */
+  splitLayout?: boolean;
+}
+
+export interface EditActions {
+  undo: () => void;
+  redo: () => void;
+  reset: () => void;
+  toggleHistory: () => void;
 }
 
 export type EditToolTab = 'color' | 'optimize' | 'size' | 'export';
@@ -147,6 +159,15 @@ const bSeg = (on: boolean): React.CSSProperties => ({ padding: '4px 10px', borde
 const bBtn = (on = false): React.CSSProperties => ({ height: 32, padding: '0 10px', borderRadius: 8, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: on ? 'rgba(249,115,22,.18)' : '#171B24', border: `1px solid ${on ? '#F97316' : 'rgba(255,255,255,.12)'}`, color: on ? '#FED7AA' : '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' });
 const bField: React.CSSProperties = { height: 32, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 6, padding: '0 10px', borderRadius: 8, background: '#0B0D11', border: '1px solid rgba(255,255,255,.12)', color: '#F1F5F9', fontSize: 12 };
 const bLabel: React.CSSProperties = { fontSize: 12, color: '#94A3B8' };
+const warnChip: React.CSSProperties = { padding: '3px 9px', borderRadius: 12, background: 'rgba(245,158,11,.15)', border: '1px solid rgba(245,158,11,.45)', color: '#FCD34D', fontSize: 12, fontWeight: 600 };
+const ALPHA_LABELS: Record<AlphaCleanupMode, [string, string]> = {
+  none: ['None', 'None (Straight Alpha)'],
+  'defringe-white': ['De-fringe White', 'De-fringe White Halo'],
+  'defringe-black': ['De-fringe Black', 'De-fringe Black Halo'],
+  premultiply: ['Premultiply (PMA)', 'Premultiply Alpha (Spine PMA)'],
+};
+const fmtDim = (w: number, h: number) => (w > 0 && w === h ? `${w}²` : `${w}×${h}`);
+type FrameScanResult = { dupes: number[]; empty: number[]; first: number; last: number };
 
 interface EditorSnapshot {
   label: string;
@@ -239,6 +260,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
   externalPlayback,
   onEditedChange,
   onFrameInfo,
+  actionsRef,
+  onHistoryState,
+  splitLayout = false,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageContainerRef = useRef<HTMLDivElement>(null);
@@ -1177,6 +1201,34 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
     onFrameInfo?.(currentFrame, totalPlayFrames);
   }, [currentFrame, totalPlayFrames, onFrameInfo]);
   const showTab = (t: EditToolTab) => !toolsOnly || toolTab === t;
+  const [frameScan, setFrameScan] = useState<FrameScanResult | 'scanning' | null>(null);
+  // Library sequences often have no sizeBytes: read the real file sizes once (for "Result vs original").
+  const [diskBytes, setDiskBytes] = useState(0);
+  useEffect(() => {
+    setDiskBytes(0);
+    if (!toolsOnly || !sequence || sequence.frames.some((f) => (f.sizeBytes ?? 0) > 0)) return;
+    let cancelled = false;
+    void (async () => {
+      let sum = 0;
+      for (const f of sequence.frames) {
+        try {
+          const file = f.file ?? (await f.fileHandle?.getFile());
+          sum += file?.size ?? 0;
+        } catch {
+          /* unreadable frame */
+        }
+        if (cancelled) return;
+      }
+      if (!cancelled) setDiskBytes(sum);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [sequence, toolsOnly, cacheVersion]);
+  useEffect(() => {
+    onHistoryState?.(historyIdx > 0, historyIdx < history.length - 1);
+  }, [historyIdx, history.length, onHistoryState]);
+  useEffect(() => setFrameScan(null), [sequence?.id, cacheVersion]);
 
   const handleResetAllTools = () => {
     const nextColor = DEFAULT_COLOR();
@@ -1370,7 +1422,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
   }
 
   const meta = sequenceMeta || DEFAULT_SEQUENCE_META;
-  const totalBytes = sequence.frames.reduce((acc, f) => acc + (f.sizeBytes ?? 0), 0);
+  const totalBytes = sequence.frames.reduce((acc, f) => acc + (f.sizeBytes ?? 0), 0) || diskBytes;
   const currentOp = playbackOps[Math.max(0, Math.min(currentFrame, playbackOps.length - 1))];
   const currentFileName =
     (currentOp && sequence.frames[currentOp.sourceIndex]?.name) || sequence.frames[0]?.name || '';
@@ -1390,6 +1442,83 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
       onRenameSequenceInline(sequence, trimmed);
     }
   };
+
+  const estBytes =
+    totalBytes *
+    ((finalOutW * finalOutH * Math.max(1, playbackOps.length)) /
+      Math.max(1, (naturalSize.width || sequence.width || 1) * (naturalSize.height || sequence.height || 1) * sequence.frames.length));
+
+  /** Finds frames identical to the previous one and fully transparent frames (downsampled to 128px). */
+  const handleScanFrames = async () => {
+    const seq = sequence;
+    setFrameScan('scanning');
+    try {
+      const cv = document.createElement('canvas');
+      const ctx2 = cv.getContext('2d', { willReadFrequently: true });
+      if (!ctx2) throw new Error('no 2d context');
+      const dupes: number[] = [];
+      const empty: number[] = [];
+      let prevHash = '';
+      for (let i = 0; i < seq.frames.length; i++) {
+        const f = seq.frames[i];
+        const file = f.file ?? (await f.fileHandle?.getFile());
+        if (!file) continue;
+        const bmp = await createImageBitmap(file);
+        const k = Math.min(1, 128 / Math.max(bmp.width, bmp.height));
+        cv.width = Math.max(1, Math.round(bmp.width * k));
+        cv.height = Math.max(1, Math.round(bmp.height * k));
+        ctx2.clearRect(0, 0, cv.width, cv.height);
+        ctx2.drawImage(bmp, 0, 0, cv.width, cv.height);
+        bmp.close();
+        const px = ctx2.getImageData(0, 0, cv.width, cv.height).data;
+        let h1 = 2166136261;
+        let h2 = 5381;
+        let alpha = 0;
+        for (let j = 0; j < px.length; j++) {
+          h1 = Math.imul(h1 ^ px[j], 16777619);
+          h2 = (Math.imul(h2, 33) + px[j]) | 0;
+          if ((j & 3) === 3) alpha += px[j];
+        }
+        const hash = `${cv.width}x${cv.height}:${h1 >>> 0}:${h2 >>> 0}`;
+        if (alpha === 0) empty.push(i);
+        else if (hash === prevHash) dupes.push(i);
+        prevHash = hash;
+        if (i % 8 === 7) await new Promise((r) => setTimeout(r, 0));
+      }
+      const emptySet = new Set(empty);
+      let first = -1;
+      let last = -1;
+      for (let i = 0; i < seq.frames.length; i++) {
+        if (!emptySet.has(i)) {
+          if (first < 0) first = i;
+          last = i;
+        }
+      }
+      setFrameScan({ dupes, empty, first, last });
+    } catch (err) {
+      setFrameScan(null);
+      setExportNote(`Scan failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  };
+
+  /** Drops source frames from the timeline (undoable, nothing is deleted on disk until Overwrite). */
+  const removeSourceFrames = (indices: number[], label: string) => {
+    const drop = new Set(indices);
+    const next = frameOps.filter((o) => !drop.has(o.sourceIndex));
+    if (next.length === 0 || next.length === frameOps.length) return;
+    setFrameOps(next);
+    pushSnapshot(label, color, size, spine, next);
+    setFrameScan(null);
+  };
+
+  if (actionsRef) {
+    actionsRef.current = {
+      undo: handleUndo,
+      redo: handleRedo,
+      reset: handleResetAllTools,
+      toggleHistory: () => setShowHistoryPopover((v) => !v),
+    };
+  }
 
   const portalStage = (node: React.ReactElement) =>
     toolsOnly ? (stageHost ? createPortal(node, stageHost) : null) : node;
@@ -2040,8 +2169,29 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
       {(isToolsOpen || toolsOnly) && (
         <div
           className={toolsOnly ? 'flex-1 min-h-0 overflow-y-auto' : 'flex-1 min-h-0 overflow-y-auto px-3.5 py-3 space-y-3.5 bg-[#0F1218]'}
-          style={toolsOnly ? { padding: '12px 18px', display: 'flex', flexDirection: 'column', gap: 10 } : undefined}
+          style={toolsOnly ? { padding: splitLayout ? '14px 18px' : '12px 18px', display: 'flex', flexDirection: 'column', gap: 10 } : undefined}
         >
+          {toolsOnly && showHistoryPopover && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: 8, borderRadius: 10, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', maxHeight: 160, overflowY: 'auto' }}>
+              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', padding: '0 4px 4px' }}>EDIT HISTORY · {history.length}</div>
+              {history.map((snap, i) => (
+                <button
+                  key={`${snap.label}_${i}`}
+                  type="button"
+                  onClick={() => {
+                    setHistoryIdx(i);
+                    setColor(snap.color);
+                    setSize(snap.size);
+                    setSpine(snap.spine);
+                    setFrameOps(snap.frameOps);
+                  }}
+                  style={{ textAlign: 'left', padding: '4px 6px', borderRadius: 6, fontSize: 12, background: i === historyIdx ? 'rgba(249,115,22,.18)' : 'transparent', color: i === historyIdx ? '#FED7AA' : i > historyIdx ? '#64748B' : '#CBD5E1', border: 0 }}
+                >
+                  {i + 1}. {snap.label}
+                </button>
+              ))}
+            </div>
+          )}
           {showTab('color') && (
             <>
               {/* Saved Presets Accordion */}
@@ -2321,125 +2471,175 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                 <span style={bTitle}>Spine &amp; Game Optimization</span>
                 {savedVram > 0 && (
-                  <span style={{ padding: '2px 8px', borderRadius: 6, background: 'rgba(74,222,128,.15)', border: '1px solid rgba(74,222,128,.4)', color: '#86EFAC', fontSize: 11, fontWeight: 700, whiteSpace: 'nowrap' }}>
-                    Saves {formatBytesCompact(savedVram)} VRAM
-                  </span>
+                  <span style={{ fontFamily: B_MONO, fontSize: 11, color: '#4ADE80', whiteSpace: 'nowrap' }}>Saves {formatBytesCompact(savedVram)} VRAM</span>
                 )}
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                <div style={{ padding: '8px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.08)' }}>
-                  <div style={{ fontSize: 11, color: '#94A3B8' }}>VRAM now</div>
-                  <div style={{ fontFamily: B_MONO, fontSize: 12 }}>{formatBytesCompact(origVram)}</div>
-                </div>
-                <div style={{ padding: '8px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.08)' }}>
-                  <div style={{ fontSize: 11, color: '#94A3B8' }}>After edit</div>
-                  <div style={{ fontFamily: B_MONO, fontSize: 12, color: savedVram > 0 ? '#86EFAC' : '#F1F5F9' }}>{formatBytesCompact(newVram)}</div>
-                </div>
-              </div>
-
               {/* Auto-Trim Alpha + Lock Center Pivot */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <div style={{ display: 'flex', gap: 8 }}>
                 <button
                   type="button"
                   onClick={() => void handleAutoTrim()}
                   disabled={isTrimComputing}
                   className="lib-btn"
-                  style={{ ...bBtn(!!spine.trimBounds), flex: 1 }}
+                  style={{
+                    flex: 1,
+                    height: 34,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 7,
+                    borderRadius: 8,
+                    border: spine.trimBounds ? '1px solid rgba(249,115,22,.5)' : '1px solid rgba(255,255,255,.12)',
+                    background: spine.trimBounds ? 'rgba(249,115,22,.12)' : '#171B24',
+                    color: spine.trimBounds ? '#FED7AA' : '#E2E8F0',
+                    fontSize: 12,
+                    fontWeight: 700,
+                  }}
                 >
-                  <Scissors className="w-3.5 h-3.5" color="#FB923C" />
+                  <Scissors className="w-3.5 h-3.5" />
                   {isTrimComputing
                     ? 'Scanning Alpha...'
                     : spine.trimBounds
                     ? `Trimmed ${spine.trimBounds.width}×${spine.trimBounds.height} (-${spine.trimBounds.savedPercent}%)`
                     : 'Auto-Trim Alpha'}
                 </button>
-                <label title="Keep Spine center bone origin (0,0) locked with symmetric crop" style={{ ...bBtn(spine.keepPivotCentered), cursor: 'pointer' }}>
+                <label
+                  title="Keep Spine center bone origin (0,0) locked with symmetric crop"
+                  className="lib-btn"
+                  style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '0 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, color: '#CBD5E1', cursor: 'pointer' }}
+                >
                   <input
                     type="checkbox"
                     checked={spine.keepPivotCentered}
                     onChange={(e) => setSpine((s) => ({ ...s, keepPivotCentered: e.target.checked }))}
-                    className="accent-[#F97316]"
+                    style={{ position: 'absolute', opacity: 0, width: 0, height: 0 }}
                   />
+                  <span style={{ width: 15, height: 15, boxSizing: 'border-box', borderRadius: 4, background: spine.keepPivotCentered ? '#F97316' : 'transparent', border: spine.keepPivotCentered ? 0 : '1.5px solid #64748B', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    {spine.keepPivotCentered && <Check className="w-2.5 h-2.5" color="#0B0D11" strokeWidth={3.5} />}
+                  </span>
                   Center Pivot
                 </label>
               </div>
 
               {/* Flip H, Flip V, Reverse, Halve FPS */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 6 }}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = { ...spine, flipH: !spine.flipH };
-                    setSpine(next);
-                    pushSnapshot('Flip H', color, size, next, frameOps);
-                  }}
-                  className="lib-btn"
-                  style={bBtn(spine.flipH)}
-                >
-                  <FlipHorizontal2 className="w-3.5 h-3.5" />
-                  Flip H
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = { ...spine, flipV: !spine.flipV };
-                    setSpine(next);
-                    pushSnapshot('Flip V', color, size, next, frameOps);
-                  }}
-                  className="lib-btn"
-                  style={bBtn(spine.flipV)}
-                >
-                  <FlipVertical2 className="w-3.5 h-3.5" />
-                  Flip V
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = { ...spine, reverse: !spine.reverse };
-                    setSpine(next);
-                    pushSnapshot('Reverse Frames', color, size, next, frameOps);
-                  }}
-                  className="lib-btn"
-                  style={bBtn(spine.reverse)}
-                >
-                  Reverse
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next: SpineTransformOptions = {
-                      ...spine,
-                      decimateStep: spine.decimateStep === 1 ? 2 : 1,
-                    };
-                    setSpine(next);
-                    pushSnapshot('Halve Frames ÷2', color, size, next, frameOps);
-                  }}
-                  title="Drop every 2nd frame to cut VRAM in half"
-                  className="lib-btn"
-                  style={{ ...bBtn(spine.decimateStep === 2), fontFamily: B_MONO }}
-                >
-                  ÷2 Frames
-                </button>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 8 }}>
+                {(
+                  [
+                    { k: 'flipH', label: 'Flip H', on: spine.flipH, next: { ...spine, flipH: !spine.flipH }, snap: 'Flip H' },
+                    { k: 'flipV', label: 'Flip V', on: spine.flipV, next: { ...spine, flipV: !spine.flipV }, snap: 'Flip V' },
+                    { k: 'rev', label: 'Reverse', on: spine.reverse, next: { ...spine, reverse: !spine.reverse }, snap: 'Reverse Frames' },
+                    { k: 'half', label: '÷2 Frames', on: spine.decimateStep === 2, next: { ...spine, decimateStep: spine.decimateStep === 1 ? 2 : 1 }, snap: 'Halve Frames ÷2' },
+                  ] as { k: string; label: string; on: boolean; next: SpineTransformOptions; snap: string }[]
+                ).map((b) => (
+                  <button
+                    key={b.k}
+                    type="button"
+                    title={b.k === 'half' ? 'Drop every 2nd frame to cut VRAM in half' : undefined}
+                    onClick={() => {
+                      setSpine(b.next);
+                      pushSnapshot(b.snap, color, size, b.next, frameOps);
+                    }}
+                    className="lib-btn"
+                    style={{ height: 32, borderRadius: 8, border: b.on ? '1px solid #F97316' : '1px solid rgba(255,255,255,.12)', background: b.on ? 'rgba(249,115,22,.15)' : '#171B24', color: b.on ? '#FED7AA' : '#CBD5E1', fontSize: 12, fontWeight: 600, fontFamily: b.k === 'half' ? B_MONO : undefined }}
+                  >
+                    {b.label}
+                  </button>
+                ))}
               </div>
 
               {/* Alpha Halo / PMA Cleanup */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                <span style={bLabel}>Alpha Edge Cleanup</span>
-                <select
-                  value={spine.alphaCleanup}
-                  onChange={(e) => {
-                    const next = { ...spine, alphaCleanup: e.target.value as AlphaCleanupMode };
-                    setSpine(next);
-                    pushSnapshot(`Alpha: ${next.alphaCleanup}`, color, size, next, frameOps);
-                  }}
-                  style={{ ...bField, padding: '0 8px' }}
+                <span style={bLabel}>Alpha Edge</span>
+                <label
+                  title={ALPHA_LABELS[spine.alphaCleanup][1]}
+                  className="lib-btn"
+                  style={{ position: 'relative', height: 32, boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 12px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, color: '#E2E8F0', cursor: 'pointer' }}
                 >
-                  <option value="none">None (Straight Alpha)</option>
-                  <option value="defringe-white">De-fringe White Halo</option>
-                  <option value="defringe-black">De-fringe Black Halo</option>
-                  <option value="premultiply">Premultiply Alpha (Spine PMA)</option>
-                </select>
+                  {ALPHA_LABELS[spine.alphaCleanup][0]} ▾
+                  <select
+                    value={spine.alphaCleanup}
+                    aria-label="Alpha Edge"
+                    onChange={(e) => {
+                      const next = { ...spine, alphaCleanup: e.target.value as AlphaCleanupMode };
+                      setSpine(next);
+                      pushSnapshot(`Alpha: ${next.alphaCleanup}`, color, size, next, frameOps);
+                    }}
+                    style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}
+                  >
+                    {(Object.keys(ALPHA_LABELS) as AlphaCleanupMode[]).map((m) => (
+                      <option key={m} value={m}>{ALPHA_LABELS[m][1]}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              {/* Clean frames: duplicate / empty frame scan */}
+              <div style={bSection}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={bTitle}>Clean frames</span>
+                  <button
+                    type="button"
+                    onClick={() => void handleScanFrames()}
+                    disabled={frameScan === 'scanning'}
+                    className="lib-btn"
+                    style={{ height: 28, padding: '0 10px', borderRadius: 7, background: '#171B24', border: '1px solid rgba(255,255,255,.14)', color: '#E2E8F0', fontSize: 12, fontWeight: 600 }}
+                  >
+                    {frameScan === 'scanning' ? 'Scanning…' : 'Scan dupes / empty'}
+                  </button>
+                </div>
+                {frameScan && frameScan !== 'scanning' && (
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    {frameScan.dupes.length === 0 && frameScan.empty.length === 0 && (
+                      <span style={{ fontSize: 12, color: '#86EFAC' }}>No duplicate or empty frames.</span>
+                    )}
+                    {frameScan.dupes.length > 0 && (
+                      <button type="button" title="Remove the duplicate frames from the timeline" onClick={() => removeSourceFrames(frameScan.dupes, 'Remove duplicate frames')} className="lib-btn" style={warnChip}>
+                        {frameScan.dupes.length} duplicate frame{frameScan.dupes.length > 1 ? 's' : ''}
+                      </button>
+                    )}
+                    {frameScan.empty.length > 0 && (
+                      <button type="button" title="Remove the empty (fully transparent) frames" onClick={() => removeSourceFrames(frameScan.empty, 'Remove empty frames')} className="lib-btn" style={warnChip}>
+                        {frameScan.empty.length} empty frame{frameScan.empty.length > 1 ? 's' : ''}
+                      </button>
+                    )}
+                    {frameScan.first >= 0 && (frameScan.first > 0 || frameScan.last < sequence.frames.length - 1) && (
+                      <button
+                        type="button"
+                        title="Cut the empty frames at the start and the end"
+                        onClick={() => {
+                          const cut: number[] = [];
+                          for (let i = 0; i < sequence.frames.length; i++) if (i < frameScan.first || i > frameScan.last) cut.push(i);
+                          removeSourceFrames(cut, 'Trim empty ends');
+                        }}
+                        className="lib-btn"
+                        style={{ ...warnChip, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', color: '#CBD5E1' }}
+                      >
+                        Trim {String(frameScan.first + 1).padStart(2, '0')} – {String(frameScan.last + 1).padStart(2, '0')}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Result vs original */}
+              <div style={bSection}>
+                <span style={bTitle}>Result vs original</span>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                  {(
+                    [
+                      ['Dimensions', `${fmtDim(naturalSize.width || sequence.width || 0, naturalSize.height || sequence.height || 0)} → ${fmtDim(finalOutW, finalOutH)}`, finalOutW * finalOutH < (naturalSize.width || 1) * (naturalSize.height || 1)],
+                      ['Frame', `${sequence.frames.length} → ${playbackOps.length}`, playbackOps.length < sequence.frames.length],
+                      ['File size', totalBytes > 0 ? `${formatBytesCompact(totalBytes)} → ≈${formatBytesCompact(estBytes)}` : '—', estBytes < totalBytes],
+                      ['VRAM', `${formatBytesCompact(origVram)} → ${formatBytesCompact(newVram)}`, newVram < origVram],
+                    ] as [string, string, boolean][]
+                  ).map(([k, v, better]) => (
+                    <div key={k} style={{ padding: '8px 10px', borderRadius: 8, background: '#0B0D11', border: '1px solid rgba(255,255,255,.08)', minWidth: 0 }}>
+                      <div style={{ fontSize: 11, color: '#94A3B8' }}>{k}</div>
+                      <div style={{ fontFamily: B_MONO, fontSize: 12, color: better ? '#4ADE80' : '#E2E8F0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{v}</div>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           )}
@@ -2812,29 +3012,44 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
       )}
 
       {/* STICKY BOTTOM SAVE & FILE ACTION FOOTER — Never cut off! */}
-      <div style={{ flex: 'none', padding: '10px 18px', borderTop: '1px solid rgba(255,255,255,.1)', background: '#0E1117', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-        <button
-          type="button"
-          onClick={handleTriggerOverwrite}
-          title={hasLiveFsHandle ? 'Backs up the original frames into .vfx_backup/ before overwriting' : 'Overwrite the frames'}
-          className="lib-btn lib-btn-primary"
-          style={{ height: 34, background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 13, fontWeight: 700 }}
-        >
-          Overwrite
-        </button>
-        <button
-          type="button"
-          onClick={() =>
-            onCreateNewFromSequence(sequence, renderAllProcessedFrames, {
-              width: finalOutW,
-              height: finalOutH,
-            })
-          }
-          className="lib-btn"
-          style={{ height: 34, background: '#171B24', border: '1px solid rgba(255,255,255,.16)', borderRadius: 8, color: '#F1F5F9', fontSize: 13, fontWeight: 700 }}
-        >
-          Save as New
-        </button>
+      <div style={{ flex: 'none', padding: splitLayout ? '12px 18px' : '10px 18px', borderTop: '1px solid rgba(255,255,255,.1)', background: '#0E1117', display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <button
+            type="button"
+            onClick={handleTriggerOverwrite}
+            title={hasLiveFsHandle ? 'Backs up the original frames into .vfx_backup/ before overwriting' : 'Overwrite the frames'}
+            className="lib-btn lib-btn-primary"
+            style={{ height: splitLayout ? 36 : 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 13, fontWeight: 700 }}
+          >
+            {splitLayout && <Save className="w-3.5 h-3.5" />}
+            Overwrite
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              onCreateNewFromSequence(sequence, renderAllProcessedFrames, {
+                width: finalOutW,
+                height: finalOutH,
+              })
+            }
+            className="lib-btn"
+            style={{ height: splitLayout ? 36 : 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: '#171B24', border: '1px solid rgba(255,255,255,.16)', borderRadius: 8, color: '#F1F5F9', fontSize: 13, fontWeight: 700 }}
+          >
+            {splitLayout && <Plus className="w-3.5 h-3.5" />}
+            Save as New
+          </button>
+        </div>
+        {splitLayout && (
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#94A3B8' }}>
+            <span>
+              Backup: <span style={{ fontFamily: B_MONO }}>.vfx_backup/</span>
+            </span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: hasLiveFsHandle ? '#4ADE80' : '#64748B' }} />
+              Auto {hasLiveFsHandle ? 'ON' : 'OFF'}
+            </span>
+          </div>
+        )}
       </div>
     </aside>
   );

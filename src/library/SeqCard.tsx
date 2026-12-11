@@ -66,6 +66,7 @@ function SeqCardImpl({
   const [urls, setUrls] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
   const idx = useRef(0);
+  const [dim, setDim] = useState<{ w: number; h: number } | null>(null);
   const isSingle = seq.frames.length === 1;
 
   useEffect(() => {
@@ -144,7 +145,9 @@ function SeqCardImpl({
         background: '#11141B',
         cursor: 'pointer',
         border: `1px solid ${selected ? '#F97316' : 'rgba(255,255,255,.08)'}`,
-        boxShadow: selected ? '0 0 0 1px rgba(249,115,22,.6), 0 8px 24px rgba(249,115,22,.18)' : 'none',
+        boxShadow: selected && !compact ? '0 0 0 1px rgba(249,115,22,.6), 0 8px 24px rgba(249,115,22,.18)' : 'none',
+        alignSelf: compact ? 'flex-start' : undefined,
+        position: 'relative',
       }}
     >
       <div
@@ -153,20 +156,29 @@ function SeqCardImpl({
         style={{
           position: 'relative',
           height: compact ? 84 : Math.round((w * 104) / 168),
-          background: '#0B0D11',
+          backgroundColor: '#0B0D11',
+          ...(compact
+            ? { backgroundImage: 'conic-gradient(rgba(255,255,255,.05) 25%, transparent 0 50%, rgba(255,255,255,.05) 0 75%, transparent 0)', backgroundSize: '16px 16px' }
+            : null),
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
         }}
       >
         {urls.length > 0 ? (
-          <img ref={imgRef} src={urls[0]} alt="" draggable={false} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+          <img ref={imgRef} src={urls[0]} alt="" draggable={false} onLoad={(e) => !dim && setDim({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
         ) : failed ? (
           <span style={{ fontSize: 11, color: '#475569' }}>Cannot read file</span>
         ) : null}
         {!isSingle && (
-          <span style={{ position: 'absolute', right: 6, top: 6, padding: '2px 6px', borderRadius: 5, background: 'rgba(249,115,22,.92)', color: '#0B0D11', fontFamily: mono, fontSize: 11, fontWeight: 600 }}>
+          <span style={{ position: 'absolute', ...(compact ? { left: 6 } : { right: 6 }), top: 6, padding: '2px 6px', borderRadius: 5, background: compact ? 'rgba(249,115,22,.9)' : 'rgba(249,115,22,.92)', color: '#0B0D11', fontFamily: mono, fontSize: 11, fontWeight: 600 }}>
             SEQ {seq.frames.length}f
+          </span>
+        )}
+        {!isSingle && compact && (
+          <span style={{ position: 'absolute', right: 6, bottom: 6, display: 'flex', alignItems: 'center', gap: 4, padding: '1px 6px', borderRadius: 4, background: 'rgba(0,0,0,.65)', color: '#CBD5E1', fontSize: 11 }}>
+            <svg width="8" height="8" viewBox="0 0 24 24" fill="#4ADE80" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg>
+            loop
           </span>
         )}
         {!isSingle && !compact && (
@@ -175,6 +187,16 @@ function SeqCardImpl({
           </span>
         )}
       </div>
+      {compact ? (
+        <div style={{ padding: '6px 9px 7px' }}>
+          <div style={{ fontWeight: 600, fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{name}</div>
+          <div style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {isSingle
+              ? dim ? `${dim.w}×${dim.h}` : 'image'
+              : `${seq.frames.length} f${dim ? ` · ${dim.w === dim.h ? `${dim.w}²` : `${dim.w}×${dim.h}`}` : ''}`}
+          </div>
+        </div>
+      ) : (
       <div style={{ padding: '8px 10px 9px' }}>
         {onStartRename && onCommitRename && onCancelRename ? (
           <CardTitle
@@ -191,6 +213,7 @@ function SeqCardImpl({
           {isSingle ? 'image' : `PNG seq · ${seq.frames.length} frame`}
         </div>
       </div>
+      )}
     </div>
   );
 }

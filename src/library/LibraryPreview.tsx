@@ -21,13 +21,28 @@ interface Props {
   /** Extra content under the info grid (tags + Import button), supplied by the library. */
   children?: React.ReactNode;
   onOpenJsonPreview?: () => void;
+  /** Stage-only mode (Split screen): fills its parent, controlled from outside. */
+  stage?: SpineStageControl;
+}
+
+export interface SpineStageControl {
+  animName: string;
+  skinName: string;
+  playing: boolean;
+  loop: boolean;
+  speed: number;
+  /** 'transparent' or a #hex colour. */
+  bg: string;
+  onMeta: (animations: SpineAnimationInfo[], skins: string[]) => void;
+  /** 0..1 position in the current animation, about 10 times a second. */
+  onProgress?: (p: number) => void;
 }
 
 /**
  * Plays the ORIGINAL spine files of the selected thumbnail at full resolution
  * (never the thumbnail WebM), with animation / skin pickers, zoom and pan.
  */
-export function LibraryPreview({ item, isActive, children, onOpenJsonPreview }: Props) {
+export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, stage }: Props) {
   const [version, setVersion] = useState('');
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -59,6 +74,43 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview }: 
   });
 
   const assetKey = item ? `${item.asset.assetId}::${item.asset.skeletonFile}` : '';
+
+  // Stage mode: the Split screen owns the controls.
+  const stageRef = useRef(stage);
+  stageRef.current = stage;
+  const sAnim = stage?.animName;
+  const sSkin = stage?.skinName;
+  const sPlaying = stage?.playing;
+  const sLoop = stage?.loop;
+  const sSpeed = stage?.speed;
+  const sBg = stage?.bg;
+  useEffect(() => {
+    if (sAnim) setAnimName(sAnim);
+  }, [sAnim]);
+  useEffect(() => {
+    if (sSkin) setSkinName(sSkin);
+  }, [sSkin]);
+  useEffect(() => {
+    if (sPlaying !== undefined) setPlaying(sPlaying);
+  }, [sPlaying]);
+  useEffect(() => {
+    if (sLoop !== undefined) setLoop(sLoop);
+  }, [sLoop]);
+  useEffect(() => {
+    if (sSpeed !== undefined) setSpeed(sSpeed);
+  }, [sSpeed]);
+  useEffect(() => {
+    if (!sBg) return;
+    if (sBg === 'transparent') setBgId('transparent');
+    else {
+      setCustomBg(sBg.slice(0, 7));
+      setCustomAlpha(sBg.length === 9 ? parseInt(sBg.slice(7), 16) / 255 : 1);
+      setBgId('custom');
+    }
+  }, [sBg]);
+  useEffect(() => {
+    if (status === 'ready') stageRef.current?.onMeta(animations, skins);
+  }, [status, animations, skins]);
 
   // 1. Load the original files and create the renderer whenever the asset changes.
   useEffect(() => {
@@ -120,8 +172,8 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview }: 
   // 2. Selecting another thumbnail of the same asset only switches animation / skin.
   useEffect(() => {
     if (!item) return;
-    setAnimName(item.entry.animation);
-    setSkinName(item.entry.skin);
+    setAnimName(stageRef.current?.animName || item.entry.animation);
+    setSkinName(stageRef.current?.skinName || item.entry.skin);
     setPlaying(true);
   }, [item]);
 
@@ -160,6 +212,7 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview }: 
     if (status !== 'ready') return;
     let raf = 0;
     let last = performance.now();
+    let lastProgress = 0;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       const inst = instRef.current;
@@ -179,6 +232,13 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview }: 
       }
 
       if (live.current.playing) inst.update(dt * live.current.speed);
+      const st = stageRef.current;
+      if (st?.onProgress && now - lastProgress > 100) {
+        lastProgress = now;
+        const tr = inst.getCurrentTrack();
+        const end = tr?.animationEnd || tr?.animation?.duration || 0;
+        st.onProgress(end > 0 ? ((tr.trackTime % end) + end) % end / end : 0);
+      }
 
       const v = view.current;
       const bw = Math.max(10, v.bounds.maxX - v.bounds.minX);
@@ -275,6 +335,30 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview }: 
   const label: React.CSSProperties = { fontSize: 11, color: '#94A3B8' };
   const monoVal: React.CSSProperties = { fontFamily: mono, fontSize: 12 };
   const border = '1px solid rgba(255,255,255,.08)';
+
+  if (stage) {
+    return (
+      <div ref={wrapRef} style={{ position: 'absolute', inset: 0 }}>
+        {item && (
+          <canvas
+            key={loadKey}
+            ref={canvasRef}
+            onWheel={onWheel}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onDoubleClick={resetView}
+            title="Scroll to zoom · drag to pan · double-click to reset"
+            className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing touch-none"
+          />
+        )}
+        {item && status === 'loading' && (
+          <div className="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">Loading spine file…</div>
+        )}
+        {item && status === 'error' && <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-red-300">{error}</div>}
+      </div>
+    );
+  }
 
   return (
     <aside style={{ width: '100%', flex: 'none', boxSizing: 'border-box', background: '#11141B', borderLeft: border, display: 'flex', flexDirection: 'column', minHeight: 0, overflowY: 'auto' }}>

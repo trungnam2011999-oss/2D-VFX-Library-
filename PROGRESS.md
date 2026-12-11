@@ -51,3 +51,33 @@ python tools/compare.py <Board> design/shots/<Screen>.png [x0,y0,x1,y1]
     circles with empty tags. The gradient presets list has 8 entries in the app (Void, Crimson exist in the code).
   - The library|preview splitter shows `>` in the app; the board shows `<` in the edit state. Kept the
     app's consistent rule (the chevron points the way the pane would move).
+
+## 2. Split + SplitCollapsed — DONE
+- New full screen `src/library/SplitScreen.tsx` replaces the old bottom drawer: breadcrumb bar (Back to library ·
+  VFX / folder / file · Split chip · `…/folder · N items`), left column 220px, centre preview with BG bar,
+  floating transport, the board's "Custom background color" popover (`ColorPopover.tsx`: SV square, hue,
+  HEX, opacity, recent colours, Apply/Reset), "Images folder" strip 218px (Hide, All/Sequence/Singles chips,
+  132px cards with SEQ badge and ▸ loop) and the collapsed 44px bar (counts + mini thumbs, click or drag up to reopen).
+- Left column: a spine asset shows **Animations (n)** with durations + **SKINS** chips (clicking plays it in the
+  centre through `LibraryPreview` in a new stage-only mode); a PNG sequence opened with "Open in Split" shows
+  **Images (n)** of its folder (decision: the board only shows the spine case).
+- Edit panel `variant="split"`: 48px header `Edit · Tools · Edited` + undo / redo / history / Reset (wired to
+  PreviewPanel's existing history), sequence card, tabs, footer with icons and `Backup: .vfx_backup/ · Auto ON`.
+- Optimize tab rebuilt to the SplitCollapsed board (used in both Edit panels): trim button, custom checkbox
+  Center Pivot, Flip H / Flip V / Reverse / ÷2 Frames, Alpha Edge dropdown, **Clean frames** (new: scans
+  duplicate-of-previous and fully transparent frames at 128px; clicking a chip removes those frames from the
+  timeline, undoable, nothing is written until Overwrite) and **Result vs original** (dimensions, frames, file size
+  estimate, VRAM). File sizes are read from disk when the scan has no `sizeBytes`.
+- "Open in Split" button in the sequence preview now works (opens the sequence's folder).
+- Comparison: `design/compare/Split.png`, `Split_crop.png`, `SplitCollapsed.png`, `SplitCollapsed_crop.png`
+  (SplitCollapsed: 6.1% pixels differ, nearly all data: circle art, names, counts).
+- Still different (and why):
+  - App header keeps its "New Window" button; the Split board shows an empty slot there. Kept: removing a working
+    button only on one screen looked wrong; easy to hide if wanted.
+  - The spine-asset Split (animations list playing a real spine file) is NOT verified: the seeded browser test
+    library has no spine files, only PNG sequences.
+  - Sequence art is drawn by PreviewPanel's fit-to-stage zoom (bigger than the board's 210px art).
+
+## Git push
+`git push` hangs waiting for Git Credential Manager (a GitHub login window). Per the rules no password/token was
+entered, so commits are **local only**; run `git push origin feature/animation-library` after logging in.

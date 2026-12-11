@@ -54,6 +54,27 @@ async def SeqEdit(pg):
         await pg.get_by_role('tab', name=t).click(); await pg.wait_for_timeout(300)
         await shot(pg, f'SeqEdit_{t}')
 
+async def open_split(pg):
+    await open_seq(pg)
+    await pg.get_by_role('button', name='Open in Split').click(); await pg.wait_for_timeout(2000)
+
+@screen
+async def Split(pg):
+    await open_split(pg)
+    await pg.get_by_role('button', name='Tint #EAB308').click(); await pg.wait_for_timeout(600)
+    await shot(pg, 'Split')
+    await pg.get_by_role('button', name='Background Pick custom background color').click(); await pg.wait_for_timeout(300)
+    await shot(pg, 'Split_picker')
+
+@screen
+async def SplitCollapsed(pg):
+    await open_split(pg)
+    await pg.get_by_role('button', name='Hide image panel').click()
+    await pg.get_by_role('tab', name='Optimize').click()
+    await pg.get_by_role('button', name='÷2 Frames').click()
+    await pg.get_by_role('button', name='Scan dupes / empty').click(); await pg.wait_for_timeout(1200)
+    await shot(pg, 'SplitCollapsed')
+
 @screen
 async def Rename(pg):
     await pg.get_by_text('burst', exact=True).first.dblclick(); await pg.wait_for_timeout(300)
