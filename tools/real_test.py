@@ -75,9 +75,10 @@ RENAME_THUMB = '''
 async (path) => { let d = await navigator.storage.getDirectory(); for (const p of path.split('/')) d = await d.getDirectoryHandle(p);
   const th = await d.getDirectoryHandle('_thumbs'); const mh = await th.getFileHandle('meta.json');
   const meta = JSON.parse(await (await mh.getFile()).text()); const t = meta.assets[0].thumbs[0];
-  const data = await (await th.getFileHandle(t.file)).getFile();
+  const data = await (await (await th.getFileHandle(t.file)).getFile()).arrayBuffer();
   const w = await (await th.getFileHandle('old_name.webm', {create: true})).createWritable(); await w.write(data); await w.close();
   await th.removeEntry(t.file); t.file = 'old_name.webm';
+  const sw = await (await th.getFileHandle('leftover_unused.webm', {create: true})).createWritable(); await sw.write(data); await sw.close();
   const mw = await mh.createWritable(); await mw.write(JSON.stringify(meta)); await mw.close(); return t; }'''
 
 THUMB_STATE = '''
@@ -184,7 +185,7 @@ async def flow(pg):
     await pg.wait_for_timeout(2500)
     await snap(pg, 'rerendered')
     after = await pg.evaluate(THUMB_STATE, ASSET)
-    check('Re-render overwrites the original thumbnail file (no second copy)',
+    check('Re-render overwrites the original thumbnail file and deletes unused .webm files',
           after['files'] == sorted(['meta.json', 'old_name.webm']) and after['file'] == 'old_name.webm' and after['renderedAt'] > renamed['renderedAt'],
           json.dumps(after['files']))
     check('Re-render thumbnail clears the badge', await pg.get_by_text('Needs re-render', exact=True).count() == 0,

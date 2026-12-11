@@ -223,7 +223,25 @@ export async function saveThumbnail(
   asset.thumbs.push(entry);
 
   await writeBlob(thumbsDir, META_FILE, JSON.stringify(meta, null, 2));
+  await removeUnusedThumbs(thumbsDir, meta);
   return entry;
+}
+
+/** Deletes the .webm files of a `_thumbs` folder that meta.json does not use (left over by older renders). */
+async function removeUnusedThumbs(thumbsDir: FileSystemDirectoryHandle, meta: ThumbMeta): Promise<number> {
+  const used = new Set(meta.assets.flatMap((a) => a.thumbs.map((t) => t.file.toLowerCase())));
+  const unused: string[] = [];
+  for await (const entry of iterate(thumbsDir)) {
+    if (entry.kind === 'file' && entry.name.toLowerCase().endsWith('.webm') && !used.has(entry.name.toLowerCase())) unused.push(entry.name);
+  }
+  for (const name of unused) {
+    try {
+      await thumbsDir.removeEntry(name);
+    } catch {
+      /* in use or already gone */
+    }
+  }
+  return unused.length;
 }
 
 /**

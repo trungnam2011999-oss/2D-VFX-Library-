@@ -321,3 +321,9 @@ diff 7.3%, the rest is data: effect art, animation count, recent folder names).
   Re-render and the Render Queue.
 - real_test 16/16: new check renames the thumbnail to an old-style name first; after Re-render `_thumbs` holds only
   that file + meta.json. The same check fails on the previous code (a second .webm was added).
+- Saving a thumbnail also deletes the .webm files of that `_thumbs` folder that meta.json does not use (left over by
+  older renders). real_test adds a leftover file before Re-render and checks it is gone (16/16).
+- User folder `4000+ FX\4000+ FX` (on request): `1\Library` moved next to the packs as `Library\` (lrsc1 in
+  Library\Untagged), empty `1\Library` removed, `_library\library.json` created at that level from pack 1's tags
+  (25 tags, no tagged items yet). Open the library at `4000+ FX\4000+ FX` so Move to Library uses that Library folder.
+  No unused .webm files were found in the user's folders (235 webm, all referenced).
