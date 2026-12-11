@@ -10,7 +10,7 @@ export interface StudioSliderProps {
   label?: React.ReactNode;
   suffixLabel?: React.ReactNode;
   layout?: 'stacked' | 'inline';
-  variant?: 'vfx' | 'spine';
+  variant?: 'vfx' | 'spine' | 'board';
   disabled?: boolean;
   inputWidthClass?: string;
   compact?: boolean;
@@ -98,6 +98,75 @@ export const StudioSlider: React.FC<StudioSliderProps> = ({
       onChange(decimals > 0 ? Math.round(parsed * factor) / factor : Math.round(parsed));
     }
   };
+
+  if (variant === 'board') {
+    const pct = max > min ? ((Math.min(max, Math.max(min, value)) - min) / (max - min)) * 100 : 0;
+    return (
+      <div draggable={false} onDragStart={stopNativeDrag} className="select-none" style={{ minWidth: 0 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, fontSize: 12, color: '#94A3B8', marginBottom: 7 }}>
+          <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</span>
+          <span
+            onMouseDown={(e) => e.stopPropagation()}
+            style={{ flex: 'none', display: 'inline-flex', alignItems: 'center', fontFamily: "'JetBrains Mono', monospace", color: '#E2E8F0', padding: '1px 7px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 5 }}
+          >
+            <input
+              type="number"
+              min={min}
+              max={max}
+              step={step}
+              disabled={disabled}
+              aria-label={ariaLabel || (typeof label === 'string' ? label : 'Value')}
+              value={isEditing ? draft : formatDisplay(value, decimals)}
+              onFocus={(e) => {
+                setIsEditing(true);
+                setDraft(formatDisplay(value, decimals));
+                e.currentTarget.select();
+              }}
+              onChange={handleInputChange}
+              onBlur={() => {
+                setIsEditing(false);
+                commitDraft(draft);
+              }}
+              onKeyDown={(e) => {
+                e.stopPropagation();
+                if (e.key === 'Enter') {
+                  commitDraft(draft);
+                  setIsEditing(false);
+                  e.currentTarget.blur();
+                } else if (e.key === 'Escape') {
+                  setDraft(formatDisplay(value, decimals));
+                  setIsEditing(false);
+                  e.currentTarget.blur();
+                }
+              }}
+              className="no-spinner"
+              style={{ width: `${Math.max(1, (isEditing ? draft : formatDisplay(value, decimals)).length)}ch`, padding: 0, background: 'transparent', border: 0, outline: 'none', color: 'inherit', font: 'inherit', textAlign: 'right' }}
+            />
+            {unit}
+          </span>
+        </div>
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          disabled={disabled}
+          aria-label={ariaLabel || (typeof label === 'string' ? label : 'Slider')}
+          value={Math.min(max, Math.max(min, value))}
+          draggable={false}
+          onDragStart={stopNativeDrag}
+          onPointerDown={clearSelection}
+          onChange={(e) => onChange(Number(e.target.value))}
+          onPointerUp={(e) => onCommit?.(Number((e.target as HTMLInputElement).value))}
+          onKeyUp={(e) => {
+            if (e.key.startsWith('Arrow')) onCommit?.(Number((e.target as HTMLInputElement).value));
+          }}
+          className="board-range"
+          style={{ ['--pct' as string]: `${pct}%`, marginTop: -5, marginBottom: -5 } as React.CSSProperties}
+        />
+      </div>
+    );
+  }
 
   const sliderClass =
     variant === 'spine'

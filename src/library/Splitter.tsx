@@ -41,18 +41,20 @@ export function Splitter({ side, width, min, max, collapsed, onResize, onDraggin
         start.current = null;
         onDragging(false);
       }}
-      style={{ position: 'relative', flex: 'none', width: 6, cursor: collapsed ? 'default' : 'col-resize', touchAction: 'none', zIndex: 5 }}
+      title="Drag to resize · double-click to collapse"
+      style={{ position: 'relative', flex: 'none', width: 8, background: '#0B0D11', cursor: collapsed ? 'default' : 'col-resize', touchAction: 'none', zIndex: 5 }}
     >
-      <div className="lib-line" style={{ position: 'absolute', left: 2, top: 0, bottom: 0, width: 2, background: 'rgba(255,255,255,.04)' }} />
+      <div className="lib-line" style={{ position: 'absolute', left: 3, top: 0, bottom: 0, width: 2, background: 'rgba(255,255,255,.1)' }} />
+      <div className="lib-grip" style={{ position: 'absolute', left: 1, top: '50%', marginTop: -16, width: 6, height: 32, borderRadius: 3, background: '#3A4357' }} />
       <button
         type="button"
-        className="lib-grip"
+        className="lib-split-btn"
         aria-label={collapsed ? `Expand ${label}` : `Collapse ${label}`}
         title={collapsed ? `Expand ${label}` : `Collapse ${label} (double-click the edge)`}
         onClick={onToggle}
-        style={{ position: 'absolute', left: -7, top: '50%', width: 20, height: 40, marginTop: -20, borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.18)', color: '#E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
+        style={{ position: 'absolute', left: -7, top: 14, width: 22, height: 22, padding: 0, borderRadius: 11, background: '#171B24', border: '1px solid rgba(255,255,255,.2)', color: '#CBD5E1', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 3 }}
       >
-        <Icon className="w-3.5 h-3.5" />
+        <Icon style={{ width: 12, height: 12 }} strokeWidth={2.5} />
       </button>
     </div>
   );

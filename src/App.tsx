@@ -1215,7 +1215,7 @@ export default function App() {
   return (
     <div className="h-screen w-screen flex flex-col bg-[#0B0D11] text-slate-100 overflow-hidden select-none">
       {/* Top Bar (3-zone contract: Wordmark — 2 App Switching Tabs — Primary Action) */}
-      <header className="flex items-center justify-between gap-8 px-6 py-3 border-b border-white/[0.08] bg-[#11141B] shrink-0">
+      <header className="flex items-center justify-between gap-8 px-6 border-b border-white/[0.08] bg-[#11141B] shrink-0" style={{ height: 56, boxSizing: 'content-box', lineHeight: 'normal' }}>
         <a
           href="#top"
           onClick={(e) => {

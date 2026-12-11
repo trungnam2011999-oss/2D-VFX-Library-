@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import JSZip from 'jszip';
 import {
   AlertTriangle,
@@ -36,6 +37,7 @@ import {
   SlidersHorizontal,
   Smartphone,
   Sparkles,
+  Star,
   Tag,
   Trash2,
   Undo2,
@@ -116,7 +118,35 @@ interface PreviewPanelProps {
     targetSize: { width: number; height: number }
   ) => void;
   onRenameSequenceInline?: (seq: VfxSequence, newName: string) => void;
+  /** Library Edit panel mode: only the tools of `toolTab` are shown; the live stage is portaled into `stageHost`. */
+  toolsOnly?: boolean;
+  toolTab?: EditToolTab;
+  stageHost?: HTMLElement | null;
+  /** Transport owned by the preview pane (play, fps, loop, background colour or 'transparent', seek). */
+  externalPlayback?: ExternalPlayback;
+  onEditedChange?: (edited: boolean) => void;
+  onFrameInfo?: (frame: number, total: number) => void;
 }
+
+export type EditToolTab = 'color' | 'optimize' | 'size' | 'export';
+export interface ExternalPlayback {
+  playing: boolean;
+  fps: number;
+  loop: boolean;
+  bg: string;
+  seek?: { frame: number; nonce: number };
+}
+
+// Board (SeqEdit) styles for the Edit panel tools.
+const B_MONO = "'JetBrains Mono', monospace";
+const bSection: React.CSSProperties = { borderTop: '1px solid rgba(255,255,255,.08)', paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 10 };
+const bTitle: React.CSSProperties = { fontWeight: 700, fontSize: 13, color: '#F1F5F9' };
+const bAccordion: React.CSSProperties = { width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 38, boxSizing: 'border-box', padding: '0 12px', borderRadius: 10, background: '#171B24', border: '1px solid rgba(255,255,255,.08)', fontSize: 12, fontWeight: 600, color: '#CBD5E1' };
+const bSegWrap: React.CSSProperties = { display: 'flex', padding: 3, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 };
+const bSeg = (on: boolean): React.CSSProperties => ({ padding: '4px 10px', borderRadius: 6, border: 0, background: on ? 'rgba(249,115,22,.2)' : 'transparent', color: on ? '#FED7AA' : '#94A3B8', fontSize: 12, fontWeight: on ? 700 : 600, textTransform: 'capitalize' });
+const bBtn = (on = false): React.CSSProperties => ({ height: 32, padding: '0 10px', borderRadius: 8, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: on ? 'rgba(249,115,22,.18)' : '#171B24', border: `1px solid ${on ? '#F97316' : 'rgba(255,255,255,.12)'}`, color: on ? '#FED7AA' : '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' });
+const bField: React.CSSProperties = { height: 32, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 6, padding: '0 10px', borderRadius: 8, background: '#0B0D11', border: '1px solid rgba(255,255,255,.12)', color: '#F1F5F9', fontSize: 12 };
+const bLabel: React.CSSProperties = { fontSize: 12, color: '#94A3B8' };
 
 interface EditorSnapshot {
   label: string;
@@ -150,7 +180,7 @@ const DEFAULT_SPINE = (): SpineTransformOptions => ({
   trimOut: -1,
 });
 
-const TINT_SWATCHES = ['#F97316', '#38BDF8', '#22C55E', '#A855F7', '#EF4444', '#FACC15'];
+const TINT_SWATCHES = ['#EF4444', '#F97316', '#EAB308', '#4ADE80', '#38BDF8', '#8B5CF6', '#EC4899'];
 
 function makeDefaultFrameOps(count: number): FrameEditOp[] {
   return Array.from({ length: count }, (_, idx) => ({
@@ -203,6 +233,12 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
   onRequestOverwrite,
   onCreateNewFromSequence,
   onRenameSequenceInline,
+  toolsOnly = false,
+  toolTab = 'color',
+  stageHost = null,
+  externalPlayback,
+  onEditedChange,
+  onFrameInfo,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageContainerRef = useRef<HTMLDivElement>(null);
@@ -737,6 +773,16 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
   );
 
   // Main live Canvas render loop
+  const bgOverride = toolsOnly && externalPlayback?.bg.startsWith('#') ? externalPlayback.bg : null;
+  const [stageTick, setStageTick] = useState(0);
+  useEffect(() => {
+    const el = stageContainerRef.current;
+    if (!toolsOnly || !stageHost || !el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => setStageTick((t) => t + 1));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [toolsOnly, stageHost]);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = stageContainerRef.current;
@@ -758,7 +804,10 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
     ctx.clearRect(0, 0, cssW, cssH);
 
     // 1. Draw Backdrop
-    if (backdrop === 'black') {
+    if (bgOverride) {
+      ctx.fillStyle = bgOverride;
+      ctx.fillRect(0, 0, cssW, cssH);
+    } else if (backdrop === 'black') {
       ctx.fillStyle = '#07080B';
       ctx.fillRect(0, 0, cssW, cssH);
     } else if (backdrop === 'white') {
@@ -981,6 +1030,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
     size.resampleFilter,
     showBeforeOriginal,
     renderEntryToOffscreen,
+    bgOverride,
+    stageTick,
+    stageHost,
   ]);
 
   // Canvas interactions: Wheel Zoom, Space/Middle Pan, Eyedropper sample
@@ -1101,6 +1153,30 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
       frameOps.some((o, idx) => o.sourceIndex !== idx || o.blendWithIndex !== undefined || o.offsetX !== 0 || o.offsetY !== 0);
     return colorChanged || sizeChanged || spineChanged;
   }, [color, naturalSize, finalOutW, finalOutH, spine, frameOps, sequence]);
+
+  useEffect(() => {
+    onEditedChange?.(hasEdits);
+  }, [hasEdits, onEditedChange]);
+  const extPlaying = externalPlayback?.playing;
+  const extFps = externalPlayback?.fps;
+  const extLoop = externalPlayback?.loop;
+  useEffect(() => {
+    if (extPlaying === undefined) return;
+    setIsPlaying(extPlaying);
+    setFps(Math.max(1, Math.round(extFps ?? 24)));
+    setLoopMode(extLoop ? 'loop' : 'once');
+  }, [extPlaying, extFps, extLoop]);
+  const seekNonce = externalPlayback?.seek?.nonce;
+  useEffect(() => {
+    const sk = externalPlayback?.seek;
+    if (!sk) return;
+    setCurrentFrame(Math.max(0, Math.min(sk.frame, Math.max(0, totalPlayFrames - 1))));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seekNonce]);
+  useEffect(() => {
+    onFrameInfo?.(currentFrame, totalPlayFrames);
+  }, [currentFrame, totalPlayFrames, onFrameInfo]);
+  const showTab = (t: EditToolTab) => !toolsOnly || toolTab === t;
 
   const handleResetAllTools = () => {
     const nextColor = DEFAULT_COLOR();
@@ -1315,6 +1391,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
     }
   };
 
+  const portalStage = (node: React.ReactElement) =>
+    toolsOnly ? (stageHost ? createPortal(node, stageHost) : null) : node;
+
   return (
     <aside
       onDragStart={(e) => {
@@ -1322,7 +1401,12 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
           e.preventDefault();
         }
       }}
-      className="w-full h-full bg-[#0F1218] border-l border-[#1F242E] flex flex-col overflow-hidden select-none"
+      className={
+        toolsOnly
+          ? 'w-full h-full flex flex-col overflow-hidden select-none'
+          : 'w-full h-full bg-[#0F1218] border-l border-[#1F242E] flex flex-col overflow-hidden select-none'
+      }
+      style={toolsOnly ? { background: '#11141B', color: '#F1F5F9', fontSize: 13 } : undefined}
     >
       {/* Hidden Custom Game Background File Input */}
       <input
@@ -1337,6 +1421,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
         }}
       />
 
+      <div style={toolsOnly ? { display: 'none' } : { display: 'contents' }}>
       {/* Top Inspector Header */}
       <div className="shrink-0 px-3.5 py-2.5 border-b border-[#1D222C] space-y-2">
         <div className="flex items-start justify-between gap-2">
@@ -1560,7 +1645,10 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
         </div>
       </div>
 
-      {/* Main Live Preview Stage (expands generously when Tools are collapsed) */}
+      </div>
+
+      {/* Main Live Preview Stage (expands generously when Tools are collapsed). In toolsOnly mode it lives in the preview pane. */}
+      {portalStage(
       <div
         ref={stageContainerRef}
         onWheel={handleStageWheel}
@@ -1577,9 +1665,18 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
             handleBgUpload(f);
           }
         }}
-        className={`relative w-full bg-checkerboard-dark overflow-hidden transition-all ${
-          isToolsOpen ? 'h-[300px] shrink-0' : 'flex-1 min-h-[300px]'
-        }`}
+        className={
+          toolsOnly
+            ? 'absolute inset-0 overflow-hidden'
+            : `relative w-full bg-checkerboard-dark overflow-hidden transition-all ${
+                isToolsOpen ? 'h-[300px] shrink-0' : 'flex-1 min-h-[300px]'
+              }`
+        }
+        style={
+          toolsOnly
+            ? { backgroundColor: '#1B1F28', backgroundImage: 'conic-gradient(#2B303B 25%,#1B1F28 0 50%,#2B303B 0 75%,#1B1F28 0)', backgroundSize: '20px 20px' }
+            : undefined
+        }
       >
         <canvas
           ref={canvasRef}
@@ -1597,8 +1694,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
         />
 
         {/* Top-Left Blend Mode + Additive Overbright Warning */}
-        <div className="absolute top-2 left-2 flex items-center gap-1.5">
-          <div className="flex items-center p-0.5 rounded bg-black/70 border border-white/10 text-[10px]">
+        <div className={toolsOnly ? 'absolute top-11 left-3 flex items-center gap-1.5' : 'absolute top-2 left-2 flex items-center gap-1.5'}>
+          <div className="flex items-center p-0.5 rounded bg-black/70 border border-white/10 text-[10px]" style={toolsOnly ? { display: 'none' } : undefined}>
             {(['normal', 'additive', 'screen'] as const).map((bm) => (
               <button
                 key={bm}
@@ -1661,7 +1758,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
         )}
 
         {/* Bottom HUD: Filename & Frame Counter */}
-        <div className="pointer-events-none absolute inset-x-2.5 bottom-2 flex items-center justify-between gap-2">
+        <div className="pointer-events-none absolute inset-x-2.5 bottom-2 flex items-center justify-between gap-2" style={toolsOnly ? { display: 'none' } : undefined}>
           <span className="px-2 py-0.5 rounded bg-black/75 text-[11px] font-mono text-[#D0D7E3] truncate max-w-[68%]">
             {currentFileName}
           </span>
@@ -1671,7 +1768,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
           </span>
         </div>
       </div>
+      )}
 
+      <div style={toolsOnly ? { display: 'none' } : { display: 'contents' }}>
       {/* Transport & Scrubber Bar (Fixed clipped FPS button bug!) */}
       <div className="shrink-0 px-3.5 py-2.5 border-t border-[#1D222C] bg-[#10131A] space-y-2">
         <div className="flex items-center gap-2">
@@ -1935,466 +2034,516 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
         </div>
       )}
 
+      </div>
+
       {/* Scrollable Tools Body (with clear visible scrollbar!) */}
-      {isToolsOpen && (
-        <div className="flex-1 min-h-0 overflow-y-auto px-3.5 py-3 space-y-3.5 bg-[#0F1218]">
-          {/* Saved Presets Accordion */}
-          <div className="rounded-lg bg-[#131720] border border-[#202634] px-2.5 py-2 space-y-2">
-            <button
-              type="button"
-              onClick={() => setShowPresets((v) => !v)}
-              className="w-full flex items-center justify-between text-[11px] font-medium text-[#C8D0DF]"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="w-3 h-3 text-[#FB923C]" />
-                Saved Presets ({savedPresets.length})
-              </span>
-              {showPresets ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-            </button>
+      {(isToolsOpen || toolsOnly) && (
+        <div
+          className={toolsOnly ? 'flex-1 min-h-0 overflow-y-auto' : 'flex-1 min-h-0 overflow-y-auto px-3.5 py-3 space-y-3.5 bg-[#0F1218]'}
+          style={toolsOnly ? { padding: '12px 18px', display: 'flex', flexDirection: 'column', gap: 10 } : undefined}
+        >
+          {showTab('color') && (
+            <>
+              {/* Saved Presets Accordion */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <button type="button" onClick={() => setShowPresets((v) => !v)} className="lib-btn" style={bAccordion}>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Star className="w-3.5 h-3.5" color="#FB923C" />
+                    Saved Presets ({savedPresets.length})
+                  </span>
+                  <span style={{ display: 'flex', color: '#94A3B8' }}>
+                    {showPresets ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  </span>
+                </button>
 
-            {showPresets && (
-              <div className="space-y-2 pt-1 border-t border-[#1E2432]">
-                <div className="flex items-center gap-1.5">
-                  <input
-                    type="text"
-                    value={presetNameDraft}
-                    onChange={(e) => setPresetNameDraft(e.target.value)}
-                    placeholder="Preset name (e.g. Fire Slash 50%)..."
-                    className="flex-1 min-w-0 h-7 px-2 rounded bg-[#0D0F13] border border-[#252B37] text-[11px] text-[#E6EAF2] focus:outline-none focus:border-[#F97316]"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const clean = presetNameDraft.trim();
-                      if (!clean) return;
-                      onSavePreset({
-                        id: `preset_${Date.now()}`,
-                        name: clean,
-                        createdAt: Date.now(),
-                        color: JSON.parse(JSON.stringify(color)),
-                        scalePercent: size.scalePercent,
-                        alphaCleanup: spine.alphaCleanup,
-                        resampleFilter: size.resampleFilter,
-                      });
-                      setPresetNameDraft('');
-                    }}
-                    className="h-7 px-2.5 rounded bg-[#F97316] hover:bg-[#EA580C] text-[11px] font-semibold text-white shrink-0"
-                  >
-                    Save
-                  </button>
-                </div>
-
-                {savedPresets.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {savedPresets.map((p) => (
-                      <div
-                        key={p.id}
-                        className="inline-flex items-center gap-1 rounded bg-[#181D29] border border-[#283145] pl-2 pr-1 py-0.5 text-[11px] text-[#E6EAF2]"
+                {showPresets && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '2px 2px 4px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <input
+                        type="text"
+                        value={presetNameDraft}
+                        onChange={(e) => setPresetNameDraft(e.target.value)}
+                        placeholder="Preset name (e.g. Fire Slash 50%)..."
+                        style={{ ...bField, flex: 1, minWidth: 0, outline: 'none' }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const clean = presetNameDraft.trim();
+                          if (!clean) return;
+                          onSavePreset({
+                            id: `preset_${Date.now()}`,
+                            name: clean,
+                            createdAt: Date.now(),
+                            color: JSON.parse(JSON.stringify(color)),
+                            scalePercent: size.scalePercent,
+                            alphaCleanup: spine.alphaCleanup,
+                            resampleFilter: size.resampleFilter,
+                          });
+                          setPresetNameDraft('');
+                        }}
+                        className="lib-btn lib-btn-primary"
+                        style={{ height: 32, padding: '0 12px', borderRadius: 8, background: '#F97316', border: 0, color: '#0B0D11', fontSize: 12, fontWeight: 700 }}
                       >
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const nextColor: ColorAdjustments = JSON.parse(JSON.stringify(p.color));
-                            const nextSpine = { ...spine, alphaCleanup: p.alphaCleanup };
-                            const w = Math.max(
-                              16,
-                              Math.round(((spine.trimBounds?.width || naturalSize.width) * p.scalePercent) / 100)
-                            );
-                            const h = Math.max(
-                              16,
-                              Math.round(((spine.trimBounds?.height || naturalSize.height) * p.scalePercent) / 100)
-                            );
-                            const nextSize = {
-                              ...size,
-                              width: w,
-                              height: h,
-                              scalePercent: p.scalePercent,
-                              resampleFilter: p.resampleFilter,
-                            };
-                            setColor(nextColor);
-                            setSpine(nextSpine);
-                            setSize(nextSize);
-                            pushSnapshot(`Preset: ${p.name}`, nextColor, nextSize, nextSpine, frameOps);
-                          }}
-                          className="hover:text-[#FB923C]"
-                        >
-                          {p.name}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onDeletePreset(p.id)}
-                          className="p-0.5 text-[#6F7889] hover:text-rose-400"
-                        >
-                          <Trash2 className="w-2.5 h-2.5" />
-                        </button>
+                        Save
+                      </button>
+                    </div>
+
+                    {savedPresets.length > 0 && (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                        {savedPresets.map((p) => (
+                          <div
+                            key={p.id}
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: 4, height: 26, padding: '0 4px 0 9px', borderRadius: 7, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600, color: '#E2E8F0' }}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nextColor: ColorAdjustments = JSON.parse(JSON.stringify(p.color));
+                                const nextSpine = { ...spine, alphaCleanup: p.alphaCleanup };
+                                const w = Math.max(
+                                  16,
+                                  Math.round(((spine.trimBounds?.width || naturalSize.width) * p.scalePercent) / 100)
+                                );
+                                const h = Math.max(
+                                  16,
+                                  Math.round(((spine.trimBounds?.height || naturalSize.height) * p.scalePercent) / 100)
+                                );
+                                const nextSize = {
+                                  ...size,
+                                  width: w,
+                                  height: h,
+                                  scalePercent: p.scalePercent,
+                                  resampleFilter: p.resampleFilter,
+                                };
+                                setColor(nextColor);
+                                setSpine(nextSpine);
+                                setSize(nextSize);
+                                pushSnapshot(`Preset: ${p.name}`, nextColor, nextSize, nextSpine, frameOps);
+                              }}
+                              className="hover:text-[#FB923C]"
+                            >
+                              {p.name}
+                            </button>
+                            <button
+                              type="button"
+                              aria-label={`Delete preset ${p.name}`}
+                              onClick={() => onDeletePreset(p.id)}
+                              className="hover:text-rose-400"
+                              style={{ display: 'flex', padding: 3, color: '#94A3B8' }}
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </button>
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                    )}
                   </div>
                 )}
               </div>
-            )}
-          </div>
 
-          {/* Change Color Section */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-[#D7DFEC]">Change Color</span>
-              <div className="flex items-center p-0.5 rounded bg-[#14171F] border border-[#232834]">
-                {(['tint', 'multiply', 'screen'] as TintBlendMode[]).map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => setColor((c) => ({ ...c, tintBlendMode: m }))}
-                    className={`px-2 py-0.5 rounded text-[10px] capitalize transition-colors ${
-                      color.tintBlendMode === m
-                        ? 'bg-[#252B37] text-white font-medium'
-                        : 'text-[#7E8799] hover:text-white'
-                    }`}
-                  >
-                    {m}
-                  </button>
-                ))}
+              {/* Change Color */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span style={bTitle}>Change Color</span>
+                <div style={bSegWrap}>
+                  {(['tint', 'multiply', 'screen'] as TintBlendMode[]).map((m) => (
+                    <button key={m} type="button" onClick={() => setColor((c) => ({ ...c, tintBlendMode: m }))} style={bSeg(color.tintBlendMode === m)}>
+                      {m}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            {/* Swatches + Hex */}
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
+              {/* Swatches + Hex */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <button
                   type="button"
                   onClick={() => setColor((c) => ({ ...c, tintOpacity: 0 }))}
                   title="Clear Tint"
-                  className="w-5 h-5 rounded border border-[#323A4A] bg-[#161A22] relative overflow-hidden"
+                  aria-label="Clear Tint"
+                  className="lib-swatch"
+                  style={{ flex: 'none', width: 22, height: 22, padding: 0, borderRadius: 6, background: '#171B24', border: color.tintOpacity === 0 ? '2px solid #fff' : '1px solid rgba(255,255,255,.25)' }}
+                />
+                {TINT_SWATCHES.map((hex) => {
+                  const on = color.tintColor.toUpperCase() === hex && color.tintOpacity > 0;
+                  return (
+                    <button
+                      key={hex}
+                      type="button"
+                      aria-label={`Tint ${hex}`}
+                      onClick={() =>
+                        setColor((c) => ({
+                          ...c,
+                          tintColor: hex,
+                          tintOpacity: c.tintOpacity === 0 ? 60 : c.tintOpacity,
+                        }))
+                      }
+                      className="lib-swatch preserve-true-color"
+                      style={{ flex: 'none', width: 22, height: 22, padding: 0, borderRadius: 6, background: hex, border: on ? '2px solid #fff' : '1px solid rgba(255,255,255,.2)' }}
+                    />
+                  );
+                })}
+                <label
+                  title="Custom tint colour"
+                  style={{ marginLeft: 'auto', position: 'relative', fontFamily: B_MONO, fontSize: 12, padding: '3px 8px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.12)', borderRadius: 6, color: '#F1F5F9', cursor: 'pointer' }}
                 >
-                  <span className="block w-7 h-[1.5px] bg-rose-500 rotate-45 absolute top-2 -left-1" />
-                </button>
-                {TINT_SWATCHES.map((hex) => (
-                  <button
-                    key={hex}
-                    type="button"
-                    onClick={() =>
+                  <input
+                    type="color"
+                    value={color.tintColor}
+                    onChange={(e) =>
                       setColor((c) => ({
                         ...c,
-                        tintColor: hex,
+                        tintColor: e.target.value.toUpperCase(),
                         tintOpacity: c.tintOpacity === 0 ? 60 : c.tintOpacity,
                       }))
                     }
-                    className={`w-5 h-5 rounded border preserve-true-color ${
-                      color.tintColor === hex && color.tintOpacity > 0
-                        ? 'border-white ring-1 ring-[#F97316]'
-                        : 'border-white/15'
-                    }`}
-                    style={{ backgroundColor: hex }}
+                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer' }}
                   />
-                ))}
+                  {color.tintColor.toUpperCase()}
+                </label>
               </div>
 
-              <label className="inline-flex items-center gap-1.5 px-2 h-6 rounded bg-[#14171F] border border-[#252B37] text-[10px] font-mono text-[#D0D7E3] cursor-pointer">
-                <input
-                  type="color"
-                  value={color.tintColor}
-                  onChange={(e) =>
-                    setColor((c) => ({
-                      ...c,
-                      tintColor: e.target.value.toUpperCase(),
-                      tintOpacity: c.tintOpacity === 0 ? 60 : c.tintOpacity,
-                    }))
-                  }
-                  className="w-3.5 h-3.5 bg-transparent border-0 p-0 cursor-pointer"
-                />
-                {color.tintColor}
-              </label>
-            </div>
-
-            {/* Sliders: Tint, Hue, Sat, Bright, Contrast */}
-            <div className="space-y-2">
+              {/* Sliders: Tint, Hue, Sat, Bright, Contrast */}
               <StudioSlider
+                variant="board"
                 label="Tint Intensity"
                 value={color.tintOpacity}
                 min={0}
                 max={100}
                 unit="%"
                 onChange={(val) => setColor((c) => ({ ...c, tintOpacity: val }))}
-                onCommit={(val) =>
-                  pushSnapshot('Tint', { ...color, tintOpacity: val }, size, spine, frameOps)
-                }
+                onCommit={(val) => pushSnapshot('Tint', { ...color, tintOpacity: val }, size, spine, frameOps)}
               />
-
               <StudioSlider
+                variant="board"
                 label="Hue Shift"
                 value={color.hue}
                 min={-180}
                 max={180}
                 unit="°"
                 onChange={(val) => setColor((c) => ({ ...c, hue: val }))}
-                onCommit={(val) =>
-                  pushSnapshot('Hue Shift', { ...color, hue: val }, size, spine, frameOps)
-                }
+                onCommit={(val) => pushSnapshot('Hue Shift', { ...color, hue: val }, size, spine, frameOps)}
               />
-
-              <div className="grid grid-cols-3 gap-2">
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 12 }}>
                 <StudioSlider
-                  compact
+                  variant="board"
                   label="Sat"
                   value={color.saturation}
                   min={0}
                   max={250}
                   unit="%"
-                  inputWidthClass="w-9"
                   onChange={(val) => setColor((c) => ({ ...c, saturation: val }))}
-                  onCommit={(val) =>
-                    pushSnapshot('Saturation', { ...color, saturation: val }, size, spine, frameOps)
-                  }
+                  onCommit={(val) => pushSnapshot('Saturation', { ...color, saturation: val }, size, spine, frameOps)}
                 />
                 <StudioSlider
-                  compact
+                  variant="board"
                   label="Bright"
                   value={color.brightness}
                   min={20}
                   max={220}
                   unit="%"
-                  inputWidthClass="w-9"
                   onChange={(val) => setColor((c) => ({ ...c, brightness: val }))}
-                  onCommit={(val) =>
-                    pushSnapshot('Brightness', { ...color, brightness: val }, size, spine, frameOps)
-                  }
+                  onCommit={(val) => pushSnapshot('Brightness', { ...color, brightness: val }, size, spine, frameOps)}
                 />
                 <StudioSlider
-                  compact
+                  variant="board"
                   label="Contrast"
                   value={color.contrast}
                   min={20}
                   max={220}
                   unit="%"
-                  inputWidthClass="w-9"
                   onChange={(val) => setColor((c) => ({ ...c, contrast: val }))}
-                  onCommit={(val) =>
-                    pushSnapshot('Contrast', { ...color, contrast: val }, size, spine, frameOps)
-                  }
+                  onCommit={(val) => pushSnapshot('Contrast', { ...color, contrast: val }, size, spine, frameOps)}
                 />
               </div>
-            </div>
 
-            {/* 3-Band Tone Curves */}
-            <div className="rounded-md bg-[#131720] border border-[#202634] px-2.5 py-1.5">
-              <button
-                type="button"
-                onClick={() => setShowCurves((v) => !v)}
-                className="w-full flex items-center justify-between text-[11px] font-medium text-[#AEB6C6]"
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  <SlidersHorizontal className="w-3 h-3 text-[#7E8799]" />
-                  Tone Curves (Shadows / Mids / Highs)
-                </span>
-                {showCurves ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-              </button>
-              {showCurves && (
-                <div className="grid grid-cols-3 gap-2 pt-2">
-                  {(
-                    [
-                      { key: 'shadows', label: 'Shadows' },
-                      { key: 'midtones', label: 'Midtones' },
-                      { key: 'highlights', label: 'Highlights' },
-                    ] as const
-                  ).map((band) => (
-                    <StudioSlider
-                      key={band.key}
-                      compact
-                      label={band.label}
-                      value={color.curves[band.key]}
-                      min={-50}
-                      max={50}
-                      inputWidthClass="w-9"
-                      onChange={(val) =>
-                        setColor((c) => ({
-                          ...c,
-                          curves: { ...c.curves, [band.key]: val },
-                        }))
-                      }
-                      onCommit={(val) =>
-                        pushSnapshot(
-                          'Tone Curves',
-                          { ...color, curves: { ...color.curves, [band.key]: val } },
-                          size,
-                          spine,
-                          frameOps
-                        )
-                      }
-                    />
+              {/* 3-Band Tone Curves */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <button type="button" onClick={() => setShowCurves((v) => !v)} className="lib-btn" style={bAccordion}>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <SlidersHorizontal className="w-3.5 h-3.5" color="#FB923C" />
+                    Tone Curves (Shadows / Mids / Highs)
+                  </span>
+                  <span style={{ display: 'flex', color: '#94A3B8' }}>
+                    {showCurves ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  </span>
+                </button>
+                {showCurves && (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 12, padding: '0 2px' }}>
+                    {(
+                      [
+                        { key: 'shadows', label: 'Shadows' },
+                        { key: 'midtones', label: 'Midtones' },
+                        { key: 'highlights', label: 'Highlights' },
+                      ] as const
+                    ).map((band) => (
+                      <StudioSlider
+                        key={band.key}
+                        variant="board"
+                        label={band.label}
+                        value={color.curves[band.key]}
+                        min={-50}
+                        max={50}
+                        onChange={(val) =>
+                          setColor((c) => ({
+                            ...c,
+                            curves: { ...c.curves, [band.key]: val },
+                          }))
+                        }
+                        onCommit={(val) =>
+                          pushSnapshot(
+                            'Tone Curves',
+                            { ...color, curves: { ...color.curves, [band.key]: val } },
+                            size,
+                            spine,
+                            frameOps
+                          )
+                        }
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Channel-Aware Gradient Remap + Eyedropper */}
+              <GradientRemapControl
+                value={color.gradientMap}
+                onChange={(nextGm) => setColor((c) => ({ ...c, gradientMap: nextGm }))}
+                eyedropperActive={eyedropperActive}
+                onToggleEyedropper={() => setEyedropperActive((v) => !v)}
+                pickedHexFromCanvas={pickedHex}
+              />
+            </>
+          )}
+
+          {showTab('optimize') && (
+            <div style={toolsOnly ? { display: 'flex', flexDirection: 'column', gap: 10 } : bSection}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <span style={bTitle}>Spine &amp; Game Optimization</span>
+                {savedVram > 0 && (
+                  <span style={{ padding: '2px 8px', borderRadius: 6, background: 'rgba(74,222,128,.15)', border: '1px solid rgba(74,222,128,.4)', color: '#86EFAC', fontSize: 11, fontWeight: 700, whiteSpace: 'nowrap' }}>
+                    Saves {formatBytesCompact(savedVram)} VRAM
+                  </span>
+                )}
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                <div style={{ padding: '8px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.08)' }}>
+                  <div style={{ fontSize: 11, color: '#94A3B8' }}>VRAM now</div>
+                  <div style={{ fontFamily: B_MONO, fontSize: 12 }}>{formatBytesCompact(origVram)}</div>
+                </div>
+                <div style={{ padding: '8px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.08)' }}>
+                  <div style={{ fontSize: 11, color: '#94A3B8' }}>After edit</div>
+                  <div style={{ fontFamily: B_MONO, fontSize: 12, color: savedVram > 0 ? '#86EFAC' : '#F1F5F9' }}>{formatBytesCompact(newVram)}</div>
+                </div>
+              </div>
+
+              {/* Auto-Trim Alpha + Lock Center Pivot */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <button
+                  type="button"
+                  onClick={() => void handleAutoTrim()}
+                  disabled={isTrimComputing}
+                  className="lib-btn"
+                  style={{ ...bBtn(!!spine.trimBounds), flex: 1 }}
+                >
+                  <Scissors className="w-3.5 h-3.5" color="#FB923C" />
+                  {isTrimComputing
+                    ? 'Scanning Alpha...'
+                    : spine.trimBounds
+                    ? `Trimmed ${spine.trimBounds.width}×${spine.trimBounds.height} (-${spine.trimBounds.savedPercent}%)`
+                    : 'Auto-Trim Alpha'}
+                </button>
+                <label title="Keep Spine center bone origin (0,0) locked with symmetric crop" style={{ ...bBtn(spine.keepPivotCentered), cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={spine.keepPivotCentered}
+                    onChange={(e) => setSpine((s) => ({ ...s, keepPivotCentered: e.target.checked }))}
+                    className="accent-[#F97316]"
+                  />
+                  Center Pivot
+                </label>
+              </div>
+
+              {/* Flip H, Flip V, Reverse, Halve FPS */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 6 }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = { ...spine, flipH: !spine.flipH };
+                    setSpine(next);
+                    pushSnapshot('Flip H', color, size, next, frameOps);
+                  }}
+                  className="lib-btn"
+                  style={bBtn(spine.flipH)}
+                >
+                  <FlipHorizontal2 className="w-3.5 h-3.5" />
+                  Flip H
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = { ...spine, flipV: !spine.flipV };
+                    setSpine(next);
+                    pushSnapshot('Flip V', color, size, next, frameOps);
+                  }}
+                  className="lib-btn"
+                  style={bBtn(spine.flipV)}
+                >
+                  <FlipVertical2 className="w-3.5 h-3.5" />
+                  Flip V
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = { ...spine, reverse: !spine.reverse };
+                    setSpine(next);
+                    pushSnapshot('Reverse Frames', color, size, next, frameOps);
+                  }}
+                  className="lib-btn"
+                  style={bBtn(spine.reverse)}
+                >
+                  Reverse
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next: SpineTransformOptions = {
+                      ...spine,
+                      decimateStep: spine.decimateStep === 1 ? 2 : 1,
+                    };
+                    setSpine(next);
+                    pushSnapshot('Halve Frames ÷2', color, size, next, frameOps);
+                  }}
+                  title="Drop every 2nd frame to cut VRAM in half"
+                  className="lib-btn"
+                  style={{ ...bBtn(spine.decimateStep === 2), fontFamily: B_MONO }}
+                >
+                  ÷2 Frames
+                </button>
+              </div>
+
+              {/* Alpha Halo / PMA Cleanup */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <span style={bLabel}>Alpha Edge Cleanup</span>
+                <select
+                  value={spine.alphaCleanup}
+                  onChange={(e) => {
+                    const next = { ...spine, alphaCleanup: e.target.value as AlphaCleanupMode };
+                    setSpine(next);
+                    pushSnapshot(`Alpha: ${next.alphaCleanup}`, color, size, next, frameOps);
+                  }}
+                  style={{ ...bField, padding: '0 8px' }}
+                >
+                  <option value="none">None (Straight Alpha)</option>
+                  <option value="defringe-white">De-fringe White Halo</option>
+                  <option value="defringe-black">De-fringe Black Halo</option>
+                  <option value="premultiply">Premultiply Alpha (Spine PMA)</option>
+                </select>
+              </div>
+            </div>
+          )}
+
+          {showTab('size') && (
+            <div style={toolsOnly ? { display: 'flex', flexDirection: 'column', gap: 10 } : bSection}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <span style={bTitle}>Change Size</span>
+                <div style={bSegWrap}>
+                  {[50, 75, 100, 150].map((pct) => (
+                    <button
+                      key={pct}
+                      type="button"
+                      onClick={() => {
+                        const baseW = spine.trimBounds?.width || naturalSize.width || 256;
+                        const baseH = spine.trimBounds?.height || naturalSize.height || 256;
+                        const nw = Math.max(8, Math.round((baseW * pct) / 100));
+                        const nh = Math.max(8, Math.round((baseH * pct) / 100));
+                        const next = { ...size, width: nw, height: nh, scalePercent: pct };
+                        setSize(next);
+                        pushSnapshot(`Scale ${pct}%`, color, next, spine, frameOps);
+                      }}
+                      style={{ ...bSeg(size.scalePercent === pct), fontFamily: B_MONO }}
+                    >
+                      {pct}%
+                    </button>
                   ))}
                 </div>
-              )}
-            </div>
+              </div>
 
-            {/* Channel-Aware Gradient Remap + Eyedropper */}
-            <GradientRemapControl
-              value={color.gradientMap}
-              onChange={(nextGm) => setColor((c) => ({ ...c, gradientMap: nextGm }))}
-              eyedropperActive={eyedropperActive}
-              onToggleEyedropper={() => setEyedropperActive((v) => !v)}
-              pickedHexFromCanvas={pickedHex}
-            />
-          </div>
-
-          {/* Spine & Game Optimization */}
-          <div className="space-y-2.5 pt-2.5 border-t border-[#1D222C]">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-[#D7DFEC]">
-                Spine &amp; Game Optimization
-              </span>
-              {savedVram > 0 && (
-                <span className="text-[10px] font-mono text-emerald-400">
-                  Saves {formatBytesCompact(savedVram)} VRAM
-                </span>
-              )}
-            </div>
-
-            {/* Auto-Trim Alpha + Lock Center Pivot */}
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => void handleAutoTrim()}
-                disabled={isTrimComputing}
-                className="flex-1 h-7 px-2.5 rounded-md bg-[#161B26] border border-[#293244] hover:border-[#F97316] text-[11px] font-medium text-[#E6EAF2] inline-flex items-center justify-center gap-1.5"
-              >
-                <Scissors className="w-3.5 h-3.5 text-[#FB923C]" />
-                {isTrimComputing
-                  ? 'Scanning Alpha...'
-                  : spine.trimBounds
-                  ? `Trimmed ${spine.trimBounds.width}×${spine.trimBounds.height} (-${spine.trimBounds.savedPercent}%)`
-                  : 'Auto-Trim Alpha'}
-              </button>
-              <label
-                title="Keep Spine center bone origin (0,0) locked with symmetric crop"
-                className="inline-flex items-center gap-1 h-7 px-2 rounded-md bg-[#14171F] border border-[#232834] text-[10px] text-[#9BA3B4] cursor-pointer shrink-0"
-              >
-                <input
-                  type="checkbox"
-                  checked={spine.keepPivotCentered}
-                  onChange={(e) => setSpine((s) => ({ ...s, keepPivotCentered: e.target.checked }))}
-                  className="accent-[#F97316]"
-                />
-                Center Pivot
-              </label>
-            </div>
-
-            {/* Flip H, Flip V, Reverse, Halve FPS */}
-            <div className="grid grid-cols-4 gap-1.5">
-              <button
-                type="button"
-                onClick={() => {
-                  const next = { ...spine, flipH: !spine.flipH };
-                  setSpine(next);
-                  pushSnapshot('Flip H', color, size, next, frameOps);
-                }}
-                className={`h-7 rounded-md border text-[11px] inline-flex items-center justify-center gap-1 ${
-                  spine.flipH
-                    ? 'bg-[#1D3557] border-[#F97316] text-white'
-                    : 'bg-[#14171F] border-[#252B37] text-[#9BA3B4] hover:text-white'
-                }`}
-              >
-                <FlipHorizontal2 className="w-3 h-3" />
-                Flip H
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const next = { ...spine, flipV: !spine.flipV };
-                  setSpine(next);
-                  pushSnapshot('Flip V', color, size, next, frameOps);
-                }}
-                className={`h-7 rounded-md border text-[11px] inline-flex items-center justify-center gap-1 ${
-                  spine.flipV
-                    ? 'bg-[#1D3557] border-[#F97316] text-white'
-                    : 'bg-[#14171F] border-[#252B37] text-[#9BA3B4] hover:text-white'
-                }`}
-              >
-                <FlipVertical2 className="w-3 h-3" />
-                Flip V
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const next = { ...spine, reverse: !spine.reverse };
-                  setSpine(next);
-                  pushSnapshot('Reverse Frames', color, size, next, frameOps);
-                }}
-                className={`h-7 rounded-md border text-[11px] ${
-                  spine.reverse
-                    ? 'bg-[#1D3557] border-[#F97316] text-white'
-                    : 'bg-[#14171F] border-[#252B37] text-[#9BA3B4] hover:text-white'
-                }`}
-              >
-                Reverse
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const next: SpineTransformOptions = {
-                    ...spine,
-                    decimateStep: spine.decimateStep === 1 ? 2 : 1,
-                  };
-                  setSpine(next);
-                  pushSnapshot('Halve Frames ÷2', color, size, next, frameOps);
-                }}
-                title="Drop every 2nd frame to cut VRAM in half"
-                className={`h-7 rounded-md border text-[11px] font-mono ${
-                  spine.decimateStep === 2
-                    ? 'bg-[#1D3557] border-[#F97316] text-white'
-                    : 'bg-[#14171F] border-[#252B37] text-[#9BA3B4] hover:text-white'
-                }`}
-              >
-                ÷2 Frames
-              </button>
-            </div>
-
-            {/* Alpha Halo / PMA Cleanup */}
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] text-[#9BA3B4] shrink-0">Alpha Edge Cleanup</span>
-              <select
-                value={spine.alphaCleanup}
-                onChange={(e) => {
-                  const next = { ...spine, alphaCleanup: e.target.value as AlphaCleanupMode };
-                  setSpine(next);
-                  pushSnapshot(`Alpha: ${next.alphaCleanup}`, color, size, next, frameOps);
-                }}
-                className="h-7 px-2 rounded bg-[#14171F] border border-[#252B37] text-[11px] text-[#E6EAF2]"
-              >
-                <option value="none">None (Straight Alpha)</option>
-                <option value="defringe-white">De-fringe White Halo</option>
-                <option value="defringe-black">De-fringe Black Halo</option>
-                <option value="premultiply">Premultiply Alpha (Spine PMA)</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Resize & Separate Canvas Size */}
-          <div className="space-y-2 pt-2.5 border-t border-[#1D222C]">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-[#D7DFEC]">Change Size</span>
-              <div className="flex items-center gap-1">
-                {[50, 75, 100, 150].map((pct) => (
-                  <button
-                    key={pct}
-                    type="button"
-                    onClick={() => {
-                      const baseW = spine.trimBounds?.width || naturalSize.width || 256;
-                      const baseH = spine.trimBounds?.height || naturalSize.height || 256;
-                      const nw = Math.max(8, Math.round((baseW * pct) / 100));
-                      const nh = Math.max(8, Math.round((baseH * pct) / 100));
-                      const next = { ...size, width: nw, height: nh, scalePercent: pct };
-                      setSize(next);
-                      pushSnapshot(`Scale ${pct}%`, color, next, spine, frameOps);
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <label style={{ ...bField, flex: 1, minWidth: 0 }}>
+                  <span style={{ color: '#94A3B8' }}>W</span>
+                  <input
+                    type="number"
+                    min={8}
+                    max={4096}
+                    value={size.width}
+                    onChange={(e) => {
+                      const w = Math.max(8, Number(e.target.value) || 8);
+                      const aspect =
+                        (spine.trimBounds?.height || naturalSize.height || 1) /
+                        Math.max(1, spine.trimBounds?.width || naturalSize.width || 1);
+                      setSize((s) => ({
+                        ...s,
+                        width: w,
+                        height: s.lockAspect ? Math.max(8, Math.round(w * aspect)) : s.height,
+                      }));
                     }}
-                    className={`px-1.5 py-0.5 rounded font-mono text-[10px] ${
-                      size.scalePercent === pct
-                        ? 'bg-[#252B37] text-white'
-                        : 'bg-[#14171F] text-[#7E8799] hover:text-white'
-                    }`}
-                  >
-                    {pct}%
-                  </button>
-                ))}
+                    style={{ width: '100%', minWidth: 0, background: 'transparent', border: 0, outline: 'none', color: '#F1F5F9', fontFamily: B_MONO, fontSize: 12 }}
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setSize((s) => ({ ...s, lockAspect: !s.lockAspect }))}
+                  title="Lock aspect ratio"
+                  aria-label="Lock aspect ratio"
+                  className="lib-btn"
+                  style={{ ...bBtn(size.lockAspect), width: 32, padding: 0, flex: 'none' }}
+                >
+                  {size.lockAspect ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
+                </button>
+                <label style={{ ...bField, flex: 1, minWidth: 0 }}>
+                  <span style={{ color: '#94A3B8' }}>H</span>
+                  <input
+                    type="number"
+                    min={8}
+                    max={4096}
+                    value={size.height}
+                    onChange={(e) => {
+                      const h = Math.max(8, Number(e.target.value) || 8);
+                      const aspect =
+                        (spine.trimBounds?.width || naturalSize.width || 1) /
+                        Math.max(1, spine.trimBounds?.height || naturalSize.height || 1);
+                      setSize((s) => ({
+                        ...s,
+                        height: h,
+                        width: s.lockAspect ? Math.max(8, Math.round(h * aspect)) : s.width,
+                      }));
+                    }}
+                    style={{ width: '100%', minWidth: 0, background: 'transparent', border: 0, outline: 'none', color: '#F1F5F9', fontFamily: B_MONO, fontSize: 12 }}
+                  />
+                </label>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <span style={bLabel}>Resample</span>
+                <div style={bSegWrap}>
+                  {(['lanczos', 'nearest'] as ResampleFilter[]).map((rf) => (
+                    <button
+                      key={rf}
+                      type="button"
+                      title={rf === 'lanczos' ? 'Smooth (Lanczos)' : 'Crisp pixel art (Nearest)'}
+                      onClick={() => setSize((s) => ({ ...s, resampleFilter: rf, pixelated: rf === 'nearest' }))}
+                      style={bSeg(size.resampleFilter === rf)}
+                    >
+                      {rf === 'lanczos' ? 'Smooth' : 'Nearest'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <span style={{ ...bLabel, marginRight: 'auto' }}>Snap for GPU</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -2407,7 +2556,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     pushSnapshot('Snap ÷4', color, next, spine, frameOps);
                   }}
                   title="Snap width & height to nearest multiple of 4 (ETC2/ASTC friendly)"
-                  className="px-1.5 py-0.5 rounded bg-[#182235] border border-[#2F466E] font-mono text-[10px] text-[#93C5FD] hover:text-white"
+                  className="lib-btn"
+                  style={{ ...bBtn(), fontFamily: B_MONO }}
                 >
                   ÷4
                 </button>
@@ -2423,133 +2573,67 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     pushSnapshot('Snap Power-of-2', color, next, spine, frameOps);
                   }}
                   title="Snap to nearest Power of 2 (128, 256, 512, 1024)"
-                  className="px-1.5 py-0.5 rounded bg-[#182235] border border-[#2F466E] font-mono text-[10px] text-[#93C5FD] hover:text-white"
+                  className="lib-btn"
+                  style={{ ...bBtn(), fontFamily: B_MONO }}
                 >
                   PoT
                 </button>
               </div>
-            </div>
 
-            <div className="flex items-center gap-1.5">
-              <div className="flex items-center gap-1 flex-1 bg-[#14171F] border border-[#252B37] rounded px-2 h-7">
-                <span className="text-[10px] text-[#6F7889]">W</span>
-                <input
-                  type="number"
-                  min={8}
-                  max={4096}
-                  value={size.width}
-                  onChange={(e) => {
-                    const w = Math.max(8, Number(e.target.value) || 8);
-                    const aspect =
-                      (spine.trimBounds?.height || naturalSize.height || 1) /
-                      Math.max(1, spine.trimBounds?.width || naturalSize.width || 1);
-                    setSize((s) => ({
-                      ...s,
-                      width: w,
-                      height: s.lockAspect ? Math.max(8, Math.round(w * aspect)) : s.height,
-                    }));
-                  }}
-                  className="w-full bg-transparent text-xs font-mono text-[#E6EAF2] focus:outline-none"
-                />
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSize((s) => ({ ...s, lockAspect: !s.lockAspect }))}
-                title="Lock aspect ratio"
-                className={`h-7 w-7 rounded border flex items-center justify-center shrink-0 ${
-                  size.lockAspect
-                    ? 'bg-[#1D3557] border-[#F97316] text-[#93C5FD]'
-                    : 'bg-[#14171F] border-[#252B37] text-[#7E8799]'
-                }`}
-              >
-                {size.lockAspect ? <Lock className="w-3 h-3" /> : <Unlock className="w-3 h-3" />}
-              </button>
-
-              <div className="flex items-center gap-1 flex-1 bg-[#14171F] border border-[#252B37] rounded px-2 h-7">
-                <span className="text-[10px] text-[#6F7889]">H</span>
-                <input
-                  type="number"
-                  min={8}
-                  max={4096}
-                  value={size.height}
-                  onChange={(e) => {
-                    const h = Math.max(8, Number(e.target.value) || 8);
-                    const aspect =
-                      (spine.trimBounds?.width || naturalSize.width || 1) /
-                      Math.max(1, spine.trimBounds?.height || naturalSize.height || 1);
-                    setSize((s) => ({
-                      ...s,
-                      height: h,
-                      width: s.lockAspect ? Math.max(8, Math.round(h * aspect)) : s.width,
-                    }));
-                  }}
-                  className="w-full bg-transparent text-xs font-mono text-[#E6EAF2] focus:outline-none"
-                />
-              </div>
-
-              <select
-                value={size.resampleFilter}
-                onChange={(e) => {
-                  const rf = e.target.value as ResampleFilter;
-                  setSize((s) => ({ ...s, resampleFilter: rf, pixelated: rf === 'nearest' }));
-                }}
-                title="Resample Filter: Smooth (Lanczos) vs Crisp Pixel Art (Nearest)"
-                className="h-7 px-1.5 rounded bg-[#14171F] border border-[#252B37] text-[10px] text-[#D0D7E3]"
-              >
-                <option value="lanczos">Smooth</option>
-                <option value="nearest">Nearest</option>
-              </select>
-            </div>
-
-            {/* Separate Canvas Size (pad/crop without stretching FX) */}
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <label className="inline-flex items-center gap-1.5 text-[11px] text-[#9BA3B4] cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={size.useCustomCanvas}
-                  onChange={(e) =>
-                    setSize((s) => ({
-                      ...s,
-                      useCustomCanvas: e.target.checked,
-                      canvasWidth: s.canvasWidth || s.width,
-                      canvasHeight: s.canvasHeight || s.height,
-                    }))
-                  }
-                  className="accent-[#F97316]"
-                />
-                Separate Canvas Size
-              </label>
-
-              {size.useCustomCanvas && (
-                <div className="flex items-center gap-1 font-mono text-[11px]">
+              {/* Separate Canvas Size (pad/crop without stretching FX) */}
+              <div style={{ ...bSection, gap: 8 }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 600, color: '#E2E8F0', cursor: 'pointer' }}>
                   <input
-                    type="number"
-                    min={8}
-                    max={4096}
-                    value={size.canvasWidth}
+                    type="checkbox"
+                    checked={size.useCustomCanvas}
                     onChange={(e) =>
-                      setSize((s) => ({ ...s, canvasWidth: Math.max(8, Number(e.target.value) || 8) }))
+                      setSize((s) => ({
+                        ...s,
+                        useCustomCanvas: e.target.checked,
+                        canvasWidth: s.canvasWidth || s.width,
+                        canvasHeight: s.canvasHeight || s.height,
+                      }))
                     }
-                    className="w-16 h-6 px-1.5 rounded bg-[#14171F] border border-[#252B37] text-[#E6EAF2]"
+                    className="accent-[#F97316]"
                   />
-                  <span className="text-[#6F7889]">×</span>
-                  <input
-                    type="number"
-                    min={8}
-                    max={4096}
-                    value={size.canvasHeight}
-                    onChange={(e) =>
-                      setSize((s) => ({ ...s, canvasHeight: Math.max(8, Number(e.target.value) || 8) }))
-                    }
-                    className="w-16 h-6 px-1.5 rounded bg-[#14171F] border border-[#252B37] text-[#E6EAF2]"
-                  />
+                  Separate Canvas Size
+                  <span style={{ fontWeight: 500, color: '#94A3B8' }}>(pad / crop, no stretch)</span>
+                </label>
+                {size.useCustomCanvas && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <input
+                      type="number"
+                      min={8}
+                      max={4096}
+                      value={size.canvasWidth}
+                      aria-label="Canvas width"
+                      onChange={(e) => setSize((s) => ({ ...s, canvasWidth: Math.max(8, Number(e.target.value) || 8) }))}
+                      style={{ ...bField, flex: 1, minWidth: 0, fontFamily: B_MONO, outline: 'none' }}
+                    />
+                    <span style={{ color: '#94A3B8' }}>×</span>
+                    <input
+                      type="number"
+                      min={8}
+                      max={4096}
+                      value={size.canvasHeight}
+                      aria-label="Canvas height"
+                      onChange={(e) => setSize((s) => ({ ...s, canvasHeight: Math.max(8, Number(e.target.value) || 8) }))}
+                      style={{ ...bField, flex: 1, minWidth: 0, fontFamily: B_MONO, outline: 'none' }}
+                    />
+                  </div>
+                )}
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#94A3B8' }}>
+                  <span>Output</span>
+                  <span style={{ fontFamily: B_MONO, color: '#F1F5F9' }}>
+                    {finalOutW}×{finalOutH}
+                  </span>
                 </div>
-              )}
+              </div>
             </div>
-          </div>
+          )}
 
-          {/* Organization: Tags, Rating, Review Status, Boards, Notes */}
+          {/* Organization: Tags, Rating, Review Status, Boards, Notes (VFX Studio only; the library has its own tags) */}
+          {!toolsOnly && (
           <div className="rounded-lg bg-[#131720] border border-[#202634] px-2.5 py-2 space-y-2">
             <button
               type="button"
@@ -2688,81 +2772,69 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               </div>
             )}
           </div>
+          )}
 
-          {/* Engine Exports */}
-          <div className="space-y-1.5 pt-2.5 border-t border-[#1D222C]">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-[#D7DFEC]">Export for Engine &amp; Review</span>
-              {exportNote && <span className="text-[10px] text-[#FB923C]">{exportNote}</span>}
+          {showTab('export') && (
+            <div style={toolsOnly ? { display: 'flex', flexDirection: 'column', gap: 10 } : bSection}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <span style={bTitle}>Export for Engine &amp; Review</span>
+                {exportNote && <span style={{ fontSize: 11, color: '#FB923C' }}>{exportNote}</span>}
+              </div>
+              {(
+                [
+                  { key: 'atlas', icon: <Archive className="w-4 h-4" color="#FB923C" />, title: 'Atlas Pack', hint: 'Sprite sheet PNG + Spine .atlas + Unity/Cocos .json + Godot .tres (ZIP)', run: handleExportEngineAtlasPack },
+                  { key: 'video', icon: <Film className="w-4 h-4" color="#4ADE80" />, title: 'Black Video', hint: 'MP4/WebM preview on black for team review', run: handleExportVideo },
+                  { key: 'zip', icon: <Eye className="w-4 h-4" color="#FCD34D" />, title: 'PNG Zip', hint: 'All processed PNG frames in a ZIP', run: handleDownloadFramesZip },
+                ] as const
+              ).map((x) => (
+                <button
+                  key={x.key}
+                  type="button"
+                  disabled={isExporting}
+                  onClick={() => void x.run()}
+                  title={x.hint}
+                  className="lib-btn"
+                  style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 10, background: '#171B24', border: '1px solid rgba(255,255,255,.08)', textAlign: 'left', opacity: isExporting ? 0.6 : 1 }}
+                >
+                  <span style={{ flex: 'none', width: 32, height: 32, borderRadius: 8, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{x.icon}</span>
+                  <span style={{ minWidth: 0 }}>
+                    <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: '#F1F5F9' }}>{x.title}</span>
+                    <span style={{ display: 'block', fontSize: 12, color: '#94A3B8', whiteSpace: 'normal' }}>{x.hint}</span>
+                  </span>
+                </button>
+              ))}
+              <div style={{ fontSize: 11, color: '#94A3B8', lineHeight: 1.5 }}>
+                Exports use the current Color, Optimize and Size settings. Overwrite and Save as New below write PNGs next to the source.
+              </div>
             </div>
-            <div className="grid grid-cols-3 gap-1.5">
-              <button
-                type="button"
-                disabled={isExporting}
-                onClick={() => void handleExportEngineAtlasPack()}
-                title="Export Sprite Sheet PNG + Spine .atlas + Unity/Cocos .json + Godot .tres in a single ZIP"
-                className="h-7 px-2 rounded-md bg-[#161B26] border border-[#293244] hover:border-[#F97316] text-[10px] font-medium text-[#E6EAF2] inline-flex items-center justify-center gap-1"
-              >
-                <Archive className="w-3 h-3 text-[#FB923C]" />
-                Atlas Pack
-              </button>
-              <button
-                type="button"
-                disabled={isExporting}
-                onClick={() => void handleExportVideo()}
-                title="Export black-background MP4/WebM preview video for team review"
-                className="h-7 px-2 rounded-md bg-[#161B26] border border-[#293244] hover:border-[#F97316] text-[10px] font-medium text-[#E6EAF2] inline-flex items-center justify-center gap-1"
-              >
-                <Film className="w-3 h-3 text-emerald-400" />
-                Black Video
-              </button>
-              <button
-                type="button"
-                disabled={isExporting}
-                onClick={() => void handleDownloadFramesZip()}
-                title="Download all processed PNG frames as a ZIP archive"
-                className="h-7 px-2 rounded-md bg-[#161B26] border border-[#293244] hover:border-[#F97316] text-[10px] font-medium text-[#E6EAF2] inline-flex items-center justify-center gap-1"
-              >
-                <Eye className="w-3 h-3 text-amber-300" />
-                PNG Zip
-              </button>
-            </div>
-          </div>
+          )}
         </div>
       )}
 
       {/* STICKY BOTTOM SAVE & FILE ACTION FOOTER — Never cut off! */}
-      <div className="shrink-0 px-3.5 py-2.5 border-t border-[#1F2532] bg-[#11151E] space-y-2">
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={handleTriggerOverwrite}
-            title="Safely backs up original frames into .vfx_backup/ before overwriting"
-            className="h-8 px-3 rounded-md bg-[#F97316] hover:bg-[#EA580C] text-xs font-semibold text-white inline-flex items-center justify-center gap-1.5 transition-colors"
-          >
-            <Save className="w-3.5 h-3.5" />
-            Overwrite
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              onCreateNewFromSequence(sequence, renderAllProcessedFrames, {
-                width: finalOutW,
-                height: finalOutH,
-              })
-            }
-            className="h-8 px-3 rounded-md bg-[#19202D] border border-[#2B3447] hover:border-[#F97316] text-xs font-semibold text-[#E6EAF2] inline-flex items-center justify-center gap-1.5 transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            Save as New
-          </button>
-        </div>
-
-        <div className="flex items-center justify-end">
-          <span className="text-[10px] font-mono text-[#6F7889] truncate">
-            {hasLiveFsHandle ? 'Auto .vfx_backup ON' : 'Workspace Mode'}
-          </span>
-        </div>
+      <div style={{ flex: 'none', padding: '10px 18px', borderTop: '1px solid rgba(255,255,255,.1)', background: '#0E1117', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        <button
+          type="button"
+          onClick={handleTriggerOverwrite}
+          title={hasLiveFsHandle ? 'Backs up the original frames into .vfx_backup/ before overwriting' : 'Overwrite the frames'}
+          className="lib-btn lib-btn-primary"
+          style={{ height: 34, background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 13, fontWeight: 700 }}
+        >
+          Overwrite
+        </button>
+        <button
+          type="button"
+          onClick={() =>
+            onCreateNewFromSequence(sequence, renderAllProcessedFrames, {
+              width: finalOutW,
+              height: finalOutH,
+            })
+          }
+          className="lib-btn"
+          style={{ height: 34, background: '#171B24', border: '1px solid rgba(255,255,255,.16)', borderRadius: 8, color: '#F1F5F9', fontSize: 13, fontWeight: 700 }}
+        >
+          Save as New
+        </button>
       </div>
     </aside>
   );

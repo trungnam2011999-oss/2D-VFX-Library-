@@ -24,10 +24,11 @@ export default function AnimationLibraryApp({
   const [counts, setCounts] = useState<Record<LibraryKind, number>>({ vfx: 0, animation: 0 });
 
   return (
-    <div className="flex-1 flex flex-col min-w-0 min-h-0">
+    <div className="flex-1 flex flex-col min-w-0 min-h-0" style={{ lineHeight: 'normal' }}>
       <div
         style={{
           height: 48,
+          boxSizing: 'content-box',
           flex: 'none',
           display: 'flex',
           alignItems: 'center',

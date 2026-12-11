@@ -2,6 +2,18 @@ import asyncio,sys,re,os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=os.path.join(ROOT,'design','render'); os.makedirs(OUT,exist_ok=True)
 from playwright.async_api import async_playwright
+import base64
+# Fonts come from the same @fontsource files the app bundles (the board's Google Fonts link is not loaded).
+FONTS=[('Outfit','outfit',[500,600,700]),('JetBrains Mono','jetbrains-mono',[400,500,600]),('Plus Jakarta Sans','plus-jakarta-sans',[400,500,600,700])]
+def font_css():
+    out=[]
+    for fam,pkg,ws in FONTS:
+        for w in ws:
+            f=os.path.join(ROOT,'node_modules','@fontsource',pkg,'files',f'{pkg}-latin-{w}-normal.woff2')
+            if not os.path.exists(f): continue
+            b=base64.b64encode(open(f,'rb').read()).decode()
+            out.append("@font-face{font-family:'%s';font-weight:%d;font-style:normal;src:url(data:font/woff2;base64,%s) format('woff2')}"%(fam,w,b))
+    return '\n'.join(out)
 JS = r"""
 () => {
   window.DCLogic = class {};
@@ -38,10 +50,13 @@ JS = r"""
   };
   const root = document.querySelector('x-dc');
   walk(root, vals);
-  document.querySelector('helmet')?.remove();
+  const helmet = document.querySelector('helmet');
+  if (helmet) { for (const st of Array.from(helmet.querySelectorAll('style'))) document.head.appendChild(st); helmet.remove(); }
   document.body.innerHTML = root.innerHTML;
+  document.body.style.margin = '0';
 }
 """
+CSS=font_css()
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
@@ -51,6 +66,9 @@ async def main():
             html = html.replace('<script src="./support.js"></script>','')
             await pg.set_content(html)
             await pg.evaluate(JS)
+            await pg.add_style_tag(content=CSS)
+            await pg.evaluate('document.fonts.ready')
+            await pg.wait_for_timeout(150)
             await pg.screenshot(path=os.path.join(OUT,f'{name}.png'))
             await pg.close()
         await b.close()

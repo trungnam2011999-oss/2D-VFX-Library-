@@ -20,6 +20,7 @@ import {
 import { LibraryPreview } from './LibraryPreview';
 import { SeqCard } from './SeqCard';
 import { SeqEditor } from './SeqEditor';
+import type { ExternalPlayback } from '../vfxStudio/components/PreviewPanel';
 import { SeqPreviewPane } from './SeqPreviewPane';
 import { Splitter } from './Splitter';
 import { loadFolderSequences, scanImageSequences } from './seqScan';
@@ -162,7 +163,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const [rightCollapsed, setRightCollapsed] = useState(false);
   const [dragging, setDragging] = useState(false);
   const dSearch = useDeferredValue(search);
-  const [split, setSplit] = useState<{ item: LibraryItem; seqs: VfxSequence[] } | null>(null);
+  const [split, setSplit] = useState<{ item: AnyItem; seqs: VfxSequence[] } | null>(null);
+  // Edit panel <-> preview pane: the processed stage is portaled into the preview, transport is shared.
+  const [stageHost, setStageHost] = useState<HTMLDivElement | null>(null);
+  const [editW, setEditW] = useState(420);
+  const [playback, setPlayback] = useState<ExternalPlayback | undefined>(undefined);
+  const [editFrame, setEditFrame] = useState<{ frame: number; total: number } | null>(null);
+  const onEditFrame = useCallback((frame: number, total: number) => setEditFrame({ frame, total }), []);
   const [drawerOpen, setDrawerOpen] = useState(true);
   const [splitFilter, setSplitFilter] = useState<'all' | 'seq' | 'single'>('all');
   const [toast, setToast] = useState<string | null>(null);
@@ -477,9 +484,10 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     }
   };
 
-  const openSplit = async (item: LibraryItem, silent = false) => {
+  const openSplit = async (item: AnyItem, silent = false) => {
     if (!root) return;
-    const rel = item.asset.relPath;
+    // A spine asset splits its folder (or its images/ subfolder); a PNG sequence splits the folder it lives in.
+    const rel = isSeqItem(item) ? item.relPath : item.asset.relPath;
     try {
       let seqs: VfxSequence[] = [];
       try {
@@ -1207,16 +1215,21 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 </button>
               ))}
             </div>
-            <span style={{ marginLeft: 'auto', fontSize: 12, whiteSpace: 'nowrap', display: leftRail && rightW > 0 ? 'none' : undefined, color: '#94A3B8' }}>Card size</span>
-            <input
-              type="range"
-              min={120}
-              max={240}
-              value={cardSize}
-              onChange={(e) => setCardSize(Number(e.target.value))}
-              style={{ width: 90, accentColor: '#FB923C' }}
-              aria-label="Card size"
-            />
+            {!editOpen && (
+              <>
+                <span style={{ marginLeft: 'auto', fontSize: 12, whiteSpace: 'nowrap', color: '#94A3B8' }}>Card size</span>
+                <input
+                  type="range"
+                  min={120}
+                  max={240}
+                  value={cardSize}
+                  onChange={(e) => setCardSize(Number(e.target.value))}
+                  className="board-range"
+                  style={{ width: 90, flex: 'none', ['--pct' as string]: `${((cardSize - 120) / 120) * 100}%` } as React.CSSProperties}
+                  aria-label="Card size"
+                />
+              </>
+            )}
           </div>
 
           {/* Quick tag bar */}
@@ -1306,13 +1319,26 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         {activeSeq && root ? (
           <>
             <Splitter side="right" label="preview" width={rightW} min={320} max={720} collapsed={rightCollapsed} onResize={setRightW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
-            <div className="lib-pane lib-fade-in" style={{ width: rightCollapsed ? 0 : editOpen ? 400 : rightW, flex: 'none', display: 'flex', minHeight: 0, overflow: 'hidden', borderLeft: rightCollapsed ? 0 : border }}>
-              <SeqPreviewPane key={activeSeq.id} seq={activeSeq} isActive={isActive && !rightCollapsed} editing={editOpen} onToggleEdit={() => setEditOpen((v) => !v)}>
+            <div className="lib-pane lib-fade-in" style={{ width: rightCollapsed ? 0 : editOpen ? 400 : rightW, flex: 'none', display: 'flex', minHeight: 0, overflow: 'hidden' }}>
+              <SeqPreviewPane
+                key={activeSeq.id}
+                seq={activeSeq}
+                isActive={isActive && !rightCollapsed}
+                editing={editOpen}
+                onToggleEdit={() => setEditOpen((v) => !v)}
+                onOpenSplit={selectedItem ? () => void openSplit(selectedItem) : undefined}
+                stageHostRef={setStageHost}
+                editFrame={editFrame}
+                onPlaybackChange={setPlayback}
+              >
                 {selectedItem && isSeqItem(selectedItem) ? tagsBlock(false) : null}
               </SeqPreviewPane>
             </div>
             {editOpen && (
-              <div className="lib-fade-in" style={{ width: 420, flex: 'none', display: 'flex', minHeight: 0, background: '#11141B', borderLeft: border }}>
+              <Splitter side="right" label="Edit" width={editW} min={360} max={600} collapsed={false} onResize={setEditW} onDragging={setDragging} onToggle={() => setEditOpen(false)} />
+            )}
+            {editOpen && (
+              <div className="lib-pane lib-fade-in" style={{ width: editW, flex: 'none', display: 'flex', minHeight: 0, background: '#11141B' }}>
                 <SeqEditor
                   key={activeSeq.id}
                   seq={activeSeq}
@@ -1331,6 +1357,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     void scan(root).then(() => split && void openSplit(split.item, true));
                   }}
                   onClose={() => setEditOpen(false)}
+                  stageHost={stageHost}
+                  playback={playback}
+                  onFrameInfo={onEditFrame}
                 />
               </div>
             )}

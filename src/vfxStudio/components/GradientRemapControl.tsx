@@ -36,6 +36,8 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
   const barRef = useRef<HTMLDivElement>(null);
   const [selectedStopId, setSelectedStopId] = useState<string>(value.stops[0]?.id ?? '');
   const [draggingStopId, setDraggingStopId] = useState<string | null>(null);
+  // The stop editor row only shows after the user picks a stop (the board shows the ramp alone).
+  const [stopEditorOpen, setStopEditorOpen] = useState(false);
   const lastAppliedNonceRef = useRef<number>(0);
 
   const sortedStops = sortStops(value.stops);
@@ -170,67 +172,77 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
 
   const gradientCss = stopsToCssGradient(value.stops);
 
+  const seg = (on: boolean): React.CSSProperties => ({
+    padding: '4px 10px',
+    borderRadius: 6,
+    border: 0,
+    background: on ? 'rgba(249,115,22,.2)' : 'transparent',
+    color: on ? '#FED7AA' : '#94A3B8',
+    fontSize: 12,
+    fontWeight: on ? 700 : 600,
+  });
+  const chipBtn = (on = false): React.CSSProperties => ({
+    display: 'flex',
+    alignItems: 'center',
+    gap: 5,
+    padding: '4px 9px',
+    borderRadius: 7,
+    background: on ? 'rgba(249,115,22,.2)' : '#171B24',
+    border: `1px solid ${on ? '#F97316' : 'rgba(255,255,255,.12)'}`,
+    color: on ? '#FED7AA' : '#F1F5F9',
+    fontSize: 12,
+    fontWeight: 600,
+  });
+
   return (
-    <div className="space-y-2.5 pt-2.5 border-t border-[#1D222C]">
+    <div style={{ borderTop: '1px solid rgba(255,255,255,.08)', paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
       {/* Header Row */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-medium text-[#C8D0DF]">Gradient Remap</span>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 13 }}>
+          Gradient Remap
           <button
             type="button"
             onClick={() => onChange({ ...value, enabled: !value.enabled })}
-            className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
+            title={value.enabled ? 'Turn gradient remap off' : 'Turn gradient remap on'}
+            className="lib-btn"
+            style={
               value.enabled
-                ? 'bg-[#F97316] text-white'
-                : 'bg-[#171B24] border border-[#252B37] text-[#7E8799] hover:text-white'
-            }`}
+                ? { padding: '2px 8px', borderRadius: 6, background: 'rgba(74,222,128,.15)', border: '1px solid rgba(74,222,128,.4)', color: '#86EFAC', fontSize: 11, fontWeight: 700 }
+                : { padding: '2px 8px', borderRadius: 6, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', color: '#94A3B8', fontSize: 11, fontWeight: 700 }
+            }
           >
             {value.enabled ? 'ON' : 'OFF'}
           </button>
-        </div>
-
-        <div className="flex items-center gap-1">
+        </span>
+        <span style={{ display: 'flex', gap: 6 }}>
           {onToggleEyedropper && (
             <button
               type="button"
               onClick={onToggleEyedropper}
               title="Pick color from preview canvas into active gradient stop"
-              className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors ${
-                eyedropperActive
-                  ? 'bg-[#F97316] border-[#FB923C] text-white'
-                  : 'bg-[#161A22] border-[#252B37] text-[#9BA3B4] hover:text-white'
-              }`}
+              className="lib-btn"
+              style={chipBtn(eyedropperActive)}
             >
-              <Pipette className="w-3 h-3" />
+              <Pipette className="w-[13px] h-[13px]" />
               Pick
             </button>
           )}
-          <button
-            type="button"
-            onClick={handleReverseStops}
-            title="Reverse gradient direction"
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] text-[#9BA3B4] hover:text-white hover:bg-[#1B202C] transition-colors"
-          >
-            <RotateCcw className="w-2.5 h-2.5" />
+          <button type="button" onClick={handleReverseStops} title="Reverse gradient direction" className="lib-btn" style={chipBtn()}>
             Invert
           </button>
-        </div>
+        </span>
       </div>
 
       {/* Remap Source Channel Selector */}
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[10px] text-[#7E8799]">Map Channel</span>
-        <div className="flex items-center p-0.5 rounded bg-[#14171F] border border-[#232834]">
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <span style={{ fontSize: 12, color: '#94A3B8' }}>Map Channel</span>
+        <div style={{ display: 'flex', padding: 3, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
           {CHANNEL_OPTIONS.map((ch) => (
             <button
               key={ch.id}
               type="button"
               onClick={() => onChange({ ...value, enabled: true, channel: ch.id })}
-              className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
-                (value.channel || 'luminance') === ch.id
-                  ? 'bg-[#252B37] text-white'
-                  : 'text-[#7E8799] hover:text-white'
-              }`}
+              style={seg((value.channel || 'luminance') === ch.id)}
             >
               {ch.label}
             </button>
@@ -239,81 +251,68 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
       </div>
 
       {/* Elemental VFX Presets */}
-      <div className="flex flex-wrap gap-1">
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
         {VFX_GRADIENT_PRESETS.map((preset) => (
           <button
             key={preset.id}
             type="button"
             onClick={() => handleApplyPreset(preset.stops)}
             title={`Apply ${preset.label} gradient preset`}
-            className="group inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#14171F] border border-[#232834] hover:border-[#F97316]/70 text-[10px] text-[#AEB6C6] hover:text-white transition-colors"
+            className="lib-btn"
+            style={{ display: 'flex', alignItems: 'center', gap: 6, height: 26, padding: '0 9px', borderRadius: 7, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600, color: '#E2E8F0' }}
           >
-            <span
-              className="w-4 h-2 rounded-[2px] border border-white/15 shrink-0 preserve-true-color"
-              style={{ background: stopsToCssGradient(preset.stops) }}
-            />
+            <span className="preserve-true-color" style={{ width: 22, height: 9, borderRadius: 3, background: stopsToCssGradient(preset.stops) }} />
             {preset.label}
           </button>
         ))}
       </div>
 
       {/* Interactive Gradient Ramp Bar + Draggable Stop Handles */}
-      <div className="pt-1 pb-2">
-        <div
-          ref={barRef}
-          draggable={false}
-          onDragStart={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-          }}
-          onClick={handleBarClick}
-          title="Click anywhere on the ramp to add a color stop; drag handles to reposition"
-          className="relative h-6 rounded-md border border-[#2D3444] cursor-crosshair select-none preserve-true-color"
-          style={{ background: gradientCss }}
-        >
-          {sortedStops.map((stop) => {
-            const isSelected = activeStop?.id === stop.id;
-            return (
-              <button
-                key={stop.id}
-                type="button"
-                draggable={false}
-                onDragStart={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }}
-                data-stop-handle="true"
-                onMouseDown={(e) => {
-                  e.stopPropagation();
-                  if (typeof window !== 'undefined') window.getSelection()?.removeAllRanges();
-                  setSelectedStopId(stop.id);
-                  setDraggingStopId(stop.id);
-                }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedStopId(stop.id);
-                }}
-                style={{ left: `${stop.position}%` }}
-                title={`Stop ${stop.position}% (${stop.color}) — drag to move`}
-                className={`absolute top-full -translate-x-1/2 -mt-1.5 w-3.5 h-3.5 rounded-sm border-2 transition-transform cursor-ew-resize ${
-                  isSelected
-                    ? 'border-white ring-2 ring-[#F97316] scale-110 z-20'
-                    : 'border-[#0D0F13] hover:scale-110 z-10'
-                }`}
-              >
-                <span
-                  data-stop-handle="true"
-                  className="block w-full h-full rounded-[1px]"
-                  style={{ backgroundColor: stop.color }}
-                />
-              </button>
-            );
-          })}
-        </div>
+      <div
+        ref={barRef}
+        draggable={false}
+        onDragStart={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        onClick={handleBarClick}
+        title="Click anywhere on the ramp to add a color stop; drag handles to reposition"
+        className="preserve-true-color"
+        style={{ position: 'relative', height: 18, borderRadius: 6, background: gradientCss, border: '1px solid rgba(255,255,255,.2)', cursor: 'crosshair', userSelect: 'none' }}
+      >
+        {sortedStops.map((stop) => {
+          const isSelected = stopEditorOpen && activeStop?.id === stop.id;
+          return (
+            <button
+              key={stop.id}
+              type="button"
+              draggable={false}
+              onDragStart={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+              }}
+              data-stop-handle="true"
+              onMouseDown={(e) => {
+                e.stopPropagation();
+                if (typeof window !== 'undefined') window.getSelection()?.removeAllRanges();
+                setSelectedStopId(stop.id);
+                setStopEditorOpen(true);
+                setDraggingStopId(stop.id);
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+                setSelectedStopId(stop.id);
+                setStopEditorOpen(true);
+              }}
+              title={`Stop ${stop.position}% (${stop.color}) — drag to move`}
+              style={{ position: 'absolute', left: `calc(${stop.position}% - ${stop.position / 10}px)`, top: -3, width: 10, height: 22, padding: 0, borderRadius: 3, background: stop.color, border: '2px solid #fff', boxShadow: isSelected ? '0 0 0 2px #F97316' : 'none', cursor: 'ew-resize', zIndex: isSelected ? 2 : 1 }}
+            />
+          );
+        })}
       </div>
 
       {/* Active Stop Editor */}
-      {activeStop && (
+      {activeStop && stopEditorOpen && (
         <div className="flex items-center gap-2 bg-[#14171F] border border-[#232834] rounded-md px-2 py-1.5">
           <label className="relative w-6 h-6 rounded border border-[#323A4A] overflow-hidden shrink-0 cursor-pointer preserve-true-color">
             <input
@@ -377,6 +376,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
 
       {/* Mix / Strength Slider */}
       <StudioSlider
+        variant="board"
         label="Remap Strength"
         value={value.strength}
         min={0}
