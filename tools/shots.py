@@ -8,11 +8,52 @@ SHOTS = os.path.join(os.path.dirname(HERE), 'design', 'shots'); os.makedirs(SHOT
 exec(open(os.path.join(HERE, 'shot.py'), encoding='utf8').read().split('async def main')[0])  # defines SEED
 URL = 'http://localhost:4173/?tab=library'
 
+# Extra seed closer to the boards: fake spine assets with _thumbs/meta.json + recorded WebM thumbnails,
+# one stale thumbnail (skeleton newer than the render) and tags like the boards.
+SEED2 = '''
+async () => {
+  const root = await navigator.storage.getDirectory();
+  const mk = async (dir, name) => dir.getDirectoryHandle(name, {create:true});
+  const put = async (dir, name, data) => { const fh = await dir.getFileHandle(name,{create:true}); const w = await fh.createWritable(); await w.write(data); await w.close(); };
+  const webm = async (hue) => {
+    const c = document.createElement('canvas'); c.width = 160; c.height = 100; const g = c.getContext('2d');
+    const rec = new MediaRecorder(c.captureStream(20), {mimeType:'video/webm'}); const parts = [];
+    rec.ondataavailable = (e) => parts.push(e.data); rec.start();
+    for (let i = 0; i < 12; i++) { g.clearRect(0,0,160,100); const r = g.createRadialGradient(80,50,2,80,50,20+i*2);
+      r.addColorStop(0,'#fff'); r.addColorStop(.3,`hsl(${hue},95%,60%)`); r.addColorStop(1,'transparent'); g.fillStyle=r; g.fillRect(0,0,160,100);
+      await new Promise(r=>setTimeout(r,50)); }
+    rec.stop(); await new Promise(r=>rec.onstop=r); return new Blob(parts,{type:'video/webm'});
+  };
+  const assets = [
+    ['Fire','Fire_Hit','fire_hit.json','a-fire',[['hit_big',25,1.2,0],['hit_small',35,0.8,1]]],
+    ['Ice','Ice_Hit','ice_hit.json','a-ice',[['impact',200,0.9,0]]],
+    ['Skill','Meteor_Fall','meteor.json','a-met',[['fall',15,2.4,0],['loop',45,1.6,0]]],
+  ];
+  const ids = {};
+  for (const [a,b,file,id,anims] of assets) {
+    const d = await mk(await mk(root,a),b);
+    await put(d, file, '{}');
+    const th = await mk(d,'_thumbs'); const thumbs = [];
+    for (const [anim,hue,dur,stale] of anims) {
+      const f = `${file.replace('.json','')}__${anim}__default.webm`;
+      await put(th, f, await webm(hue));
+      thumbs.push({animation:anim, skin:'default', file:f, width:160, height:100, fps:20, durationSec:dur, bytes:20000, renderedAt:Date.now(), sourceModified: stale ? 1 : Date.now()+1e10});
+      ids[anim] = `${id}::default::${anim}`;
+    }
+    await put(th, 'meta.json', JSON.stringify({version:1, assets:[{assetId:id, skeletonFile:file, thumbs}]}));
+  }
+  const lib = await mk(root,'_library');
+  await put(lib, 'library.json', JSON.stringify({version:1,
+    tags:[{id:'hit',name:'Hit',color:'#F97316'},{id:'skill',name:'Skill',color:'#38BDF8'},{id:'buff',name:'Buff',color:'#4ADE80'},{id:'debuff',name:'Debuff',color:'#EF4444'},{id:'amb',name:'Ambient',color:'#C084FC'}],
+    items:{[ids.hit_big]:['hit'],[ids.hit_small]:['hit'],[ids.impact]:['hit'],[ids.fall]:['skill'],[ids.loop]:['skill','buff']}}));
+}
+'''
+
 async def fresh(b):
     pg = await b.new_page(viewport={'width': 1440, 'height': 900})
     pg.on('pageerror', lambda e: print('pageerror', str(e)[:200]))
     await pg.goto(URL)
-    await pg.evaluate(SEED); await pg.reload(); await pg.wait_for_timeout(2200)
+    await pg.evaluate(SEED); await pg.evaluate(SEED2); await pg.reload(); await pg.wait_for_timeout(2500)
     return pg
 
 async def shot(pg, name):

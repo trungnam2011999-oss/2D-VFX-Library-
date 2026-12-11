@@ -21,6 +21,8 @@ import { LibraryPreview } from './LibraryPreview';
 import { SeqCard } from './SeqCard';
 import { SeqEditor } from './SeqEditor';
 import { SplitScreen } from './SplitScreen';
+import { loadBundleForAsset } from './bundleLoader';
+import { renderThumbnailWebM } from './thumbRenderer';
 import type { ExternalPlayback } from '../vfxStudio/components/PreviewPanel';
 import { SeqPreviewPane } from './SeqPreviewPane';
 import { Splitter } from './Splitter';
@@ -37,8 +39,10 @@ import {
 } from './rootStore';
 import {
   ensurePermission,
+  getSourceModified,
   queryPermission,
   readLibraryData,
+  saveThumbnail,
   scanLibraryRoot,
   writeLibraryData,
 } from './thumbFs';
@@ -546,6 +550,57 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   const everyItem = useMemo<AnyItem[]>(() => [...allItems, ...seqItems], [allItems, seqItems]);
 
+  // Stale thumbnails: the skeleton file is newer than when the thumbnail was rendered.
+  const [staleIds, setStaleIds] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const next = new Set<string>();
+      for (const asset of assets) {
+        const modified = await getSourceModified(asset.dir, asset.skeletonFile);
+        if (cancelled) return;
+        if (!modified) continue;
+        for (const entry of asset.thumbs) {
+          if (entry.sourceModified && modified > entry.sourceModified) next.add(makeItemId(asset.assetId, entry.skin, entry.animation));
+        }
+      }
+      if (!cancelled) setStaleIds(next);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [assets]);
+
+  const [rerendering, setRerendering] = useState<string | null>(null);
+  const rerenderThumbnail = async (item: LibraryItem) => {
+    if (!root || rerendering) return;
+    setMenu(null);
+    try {
+      if (!(await ensurePermission(root, 'readwrite'))) return showToast('Write permission was not granted, the thumbnail cannot be saved.');
+      setRerendering(item.id);
+      showToast(`Re-rendering ${item.label} · ${item.entry.animation}…`);
+      const bundle = await loadBundleForAsset(item.asset);
+      if (!bundle) throw new Error('Original spine file not found in the folder.');
+      const result = await renderThumbnailWebM(bundle, { animation: item.entry.animation, skin: item.entry.skin });
+      await saveThumbnail(item.asset.dir, {
+        skeletonFile: item.asset.skeletonFile,
+        animation: item.entry.animation,
+        skin: item.entry.skin,
+        blob: result.blob,
+        width: result.width,
+        height: result.height,
+        fps: result.fps,
+        durationSec: result.durationSec,
+      });
+      showToast(`Thumbnail re-rendered: ${item.label} · ${item.entry.animation}`);
+      await scan(root);
+    } catch (err) {
+      setError(`Re-render failed: ${errorText(err)}`);
+    } finally {
+      setRerendering(null);
+    }
+  };
+
   const visibleItems = useMemo(() => {
     const q = dSearch.trim().toLowerCase();
     return everyItem.filter((it) => {
@@ -708,6 +763,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       <ThumbCard
         key={`${tagId ?? ''}${item.id}`}
         item={item}
+        stale={staleIds.has(item.id)}
         label={label}
         selected={item.id === selectedId}
         tabActive={isActive}
@@ -1377,7 +1433,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
       <footer style={{ height: 28, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', background: '#0E1117', borderTop: border, fontSize: 12, color: '#94A3B8' }}>
         <span>
-          {allItems.length} thumbnails · {seqItems.length} sequences · {folderCount} folders
+          {everyItem.length} thumbnails · {folderCount} folders
+          {staleIds.size > 0 && (
+            <>
+              {' · '}
+              <span style={{ color: '#FCD34D' }}>{staleIds.size} need re-render</span>
+            </>
+          )}
           {scanning || scanMsg ? ` · ${scanMsg || 'scanning…'}` : ''}
         </span>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -1471,6 +1533,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             <span style={{ flex: 1 }}>Assign tag</span>
             <span style={{ fontSize: 11, color: '#94A3B8' }}>▸</span>
           </button>
+          {!isSeqItem(menuItem) && (
+            <button type="button" style={menuRow()} disabled={!!rerendering} onClick={() => void rerenderThumbnail(menuItem)}>
+              <RefreshCw className="w-4 h-4" color="#94A3B8" />
+              <span style={{ flex: 1 }}>Re-render thumbnail</span>
+              {staleIds.has(menuItem.id) && <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#FCD34D' }} />}
+            </button>
+          )}
           {menu.tagId && (
             <button
               type="button"

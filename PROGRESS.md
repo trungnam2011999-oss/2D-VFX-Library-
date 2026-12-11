@@ -81,3 +81,15 @@ python tools/compare.py <Board> design/shots/<Screen>.png [x0,y0,x1,y1]
 ## Git push
 `git push` hangs waiting for Git Credential Manager (a GitHub login window). Per the rules no password/token was
 entered, so commits are **local only**; run `git push origin feature/animation-library` after logging in.
+
+## 3. "Open in Split", "Needs re-render", "Re-render thumbnail" — DONE
+- "Open in Split" (sequence preview header) opens the Split screen on the sequence's folder (done in step 2).
+- Stale detection after every scan: a spine thumbnail is stale when the skeleton file's `lastModified` is newer
+  than the `sourceModified` saved in `_thumbs/meta.json` (same rule the Render Queue already used).
+  Cards show the board's amber "Needs re-render" badge (top-left); the status bar shows
+  `N thumbnails · N folders · <amber>K need re-render</amber>` like the board (it used to say "x sequences").
+- Context menu "Re-render thumbnail" (spine cards, after "Assign tag" as in the board): asks for write permission,
+  renders with the existing `renderThumbnailWebM` + `saveThumbnail`, then rescans. A yellow dot marks stale items.
+- `tools/shots.py` seeds fake spine assets (recorded WebM thumbnails, one stale) and board-like tags.
+- Verified in the headless browser: badge + amber count. NOT verified: an actual re-render (needs a real spine
+  file + atlas; the seed only has a dummy `{}` skeleton).

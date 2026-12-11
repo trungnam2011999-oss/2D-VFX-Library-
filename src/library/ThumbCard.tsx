@@ -11,6 +11,8 @@ interface Props {
   tabActive: boolean;
   width?: number;
   editing: boolean;
+  /** The skeleton file changed after this thumbnail was rendered. */
+  stale?: boolean;
   onSelect: (id: string) => void;
   onContextMenu: (e: React.MouseEvent, id: string) => void;
   onDragStart: (e: React.DragEvent, id: string) => void;
@@ -23,7 +25,7 @@ interface Props {
  * Fixed-size card. The WebM keeps its own aspect ratio (object-contain, never stretched).
  * The video is loaded lazily and only plays while it is on screen.
  */
-function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename }: Props) {
+function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing, stale = false, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename }: Props) {
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
@@ -112,6 +114,11 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
           />
         ) : (
           <span style={{ fontSize: 11, color: '#475569' }}>{failed ? 'Cannot read file' : '…'}</span>
+        )}
+        {stale && (
+          <span title="The spine file changed after this thumbnail was rendered (right-click › Re-render thumbnail)" style={{ position: 'absolute', left: 6, top: 6, padding: '2px 7px', borderRadius: 5, background: 'rgba(245,158,11,.2)', border: '1px solid rgba(245,158,11,.45)', color: '#FCD34D', fontSize: 11, fontWeight: 600 }}>
+            Needs re-render
+          </span>
         )}
         <span style={{ position: 'absolute', right: 6, bottom: 6, padding: '1px 6px', borderRadius: 4, background: 'rgba(0,0,0,.6)', color: '#CBD5E1', fontFamily: mono, fontSize: 11 }}>
           {item.entry.durationSec.toFixed(2)}s
