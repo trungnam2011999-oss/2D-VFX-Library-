@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pencil, Play } from 'lucide-react';
+import { PreviewResizer, usePreviewHeight } from './PreviewResizer';
 import type { VfxSequence } from '../vfxStudio/types/vfx';
 import type { ExternalPlayback } from '../vfxStudio/components/PreviewPanel';
 
@@ -36,6 +37,7 @@ interface Props {
 
 /** Preview-only pane of a PNG sequence: big autoplay, transport, BG, info. The Edit button opens the tools in a new pane. */
 export function SeqPreviewPane({ seq, isActive, editing, onToggleEdit, onOpenSplit, stageHostRef, editFrame, onPlaybackChange, children }: Props) {
+  const [previewH, setPreviewH] = usePreviewHeight();
   const imgRef = useRef<HTMLImageElement>(null);
   const urlsRef = useRef<string[]>([]);
   const barRef = useRef<HTMLDivElement>(null);
@@ -169,18 +171,6 @@ export function SeqPreviewPane({ seq, isActive, editing, onToggleEdit, onOpenSpl
             {folder} · {seq.frames.length} frames
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onToggleEdit}
-          title={editing ? 'Close the Edit panel' : 'Open the Edit tools (Color, Optimize, Size, Export)'}
-          className={editing ? 'lib-btn' : 'lib-btn lib-btn-primary'}
-          style={editing
-            ? { display: 'flex', alignItems: 'center', gap: 6, padding: '7px 12px', background: 'rgba(249,115,22,.18)', border: '1px solid #F97316', borderRadius: 8, color: '#FED7AA', fontSize: 12, fontWeight: 700 }
-            : { display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 12, fontWeight: 700 }}
-        >
-          <Pencil style={{ width: 13, height: 13 }} />
-          {editing ? 'Editing' : 'Edit'}
-        </button>
         {!editing && onOpenSplit && (
           <button type="button" onClick={onOpenSplit} title="Open this folder in the Split screen" className="lib-btn" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}>
             Open in Split
@@ -188,7 +178,7 @@ export function SeqPreviewPane({ seq, isActive, editing, onToggleEdit, onOpenSpl
         )}
       </div>
 
-      <div style={{ position: 'relative', flex: '1 0 220px', minHeight: 220, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', ...bgStyle }}>
+      <div style={{ position: 'relative', height: previewH, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', ...bgStyle }}>
         <img
           ref={imgRef}
           alt=""
@@ -204,6 +194,7 @@ export function SeqPreviewPane({ seq, isActive, editing, onToggleEdit, onOpenSpl
           frame {Math.min(shown + 1, total)} / {total}
         </span>
       </div>
+      <PreviewResizer height={previewH} onResize={setPreviewH} />
 
       <div style={{ flex: 'none', padding: '10px 18px', display: 'flex', flexDirection: 'column', gap: 8, borderBottom: border }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -288,10 +279,22 @@ export function SeqPreviewPane({ seq, isActive, editing, onToggleEdit, onOpenSpl
         <div style={{ minWidth: 0 }}><div style={lbl}>Folder</div><div style={val} title={seq.folderPath}>{folder}</div></div>
       </div>
       {!editing && (
-        <div style={{ flex: 'none', margin: '12px 18px', padding: '12px 14px', display: 'flex', gap: 12, alignItems: 'center', border: '1px dashed rgba(249,115,22,.5)', borderRadius: 10, background: 'rgba(249,115,22,.06)', color: '#CBD5E1', fontSize: 12, lineHeight: 1.5 }}>
-          <Pencil style={{ flex: 'none', width: 20, height: 20, color: '#F97316' }} />
-          <span>Edit tools (Color, Optimize, Size, Export) open in their own panel to the right. The preview stays here on the left.</span>
-        </div>
+        <button
+          type="button"
+          onClick={onToggleEdit}
+          title="Open the Edit panel (Color, Optimize, Size, Export)"
+          className="lib-edit-cta"
+          style={{ flex: 'none', margin: '12px 18px', padding: '12px 14px', display: 'flex', gap: 12, alignItems: 'center', textAlign: 'left', border: '1px solid rgba(249,115,22,.55)', borderRadius: 10, background: 'rgba(249,115,22,.08)', color: '#E2E8F0', fontSize: 12, lineHeight: 1.45, cursor: 'pointer', fontFamily: 'inherit' }}
+        >
+          <span style={{ flex: 'none', width: 34, height: 34, borderRadius: 8, background: '#F97316', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Pencil style={{ width: 16, height: 16, color: '#0B0D11' }} />
+          </span>
+          <span style={{ flex: 1, minWidth: 0 }}>
+            <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: '#FED7AA' }}>Edit tools</span>
+            <span style={{ display: 'block', color: '#94A3B8' }}>Color, Optimize, Size, Export · opens in its own panel, the preview stays here</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FB923C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}><path d="m9 6 6 6-6 6" /></svg>
+        </button>
       )}
     </aside>
   );

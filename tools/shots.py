@@ -119,7 +119,7 @@ async def MainSeq(pg):
 @screen
 async def SeqEdit(pg):
     await open_seq(pg)
-    await pg.get_by_role('button', name='Edit', exact=True).click(); await pg.wait_for_timeout(1200)
+    await pg.get_by_role('button', name='Edit tools').click(); await pg.wait_for_timeout(1200)
     await pg.get_by_role('button', name='Tint #EAB308').click(); await pg.wait_for_timeout(600)
     await shot(pg, 'SeqEdit')
     for t in ['Optimize', 'Size', 'Export']:

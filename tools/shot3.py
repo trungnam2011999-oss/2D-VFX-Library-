@@ -17,7 +17,7 @@ async def main():
         await pg.get_by_text('burst').first.click()
         await pg.wait_for_timeout(2500)
         await pg.screenshot(path=os.path.join(SHOTS,'lib3.png'))
-        await pg.get_by_role('button',name='Edit',exact=True).click(); await pg.wait_for_timeout(1500); await pg.screenshot(path=os.path.join(SHOTS,'lib4.png'))
+        await pg.get_by_role('button',name='Edit tools').click(); await pg.wait_for_timeout(1500); await pg.screenshot(path=os.path.join(SHOTS,'lib4.png'))
         await pg.get_by_text('burst').nth(1).dblclick(); await pg.wait_for_timeout(300); await pg.screenshot(path=os.path.join(SHOTS,'lib5.png'))
         await b.close()
 asyncio.run(main())

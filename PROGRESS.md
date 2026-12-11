@@ -243,3 +243,9 @@ diff 7.3%, the rest is data: effect art, animation count, recent folder names).
 - Found while testing: on some runs the first thumbnail recording of a page was empty (0/110 bytes) even with the
   VP8 retry. The recorder now waits for its start event, frames are pushed with requestFrame(), and an empty result is
   retried up to 3 times; the error message now says why (size, frames, chunks, track state). real_test 13/13 x3.
+
+## Library preview size + Edit tools button (user request)
+- Preview stage (Spine and PNG seq) is 420 px tall by default (was 270 / ~220) and resizable with a grip under it:
+  drag, double-click to reset, arrow keys. Height is shared by both previews and remembered; capped to the window.
+- The "Edit tools (Color, Optimize, Size, Export)" notice is now a button that opens the Edit panel; the Edit button
+  in the seq preview header was removed (the panel closes with its own ✕). Verified by a drag test in Playwright.

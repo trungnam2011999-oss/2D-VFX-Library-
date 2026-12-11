@@ -149,3 +149,25 @@
 .anim-row:not([data-active='true']):hover {
   background-color: rgba(255, 255, 255, 0.05) !important;
 }
+
+/* Grip under the library preview stage (drag to resize its height). */
+.lib-preview-resizer .lib-preview-grip {
+  background: rgba(255, 255, 255, 0.22);
+  transition: background-color 0.12s ease, width 0.12s ease;
+}
+.lib-preview-resizer:hover .lib-preview-grip,
+.lib-preview-resizer:focus-visible .lib-preview-grip,
+.lib-preview-resizer[data-active='true'] .lib-preview-grip {
+  background: #f97316;
+  width: 64px !important;
+}
+.lib-edit-cta {
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+.lib-edit-cta:hover {
+  background: rgba(249, 115, 22, 0.16) !important;
+  border-color: #f97316 !important;
+}
+.lib-edit-cta:active {
+  transform: scale(0.99);
+}

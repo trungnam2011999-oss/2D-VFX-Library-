@@ -4,6 +4,7 @@ import { createSpineInstance, type LoadedSpineInstance } from '../engine/spineRu
 import { hexToRgbaTuple, measureAnimationBounds } from '../engine/batchRenderer';
 import type { SpineAnimationInfo } from '../types/spine';
 import { loadBundleForAsset } from './bundleLoader';
+import { PreviewResizer, usePreviewHeight } from './PreviewResizer';
 import type { LibraryItem } from './types';
 
 const BACKGROUNDS = [
@@ -43,6 +44,7 @@ export interface SpineStageControl {
  * (never the thumbnail WebM), with animation / skin pickers, zoom and pan.
  */
 export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, stage }: Props) {
+  const [previewH, setPreviewH] = usePreviewHeight();
   const [version, setVersion] = useState('');
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -389,7 +391,7 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
         ref={wrapRef}
         style={{
           position: 'relative',
-          height: 270,
+          height: previewH,
           flex: 'none',
           backgroundColor: '#0B0D11',
           ...(isCheckerBg
@@ -432,6 +434,7 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
           </>
         )}
       </div>
+      <PreviewResizer height={previewH} onResize={setPreviewH} />
 
       {item && (
         <>
