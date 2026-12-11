@@ -9,7 +9,7 @@
  * Background: fixed dark color. WebM alpha is not reliable through MediaRecorder and additive/screen
  * blended VFX turn the wrong color on a transparent background, so the dark background is baked in.
  */
-import { createSpineInstance } from '../engine/spineRuntime';
+import { createSpineInstance, type LoadedSpineInstance } from '../engine/spineRuntime';
 import { measureAnimationBounds } from '../engine/batchRenderer';
 import type { SpineBundleFiles, SpineVersionTag } from '../types/spine';
 
@@ -42,6 +42,39 @@ export function computeThumbSize(boundsW: number, boundsH: number): {
   const h = Math.max(1, boundsH);
   const scale = Math.min(THUMB_SCALE, THUMB_MAX_SIDE / Math.max(w, h));
   return { width: evenSize(w * scale), height: evenSize(h * scale), scale };
+}
+
+const MAX_BOUNDS_SAMPLES = 120;
+
+/** Union of the skeleton bounds over the frames that will be recorded (evenly thinned above the cap). */
+function measureRecordedBounds(
+  instance: LoadedSpineInstance,
+  animName: string,
+  fps: number,
+  totalFrames: number
+): { minX: number; minY: number; maxX: number; maxY: number } {
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+
+  const samples = Math.min(totalFrames, MAX_BOUNDS_SAMPLES);
+  for (let i = 0; i < samples; i++) {
+    const frame = samples === totalFrames ? i : Math.round((i / (samples - 1)) * (totalFrames - 1));
+    instance.seek(animName, frame / fps, false);
+    const b = instance.getBounds();
+    if (!(b.width > 0 && b.height > 0)) continue;
+    minX = Math.min(minX, b.x);
+    minY = Math.min(minY, b.y);
+    maxX = Math.max(maxX, b.x + b.width);
+    maxY = Math.max(maxY, b.y + b.height);
+  }
+
+  if (!Number.isFinite(minX) || !Number.isFinite(minY)) {
+    // Nothing measurable: fall back to the shared measurement so we still get a sane frame.
+    return measureAnimationBounds(instance, animName, totalFrames / fps, 24);
+  }
+  return { minX, minY, maxX, maxY };
 }
 
 function pickMimeType(): string {
@@ -82,8 +115,13 @@ export async function renderThumbnailWebM(
       instance.setSkin(options.skin);
     }
 
-    // 1. Largest bounds over the whole animation (not the json width/height, VFX often leave the setup frame).
-    const b = measureAnimationBounds(instance, animInfo.name, animInfo.duration, 32);
+    const durationSec = Math.max(0.5, animInfo.duration);
+    // Last frame is strictly before `duration` so the loop restarts without a duplicated frame.
+    const totalFrames = Math.max(2, Math.round(durationSec * fps));
+
+    // 1. Union of the bounds of the frames that will actually be recorded (not the json width/height,
+    //    VFX often leave the setup frame). Capped so very long animations stay quick to measure.
+    const b = measureRecordedBounds(instance, animInfo.name, fps, totalFrames);
     const boundsW = b.maxX - b.minX;
     const boundsH = b.maxY - b.minY;
 
@@ -124,9 +162,6 @@ export async function renderThumbnailWebM(
       recorder.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' }));
     });
 
-    const durationSec = Math.max(0.5, animInfo.duration);
-    // Last frame is strictly before `duration` so the loop restarts without a duplicated frame.
-    const totalFrames = Math.max(2, Math.round(durationSec * fps));
     const frameMs = 1000 / fps;
 
     recorder.start();

@@ -284,6 +284,12 @@ export async function createPixiSpineInstance(
     antialias: true,
   });
 
+  // Size the Pixi renderer was last told about. pixiRenderer.width/height read the canvas element
+  // itself, so they always match canvas.width/height once the caller has resized the canvas and can
+  // not be used to detect a resize (the renderer would keep its old projection and crop/shift the image).
+  let appliedWidth = Math.max(1, canvas.width);
+  let appliedHeight = Math.max(1, canvas.height);
+
   const stage = new Container();
   const originGraphic = new Graphics();
   stage.addChild(spineObj);
@@ -375,6 +381,26 @@ export async function createPixiSpineInstance(
   };
 
   const getBounds = () => {
+    // pixi-spine (Spine 3.7 – 4.1) only fills in a RegionAttachment's vertex offsets when it renders, so
+    // skeleton.getBounds() sees empty geometry and the fallback below (the skeleton header size) is
+    // usually wrong for VFX, which pushes the camera off the effect and crops it. The bounds of the
+    // display objects pixi-spine actually builds are exact, so prefer those.
+    try {
+      const r = spineObj.getLocalBounds();
+      if (
+        r &&
+        Number.isFinite(r.x) &&
+        Number.isFinite(r.y) &&
+        r.width > 0 &&
+        r.height > 0
+      ) {
+        // pixi is y-down (settings.yDown), Spine bounds are y-up, so flip to the bottom edge.
+        return { x: r.x, y: -(r.y + r.height), width: r.width, height: r.height };
+      }
+    } catch {
+      // fall through to the skeleton based measurement
+    }
+
     const offset = new Vector2();
     const size = new Vector2();
     if (typeof skeleton.getBounds === 'function') {
@@ -396,8 +422,10 @@ export async function createPixiSpineInstance(
   ) => {
     const cw = Math.max(1, canvas.width);
     const ch = Math.max(1, canvas.height);
-    if (pixiRenderer.width !== cw || pixiRenderer.height !== ch) {
+    if (appliedWidth !== cw || appliedHeight !== ch) {
       pixiRenderer.resize(cw, ch);
+      appliedWidth = cw;
+      appliedHeight = ch;
     }
 
     if (bgRgba) {
