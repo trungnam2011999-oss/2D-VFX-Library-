@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Pause, Play, Repeat, RotateCcw } from 'lucide-react';
+import { ExternalLink, Play, Repeat, RotateCcw } from 'lucide-react';
 import { createSpineInstance, type LoadedSpineInstance } from '../engine/spineRuntime';
 import { hexToRgbaTuple, measureAnimationBounds } from '../engine/batchRenderer';
 import type { SpineAnimationInfo } from '../types/spine';
@@ -406,6 +406,7 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onDoubleClick={resetView}
+            title="Scroll to zoom · drag to pan · double-click to reset"
             className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing touch-none"
           />
         )}
@@ -437,7 +438,11 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
           <div style={{ padding: '12px 18px', borderBottom: border, display: 'flex', flexDirection: 'column', gap: 10, flex: 'none' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <button type="button" aria-label={playing ? 'Pause' : 'Play'} disabled={status !== 'ready'} onClick={() => setPlaying((p) => !p)} style={ctl}>
-                {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                {playing ? (
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+                ) : (
+                  <Play className="w-3.5 h-3.5" />
+                )}
               </button>
               <button type="button" aria-label="Restart" disabled={status !== 'ready'} onClick={applySelection} style={ctl}>
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -450,18 +455,21 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
                 <Repeat className="w-3.5 h-3.5" />
                 Loop
               </button>
-              <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))} title="Speed" style={{ padding: '6px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', fontSize: 12, fontWeight: 600, color: '#CBD5E1' }}>
-                {SPEEDS.map((sp) => (
-                  <option key={sp} value={sp}>{sp}x</option>
-                ))}
-              </select>
+              <label title="Playback speed" className="lib-btn" style={{ position: 'relative', padding: '6px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', fontSize: 12, fontWeight: 600, color: '#CBD5E1', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                {speed}x ▾
+                <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Speed" style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
+                  {SPEEDS.map((sp) => (
+                    <option key={sp} value={sp}>{sp}x</option>
+                  ))}
+                </select>
+              </label>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 8px', borderRadius: 10, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(255,255,255,.12)' }}>
               <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', marginRight: 2 }}>BG</span>
               {BACKGROUNDS.map((b) => swatchBtn(bgId === b.id, b.color, b.label, () => setBgId(b.id)))}
               <span style={{ width: 1, height: 16, background: 'rgba(255,255,255,.14)', margin: '0 2px' }} />
-              {swatchBtn(bgId === 'transparent', 'repeating-conic-gradient(#3a4050 0 25%, #1e2430 0 50%) 50% / 8px 8px', 'Transparent', () => setBgId('transparent'))}
+              {swatchBtn(bgId === 'transparent', '#1B1F28', 'Transparent', () => setBgId('transparent'), { backgroundImage: 'conic-gradient(#3A4150 25%,#1B1F28 0 50%,#3A4150 0 75%,#1B1F28 0)', backgroundSize: '8px 8px' })}
               <label
                 title="Custom colour"
                 style={{ flex: 'none', width: 22, height: 22, borderRadius: 6, overflow: 'hidden', cursor: 'pointer', background: 'conic-gradient(#ef4444,#eab308,#22c55e,#38bdf8,#8b5cf6,#ef4444)', border: bgId === 'custom' ? '2px solid #F97316' : '1px solid rgba(255,255,255,.3)' }}
@@ -476,7 +484,7 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
                   style={{ opacity: 0, width: '100%', height: '100%', cursor: 'pointer' }}
                 />
               </label>
-              <span style={{ marginLeft: 'auto', padding: '2px 8px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.14)', borderRadius: 6, fontFamily: mono, fontSize: 11, color: '#CBD5E1' }}>
+              <span style={{ padding: '3px 7px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.14)', borderRadius: 6, fontFamily: mono, fontSize: 11, color: '#E2E8F0' }}>
                 {bgId === 'transparent' ? 'Transparent' : bgId === 'custom' ? customBg.toUpperCase() : (BACKGROUNDS.find((b) => b.id === bgId)?.color ?? '').toUpperCase()}
               </span>
               {bgId === 'custom' && (
@@ -487,19 +495,25 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
             <div style={{ display: 'flex', gap: 8 }}>
               <div style={{ flex: 1, padding: '7px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)' }}>
                 <div style={label}>Animation</div>
-                <select value={animName} onChange={(e) => setAnimName(e.target.value)} disabled={status !== 'ready'} style={{ width: '100%', background: 'transparent', color: '#F1F5F9', fontSize: 13, fontWeight: 600, border: 0 }}>
-                  {animations.map((a) => (
-                    <option key={a.name} value={a.name} style={{ background: '#171B24' }}>{a.name}</option>
-                  ))}
-                </select>
+                <label style={{ position: 'relative', display: 'block', color: '#F1F5F9', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {animName || '—'} ▾
+                  <select value={animName} aria-label="Animation" onChange={(e) => setAnimName(e.target.value)} disabled={status !== 'ready'} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
+                    {animations.map((a) => (
+                      <option key={a.name} value={a.name} style={{ background: '#171B24' }}>{a.name}</option>
+                    ))}
+                  </select>
+                </label>
               </div>
               <div style={{ flex: 1, padding: '7px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)' }}>
                 <div style={label}>Skin</div>
-                <select value={skinName} onChange={(e) => setSkinName(e.target.value)} disabled={skins.length === 0} style={{ width: '100%', background: 'transparent', color: '#F1F5F9', fontSize: 13, fontWeight: 600, border: 0 }}>
-                  {(skins.length ? skins : ['default']).map((sk) => (
-                    <option key={sk} value={sk} style={{ background: '#171B24' }}>{sk}</option>
-                  ))}
-                </select>
+                <label style={{ position: 'relative', display: 'block', color: '#F1F5F9', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {skinName} ▾
+                  <select value={skinName} aria-label="Skin" onChange={(e) => setSkinName(e.target.value)} disabled={skins.length === 0} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
+                    {(skins.length ? skins : ['default']).map((sk) => (
+                      <option key={sk} value={sk} style={{ background: '#171B24' }}>{sk}</option>
+                    ))}
+                  </select>
+                </label>
               </div>
             </div>
           </div>
@@ -514,7 +528,6 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
       )}
 
       {children}
-      <p style={{ padding: '0 18px 10px', fontSize: 10, color: '#475569' }}>Scroll to zoom · drag to pan · double-click to reset</p>
     </aside>
   );
 }

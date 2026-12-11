@@ -13,6 +13,7 @@ import {
   Pencil,
   Plus,
   RefreshCw,
+  RotateCw,
   Search,
   Trash2,
   X,
@@ -1053,6 +1054,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   };
 
   const leftRail = leftCollapsed || editOpen;
+  // Main boards draw plain 1px pane edges; the PNG sequence preview / edit boards show the splitter grips.
+  const plainEdges = !activeSeq || !!split;
   const currentItemTags = selectedItem ? data.items[selectedItem.id] ?? [] : [];
 
   const tagsBlock = (withImport: boolean) => (
@@ -1112,7 +1115,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       <div className={dragging ? 'lib-dragging' : undefined} style={{ flex: 1, display: 'flex', minWidth: 0, minHeight: 0 }}>
         {/* Pane 1: Folders | Tag */}
         {leftRail ? (
-          <aside className="lib-pane lib-fade-in" style={{ width: 56, flex: 'none', boxSizing: 'border-box', background: '#11141B', borderRight: border, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '12px 0', gap: 8, minHeight: 0 }}>
+          <aside className="lib-pane lib-fade-in" style={{ width: 56, flex: 'none', boxSizing: 'border-box', background: '#11141B', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '12px 0', gap: 8, minHeight: 0 }}>
             <button type="button" className="lib-btn" title="Expand sidebar" aria-label="Expand sidebar" onClick={() => { setLeftCollapsed(false); setEditOpen(false); }} style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0' }}>
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -1128,7 +1131,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             ))}
           </aside>
         ) : (
-        <aside className="lib-pane" style={{ width: leftW, flex: 'none', boxSizing: 'border-box', background: '#11141B', borderRight: border, display: 'flex', flexDirection: 'column', padding: '12px 10px', gap: 10, minHeight: 0 }}>
+        <aside className="lib-pane" style={{ width: plainEdges ? leftW - 1 : leftW, flex: 'none', boxSizing: 'border-box', background: '#11141B', display: 'flex', flexDirection: 'column', padding: '12px 10px', gap: 10, minHeight: 0 }}>
           <div style={{ display: 'flex', padding: 3, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 10 }}>
             {(['folders', 'tags'] as const).map((m) => (
               <button
@@ -1232,6 +1235,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         <Splitter
           side="left"
           label="sidebar"
+          subtle={plainEdges}
           width={leftW}
           min={200}
           max={460}
@@ -1246,7 +1250,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
         {/* Pane 2: library */}
         <section style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', background: '#0E1117' }}>
-          <div style={{ height: 56, flex: 'none', display: 'flex', alignItems: 'center', gap: 12, padding: '0 20px', borderBottom: border }}>
+          <div style={{ height: 56, boxSizing: 'content-box', flex: 'none', display: 'flex', alignItems: 'center', gap: 12, padding: '0 20px', borderBottom: border }}>
             <div style={{ position: 'relative', flex: '1 1 250px', minWidth: 120, maxWidth: 250 }}>
               <Search className="w-3.5 h-3.5" style={{ position: 'absolute', left: 11, top: 9, color: '#94A3B8' }} />
               <input
@@ -1287,8 +1291,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           </div>
 
           {/* Quick tag bar */}
-          <div style={{ height: 52, flex: 'none', display: 'flex', alignItems: 'center', gap: 6, padding: '0 16px', overflow: 'hidden', whiteSpace: 'nowrap', borderBottom: border, background: '#11141B' }}>
+          <div style={{ height: 52, boxSizing: 'content-box', flex: 'none', display: 'flex', alignItems: 'center', gap: 6, padding: '0 16px', overflow: 'hidden', whiteSpace: 'nowrap', borderBottom: border, background: '#11141B' }}>
             <span style={{ flex: 'none', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', marginRight: 2 }}>TAG</span>
+            <div style={{ flex: '0 1 auto', minWidth: 0, display: 'flex', alignItems: 'center', gap: 6, overflow: 'hidden' }}>
             {[...data.tags.map((t) => ({ id: t.id, name: t.name, color: t.color ?? '#94A3B8' })), { id: UNTAGGED, name: 'Untagged', color: '#64748B' }].map((t) => {
               const on = tagFilter.has(t.id);
               return (
@@ -1316,6 +1321,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
+            </div>
             <div style={{ flex: 'none', marginLeft: 'auto', display: 'flex', padding: 3, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
               <button type="button" title="Show all tags" onClick={() => setTagView('all')} style={pill(tagView === 'all')}>
                 All
@@ -1362,7 +1368,15 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   onRename={(name) => renameTag(sec.id, name)}
                   onDelete={() => deleteTag(sec.id)}
                   onDropItem={sec.real ? (itemId) => setItemTag(itemId, sec.id, true) : undefined}
-                  renderCard={(it) => renderCard(it, sec.real ? sec.id : undefined)}
+                  renderCard={(it) =>
+                    sec.real ? (
+                      <div key={`${sec.id}${it.id}`} data-tag-id={sec.id} style={{ display: 'contents' }}>
+                        {renderCard(it, sec.id)}
+                      </div>
+                    ) : (
+                      renderCard(it)
+                    )
+                  }
                 />
               ))
             )}
@@ -1421,8 +1435,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           </>
         ) : (
           <>
-            <Splitter side="right" label="preview" width={rightW} min={320} max={720} collapsed={rightCollapsed} onResize={setRightW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
-            <div className="lib-pane" style={{ width: rightCollapsed ? 0 : rightW, flex: 'none', display: 'flex', minHeight: 0, overflow: 'hidden' }}>
+            <Splitter side="right" label="preview" subtle width={rightW} min={320} max={720} collapsed={rightCollapsed} onResize={setRightW} onDragging={setDragging} onToggle={() => setRightCollapsed((c) => !c)} />
+            <div className="lib-pane" style={{ width: rightCollapsed ? 0 : rightW - 1, flex: 'none', display: 'flex', minHeight: 0, overflow: 'hidden' }}>
               <LibraryPreview item={selectedItem && !isSeqItem(selectedItem) ? selectedItem : null} isActive={isActive && !rightCollapsed} onOpenJsonPreview={onOpenJsonPreview}>
                 {selectedItem && !isSeqItem(selectedItem) ? tagsBlock(true) : null}
               </LibraryPreview>
@@ -1535,7 +1549,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           </button>
           {!isSeqItem(menuItem) && (
             <button type="button" style={menuRow()} disabled={!!rerendering} onClick={() => void rerenderThumbnail(menuItem)}>
-              <RefreshCw className="w-4 h-4" color="#94A3B8" />
+              <RotateCw className="w-4 h-4" color="#94A3B8" />
               <span style={{ flex: 1 }}>Re-render thumbnail</span>
               {staleIds.has(menuItem.id) && <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#FCD34D' }} />}
             </button>

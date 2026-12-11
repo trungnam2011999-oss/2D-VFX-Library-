@@ -93,3 +93,16 @@ entered, so commits are **local only**; run `git push origin feature/animation-l
 - `tools/shots.py` seeds fake spine assets (recorded WebM thumbnails, one stale) and board-like tags.
 - Verified in the headless browser: badge + amber count. NOT verified: an actual re-render (needs a real spine
   file + atlas; the seed only has a dummy `{}` skeleton).
+
+## 4a. Main — DONE
+- Shot reproduces the board state: Tag mode, Hit + Skill ticked, "Selected" filter, Fire_Hit selected, context menu
+  opened inside the Hit group (`design/shots/Main.png`, `Main_nomenu.png`; compare `design/compare/Main.png`, 9.3%).
+- Fixed: pane edges are plain 1px lines like the board (splitter grip/button appear on hover; the full grip
+  splitter stays on the sequence preview/edit boards); toolbar 56+1 / tag bar 52+1 heights; tag chips no longer
+  push the All/Selected switch off-screen; spine preview pane: pause icon, `1x ▾` chip, BG hex chip after the
+  swatches, Animation/Skin shown as `hit_big ▾`, zoom hint moved to a tooltip.
+- Bug fixed: "Remove from this tag" never appeared (no element carried `data-tag-id`); now shown when the menu is
+  opened from a tag group, as in the board.
+- Still different: the board's "Tag color · Skill" popover is an illustrated state (opened by clicking a tag square,
+  not shot); spine preview shows "Original spine file not found" because the seed skeleton is a dummy; the import
+  hint text is the browser fallback text (Electron shows its own).

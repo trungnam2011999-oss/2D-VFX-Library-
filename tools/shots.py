@@ -70,7 +70,15 @@ SCREENS = {}
 def screen(fn): SCREENS[fn.__name__] = fn; return fn
 
 @screen
-async def Main(pg): await shot(pg, 'Main')
+async def Main(pg):
+    await pg.get_by_role('button', name='Tag').first.click(); await pg.wait_for_timeout(200)
+    for t in ['Hit', 'Skill']:
+        await pg.locator('aside').get_by_text(t, exact=True).first.click(); await pg.wait_for_timeout(150)
+    await pg.get_by_title('Show selected tags only').click(); await pg.wait_for_timeout(200)
+    await pg.get_by_text('hit_big · default').first.click(); await pg.wait_for_timeout(1200)
+    await shot(pg, 'Main_nomenu')
+    await pg.get_by_text('hit_big · default').first.click(button='right'); await pg.wait_for_timeout(300)
+    await shot(pg, 'Main')
 
 @screen
 async def MainFolders(pg):

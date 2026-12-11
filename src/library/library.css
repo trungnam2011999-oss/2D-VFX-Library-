@@ -118,3 +118,14 @@
   border-color: #f97316 !important;
   color: #0b0d11 !important;
 }
+.lib-splitter-subtle .lib-grip,
+.lib-splitter-subtle .lib-split-btn {
+  opacity: 0;
+  transition: opacity 0.15s ease, background-color 0.12s ease;
+}
+.lib-splitter-subtle:hover .lib-grip,
+.lib-splitter-subtle:hover .lib-split-btn,
+.lib-splitter-subtle .lib-split-btn:focus-visible,
+.lib-dragging .lib-splitter-subtle .lib-grip {
+  opacity: 1;
+}

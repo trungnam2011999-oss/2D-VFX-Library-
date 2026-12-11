@@ -12,15 +12,17 @@ interface Props {
   onDragging: (on: boolean) => void;
   onToggle: () => void;
   label: string;
+  /** Looks like a plain 1px pane border (Main boards); grip and button show on hover. */
+  subtle?: boolean;
 }
 
 /** Thin draggable handle between panes. Drag resizes, double-click or the chevron collapses/expands. */
-export function Splitter({ side, width, min, max, collapsed, onResize, onDragging, onToggle, label }: Props) {
+export function Splitter({ side, width, min, max, collapsed, onResize, onDragging, onToggle, label, subtle = false }: Props) {
   const start = useRef<{ x: number; w: number } | null>(null);
   const Icon = (side === 'left') === collapsed ? ChevronRight : ChevronLeft;
   return (
     <div
-      className="lib-splitter"
+      className={subtle ? 'lib-splitter lib-splitter-subtle' : 'lib-splitter'}
       role="separator"
       aria-orientation="vertical"
       aria-label={label}
@@ -42,17 +44,22 @@ export function Splitter({ side, width, min, max, collapsed, onResize, onDraggin
         onDragging(false);
       }}
       title="Drag to resize · double-click to collapse"
-      style={{ position: 'relative', flex: 'none', width: 8, background: '#0B0D11', cursor: collapsed ? 'default' : 'col-resize', touchAction: 'none', zIndex: 5 }}
+      style={
+        subtle
+          ? { position: 'relative', flex: 'none', width: 1, background: 'rgba(255,255,255,.08)', cursor: collapsed ? 'default' : 'col-resize', touchAction: 'none', zIndex: 5 }
+          : { position: 'relative', flex: 'none', width: 8, background: '#0B0D11', cursor: collapsed ? 'default' : 'col-resize', touchAction: 'none', zIndex: 5 }
+      }
     >
-      <div className="lib-line" style={{ position: 'absolute', left: 3, top: 0, bottom: 0, width: 2, background: 'rgba(255,255,255,.1)' }} />
-      <div className="lib-grip" style={{ position: 'absolute', left: 1, top: '50%', marginTop: -16, width: 6, height: 32, borderRadius: 3, background: '#3A4357' }} />
+      {subtle && <div style={{ position: 'absolute', left: -4, right: -4, top: 0, bottom: 0 }} />}
+      <div className="lib-line" style={{ position: 'absolute', left: subtle ? 0 : 3, top: 0, bottom: 0, width: subtle ? 1 : 2, background: subtle ? 'transparent' : 'rgba(255,255,255,.1)' }} />
+      <div className="lib-grip" style={{ position: 'absolute', left: subtle ? -2.5 : 1, top: '50%', marginTop: -16, width: 6, height: 32, borderRadius: 3, background: '#3A4357' }} />
       <button
         type="button"
         className="lib-split-btn"
         aria-label={collapsed ? `Expand ${label}` : `Collapse ${label}`}
         title={collapsed ? `Expand ${label}` : `Collapse ${label} (double-click the edge)`}
         onClick={onToggle}
-        style={{ position: 'absolute', left: -7, top: 14, width: 22, height: 22, padding: 0, borderRadius: 11, background: '#171B24', border: '1px solid rgba(255,255,255,.2)', color: '#CBD5E1', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 3 }}
+        style={{ position: 'absolute', left: subtle ? -10.5 : -7, top: 14, width: 22, height: 22, padding: 0, borderRadius: 11, background: '#171B24', border: '1px solid rgba(255,255,255,.2)', color: '#CBD5E1', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 3 }}
       >
         <Icon style={{ width: 12, height: 12 }} strokeWidth={2.5} />
       </button>
