@@ -1,0 +1,54 @@
+{
+  "note": "Settings for tools/vfx_sort.py that are specific to this library. Categories, subcategories, element names, lifecycle and size rules come from vfx_taxonomy.json; this file only says how the old 25 visual tags map onto them and how the generated tags are named in the app.",
+  "taxonomy": "vfx_taxonomy.json",
+  "library_roots": {
+    "": "C:/Users/imglo/Downloads/VFXs/4000+ FX/4000+ FX",
+    "vfx260": "C:/Users/imglo/Downloads/VFXs/260+ VFX/260+ VFX",
+    "vfxs": "C:/Users/imglo/Downloads/VFXs"
+  },
+  "tag_names": {
+    "category": "{id:02d} {name}",
+    "subcategory": "{short} · {sub}",
+    "element": "{Element}",
+    "lifecycle": "{lifecycle}",
+    "size": "Size {size}"
+  },
+  "tag_colors": {
+    "category": ["#EF4444", "#F97316", "#EAB308", "#8B5CF6", "#22C55E", "#06B6D4", "#14B8A6", "#EC4899"],
+    "subcategory": "#64748B",
+    "element": "#F59E0B",
+    "lifecycle": "#3B82F6",
+    "size": "#94A3B8"
+  },
+  "legacy_tags": ["Arrow", "Assassin", "Buff", "Build Up", "Electric", "Explosion", "Falling Ice", "Fire Wing Divine", "Flame",
+                  "Forces", "Frame", "Grave", "Horizontal", "Rare", "Spin", "Summon", "Sword", "Thorn", "Thunder", "Thrusting",
+                  "Upgrade", "Vertical", "Vortex", "Wave", "Wind"],
+  "legacy_rules_note": "Old visual decisions (25 tags) -> category. Rules are tried in order; the first rule whose 'all' tags are all present wins. An item that matches no rule (only element tags, Spin, or skipped) goes back to the visual review queue.",
+  "legacy_rules": [
+    {"all": ["Upgrade"], "category": 8, "sub": "LevelUp"},
+    {"all": ["Rare"], "category": 8, "sub": "ChestLoot"},
+    {"all": ["Grave"], "category": 5, "sub": "Curse"},
+    {"all": ["Buff"], "category": 5, "sub": "Buff"},
+    {"all": ["Forces"], "category": 5, "sub": "ShieldBarrier"},
+    {"all": ["Fire Wing Divine"], "category": 5, "sub": "Aura"},
+    {"all": ["Summon"], "category": 4, "sub": "CircleRune"},
+    {"all": ["Vertical"], "category": 4, "sub": "PillarColumn"},
+    {"all": ["Arrow"], "category": 2, "sub": "ArrowBullet"},
+    {"all": ["Horizontal", "Thrusting"], "category": 2, "sub": "BeamLaser"},
+    {"all": ["Build Up"], "category": 2, "sub": "ChargeMuzzle"},
+    {"all": ["Sword"], "category": 1, "sub": "Slash"},
+    {"all": ["Assassin"], "category": 1, "sub": "Slash"},
+    {"all": ["Thrusting"], "category": 1, "sub": "Thrust"},
+    {"all": ["Explosion"], "category": 3, "sub": "Explosion"},
+    {"all": ["Wave"], "category": 3, "sub": "Shockwave"},
+    {"all": ["Thunder"], "category": 4, "sub": null},
+    {"all": ["Thorn"], "category": 4, "sub": null},
+    {"all": ["Vortex"], "category": 4, "sub": null},
+    {"all": ["Frame"], "category": 8, "sub": "IndicatorGuide"},
+    {"all": ["Horizontal"], "category": 2, "sub": null}
+  ],
+  "legacy_elements": {
+    "Flame": "fire", "Falling Ice": "ice", "Electric": "lightning", "Thunder": "lightning", "Wind": "wind",
+    "Thorn": "nature", "Grave": "dark", "Assassin": "dark", "Fire Wing Divine": "holy"
+  }
+}

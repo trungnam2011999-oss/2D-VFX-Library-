@@ -1,0 +1,1357 @@
+{
+  "version": "2.0-spine",
+  "unsorted_folder": "_Unsorted",
+  "scoring": {
+    "strong_keyword": 3,
+    "weak_keyword": 1,
+    "multiplier_filename": 2.0,
+    "multiplier_folder": 1.5,
+    "min_score_to_classify": 3,
+    "ambiguity_gap_ratio": 0.2,
+    "note": "Nếu (top1 - top2) / top1 < ambiguity_gap_ratio thì đưa vào _Unsorted kèm 2 gợi ý. Từ khóa nên match theo token (tách bằng _ - khoảng trắng và camelCase), không match chuỗi con bừa bãi.",
+    "multiplier_animation_name": 1.5,
+    "multiplier_atlas_region_and_attachment": 1.0,
+    "multiplier_images_path": 1.0,
+    "multiplier_slot_and_bone": 0.5,
+    "confidence_tiers": {
+      "high": {
+        "min_score": 8,
+        "min_gap_ratio": 0.4,
+        "action": "tự xếp"
+      },
+      "medium": {
+        "min_score": 4,
+        "min_gap_ratio": 0.2,
+        "action": "tự xếp + gắn cờ để người dùng kiểm tra lướt"
+      },
+      "low": {
+        "action": "đưa vào _Unsorted / review queue kèm 2 gợi ý"
+      }
+    },
+    "classify_order": "1) nhóm theo thư mục/pack và phân loại ở cấp nhóm  2) chấm điểm từng bundle  3) bundle nào lệch khỏi nhóm thì xét riêng  4) áp resolver nhập nhằng  5) chia tier tin cậy"
+  },
+  "categories": [
+    {
+      "id": 1,
+      "key": "melee",
+      "name": "Melee & Slash",
+      "folder": "01_Melee_Slash",
+      "short": "Melee",
+      "subcategories": [
+        "Slash",
+        "Thrust",
+        "Smash",
+        "Unarmed",
+        "CreatureAttack",
+        "WeaponTrail",
+        "ComboFinisher"
+      ],
+      "strong_keywords": [
+        "slash",
+        "swing",
+        "sword",
+        "stab",
+        "thrust",
+        "smash",
+        "punch",
+        "kick",
+        "claw",
+        "bite",
+        "trail",
+        "slice",
+        "cleave",
+        "chem",
+        "dam",
+        "dap",
+        "chém",
+        "đâm",
+        "đập"
+      ],
+      "weak_keywords": [
+        "weapon",
+        "combo",
+        "attack",
+        "melee",
+        "finisher"
+      ],
+      "sub_keywords": {
+        "Slash": [
+          "slash",
+          "slice",
+          "cleave",
+          "chem",
+          "chém"
+        ],
+        "Thrust": [
+          "thrust",
+          "stab",
+          "pierce",
+          "dam",
+          "đâm"
+        ],
+        "Smash": [
+          "smash",
+          "slam",
+          "hammer",
+          "dap",
+          "đập"
+        ],
+        "Unarmed": [
+          "punch",
+          "kick",
+          "fist",
+          "uppercut"
+        ],
+        "CreatureAttack": [
+          "claw",
+          "bite",
+          "fang",
+          "scratch"
+        ],
+        "WeaponTrail": [
+          "trail",
+          "swoosh"
+        ],
+        "ComboFinisher": [
+          "combo",
+          "finisher"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "key": "projectiles",
+      "name": "Projectiles & Beams",
+      "folder": "02_Projectiles_Beams",
+      "short": "Proj",
+      "subcategories": [
+        "BoltOrb",
+        "ArrowBullet",
+        "BeamLaser",
+        "ChainLightning",
+        "Homing",
+        "Thrown",
+        "ChargeMuzzle"
+      ],
+      "strong_keywords": [
+        "projectile",
+        "bolt",
+        "arrow",
+        "bullet",
+        "beam",
+        "laser",
+        "missile",
+        "orb",
+        "ray",
+        "chain",
+        "shot",
+        "bắn",
+        "ban",
+        "tia",
+        "đạn",
+        "dan"
+      ],
+      "weak_keywords": [
+        "fly",
+        "travel",
+        "trail",
+        "flight"
+      ],
+      "sub_keywords": {
+        "BoltOrb": [
+          "bolt",
+          "orb",
+          "fireball",
+          "iceball"
+        ],
+        "ArrowBullet": [
+          "arrow",
+          "bullet",
+          "dart"
+        ],
+        "BeamLaser": [
+          "beam",
+          "laser",
+          "ray",
+          "tia"
+        ],
+        "ChainLightning": [
+          "chain",
+          "lightning",
+          "arc"
+        ],
+        "Homing": [
+          "homing",
+          "seeker",
+          "missile"
+        ],
+        "Thrown": [
+          "thrown",
+          "boomerang",
+          "axe",
+          "shuriken"
+        ],
+        "ChargeMuzzle": [
+          "charge",
+          "muzzle",
+          "chargeup"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "key": "impacts",
+      "name": "Impacts & Explosions",
+      "folder": "03_Impacts_Explosions",
+      "short": "Impact",
+      "subcategories": [
+        "HitImpact",
+        "SparkDebris",
+        "Explosion",
+        "Shockwave",
+        "GroundCrack",
+        "BlockParry",
+        "BreakDestroy"
+      ],
+      "strong_keywords": [
+        "hit",
+        "impact",
+        "explosion",
+        "explode",
+        "blast",
+        "shockwave",
+        "debris",
+        "spark",
+        "crack",
+        "nổ",
+        "no",
+        "va chạm",
+        "vacham"
+      ],
+      "weak_keywords": [
+        "burst",
+        "pop",
+        "break",
+        "shatter"
+      ],
+      "sub_keywords": {
+        "HitImpact": [
+          "hit",
+          "impact",
+          "vacham"
+        ],
+        "SparkDebris": [
+          "spark",
+          "debris",
+          "shard"
+        ],
+        "Explosion": [
+          "explosion",
+          "explode",
+          "blast",
+          "nổ"
+        ],
+        "Shockwave": [
+          "shockwave",
+          "ripple"
+        ],
+        "GroundCrack": [
+          "crack",
+          "fissure",
+          "quake"
+        ],
+        "BlockParry": [
+          "block",
+          "parry",
+          "deflect"
+        ],
+        "BreakDestroy": [
+          "break",
+          "shatter",
+          "destroy"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "key": "magic_aoe",
+      "name": "Magic & AOE",
+      "folder": "04_Magic_AOE",
+      "short": "Magic",
+      "subcategories": [
+        "CircleRune",
+        "PillarColumn",
+        "Barrage",
+        "ZoneField",
+        "NovaRing",
+        "UltimateCast"
+      ],
+      "strong_keywords": [
+        "circle",
+        "rune",
+        "sigil",
+        "pillar",
+        "rain",
+        "meteor",
+        "nova",
+        "zone",
+        "field",
+        "aoe",
+        "column",
+        "glyph",
+        "vòng phép",
+        "vongphep",
+        "cột sáng",
+        "cotsang"
+      ],
+      "weak_keywords": [
+        "cast",
+        "ultimate",
+        "spell",
+        "ritual"
+      ],
+      "sub_keywords": {
+        "CircleRune": [
+          "circle",
+          "rune",
+          "sigil",
+          "glyph"
+        ],
+        "PillarColumn": [
+          "pillar",
+          "column",
+          "cotsang"
+        ],
+        "Barrage": [
+          "meteor",
+          "barrage",
+          "rain",
+          "volley"
+        ],
+        "ZoneField": [
+          "zone",
+          "field",
+          "domain"
+        ],
+        "NovaRing": [
+          "nova",
+          "ring"
+        ],
+        "UltimateCast": [
+          "ultimate",
+          "cast",
+          "spell"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "key": "status",
+      "name": "Buffs, Debuffs & Status",
+      "folder": "05_Buffs_Debuffs_Status",
+      "short": "Status",
+      "subcategories": [
+        "Heal",
+        "ShieldBarrier",
+        "Aura",
+        "Buff",
+        "DebuffDoT",
+        "CrowdControl",
+        "Curse"
+      ],
+      "strong_keywords": [
+        "heal",
+        "shield",
+        "barrier",
+        "aura",
+        "buff",
+        "debuff",
+        "poison",
+        "burn",
+        "burning",
+        "freeze",
+        "frozen",
+        "stun",
+        "bleed",
+        "curse",
+        "slow",
+        "sleep",
+        "hồi máu",
+        "hoimau",
+        "khiên",
+        "khien",
+        "choáng",
+        "choang"
+      ],
+      "weak_keywords": [
+        "status",
+        "effect",
+        "dot",
+        "regen"
+      ],
+      "sub_keywords": {
+        "Heal": [
+          "heal",
+          "regen",
+          "hoimau",
+          "hồi máu"
+        ],
+        "ShieldBarrier": [
+          "shield",
+          "barrier",
+          "khien",
+          "khiên"
+        ],
+        "Aura": [
+          "aura"
+        ],
+        "Buff": [
+          "buff",
+          "boost",
+          "haste"
+        ],
+        "DebuffDoT": [
+          "debuff",
+          "poison",
+          "burn",
+          "bleed",
+          "dot"
+        ],
+        "CrowdControl": [
+          "stun",
+          "freeze",
+          "frozen",
+          "sleep",
+          "slow",
+          "root",
+          "choang",
+          "choáng"
+        ],
+        "Curse": [
+          "curse",
+          "hex"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "key": "movement",
+      "name": "Movement & Action",
+      "folder": "06_Movement_Action",
+      "short": "Move",
+      "subcategories": [
+        "FootstepRun",
+        "JumpLand",
+        "DashDodge",
+        "TeleportBlink",
+        "SummonSpawn",
+        "Transform"
+      ],
+      "strong_keywords": [
+        "dash",
+        "dodge",
+        "jump",
+        "land",
+        "run",
+        "footstep",
+        "teleport",
+        "blink",
+        "summon",
+        "spawn",
+        "transform",
+        "dịch chuyển",
+        "dichchuyen",
+        "triệu hồi",
+        "trieuhoi"
+      ],
+      "weak_keywords": [
+        "dust",
+        "step",
+        "sprint",
+        "walk"
+      ],
+      "sub_keywords": {
+        "FootstepRun": [
+          "footstep",
+          "run",
+          "walk",
+          "sprint",
+          "step"
+        ],
+        "JumpLand": [
+          "jump",
+          "land",
+          "landing"
+        ],
+        "DashDodge": [
+          "dash",
+          "dodge",
+          "roll",
+          "evade"
+        ],
+        "TeleportBlink": [
+          "teleport",
+          "blink",
+          "dichchuyen"
+        ],
+        "SummonSpawn": [
+          "summon",
+          "spawn",
+          "trieuhoi"
+        ],
+        "Transform": [
+          "transform",
+          "morph"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "key": "environment",
+      "name": "Environment & Ambient",
+      "folder": "07_Environment_Ambient",
+      "short": "Env",
+      "subcategories": [
+        "Fire",
+        "Weather",
+        "Atmosphere",
+        "FloraCritters",
+        "Water",
+        "MagicalAmbient"
+      ],
+      "strong_keywords": [
+        "campfire",
+        "torch",
+        "rain",
+        "snow",
+        "leaves",
+        "leaf",
+        "fog",
+        "mist",
+        "firefly",
+        "waterfall",
+        "ambient",
+        "lửa trại",
+        "luatrai",
+        "sương",
+        "suong",
+        "bonfire",
+        "candle"
+      ],
+      "weak_keywords": [
+        "loop",
+        "idle",
+        "wind",
+        "dust",
+        "atmosphere"
+      ],
+      "sub_keywords": {
+        "Fire": [
+          "campfire",
+          "torch",
+          "bonfire",
+          "candle",
+          "luatrai"
+        ],
+        "Weather": [
+          "rain",
+          "snow",
+          "storm",
+          "wind"
+        ],
+        "Atmosphere": [
+          "fog",
+          "mist",
+          "suong",
+          "sương",
+          "haze"
+        ],
+        "FloraCritters": [
+          "leaves",
+          "leaf",
+          "firefly",
+          "petal",
+          "butterfly"
+        ],
+        "Water": [
+          "waterfall",
+          "wave",
+          "splash",
+          "river"
+        ],
+        "MagicalAmbient": [
+          "portal",
+          "crystal",
+          "ambient"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "key": "ui_loot",
+      "name": "UI, Loot & Feedback",
+      "folder": "08_UI_Loot_Feedback",
+      "short": "UI",
+      "subcategories": [
+        "LevelUp",
+        "ChestLoot",
+        "Pickup",
+        "SparkleHighlight",
+        "IndicatorGuide",
+        "QuestNotification",
+        "Currency"
+      ],
+      "strong_keywords": [
+        "levelup",
+        "level up",
+        "chest",
+        "pickup",
+        "loot",
+        "coin",
+        "sparkle",
+        "glint",
+        "indicator",
+        "guide",
+        "quest",
+        "lên cấp",
+        "lencap",
+        "rương",
+        "ruong",
+        "gem",
+        "currency"
+      ],
+      "weak_keywords": [
+        "reward",
+        "ui",
+        "popup",
+        "notification",
+        "highlight"
+      ],
+      "sub_keywords": {
+        "LevelUp": [
+          "levelup",
+          "level up",
+          "lencap"
+        ],
+        "ChestLoot": [
+          "chest",
+          "loot",
+          "ruong"
+        ],
+        "Pickup": [
+          "pickup",
+          "collect",
+          "grab"
+        ],
+        "SparkleHighlight": [
+          "sparkle",
+          "glint",
+          "shine",
+          "highlight"
+        ],
+        "IndicatorGuide": [
+          "indicator",
+          "guide",
+          "pointer",
+          "marker"
+        ],
+        "QuestNotification": [
+          "quest",
+          "notification",
+          "popup"
+        ],
+        "Currency": [
+          "coin",
+          "gem",
+          "currency",
+          "gold"
+        ]
+      }
+    }
+  ],
+  "decision_tree": [
+    {
+      "order": 1,
+      "question": "Hiển thị trên màn hình/giao diện, không có vị trí trong thế giới game?",
+      "category_id": 8
+    },
+    {
+      "order": 2,
+      "question": "Tồn tại độc lập với combat, trang trí không gian, thường loop?",
+      "category_id": 7
+    },
+    {
+      "order": 3,
+      "question": "Gắn vào nhân vật và đi theo họ, có thời lượng (trạng thái)?",
+      "category_id": 5
+    },
+    {
+      "order": 4,
+      "question": "Sinh ra từ chính hành động di chuyển/xuất hiện của nhân vật?",
+      "category_id": 6
+    },
+    {
+      "order": 5,
+      "question": "Bay từ điểm A đến điểm B?",
+      "category_id": 2
+    },
+    {
+      "order": 6,
+      "question": "Là cung vệt của vũ khí hoặc đòn đánh cận chiến?",
+      "category_id": 1
+    },
+    {
+      "order": 7,
+      "question": "Bùng nổ tức thời tại một điểm (va chạm, nổ)?",
+      "category_id": 3
+    },
+    {
+      "order": 8,
+      "question": "Còn lại: vùng trên mặt đất hoặc hiệu ứng diện rộng",
+      "category_id": 4
+    }
+  ],
+  "ambiguity_rules": [
+    {
+      "name": "Lửa/Fire",
+      "element": "fire",
+      "context_overrides": [
+        {
+          "if_any_token": [
+            "fireball",
+            "firebolt",
+            "flyingfire"
+          ],
+          "category_id": 2
+        },
+        {
+          "if_any_token": [
+            "explosion",
+            "blast",
+            "firehit",
+            "fireimpact"
+          ],
+          "category_id": 3
+        },
+        {
+          "if_any_token": [
+            "burn",
+            "burning",
+            "onfire",
+            "ignite"
+          ],
+          "category_id": 5
+        },
+        {
+          "if_any_token": [
+            "firezone",
+            "firefield",
+            "firewall",
+            "inferno"
+          ],
+          "category_id": 4
+        },
+        {
+          "if_any_token": [
+            "campfire",
+            "torch",
+            "bonfire"
+          ],
+          "category_id": 7
+        }
+      ]
+    },
+    {
+      "name": "Băng/Ice",
+      "element": "ice",
+      "context_overrides": [
+        {
+          "if_any_token": [
+            "freeze",
+            "frozen",
+            "frostbite"
+          ],
+          "category_id": 5
+        },
+        {
+          "if_any_token": [
+            "iceshard",
+            "icespike",
+            "iceball",
+            "icebolt"
+          ],
+          "category_id": 2
+        },
+        {
+          "if_any_token": [
+            "blizzard",
+            "frostnova",
+            "icefield"
+          ],
+          "category_id": 4
+        },
+        {
+          "if_any_token": [
+            "snow",
+            "snowfall"
+          ],
+          "category_id": 7
+        }
+      ]
+    },
+    {
+      "name": "Sét/Lightning",
+      "element": "lightning",
+      "context_overrides": [
+        {
+          "if_any_token": [
+            "chain",
+            "arc",
+            "beam"
+          ],
+          "category_id": 2
+        },
+        {
+          "if_any_token": [
+            "strike",
+            "thunderstorm",
+            "storm"
+          ],
+          "category_id": 4
+        },
+        {
+          "if_any_token": [
+            "electrichit",
+            "shock",
+            "zap"
+          ],
+          "category_id": 3
+        }
+      ]
+    },
+    {
+      "name": "Hồi máu/Heal",
+      "element": "holy",
+      "context_overrides": [
+        {
+          "if_any_token": [
+            "healzone",
+            "healcircle",
+            "healfield"
+          ],
+          "category_id": 4
+        },
+        {
+          "if_any_token": [
+            "heal",
+            "regen"
+          ],
+          "category_id": 5
+        }
+      ]
+    },
+    {
+      "name": "Triệu hồi/Summon",
+      "element": "arcane",
+      "context_overrides": [
+        {
+          "if_any_token": [
+            "summoncircle",
+            "summonportal",
+            "summonzone"
+          ],
+          "category_id": 4
+        },
+        {
+          "if_any_token": [
+            "summon",
+            "spawn"
+          ],
+          "category_id": 6
+        }
+      ]
+    },
+    {
+      "name": "Cổng/Portal",
+      "element": "arcane",
+      "context_overrides": [
+        {
+          "if_any_token": [
+            "portal",
+            "gate"
+          ],
+          "category_id": 7
+        },
+        {
+          "if_any_token": [
+            "teleport",
+            "blink"
+          ],
+          "category_id": 6
+        }
+      ]
+    },
+    {
+      "name": "Bụi/Dust",
+      "element": "earth",
+      "context_overrides": [
+        {
+          "if_any_token": [
+            "run",
+            "jump",
+            "land",
+            "footstep"
+          ],
+          "category_id": 6
+        },
+        {
+          "if_any_token": [
+            "explosion",
+            "blast",
+            "debris"
+          ],
+          "category_id": 3
+        },
+        {
+          "if_any_token": [
+            "floating",
+            "ambient",
+            "atmosphere"
+          ],
+          "category_id": 7
+        }
+      ]
+    },
+    {
+      "name": "Lấp lánh/Sparkle",
+      "element": "holy",
+      "context_overrides": [
+        {
+          "if_any_token": [
+            "item",
+            "loot",
+            "pickup",
+            "ui"
+          ],
+          "category_id": 8
+        },
+        {
+          "if_any_token": [
+            "ambient",
+            "environment",
+            "magical"
+          ],
+          "category_id": 7
+        }
+      ]
+    },
+    {
+      "name": "Khiên/Shield",
+      "element": "physical",
+      "context_overrides": [
+        {
+          "if_any_token": [
+            "block",
+            "parry",
+            "deflect",
+            "shieldhit"
+          ],
+          "category_id": 3
+        },
+        {
+          "if_any_token": [
+            "shield",
+            "barrier"
+          ],
+          "category_id": 5
+        }
+      ]
+    }
+  ],
+  "tag_dimensions": {
+    "element": [
+      "fire",
+      "ice",
+      "lightning",
+      "earth",
+      "wind",
+      "water",
+      "nature",
+      "poison",
+      "dark",
+      "holy",
+      "arcane",
+      "physical"
+    ],
+    "size": [
+      "S",
+      "M",
+      "L",
+      "Boss"
+    ],
+    "lifecycle": [
+      "Instant",
+      "Loop",
+      "StartLoopEnd"
+    ],
+    "intent": [
+      "Offense",
+      "Defense",
+      "Support",
+      "Neutral"
+    ],
+    "style": [
+      "Stylized",
+      "Realistic",
+      "Pixel",
+      "HandDrawn"
+    ],
+    "tech": [
+      "Spine2D"
+    ],
+    "performance": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "color": [
+      "red",
+      "blue",
+      "green",
+      "purple",
+      "gold",
+      "white",
+      "black",
+      "orange",
+      "cyan",
+      "pink"
+    ]
+  },
+  "tag_keywords": {
+    "element": {
+      "fire": [
+        "fire",
+        "flame",
+        "burn",
+        "inferno",
+        "lửa",
+        "lua"
+      ],
+      "ice": [
+        "ice",
+        "frost",
+        "freeze",
+        "snow",
+        "băng",
+        "bang"
+      ],
+      "lightning": [
+        "lightning",
+        "thunder",
+        "electric",
+        "shock",
+        "sét",
+        "set"
+      ],
+      "earth": [
+        "earth",
+        "rock",
+        "stone",
+        "dust",
+        "đất",
+        "dat"
+      ],
+      "wind": [
+        "wind",
+        "air",
+        "tornado",
+        "gió",
+        "gio"
+      ],
+      "water": [
+        "water",
+        "wave",
+        "splash",
+        "nước",
+        "nuoc"
+      ],
+      "nature": [
+        "nature",
+        "leaf",
+        "vine",
+        "plant",
+        "thorn"
+      ],
+      "poison": [
+        "poison",
+        "toxic",
+        "venom",
+        "acid",
+        "độc",
+        "doc"
+      ],
+      "dark": [
+        "dark",
+        "shadow",
+        "void",
+        "necro",
+        "curse"
+      ],
+      "holy": [
+        "holy",
+        "light",
+        "divine",
+        "heal",
+        "angel"
+      ],
+      "arcane": [
+        "arcane",
+        "magic",
+        "mana",
+        "rune"
+      ],
+      "physical": [
+        "physical",
+        "slash",
+        "punch",
+        "blunt"
+      ]
+    },
+    "size": {
+      "S": [
+        "small",
+        "mini",
+        "tiny",
+        "_s_"
+      ],
+      "M": [
+        "medium",
+        "mid",
+        "_m_"
+      ],
+      "L": [
+        "large",
+        "big",
+        "_l_"
+      ],
+      "Boss": [
+        "boss",
+        "giant",
+        "huge",
+        "epic"
+      ]
+    },
+    "lifecycle": {
+      "Loop": [
+        "loop",
+        "looping",
+        "idle",
+        "ambient"
+      ],
+      "StartLoopEnd": [
+        "start",
+        "end",
+        "intro",
+        "outro"
+      ],
+      "Instant": [
+        "hit",
+        "burst",
+        "pop",
+        "oneshot",
+        "instant"
+      ]
+    }
+  },
+  "naming": {
+    "pattern": "{NN}_{CatShort}_{Sub}_{Element}_{Name}_{Size}_{Variant}",
+    "example": "02_Proj_BoltOrb_Fire_Fireball_M_v01",
+    "rename_by_default": false,
+    "note": "Mặc định KHÔNG đổi tên. Với Spine, đổi tên phải sửa .atlas và có thể làm hỏng tham chiếu trong code game. Ưu tiên thư viện ảo + tag trong DB."
+  },
+  "folder_context_inference": {
+    "enabled": true,
+    "note": "Nếu tên file mơ hồ (vd hit_01.png) nhưng nằm trong thư mục có tên rõ nghĩa (vd Fireball/) thì kế thừa element và SetID từ tên thư mục cha. Cùng thư mục cha thường = cùng SetID."
+  },
+  "asset_model": {
+    "type": "spine_bundle",
+    "one_bundle_equals_one_vfx": true,
+    "bundle_files": {
+      "skeleton": [
+        ".json",
+        ".skel"
+      ],
+      "atlas": [
+        ".atlas"
+      ],
+      "textures": [
+        ".png",
+        ".webp",
+        ".jpg"
+      ]
+    },
+    "grouping": "Một bundle = file skeleton (.json/.skel) + .atlas cùng tên gốc trong cùng thư mục + các texture mà .atlas liệt kê. Dùng .atlas để xác định chính xác texture nào thuộc bundle.",
+    "orphans": "Thiếu atlas, thiếu texture, hoặc json không phải Spine: ghi vào báo cáo integrity, KHÔNG phân loại, KHÔNG di chuyển.",
+    "move_rule": "Luôn di chuyển/copy cả bundle cùng nhau, giữ nguyên tên file bên trong để atlas và code game vẫn tìm thấy.",
+    "rename_rule": "Mặc định không đổi tên. Nếu bật rename: phải sửa tên page texture trong .atlas tương ứng và kiểm tra bundle vẫn parse được; nếu code game tham chiếu theo tên thì cảnh báo người dùng."
+  },
+  "library_mode": {
+    "default": "virtual",
+    "options": [
+      "virtual",
+      "copy",
+      "move"
+    ],
+    "note": "virtual = file giữ nguyên chỗ cũ, danh mục/tag nằm trong SQLite. copy/move chỉ dùng khi người dùng chủ động và đã kiểm tra game không tham chiếu theo đường dẫn."
+  },
+  "storage": {
+    "index": "sqlite",
+    "file": "vfx_index.db",
+    "incremental_scan": "so sánh mtime + size, chỉ xử lý bundle mới/đổi; hash nội dung chỉ tính khi cần và được cache"
+  },
+  "spine_signals": {
+    "metadata_sources": [
+      {
+        "source": "filename",
+        "weight_key": "multiplier_filename"
+      },
+      {
+        "source": "folder_path",
+        "weight_key": "multiplier_folder"
+      },
+      {
+        "source": "skeleton.animations keys (tên animation)",
+        "weight_key": "multiplier_animation_name"
+      },
+      {
+        "source": "atlas region names + skeleton attachment names",
+        "weight_key": "multiplier_atlas_region_and_attachment"
+      },
+      {
+        "source": "skeleton.images (đường dẫn ảnh gốc, nếu có)",
+        "weight_key": "multiplier_images_path"
+      },
+      {
+        "source": "slot names + bone names",
+        "weight_key": "multiplier_slot_and_bone"
+      }
+    ],
+    "extract_from_skeleton": [
+      "skeleton.spine (phiên bản)",
+      "skeleton.width",
+      "skeleton.height",
+      "bones[]",
+      "slots[] (kèm blend)",
+      "skins",
+      "animations (tên + thời lượng lớn nhất của timeline)",
+      "events"
+    ],
+    "extract_from_atlas": [
+      "tên page/texture",
+      "kích thước page",
+      "danh sách region"
+    ],
+    "version_note": "Hỗ trợ Spine 3.x và 4.x JSON. Nếu gặp .skel nhị phân mà chưa đọc được thì chỉ dùng tên file/thư mục/atlas và ghi chú rõ trong report.",
+    "parse_failure": "JSON hỏng hoặc không phải Spine: đánh dấu lỗi, không dừng cả lượt quét."
+  },
+  "lifecycle_rules": {
+    "loop_names": [
+      "loop",
+      "looping",
+      "idle",
+      "ambient",
+      "persist"
+    ],
+    "start_names": [
+      "start",
+      "begin",
+      "intro",
+      "appear",
+      "cast",
+      "in"
+    ],
+    "end_names": [
+      "end",
+      "outro",
+      "finish",
+      "disappear",
+      "fade",
+      "out"
+    ],
+    "instant_names": [
+      "hit",
+      "burst",
+      "play",
+      "animation",
+      "explode",
+      "impact",
+      "once"
+    ],
+    "short_duration_seconds": 1.5,
+    "logic": [
+      "Có animation start + loop + end → StartLoopEnd",
+      "Chỉ có animation loop/idle (hoặc nhiều animation đều loop) → Loop",
+      "Một animation, tên thuộc instant_names hoặc thời lượng <= short_duration_seconds, không có tên loop → Instant",
+      "Không rõ → để trống, không đoán"
+    ],
+    "also_feeds_category": "Loop + không gắn nhân vật → nghiêng về Environment(7) hoặc Status(5); Instant ngắn → nghiêng về Impacts(3)/Melee(1). Chỉ là tín hiệu cộng điểm nhẹ, không quyết định một mình."
+  },
+  "size_rules": {
+    "source": "skeleton.width và skeleton.height (dự phòng: kích thước page của atlas)",
+    "method": "percentile trên toàn thư viện, không dùng ngưỡng cố định",
+    "thresholds": {
+      "S": "<= P33",
+      "M": "P33 - P75",
+      "L": "P75 - P95",
+      "Boss": "> P95"
+    },
+    "note": "Sau lần quét đầu, lưu ngưỡng vào DB để các lần quét sau nhất quán; có lệnh tính lại."
+  },
+  "performance_rules": {
+    "inputs": [
+      "số bone",
+      "số slot",
+      "số mesh attachment",
+      "số slot blend additive",
+      "tổng pixel atlas",
+      "số animation"
+    ],
+    "method": "gộp thành 1 điểm rồi chia theo percentile",
+    "thresholds": {
+      "Low": "< P50",
+      "Medium": "P50 - P90",
+      "High": "> P90"
+    }
+  },
+  "spine_feature_tags": {
+    "additive": "phần lớn slot dùng blend additive → tag 'glow'",
+    "mesh": "có mesh attachment → tag 'mesh'",
+    "clipping": "có clipping attachment → tag 'clipping'",
+    "note": "Là tag kỹ thuật bổ sung, không ảnh hưởng danh mục."
+  },
+  "tag_phases": {
+    "phase1": [
+      "element",
+      "size",
+      "lifecycle"
+    ],
+    "phase2": [
+      "intent",
+      "performance",
+      "color"
+    ],
+    "note": "Bắt đầu bằng 3 chiều dễ chính xác. Chỉ mở thêm khi benchmark đạt chất lượng. Style và tech ít cần vì toàn bộ là Spine 2D."
+  },
+  "benchmark": {
+    "ground_truth_file": "ground_truth.csv",
+    "columns": [
+      "bundle_path",
+      "category_id",
+      "subcategory",
+      "set_id"
+    ],
+    "recommended_sample": "300-500 bundle đại diện, lấy đủ cả 8 danh mục và cả pack lạ",
+    "target_accuracy": "85-90% ở các bundle tier high+medium; theo dõi riêng tỉ lệ rơi vào _Unsorted",
+    "report": "độ chính xác theo từng danh mục, ma trận nhầm lẫn (cặp danh mục hay bị lẫn), top từ khóa gây nhầm"
+  }
+}

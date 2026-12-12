@@ -119,8 +119,14 @@ export class SkeletonBinary37 {
     const isAtLeast36 = major > 3 || (major === 3 && minor >= 6);
     const isAtLeast37 = major > 3 || (major === 3 && minor >= 7);
 
-    input.readFloat(); // x (not stored on 3.7 SkeletonData)
-    input.readFloat(); // y
+    // Spine 3.x before 3.8 stores only width and height here (x and y were added in 3.8). Checked on real
+    // 3.4, 3.6 and 3.7 exports: the version string is followed by width, height, the nonessential flag and the
+    // bone count. Reading x/y as well shifted everything after it and gave an empty skeleton.
+    const isAtLeast38 = major > 3 || (major === 3 && minor >= 8);
+    if (isAtLeast38) {
+      input.readFloat(); // x
+      input.readFloat(); // y
+    }
     skeletonData.width = input.readFloat();
     skeletonData.height = input.readFloat();
 
@@ -130,6 +136,7 @@ export class SkeletonBinary37 {
         skeletonData.fps = input.readFloat();
       }
       skeletonData.imagesPath = input.readString() ?? '';
+      if (isAtLeast37) input.readString(); // audioPath
     }
 
     // Bones
