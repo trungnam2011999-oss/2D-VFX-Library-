@@ -8,6 +8,8 @@ export interface SpinestageNative {
   trashItem(p: string): Promise<boolean>;
   startDrag(p: string): void;
   exists(p: string): Promise<boolean>;
+  /** Absolute path of an opened folder, found from its name and a few entry names (older builds lack it). */
+  locateFolder?(name: string, sample: string[], hints: string[]): Promise<string | null>;
   /** The shared library file (library-data/library.json), one section per library kind. */
   libraryRead?(kind: string): Promise<string | null>;
   libraryWrite?(kind: string, text: string): Promise<boolean>;
@@ -34,6 +36,27 @@ export function setAbsRoot(kind: string, p: string): void {
   try {
     if (p) localStorage.setItem(key(kind), p);
     else localStorage.removeItem(key(kind));
+  } catch {
+    /* ignore */
+  }
+}
+
+const histKey = 'spinestage_library_abs_history';
+
+/** Absolute folder paths linked or found before: hints for locating the next opened folder. */
+export function absHistory(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(histKey) ?? '[]');
+    return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function rememberAbs(p: string): void {
+  try {
+    const list = [p, ...absHistory().filter((x) => x.toLowerCase() !== p.toLowerCase())].slice(0, 20);
+    localStorage.setItem(histKey, JSON.stringify(list));
   } catch {
     /* ignore */
   }

@@ -2,6 +2,7 @@ const { app, BrowserWindow, Menu, dialog, ipcMain, shell, nativeImage } = requir
 const fs = require('fs');
 const path = require('path');
 const { findDataDir, createStore } = require('./libraryStore.cjs');
+const { locateFolder } = require('./locateFolder.cjs');
 
 // The shared library: library-data/library.json in the project folder that holds this app (see libraryStore.cjs).
 let store = null;
@@ -55,6 +56,8 @@ ipcMain.handle('native:pick-folder', async (e) => {
   const r = await dialog.showOpenDialog(win, { properties: ['openDirectory'] });
   return r.canceled || !r.filePaths[0] ? null : r.filePaths[0];
 });
+// The absolute path of a folder opened through the File System Access API (its handle has only a name).
+ipcMain.handle('native:locate-folder', (_e, name, sample, hints) => locateFolder(name, sample, hints));
 const asPath = (p) => (typeof p === 'string' && path.isAbsolute(p) ? p : null);
 ipcMain.handle('native:show-item', (_e, p) => {
   const a = asPath(p);

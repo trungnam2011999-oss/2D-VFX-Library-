@@ -51,7 +51,7 @@ import {
 } from './thumbFs';
 import { createSubfolder, deleteFolderPermanently, listFileNames, moveFilesInto, moveFolderInto, renameFolder, safeFolderName } from './folderOps';
 import { isSupportedImage, splitFolderFilesIntoSequences } from '../vfxStudio/utils/fileSystemStream';
-import { getAbsRoot, getNative, joinAbs, setAbsRoot } from './native';
+import { absHistory, getAbsRoot, getNative, joinAbs, rememberAbs, setAbsRoot } from './native';
 import {
   TAG_COLORS,
   makeItemId,
@@ -668,24 +668,80 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   };
 
   // ---------- Explorer / folder operations ----------
+  const applyAbsRoot = (p: string) => {
+    setAbsRoot(kind, p);
+    setAbsRootState(p);
+    if (p) rememberAbs(p);
+  };
   const linkExplorerPath = async () => {
     const p = await native?.pickFolderPath();
     if (p) {
-      setAbsRoot(kind, p);
-      setAbsRootState(p);
+      applyAbsRoot(p);
       showToast('Explorer path linked.');
     }
   };
 
-  const absOf = (rel: string[]): string | null => (absRoot ? joinAbs(absRoot, rel) : null);
+  // The opened folder's handle has no absolute path: find it on disk from its name and a few entries,
+  // so Explorer and Spine actions work without asking (and a path left from an earlier folder is replaced).
+  const resolveRef = useRef<Promise<string> | null>(null);
+  const resolveAbsRoot = useCallback(
+    (handle: FileSystemDirectoryHandle): Promise<string> => {
+      const n = getNative();
+      if (!n?.locateFolder) return Promise.resolve(getAbsRoot(kind));
+      const job = (async () => {
+        const sample: string[] = [];
+        try {
+          for await (const name of (handle as unknown as { keys(): AsyncIterable<string> }).keys()) {
+            sample.push(name);
+            if (sample.length >= 12) break;
+          }
+        } catch {
+          /* no access yet */
+        }
+        const hints = [getAbsRoot(kind), ...absHistory()].filter(Boolean);
+        const found = await n.locateFolder!(handle.name, sample, hints).catch(() => null);
+        if (found) {
+          setAbsRoot(kind, found);
+          setAbsRootState(found);
+          rememberAbs(found);
+          return found;
+        }
+        // The stored path belongs to another folder: forget it rather than act on the wrong files.
+        const cur = getAbsRoot(kind);
+        if (cur && cur.replace(/[\\/]+$/, '').split(/[\\/]/).pop()?.toLowerCase() !== handle.name.toLowerCase()) {
+          setAbsRoot(kind, '');
+          setAbsRootState('');
+          return '';
+        }
+        return cur;
+      })();
+      resolveRef.current = job;
+      return job;
+    },
+    [kind]
+  );
+  useEffect(() => {
+    if (root && access === 'ready') void resolveAbsRoot(root);
+  }, [root, access, resolveAbsRoot]);
+
+  /** The absolute root, waiting for (or starting) the lookup; asks the user only if it is not found. */
+  const needAbsRoot = async (): Promise<string> => {
+    let p = absRoot;
+    if (!p && root) p = await (resolveRef.current ?? resolveAbsRoot(root));
+    if (!p && native) {
+      showToast('Could not find this folder on disk. Pick it once to link it.');
+      p = (await native.pickFolderPath()) ?? '';
+      if (p) applyAbsRoot(p);
+    }
+    return p;
+  };
+  const absOf = (rel: string[], base = absRoot): string | null => (base ? joinAbs(base, rel) : null);
 
   const revealInExplorer = async (rel: string[], file?: string) => {
     if (!native) return showToast('Open in Explorer is only available in the desktop app.');
-    if (!absRoot) {
-      await linkExplorerPath();
-      return;
-    }
-    const p = absOf(file ? [...rel, file] : rel)!;
+    const base = await needAbsRoot();
+    if (!base) return;
+    const p = absOf(file ? [...rel, file] : rel, base)!;
     const ok = file ? await native.showItemInFolder(p) : await native.openPath(p);
     if (!ok) showToast('Path not found. Re-link the Explorer path if the folder moved.');
   };
@@ -693,24 +749,19 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   /** Open in Explorer for a thumbnail: a new Explorer window with the thumbnail's folder selected. */
   const revealItemFolder = async (rel: string[]) => {
     if (!native) return showToast('Open in Explorer is only available in the desktop app.');
-    if (!absRoot) {
-      await linkExplorerPath();
-      return;
-    }
+    const base = await needAbsRoot();
+    if (!base) return;
     // The root itself has no parent folder to select it in: open it instead.
     if (rel.length === 0) return void revealInExplorer(rel);
-    const p = absOf(rel)!;
+    const p = absOf(rel, base)!;
     const ok = native.revealInNewWindow ? await native.revealInNewWindow(p) : await native.showItemInFolder(p);
     if (!ok) showToast('Path not found. Re-link the Explorer path if the folder moved.');
   };
 
   const importToSpine = async (item: LibraryItem) => {
-    const p = absOf([...item.asset.relPath, item.asset.skeletonFile]);
-    if (!native || !p) {
-      showToast('Link the Explorer path first (desktop app) to use Import to Spine.');
-      if (native) await linkExplorerPath();
-      return;
-    }
+    if (!native) return showToast('Import to Spine is only available in the desktop app.');
+    const p = absOf([...item.asset.relPath, item.asset.skeletonFile], await needAbsRoot());
+    if (!p) return;
     try {
       await navigator.clipboard.writeText(p);
     } catch {
