@@ -2896,6 +2896,162 @@
     "npc_1013_b",
     "quan"
    ]
+  },
+  "3.8.75/shaeyu_gj": {
+   "items": [
+    {
+     "id": "5075113f-9752-4f25-ae90-ebb34065791f::default::death_1",
+     "anim": "death_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_shaeyu_gj__death_1__default.png",
+     "dur": 0.6000000238418579
+    },
+    {
+     "id": "5075113f-9752-4f25-ae90-ebb34065791f::default::death_2",
+     "anim": "death_2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_shaeyu_gj__death_2__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "dao",
+    "heisui",
+    "js (1)",
+    "js (2)",
+    "js (3)",
+    "js (4)",
+    "js (5)",
+    "js (6)",
+    "js (7)",
+    "js (8)",
+    "npc_5007001_gc1",
+    "sui"
+   ]
+  },
+  "3.8.75/shanbijiangdibuff": {
+   "items": [
+    {
+     "id": "da9cb747-1721-407d-9993-33741ca8d3c4::default::idle_1",
+     "anim": "idle_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_shanbijiangdibuff__idle_1__default.png",
+     "dur": 1.233299970626831
+    }
+   ],
+   "hints": [
+    "bo",
+    "light"
+   ]
+  },
+  "3.8.75/shanghaijiachengjiangdibuff": {
+   "items": [
+    {
+     "id": "0f54e3b0-a8a3-40e1-b18e-c4f2a3d939a2::default::idle_1",
+     "anim": "idle_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_shanghaijiachengjiangdibuff__idle_1__default.png",
+     "dur": 3.1666998863220215
+    }
+   ],
+   "hints": [
+    "qiu",
+    "xianxuan"
+   ]
+  },
+  "3.8.75/shanghaijianmiantigaobuff": {
+   "items": [
+    {
+     "id": "159a9149-ee1b-4885-838a-b4abb94c3de5::default::idle_1",
+     "anim": "idle_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_shanghaijianmiantigaobuff__idle_1__default.png",
+     "dur": 2.8333001136779785
+    }
+   ],
+   "hints": [
+    "sparks 061 ray up loop"
+   ]
+  },
+  "3.8.75/shengnucaijue_beida": {
+   "items": [
+    {
+     "id": "9770e56e-29c5-4696-b679-d338c778e203::default::death_1",
+     "anim": "death_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_shengnucaijue_beida__death_1__default.png",
+     "dur": 1.2999999523162842
+    }
+   ],
+   "hints": [
+    "bb",
+    "ci (2)",
+    "hero_1025_pursuit_shouji01",
+    "hero_1025_pursuit_shouji02"
+   ]
+  },
+  "3.8.75/shenjk_gj": {
+   "items": [
+    {
+     "id": "f69dcd91-9893-4876-b431-41ea84fa5cf1::default::death_1",
+     "anim": "death_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_shenjk_gj__death_1__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "f69dcd91-9893-4876-b431-41ea84fa5cf1::default::death_2",
+     "anim": "death_2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_shenjk_gj__death_2__default.png",
+     "dur": 0.96670001745224
+    }
+   ],
+   "hints": [
+    "baokai",
+    "guang",
+    "lie"
+   ]
+  },
+  "3.8.75/shixuezhanyibuff": {
+   "items": [
+    {
+     "id": "561574ef-380a-4fcb-9bcd-cfe0d695a482::default::idle_1",
+     "anim": "idle_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_shixuezhanyibuff__idle_1__default.png",
+     "dur": 0.96670001745224
+    }
+   ],
+   "hints": [
+    "hero_1042_raedy_lizi",
+    "hero_1042_ready_juji",
+    "hero_1042_ready_shengteng",
+    "hero_1042_ready_xuhuan"
+   ]
+  },
+  "3.8.75/shouju_gj": {
+   "items": [
+    {
+     "id": "484d071c-e59e-4380-a118-d3d4bd655f5a::default::death_1",
+     "anim": "death_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_shouju_gj__death_1__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "484d071c-e59e-4380-a118-d3d4bd655f5a::default::death_2",
+     "anim": "death_2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_shouju_gj__death_2__default.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "feng",
+    "hero_1029_huanb",
+    "hero_1029_js"
+   ]
   }
  },
  "errors": {}
