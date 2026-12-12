@@ -6,21 +6,21 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 
 ## Status
 
-- Rendered: **4791** animations from 3107 skeleton folders (render errors: 5 folders).
-- Sorted: **4791 / 4791** (3590 tagged, 1201 skipped as unclear).
-- Written to library.json: 3590 items (last: 2026-12-12 09:37).
+- Rendered: **5183** animations from 3496 skeleton folders (render errors: 8 folders).
+- Sorted: **4791 / 5183** (3590 tagged, 1201 skipped as unclear).
+- Written to library.json: 3590 items (last: 2026-12-12 09:43).
 - Sheets built: 214 (last: `sheet_0214.json`).
 
 | Pack | Animations | Sorted |
 |---|---|---|
 | 1 | 853 | 853 |
-| 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 252 | 252 |
+| 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 544 | 252 |
 | 2 | 767 | 767 |
 | 3 | 617 | 617 |
 | 3.8.75 | 894 | 894 |
 | 4 | 708 | 708 |
 | 5 | 385 | 385 |
-| 6 | 314 | 314 |
+| 6 | 414 | 314 |
 | Library | 1 | 1 |
 
 | Tag | Items |
@@ -59,7 +59,7 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
    `python tools/fx_batch_render.py --root "C:/Users/imglo/Downloads/VFXs/4000+ FX/4000+ FX" --workers 3`
    `python tools/fx_batch_render.py --root "C:/Users/imglo/Downloads/VFXs/260+ VFX/260+ VFX" --name vfx260 --workers 2 --batch 8`
    `python tools/fx_batch_render.py --root "C:/Users/imglo/Downloads/VFXs" --name vfxs --workers 3 --batch 10 --exclude "4000+ FX" "260+ VFX"`
-   (until 4000+ FX is moved into VFXs, its old root is `C:/Users/imglo/Downloads/4000+ FX/4000+ FX`).
+   (4000+ FX was moved into VFXs on 2026-12-12; render of 4000+ is complete).
    Exact duplicates were moved to `C:/Users/imglo/Downloads/_TRUNG_LAP_co_the_xoa` (not deleted).
 3. Loop: `python tools/fx_sheets.py next` -> look at the sheet PNG (3 frames per FX + atlas name hints) ->
    `python tools/fx_sheets.py decide <sheet> "1:Sword,Horizontal" "2:-" ...` (`-` = unclear, skipped).
@@ -86,4 +86,7 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/daqiao_skill1_2`: no thumbnails
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/dun_gudingzhi`: no thumbnails
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/judunbing_skill1_2`: no thumbnails
+- `6/FX_liyuanfang_Critical`: no thumbnails
 - `6/FX_mengpo_Active_A_Damaged`: no thumbnails
+- `6/FX_wangzhaojun_Attack_A`: no thumbnails
+- `6/FX_yangjian_Active_A`: no thumbnails
