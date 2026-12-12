@@ -12882,5 +12882,335 @@
  "14b96e36-782c-4357-8238-19d7a44146d3::default::Stand": [],
  "d2606929-dc46-4a77-a6d3-ada29d8d59ca::default::action": [
   "Sword"
- ]
+ ],
+ "69fffff0-e517-4dcd-baa4-d824ff159aca::default::animation": [
+  "Wave",
+  "Spin"
+ ],
+ "917be565-5a4a-4a5c-a2a1-6935c16fcb32::default::animation": [
+  "Summon",
+  "Vertical"
+ ],
+ "b4741651-742d-4079-8ff6-e496a4280e89::default::animation": [
+  "Summon",
+  "Vertical"
+ ],
+ "55541c09-4d6e-47a9-95c4-852943fd3a0d::default::animation": [
+  "Summon",
+  "Vertical"
+ ],
+ "3a8be8b1-70b9-493c-abdc-b4905b536083::default::animation": [
+  "Summon",
+  "Vertical"
+ ],
+ "6ec122eb-50d2-4439-b1df-0f3d1feb6986::default::animation": [
+  "Summon",
+  "Vertical"
+ ],
+ "9f56b773-e9d6-4a5a-b2d9-d45dde619859::default::skill1": [
+  "Explosion"
+ ],
+ "69b2374f-b066-445c-b70f-94806da3f83a::default::animation": [
+  "Horizontal"
+ ],
+ "07b58040-5195-4811-9f00-66a41ed1ede3::default::animation": [
+  "Horizontal"
+ ],
+ "cb8a092e-dc35-45a3-b20d-499515b347b6::default::animation": [
+  "Horizontal"
+ ],
+ "0e96d9b8-f831-45ab-ab3e-d2a603db5046::default::animation": [
+  "Horizontal"
+ ],
+ "7bfe21e7-4f3b-495a-9dbb-0a9bf8741e1d::default::animation": [
+  "Horizontal"
+ ],
+ "382e1b5d-e568-4ff9-ad0f-0f2b76d77f49::default::animation": [
+  "Summon",
+  "Vertical"
+ ],
+ "0de059cf-677c-4847-95de-759d4b74d999::default::animation": [
+  "Summon",
+  "Vertical"
+ ],
+ "7bb4ea5c-3305-4fb2-8a04-c2a4a6341ca9::default::animation": [
+  "Summon",
+  "Vertical"
+ ],
+ "905a54b9-291b-44dc-a08c-49f75927a266::default::animation": [
+  "Summon",
+  "Vertical"
+ ],
+ "eadf092f-84b7-4780-b531-b183a108fd4f::default::animation": [
+  "Summon",
+  "Vertical"
+ ],
+ "647c56b9-7730-435c-a727-967a1f487532::default::animation": [],
+ "753c862d-794b-4dfa-8149-85482e1aafb3::default::animation": [],
+ "8dc0e056-0363-4c1a-b55c-b8aafda3d6fe::default::animation": [],
+ "fbd63d01-48d1-479b-a983-d27cf6148db2::default::animation": [
+  "Forces"
+ ],
+ "0e22c67e-e4bd-4a58-9268-55ad1d54a591::default::animation": [
+  "Forces"
+ ],
+ "ec3a4400-873b-4326-b9c9-8e5c0263b41e::default::animation": [
+  "Horizontal"
+ ],
+ "50db93d6-a79e-4d75-88a7-40894effa5ff::default::animation": [
+  "Forces",
+  "Spin"
+ ],
+ "c1783b2c-f804-4249-8dfd-f9288cf8a667::default::animation": [
+  "Summon",
+  "Electric"
+ ],
+ "142e8832-dab3-43d9-a9f0-1eccb351d5ba::default::animation": [
+  "Summon",
+  "Frame"
+ ],
+ "87cbe459-42c8-4cf1-96a0-6887ad1884a8::default::animation": [
+  "Summon",
+  "Vertical"
+ ],
+ "5c688d1c-7ebe-487b-8efa-8639407d3d62::default::animation": [
+  "Summon",
+  "Frame"
+ ],
+ "1eab1088-f08c-4b8c-81d5-455626b09246::default::animation": [
+  "Vertical",
+  "Vortex"
+ ],
+ "de176eeb-9940-4b74-870f-67fe1db16728::default::animation": [
+  "Vertical"
+ ],
+ "c74be64d-c644-42ac-a9f4-fd920d8aa048::default::Birth": [
+  "Assassin",
+  "Flame"
+ ],
+ "4a4e54f8-3631-4d51-9d4e-39b695f466b3::default::Birth": [
+  "Wave"
+ ],
+ "2f7e3f5a-bfae-4343-b787-0ae6c651bb68::default::Birth": [],
+ "84ecd4ad-7df3-4ef0-81fa-93a02758d9c1::default::Birth": [],
+ "94c84e7f-ccba-4088-a2ac-5ddc814db05a::default::Birth": [
+  "Assassin"
+ ],
+ "9658416b-f37d-48ae-888b-e932bff5cb95::default::Birth": [
+  "Explosion"
+ ],
+ "885fe926-7c5f-44ea-b1ca-a5c8d0046630::default::Birth": [
+  "Horizontal",
+  "Thrusting"
+ ],
+ "75b24a85-1c16-499e-ae1f-1dd48e817eaf::default::Birth": [
+  "Sword"
+ ],
+ "cdad3a11-bc7d-4ec6-a3e2-5617398f631e::default::Birth": [
+  "Summon"
+ ],
+ "8385a65e-8573-4370-8cff-989ba8cd957d::default::Birth": [],
+ "51e61810-88f5-4a3d-9843-e09fb180bdbf::default::Birth": [],
+ "368059fb-82c3-4509-980f-7b9b6904fd4a::default::Birth": [
+  "Sword",
+  "Flame"
+ ],
+ "3151c8d0-aacd-43b2-b455-8816918636d9::default::Birth": [
+  "Thorn"
+ ],
+ "aa716a87-674c-4eaa-a17d-d867cbde1f17::default::Birth": [
+  "Explosion"
+ ],
+ "eda5fe3f-cbd3-43a2-9b23-0f8b5a804482::default::Birth": [
+  "Forces"
+ ],
+ "10b060cd-2633-456e-b4d7-67834e41750d::default::Birth": [
+  "Horizontal"
+ ],
+ "77d4392e-3847-43c8-9f02-6e65fccbd856::default::Birth": [
+  "Wind",
+  "Vortex"
+ ],
+ "a06ff4cd-016a-4583-a3cc-96fc7b11e9a7::default::Birth": [],
+ "4d9d791a-8e7b-4708-a125-3c0be76238ba::default::skill1": [
+  "Explosion",
+  "Thorn"
+ ],
+ "4f8994b4-844a-4b3e-8157-38cc58b12ee0::default::skill1": [
+  "Spin"
+ ],
+ "b38ae8ca-6894-4c2b-939c-5953b71d6228::default::skill1": [
+  "Wind"
+ ],
+ "f2c020b9-9e0a-4166-b786-f9ed0a2ea1fb::default::animation_1": [],
+ "f2c020b9-9e0a-4166-b786-f9ed0a2ea1fb::default::animation_1_back": [],
+ "d8176459-438f-4fbc-b022-a0165e78962d::default::skill1_ready_hit": [
+  "Horizontal",
+  "Electric"
+ ],
+ "489ed30b-fdcd-4606-b03c-dd05a5e9a35d::default::skill1": [],
+ "737969e1-730f-46c6-941b-75af84c0a990::default::skill2": [
+  "Wind"
+ ],
+ "37a4c7a4-5f9e-4e0d-9ae8-947553491d2a::default::skill0": [
+  "Explosion"
+ ],
+ "e26ccbfa-7158-4a0d-8d21-781fc2da65e2::default::Stand": [
+  "Assassin",
+  "Buff"
+ ],
+ "1fca789c-eb1f-4db9-b7bd-dbad2597b1fb::default::Stand": [
+  "Electric",
+  "Buff"
+ ],
+ "022913a6-f9fc-407a-bb63-154eacb3c399::default::Stand": [
+  "Buff"
+ ],
+ "f76b855b-f91d-4cd0-b442-2c15bfe45893::default::Stand": [
+  "Buff"
+ ],
+ "dbba26fb-cdff-4aed-9f85-a166ea0c7237::default::Birth": [
+  "Explosion"
+ ],
+ "dbba26fb-cdff-4aed-9f85-a166ea0c7237::default::Birth-2": [
+  "Explosion"
+ ],
+ "dbba26fb-cdff-4aed-9f85-a166ea0c7237::default::Birth-3": [
+  "Explosion"
+ ],
+ "dbba26fb-cdff-4aed-9f85-a166ea0c7237::default::Birth-4": [
+  "Explosion"
+ ],
+ "dbba26fb-cdff-4aed-9f85-a166ea0c7237::default::Birth-5": [
+  "Explosion"
+ ],
+ "dbba26fb-cdff-4aed-9f85-a166ea0c7237::default::Birth-6": [
+  "Explosion"
+ ],
+ "54bfb7ab-626f-4fc4-92ea-24383f3c224d::default::Stand": [
+  "Frame",
+  "Buff"
+ ],
+ "fe5451a6-66d2-4925-86da-4e047f8d19e1::default::Stand": [
+  "Forces",
+  "Buff"
+ ],
+ "1fb4ff1c-aede-403b-8cb7-9b3a3fcbed2d::default::Birth": [
+  "Buff"
+ ],
+ "f9ec1a55-659b-49e4-b906-2cee9b5d9afd::default::Stand": [
+  "Buff"
+ ],
+ "787c36a3-accf-41b9-a7e6-d031fd3ae2e4::default::Birth": [
+  "Buff",
+  "Vertical"
+ ],
+ "cc019611-6806-4d56-995d-5397500e2fa4::default::Birth": [
+  "Frame"
+ ],
+ "c1b0537e-1017-44a2-ac55-2fd90134666c::default::Birth": [
+  "Frame"
+ ],
+ "4d24dd15-1ce5-4223-8b07-88014a79844b::default::Birth": [
+  "Falling Ice",
+  "Thorn"
+ ],
+ "93033b97-7c4f-4372-bf07-11035ed2a833::default::Birth": [],
+ "8e40ee48-ad2b-45bc-9a97-1b6442085419::default::Birth": [],
+ "cc5ea5a9-9986-4ad9-b3c6-834bb73b7f6c::default::Birth": [
+  "Horizontal"
+ ],
+ "4fc069ef-1e1d-4845-bc30-d0d67246f0e8::default::Birth": [
+  "Electric",
+  "Spin"
+ ],
+ "1b93dbf0-eb9c-4ba3-bde7-b5e3a8ea8025::default::Birth": [
+  "Sword"
+ ],
+ "e082d610-282d-4dde-a742-8f39a2de80c4::default::Birth": [
+  "Sword"
+ ],
+ "0cee6091-8f41-4682-bddd-45734a56e486::default::Birth": [
+  "Horizontal"
+ ],
+ "9d62e30b-0833-4934-9e87-2876e118ed39::default::Birth": [
+  "Sword"
+ ],
+ "70aa097c-eabc-4a61-a00c-151e6d0a11e2::default::Birth": [
+  "Horizontal",
+  "Thrusting"
+ ],
+ "4e4d4648-4245-4201-81b5-793a59a70374::default::Birth": [
+  "Thorn"
+ ],
+ "3b8d7b00-4141-424c-973a-0975ce49c7df::default::Birth": [],
+ "d34370b3-9522-42d8-a4b6-e7b31485c9ca::default::Birth": [
+  "Explosion",
+  "Summon"
+ ],
+ "de19e961-ebea-4baf-9c43-96ba6164a128::default::Birth": [],
+ "55993f60-8116-4aea-a2d6-5918a70437e6::default::Birth": [
+  "Vortex"
+ ],
+ "fdd2bec7-d7b6-4c67-8463-1a38cc598bf8::default::Birth": [
+  "Frame"
+ ],
+ "33a9644a-7edd-42f9-99f1-110bfdc3fecb::default::Birth": [],
+ "f8cb649b-922f-40f2-afd0-38addb80071d::default::Birth": [
+  "Thorn",
+  "Buff"
+ ],
+ "1cf17e19-43b1-4c70-aecd-ded6d4b18f3d::default::Birth": [
+  "Frame"
+ ],
+ "67a7c493-7afc-433c-9980-4c6bea7c2451::default::Birth": [
+  "Electric",
+  "Forces"
+ ],
+ "51b2f43a-7827-4c07-87f8-95d59c87f610::default::Birth": [
+  "Thorn"
+ ],
+ "c4fc4751-27fa-40d1-a225-d8a4fb335af6::default::Birth": [
+  "Frame",
+  "Summon"
+ ],
+ "5f7d90e0-e65c-46cb-b442-8de2a8c04289::default::animation": [
+  "Sword"
+ ],
+ "ecfbe856-bf6f-4ebf-ab9f-f0c6d70ec874::default::animation": [
+  "Sword"
+ ],
+ "8cf06bce-6c6a-47e7-9e11-8afd5b6d70b1::default::animation": [
+  "Sword"
+ ],
+ "dddcb50a-9d28-47cd-8445-7783e7e77155::default::skill1": [
+  "Summon",
+  "Horizontal"
+ ],
+ "3dfe1243-5ee1-4bbb-8566-ac4b4a15d8ed::default::animation": [
+  "Sword",
+  "Wind"
+ ],
+ "2eb381ab-7c37-404f-ac64-257606a8cabb::default::animation": [
+  "Summon",
+  "Buff"
+ ],
+ "1b2605ff-737e-4e73-bbaf-19541ab5c51b::default::animation": [
+  "Horizontal",
+  "Forces"
+ ],
+ "47e0b207-fc53-4c20-9eea-e75d602decbc::default::animation": [
+  "Explosion"
+ ],
+ "6de9221f-a3a6-41da-8fc3-4495fc05b1dd::default::animation": [
+  "Explosion"
+ ],
+ "7445af54-f925-49cc-a81c-084d8ad59b57::default::animation": [
+  "Sword",
+  "Spin"
+ ],
+ "ad4da616-eec9-47c2-9c53-4f11943a6e43::default::Birth": [
+  "Vertical"
+ ],
+ "8233a56c-e1d5-45c7-84f5-d77da66d4140::default::Birth": []
 }
