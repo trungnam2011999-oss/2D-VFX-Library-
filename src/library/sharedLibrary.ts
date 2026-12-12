@@ -277,22 +277,27 @@ export class SharedLibrary {
     return this.packToLocal(p, parts.join('::'));
   }
 
-  /** root id -> shared id; a sequence outside every pack gets a new pack (its top folder, or the root). */
+  /** root id -> shared id; a sequence outside every pack makes the opened folder a pack. */
   private idToShared(id: string): string {
     if (!isSeq(id) || id.startsWith('seq::@')) return id;
     const folder = seqFolder(id);
-    const p = this.packOf(folder) ?? this.newPack(folder);
+    const p = this.packOf(folder) ?? this.newPack();
     const inner = this.localToPack(p, id).split('::');
     inner[1] = `@${p.meta.packId}${inner[1] ? `/${inner[1]}` : ''}`;
     return inner.join('::');
   }
 
-  private newPack(folder: string): Pack {
-    const top = folder.split('/')[0] ?? '';
+  /**
+   * The opened folder becomes a pack when items are outside every pack (never a skeleton folder inside it:
+   * opening a part of a bigger pack must not leave a meta in each of its folders).
+   */
+  private newPack(): Pack {
+    const have = this.packs.find((x) => x.rel === '');
+    if (have) return have;
     const p: Pack = {
-      rel: top,
-      dir: this.root, // replaced when written
-      meta: { version: 1, packId: crypto.randomUUID(), name: top || this.root.name, items: {}, labels: {} },
+      rel: '',
+      dir: this.root,
+      meta: { version: 1, packId: crypto.randomUUID(), name: this.root.name, items: {}, labels: {} },
       written: '',
       isNew: true,
     };
@@ -323,7 +328,7 @@ export class SharedLibrary {
     // spine items found by the scan that are outside every pack get one too
     for (const id of Object.keys(data.items)) {
       const f = isSeq(id) ? null : locate.folderOf(id);
-      if (f !== null && !this.packOf(f)) this.newPack(f);
+      if (f !== null && !this.packOf(f)) this.newPack();
     }
     await this.backend.write(this.kind, JSON.stringify(this.toShared(data), null, 1));
     for (const p of this.packs) {

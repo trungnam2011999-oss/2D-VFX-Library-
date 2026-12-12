@@ -17,6 +17,8 @@ REPO = os.path.dirname(HERE)
 DATA_DIR = os.path.join(REPO, 'library-data')
 CENTRAL = os.path.join(DATA_DIR, 'library.json')
 VFXS_ROOT = 'C:/Users/imglo/Downloads/VFXs'
+# other folders that hold packs (sorted packs moved out of VFXs)
+EXTRA_ROOTS = ['D:/SPINE/Library']
 SKIP_PACKS = {'_library', '_TRUNG_LAP_co_the_xoa', '__MACOSX'}
 SKIP_DIRS = {'_library', '_thumbs', '__MACOSX', 'node_modules'}
 META = 'vfx-meta.json'
@@ -65,18 +67,25 @@ class Packs:
 
     def __init__(self, create=True):
         self.by_path = {}   # normcase path -> (path, meta)
+        def deeper(p, depth):
+            for sub in self._subdirs(p):
+                if os.path.isdir(os.path.join(sub, '_thumbs')): continue
+                self._add(sub, False)
+                if depth < 4: deeper(sub, depth + 1)
         if os.path.isdir(VFXS_ROOT):
             for d in sorted(os.listdir(VFXS_ROOT)):
                 full = os.path.join(VFXS_ROOT, d)
                 if os.path.isdir(full) and d not in SKIP_PACKS and not d.startswith('VFXs.'):
                     self._add(full, create)
             # metas deeper down (up to four levels below VFXs, like the app looks; skeleton folders hold none)
-            def deeper(p, depth):
-                for sub in self._subdirs(p):
-                    if os.path.isdir(os.path.join(sub, '_thumbs')): continue
-                    self._add(sub, False)
-                    if depth < 4: deeper(sub, depth + 1)
             for d in list(self.by_path.values()): deeper(d[0], 2)
+        for extra in EXTRA_ROOTS:
+            if os.path.isdir(extra):
+                self._add(extra, False)
+                for sub in self._subdirs(extra):
+                    self._add(sub, False)
+                    if not os.path.isdir(os.path.join(sub, '_thumbs')):
+                        for sub2 in self._subdirs(sub): self._add(sub2, False)
         self.by_id = {m['packId']: (p, m) for p, m in self.by_path.values()}
 
     @staticmethod
@@ -85,6 +94,7 @@ class Packs:
         except OSError: return []
 
     def _add(self, path, create):
+        if os.path.isdir(os.path.join(path, '_thumbs')): return   # a skeleton folder is never a pack
         mp = os.path.join(path, '_library', META)
         meta = load_json(mp)
         if not meta:
