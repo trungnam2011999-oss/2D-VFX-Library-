@@ -9,7 +9,7 @@ Resumable: progress is kept in fx_sort/render_state_w<N>.json (one file per work
 Usage: python tools/fx_batch_render.py --root "C:/.../4000+ FX/4000+ FX" --workers 3 [--batch 40] [--only 1/lrsc1]
 Needs `npx vite preview --port 4173`.
 """
-import argparse, asyncio, base64, json, os, re, sys, time
+import hashlib, argparse, asyncio, base64, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import real_test as rt
 from playwright.async_api import async_playwright
@@ -29,8 +29,13 @@ def skeleton_dirs(root):
             out.append(os.path.relpath(dp, root).replace(os.sep, '/'))
     return out
 
-def tile_key(rel, anim, skin):
-    return re.sub(r'[^A-Za-z0-9_.-]+', '_', f'{rel}__{anim}__{skin}')
+def tile_key(rel, anim, skin, asset=''):
+    raw = f'{rel}__{anim}__{skin}'
+    key = re.sub(r'[^A-Za-z0-9_.-]+', '_', raw)
+    # Non-ASCII names (Chinese folders) collapse to the same key: add a short hash of the real path so tiles never collide.
+    if not raw.isascii(): key += '_' + hashlib.sha1(raw.encode('utf-8')).hexdigest()[:10]
+    # Two skeletons in one folder can share animation names: the asset id keeps their tiles apart.
+    return key + ('_' + asset[:8] if asset else '')
 
 def files_of(root, rel):
     base = os.path.join(root, rel); out = []
@@ -72,7 +77,7 @@ async (rels) => {
           g.drawImage(v, k * (W + 2) + (W - w) / 2, (H - h) / 2, w, h);
         }
         v.remove(); URL.revokeObjectURL(v.src);
-        tiles[t.animation + '|' + t.skin] = c.toDataURL('image/png').split(',')[1];
+        tiles[t.file] = c.toDataURL('image/png').split(',')[1];
       } catch (e) { }
     }
     out[rel] = { files, tiles };
@@ -169,8 +174,8 @@ async def worker(i, nworkers, root, todo, batch, name=''):
                 entries = []
                 for a in meta['assets']:
                     for th in a['thumbs']:
-                        key = tile_key((name + '/' + rel) if name else rel, th['animation'], th['skin'])
-                        tile = d['tiles'].get(th['animation'] + '|' + th['skin'])
+                        key = tile_key((name + '/' + rel) if name else rel, th['animation'], th['skin'], a['assetId'])
+                        tile = d['tiles'].get(th['file'])
                         if tile: open(os.path.join(TILES, key + '.png'), 'wb').write(base64.b64decode(tile))
                         entries.append({'id': f"{a['assetId']}::{th['skin']}::{th['animation']}", 'anim': th['animation'], 'skin': th['skin'], 'tile': key + '.png', 'dur': th['durationSec']})
                 state['done'][rel] = {'items': entries, 'hints': hint}

@@ -1097,7 +1097,7 @@
      "id": "382e1b5d-e568-4ff9-ad0f-0f2b76d77f49::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_b599dac98a.png",
      "dur": 1.166599988937378
     }
    ],
@@ -1112,7 +1112,7 @@
      "id": "69fffff0-e517-4dcd-baa4-d824ff159aca::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE___animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE___animation__default_9d4aac35ea.png",
      "dur": 0.866599977016449
     }
    ],
@@ -1127,7 +1127,7 @@
      "id": "0de059cf-677c-4847-95de-759d4b74d999::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_c7a9ba6f85.png",
      "dur": 1.06659996509552
     }
    ],
@@ -1145,7 +1145,7 @@
      "id": "7bb4ea5c-3305-4fb2-8a04-c2a4a6341ca9::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_a827f8313f.png",
      "dur": 1.3667000532150269
     }
    ],
@@ -1164,7 +1164,7 @@
      "id": "ec3a4400-873b-4326-b9c9-8e5c0263b41e::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default_4ac0ebfd3f.png",
      "dur": 0.733299970626831
     }
    ],
@@ -1179,7 +1179,7 @@
      "id": "142e8832-dab3-43d9-a9f0-1eccb351d5ba::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_009__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_009__animation__default_1719ec8c61.png",
      "dur": 2.2665998935699463
     }
    ],
@@ -1198,7 +1198,7 @@
      "id": "1eab1088-f08c-4b8c-81d5-455626b09246::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_012__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_012__animation__default_ae39686631.png",
      "dur": 2
     }
    ],
@@ -1214,7 +1214,7 @@
      "id": "0e96d9b8-f831-45ab-ab3e-d2a603db5046::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_16f67335cc.png",
      "dur": 0.5666999816894531
     }
    ],
@@ -1230,7 +1230,7 @@
      "id": "7bfe21e7-4f3b-495a-9dbb-0a9bf8741e1d::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_237e479c81.png",
      "dur": 0.5
     }
    ],
@@ -1259,7 +1259,7 @@
      "id": "98ba529a-07ca-4e34-aa66-33116c9532bb::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default_f7ad617d86.png",
      "dur": 1.600000023841858
     }
    ],
@@ -1274,7 +1274,7 @@
      "id": "504de9e2-efc4-4850-bbf1-94a4460ec011::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_007__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_007__animation__default_2b9a06d277.png",
      "dur": 0.800000011920929
     }
    ],
@@ -1290,7 +1290,7 @@
      "id": "321aa1bc-26e0-47dc-948d-0da26bad8e8a::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_a84babe9aa.png",
      "dur": 0.866599977016449
     }
    ],
@@ -1302,7 +1302,7 @@
      "id": "f6f4fbe8-d0f8-4b66-b9fe-4a3e2c4a4535::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_bf2eaef587.png",
      "dur": 1.8666000366210938
     }
    ],
@@ -1322,7 +1322,7 @@
      "id": "4c7189ab-15b1-4177-b7fb-a3d2b1caa156::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default_93651caaef.png",
      "dur": 1.233299970626831
     }
    ],
@@ -1341,7 +1341,7 @@
      "id": "8050738a-5dea-419d-86dc-2a50669484b4::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_007__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_007__animation__default_17e7917438.png",
      "dur": 0.5
     }
    ],
@@ -1358,7 +1358,7 @@
      "id": "71f5b39e-911b-43af-947b-a40a33d14938::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_010__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_010__animation__default_fec99301e2.png",
      "dur": 0.833299994468689
     }
    ],
@@ -1374,7 +1374,7 @@
      "id": "b448a247-0b20-4cbc-8dd5-4ae23e6d76e9::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_4f1967e96e.png",
      "dur": 0.5
     }
    ],
@@ -1390,7 +1390,7 @@
      "id": "6c4b30a1-fc69-4661-b021-4d483e2e55c1::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_fdbaeb707d.png",
      "dur": 1.466599941253662
     }
    ],
@@ -1412,7 +1412,7 @@
      "id": "1e12ff1c-19cb-477d-9fbc-8a7a35c38e69::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default_f6dc39df04.png",
      "dur": 4.8333001136779785
     }
    ],
@@ -1437,7 +1437,7 @@
      "id": "6cd35c2e-24b1-4838-8784-360e9591ea25::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_009__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_009__animation__default_c799579ad7.png",
      "dur": 1.100000023841858
     }
    ],
@@ -1454,7 +1454,7 @@
      "id": "5fafb9ec-e52f-455c-988d-61e24415d2c3::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_5acf745d6a.png",
      "dur": 0.6000000238418579
     }
    ],
@@ -1468,7 +1468,7 @@
      "id": "11fbdfce-3bc9-41ad-b25e-e015a9deca01::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_005__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_005__animation__default_25aa110868.png",
      "dur": 1.166599988937378
     }
    ],
@@ -1486,7 +1486,7 @@
      "id": "23fa9892-0e48-4385-920a-f458931bc903::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_566e1290be.png",
      "dur": 2.166599988937378
     }
    ],
@@ -1505,7 +1505,7 @@
      "id": "6bb47a81-8a8f-422a-9468-069f9dad9259::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_ad44d22d41.png",
      "dur": 1.333299994468689
     }
    ],
@@ -1519,7 +1519,7 @@
      "id": "9172c9a1-ff62-41e0-9a86-1508153b2a94::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_1829030fad.png",
      "dur": 1.3666000366210938
     }
    ],
@@ -1553,7 +1553,7 @@
      "id": "3a55d8d8-f66d-4a61-9ab4-80371454e3dc::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_473a490a27.png",
      "dur": 0.733299970626831
     }
    ],
@@ -1570,7 +1570,7 @@
      "id": "4e3019f5-ce53-4ed3-ac3e-c6b2ec113192::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_bcae9d49e1.png",
      "dur": 0.6000000238418579
     }
    ],
@@ -1585,7 +1585,7 @@
      "id": "8f03b299-7d03-4052-ad37-3d5b6d2ecbe2::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_005__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_005__animation__default_0762ece639.png",
      "dur": 0.8999999761581421
     }
    ],
@@ -1601,7 +1601,7 @@
      "id": "eac0735a-a1cc-4219-9007-6401e9fe724b::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_008__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_008__animation__default_4c05389d64.png",
      "dur": 2
     }
    ],
@@ -1616,7 +1616,7 @@
      "id": "f09a0922-fda2-4a38-9ad0-3dfeabceabfb::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_011__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_011__animation__default_a6dabd33df.png",
      "dur": 1.966599941253662
     }
    ],
@@ -1634,7 +1634,7 @@
      "id": "eba8c62a-3ee8-46c4-88c6-e699e676842d::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_a6dccf9fc9.png",
      "dur": 0.5
     }
    ],
@@ -1649,7 +1649,7 @@
      "id": "ad07f0dd-10b8-45b4-b7f5-343135e3b151::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_c405029b4c.png",
      "dur": 0.5
     }
    ],
@@ -1663,7 +1663,7 @@
      "id": "f4ba3de8-fc35-4dec-9869-8ad2c818c175::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_bdd6447601.png",
      "dur": 0.9333000183105469
     }
    ],
@@ -1679,7 +1679,7 @@
      "id": "0c66dfd8-be04-4744-a36a-5e04cab1bdd7::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_85c689ca5e.png",
      "dur": 1.0333000421524048
     }
    ],
@@ -1697,7 +1697,7 @@
      "id": "7e16497a-0016-47c4-8118-48d69f0c6019::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default_6deb5a4367.png",
      "dur": 0.6665999889373779
     }
    ],
@@ -1715,7 +1715,7 @@
      "id": "bb8ba9e4-e9fa-45e6-810e-15533595445c::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_7489b52705.png",
      "dur": 1.600000023841858
     }
    ],
@@ -1734,7 +1734,7 @@
      "id": "bcd44087-0b0a-409c-9862-0ba5539c7fb9::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_6070a855d6.png",
      "dur": 0.6333000063896179
     }
    ],
@@ -1746,7 +1746,7 @@
      "id": "360640ab-d30c-412c-9faf-9bd31773536d::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_001__animation__default_dbbd8c1a94.png",
      "dur": 1.666599988937378
     }
    ],
@@ -1764,7 +1764,7 @@
      "id": "43425878-b14b-4cfc-bb91-b5eece4538fc::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_004__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_004__animation__default_5347d2a205.png",
      "dur": 0.5
     }
    ],
@@ -1780,7 +1780,7 @@
      "id": "ae840989-d29c-449b-bcbe-4d119f402b0f::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_007__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_007__animation__default_2b4c4c784a.png",
      "dur": 4.633299827575684
     }
    ],
@@ -1820,7 +1820,7 @@
      "id": "af130435-9115-4b42-bc51-535f3cb3f5c0::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_002__animation__default_d9709a6fd0.png",
      "dur": 1.333299994468689
     }
    ],
@@ -1834,7 +1834,7 @@
      "id": "172e83f1-41de-4b2e-8d43-95ce29a36aa3::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_7c9f0243b2.png",
      "dur": 0.5
     }
    ],
@@ -1849,7 +1849,7 @@
      "id": "8b295f93-2155-455c-bda4-4cda83c23414::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default_0c35a5d663.png",
      "dur": 0.699999988079071
     }
    ],
@@ -1865,7 +1865,7 @@
      "id": "44738d26-8405-426c-9709-cefac68b67ea::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_009__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_009__animation__default_3591eac50d.png",
      "dur": 1.8666000366210938
     }
    ],
@@ -1883,7 +1883,7 @@
      "id": "6a882415-881b-495b-addf-ffad50b9ad37::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_012__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_012__animation__default_0c25622b6d.png",
      "dur": 0.8666999936103821
     }
    ],
@@ -1959,7 +1959,7 @@
      "id": "2a406114-2617-4e48-97ef-9e3d9354ee39::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_7bbcf4d85b.png",
      "dur": 2.3333001136779785
     }
    ],
@@ -1983,7 +1983,7 @@
      "id": "399b2f1d-c946-493f-96c1-07dbd04f9546::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default_f3385a926d.png",
      "dur": 1.9333000183105469
     }
    ],
@@ -2034,7 +2034,7 @@
      "id": "a0c83c4b-c800-435f-ae4e-7accab9ca3cf::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_11182f74b8.png",
      "dur": 0.5
     }
    ],
@@ -2052,7 +2052,7 @@
      "id": "eb6e856d-45f4-476b-b276-2aef90e841cd::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_aeadae3b76.png",
      "dur": 2.0999999046325684
     }
    ],
@@ -2067,7 +2067,7 @@
      "id": "a82842d6-5957-4c9f-b1ef-486d1580ff42::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_000__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_000__animation__default_cb0b84631f.png",
      "dur": 0.5666000247001648
     }
    ],
@@ -2081,7 +2081,7 @@
      "id": "b961462c-0aee-4658-8bc2-a2477dcea057::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_29b2c23f42.png",
      "dur": 1.0333000421524048
     }
    ],
@@ -2096,7 +2096,7 @@
      "id": "42f59484-78ca-44f0-9bfb-3fdd5f056797::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default_19162e1f5d.png",
      "dur": 0.866599977016449
     }
    ],
@@ -2110,7 +2110,7 @@
      "id": "0d956f9a-904a-48e4-8748-f3d74672fcfd::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_007__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_007__animation__default_dd39c88145.png",
      "dur": 0.8999999761581421
     }
    ],
@@ -2131,7 +2131,7 @@
      "id": "312ec9cd-10b0-4601-b49a-ce3c72945b1c::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_010__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_010__animation__default_81121a0a03.png",
      "dur": 1.233299970626831
     }
    ],
@@ -2154,7 +2154,7 @@
      "id": "dd69b5f2-b3ab-4224-b3b7-0726e98523ea::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_6af6a30103.png",
      "dur": 2.3333001136779785
     }
    ],
@@ -2172,7 +2172,7 @@
      "id": "91e80e96-0887-40ef-845f-3c6a5b153499::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_af2e8af6cb.png",
      "dur": 1.399999976158142
     }
    ],
@@ -2193,7 +2193,7 @@
      "id": "04dd9e10-4d29-4967-8353-0f480fbdaae3::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default_2c73950df9.png",
      "dur": 1.4333000183105469
     }
    ],
@@ -2216,7 +2216,7 @@
      "id": "87fdcc56-8d2b-46bd-a581-1b7b4eff285a::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_007__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_007__animation__default_7903000338.png",
      "dur": 1.5
     }
    ],
@@ -2235,7 +2235,7 @@
      "id": "4922e23a-6dc1-467e-8c32-929348e15484::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_06006cb1b4.png",
      "dur": 1.166599988937378
     }
    ],
@@ -2247,7 +2247,7 @@
      "id": "8f6ea827-72fe-49b9-9e9d-8089c5de42c4::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default_019e9d0256.png",
      "dur": 1.2666000127792358
     }
    ],
@@ -2266,7 +2266,7 @@
      "id": "ad9e99f3-7a57-49ba-8224-3142793c2d5c::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_540fd7226d.png",
      "dur": 1.333299994468689
     }
    ],
@@ -2280,7 +2280,7 @@
      "id": "8a82fe39-4b49-4bae-9ed5-026f8f7e3449::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_f5f7e44d75.png",
      "dur": 0.5
     }
    ],
@@ -2297,7 +2297,7 @@
      "id": "fe45de6a-cd2d-4434-bad1-2d05c07251d1::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_bc57aea110.png",
      "dur": 1.666599988937378
     }
    ],
@@ -2317,7 +2317,7 @@
      "id": "0925b9a8-2643-4c01-964f-be1226ecbc77::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default_9ab8cf46c7.png",
      "dur": 1.5333000421524048
     }
    ],
@@ -2334,7 +2334,7 @@
      "id": "ebb79d80-93b5-40f6-85b5-f8e12bf85cfa::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_16f8ba3f15.png",
      "dur": 2.0666000843048096
     }
    ],
@@ -2357,7 +2357,7 @@
      "id": "7ab7a5d0-7591-40db-950f-c2b2b271b534::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_3a093bdd93.png",
      "dur": 1.56659996509552
     }
    ],
@@ -2369,7 +2369,7 @@
      "id": "99a72138-4ff9-4591-9eb4-0af9f4659c46::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_14730aaed7.png",
      "dur": 0.53329998254776
     }
    ],
@@ -2381,7 +2381,7 @@
      "id": "8d883a2c-e2b5-4710-ac8a-2adac67558e7::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_270284e1fc.png",
      "dur": 1
     }
    ],
@@ -2396,7 +2396,7 @@
      "id": "a0ba9dfc-413a-4e8e-aa33-d3f7a624e505::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_005__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_005__animation__default_3ab75aa53e.png",
      "dur": 1.5
     }
    ],
@@ -2411,7 +2411,7 @@
      "id": "c2b9fd3c-1e3e-409d-b49d-58374ead93b6::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_008__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_008__animation__default_ead13da760.png",
      "dur": 0.800000011920929
     }
    ],
@@ -2426,7 +2426,7 @@
      "id": "86abe03a-78e1-4675-811a-c224a61555d5::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_011__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_011__animation__default_80d1a10c54.png",
      "dur": 1.1332999467849731
     }
    ],
@@ -2445,7 +2445,7 @@
      "id": "5d902dd4-72d3-45cd-a952-f5b4f8744d77::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_014__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_014__animation__default_018fb52ff3.png",
      "dur": 1.7000000476837158
     }
    ],
@@ -2463,7 +2463,7 @@
      "id": "17d7460f-13df-4402-b579-db780583f53e::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_0a6c9e8428.png",
      "dur": 0.5
     }
    ],
@@ -2478,7 +2478,7 @@
      "id": "68e45f55-5499-4094-a8f9-ba6f2d84eacc::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_5f24d09976.png",
      "dur": 1.600000023841858
     }
    ],
@@ -2495,7 +2495,7 @@
      "id": "77d6bead-d53e-4803-8af6-9bf17fd38cce::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_21b6e13844.png",
      "dur": 1.100000023841858
     }
    ],
@@ -2512,7 +2512,7 @@
      "id": "a7e2e60e-814a-44f0-8612-33cb26fa1772::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_3a15fa9cde.png",
      "dur": 1
     }
    ],
@@ -2529,7 +2529,7 @@
      "id": "f040514f-a4e8-480b-8343-39502ad3ac9d::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_a0c34d0404.png",
      "dur": 0.5
     }
    ],
@@ -2543,7 +2543,7 @@
      "id": "da2cbf6c-348a-449c-9121-69f396cc2825::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default_a1078cbb17.png",
      "dur": 1.399999976158142
     }
    ],
@@ -2563,7 +2563,7 @@
      "id": "b420efec-42f2-48e3-a258-4d0760d446a7::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_ff33be0a27.png",
      "dur": 1
     }
    ],
@@ -2583,7 +2583,7 @@
      "id": "586afb2c-8ac7-4167-a594-e3b22b5e2896::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default_9f9f049991.png",
      "dur": 1
     }
    ],
@@ -2602,7 +2602,7 @@
      "id": "1563dc5f-1c6e-4c6f-92b5-3fabb503095c::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_007__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_007__animation__default_cb1646a5e9.png",
      "dur": 0.6665999889373779
     }
    ],
@@ -2619,7 +2619,7 @@
      "id": "3175e087-ad2b-484a-989f-95e9f57fc523::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_51a1a54e0c.png",
      "dur": 1.56659996509552
     }
    ],
@@ -2637,7 +2637,7 @@
      "id": "c37dceb9-6699-46a2-b38b-772e78585080::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default_817f72aa37.png",
      "dur": 1.100000023841858
     }
    ],
@@ -2666,7 +2666,7 @@
      "id": "5daf36bc-71b7-4f9d-bb1c-b09e9256a7d5::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_3048a03977.png",
      "dur": 0.5
     }
    ],
@@ -2693,7 +2693,7 @@
      "id": "ada5ff88-7dae-4d23-bcd7-7bdd6ebe3a6b::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_001__animation__default_862b094456.png",
      "dur": 1.666599988937378
     }
    ],
@@ -2713,7 +2713,7 @@
      "id": "0c641451-423d-4423-a1c6-d094369fe76a::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_004__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_004__animation__default_ce3770eaec.png",
      "dur": 2.1333000659942627
     }
    ],
@@ -2733,7 +2733,7 @@
      "id": "59aed803-fdd1-4944-b057-ca6ed35ab834::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_007__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_007__animation__default_3fda2492cd.png",
      "dur": 3.0666000843048096
     }
    ],
@@ -2753,7 +2753,7 @@
      "id": "97f9f995-f64c-41f5-83d2-4044104cdb82::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_SP_001__animation__default_b4a34603cb.png",
      "dur": 1.166599988937378
     }
    ],
@@ -2769,7 +2769,7 @@
      "id": "d4933ce3-6b1a-4e15-95e7-f9821f46426a::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_0860f102b1.png",
      "dur": 0.6665999889373779
     }
    ],
@@ -2785,7 +2785,7 @@
      "id": "c9c90dfb-b516-43fe-8583-1d3a707630fa::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_005__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_005__animation__default_d6afa668dc.png",
      "dur": 0.5
     }
    ],
@@ -2802,7 +2802,7 @@
      "id": "4f894e10-6711-4c46-b688-c826a97d248e::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_c2e72988da.png",
      "dur": 0.5
     }
    ],
@@ -2817,7 +2817,7 @@
      "id": "d98b9fd7-8498-4891-9576-de6daf67a05b::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_005__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_005__animation__default_306fd34f37.png",
      "dur": 0.5
     }
    ],
@@ -2831,7 +2831,7 @@
      "id": "4831ff28-1c46-4795-83a8-2d147ef1d5bc::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_008__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_008__animation__default_fbcd6233bc.png",
      "dur": 0.833299994468689
     }
    ],
@@ -2847,7 +2847,7 @@
      "id": "4d1647bc-012e-4f2c-a3e5-2e21a21ca8fd::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_011__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_011__animation__default_f32fec0ef9.png",
      "dur": 3.700000047683716
     }
    ],
@@ -2867,7 +2867,7 @@
      "id": "1734ec4f-c8eb-45d1-816d-628099900ffb::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_014__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_014__animation__default_847962cfcf.png",
      "dur": 0.833299994468689
     }
    ],
@@ -2883,7 +2883,7 @@
      "id": "11271031-554d-40ae-8cb9-efc6bf922d6a::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_e3aee503e9.png",
      "dur": 0.5
     }
    ],
@@ -2899,7 +2899,7 @@
      "id": "b80642bc-c8d1-4c8f-b003-920d2102074f::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_d1aa8047ae.png",
      "dur": 0.6665999889373779
     }
    ],
@@ -2916,7 +2916,7 @@
      "id": "f9519132-76de-47a8-8b71-a07abccca487::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_006__animation__default_f465faf0e9.png",
      "dur": 1.166599988937378
     }
    ],
@@ -2933,7 +2933,7 @@
      "id": "6aea585f-8a38-4e80-9064-7e22d74cc132::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_f1d4072b0b.png",
      "dur": 1.166599988937378
     }
    ],
@@ -2951,7 +2951,7 @@
      "id": "7e006607-cb3e-460e-82e2-5257bb0effdd::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_62c67ca934.png",
      "dur": 0.9666000008583069
     }
    ],
@@ -2966,7 +2966,7 @@
      "id": "f0edfa17-be66-4518-92b7-29f6d660dbc2::default::animation",
      "anim": "animation",
      "skin": "default",
-     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default.png",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_003__animation__default_47d467b990.png",
      "dur": 4.666600227355957
     }
    ],
@@ -2976,6 +2976,178 @@
     "tx_gy2",
     "tx_wq",
     "tx_xz02"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u66f9\u64cd\u6280\u80fd002": {
+   "items": [
+    {
+     "id": "735eb25a-ddbc-451e-b134-0bf0e3d45541::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_b8fc165424.png",
+     "dur": 0.699999988079071
+    }
+   ],
+   "hints": [
+    "effect1",
+    "guangtiao",
+    "guangzhu",
+    "jianjian",
+    "jianluo",
+    "mask",
+    "tx_guangdd",
+    "tx_guangzhu",
+    "tx_gy",
+    "tx_xbq",
+    "xingguang",
+    "zhanguangbai"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u6cd5\u6b63\u6280\u80fd002": {
+   "items": [
+    {
+     "id": "3af18e40-6509-437b-b112-c2238122967a::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_38458a2749.png",
+     "dur": 1.666599988937378
+    }
+   ],
+   "hints": [
+    "bao",
+    "baozha",
+    "fazhen",
+    "guangbao",
+    "guangdian",
+    "guanghuan",
+    "guangxian",
+    "guangzhu",
+    "heixi"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u6cd5\u6b63\u653b\u51fb001": {
+   "items": [
+    {
+     "id": "afc651b2-c7b9-43c7-b183-caf79bb23406::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_ea36d48e1f.png",
+     "dur": 0.6665999889373779
+    }
+   ],
+   "hints": [
+    "huo"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u7504\u59ec\u6280\u80fd002": {
+   "items": [
+    {
+     "id": "5590a997-b1d2-49bc-93a7-1645ad513003::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_4dbf260043.png",
+     "dur": 5.466599941253662
+    }
+   ],
+   "hints": []
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u7504\u59ec\u6280\u80fd005": {
+   "items": [
+    {
+     "id": "10b33cf4-7024-4402-8aa7-0521c361b2b3::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_005__animation__default_ff3eaed991.png",
+     "dur": 1.9333000183105469
+    }
+   ],
+   "hints": []
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u7504\u59ec\u6280\u80fd008": {
+   "items": [
+    {
+     "id": "20542521-9509-46cc-a754-27ffaa45e91e::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_008__animation__default_c7783600f1.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u7518\u5b81\u6280\u80fd001": {
+   "items": [
+    {
+     "id": "2e5f0b98-9a49-4410-be85-716b1e39fa41::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_001__animation__default_976cbbc90a.png",
+     "dur": 1.733299970626831
+    }
+   ],
+   "hints": [
+    "baoxin",
+    "guangdian",
+    "guangquan",
+    "guangxian",
+    "juguangdian",
+    "xingxing"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u7518\u5b81\u6280\u80fd004": {
+   "items": [
+    {
+     "id": "52fbc373-bfdc-495b-9338-ca2bc2b06c0e::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_004__animation__default_0a742a87ff.png",
+     "dur": 0.800000011920929
+    }
+   ],
+   "hints": [
+    "baozha",
+    "quantou"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u7518\u5b81\u6280\u80fd007": {
+   "items": [
+    {
+     "id": "58982b26-2a43-472a-97d0-b28fc781bc0d::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_007__animation__default_cd7abf5ca7.png",
+     "dur": 0.699999988079071
+    }
+   ],
+   "hints": [
+    "bao",
+    "guangdian",
+    "guangxian",
+    "mo",
+    "xingxing",
+    "zhen"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u795d\u878d\u6280\u80fd002": {
+   "items": [
+    {
+     "id": "c76863c8-4a2a-42cd-9e67-e57eef2f233d::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_MORE_002__animation__default_3b7ebc4b01.png",
+     "dur": 1.166599988937378
+    }
+   ],
+   "hints": [
+    "chongci",
+    "dibo",
+    "guangqiang",
+    "guangqiu",
+    "quanquan",
+    "su",
+    "weiyan",
+    "xuying",
+    "yan"
    ]
   }
  },

@@ -91,7 +91,7 @@ def progress():
     applied = json.load(open(os.path.join(OUT, 'applied.json'))) if os.path.exists(os.path.join(OUT, 'applied.json')) else {}
     lines = [
         '# FX sorting progress (4000+ FX)', '',
-        'Goal: render every thumbnail in `C:\\Users\\imglo\\Downloads\\4000+ FX\\4000+ FX`, look at each FX and assign the',
+        'Goal: render every thumbnail in `C:\\Users\\imglo\\Downloads\\VFXs\\4000+ FX\\4000+ FX` (and the other VFXs packs), look at each FX and assign the',
         "user's tags. FX that cannot be identified are skipped (no tag). Tags are written to",
         '`4000+ FX\\4000+ FX\\_library\\library.json` (open the library at that folder). Files are not moved.', '',
         '## Status', '',

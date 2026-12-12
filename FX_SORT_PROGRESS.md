@@ -1,23 +1,23 @@
 # FX sorting progress (4000+ FX)
 
-Goal: render every thumbnail in `C:\Users\imglo\Downloads\4000+ FX\4000+ FX`, look at each FX and assign the
+Goal: render every thumbnail in `C:\Users\imglo\Downloads\VFXs\4000+ FX\4000+ FX` (and the other VFXs packs), look at each FX and assign the
 user's tags. FX that cannot be identified are skipped (no tag). Tags are written to
 `4000+ FX\4000+ FX\_library\library.json` (open the library at that folder). Files are not moved.
 
 ## Status
 
-- Rendered: **5183** animations from 3496 skeleton folders (render errors: 8 folders).
-- Sorted: **4791 / 5183** (3590 tagged, 1201 skipped as unclear).
+- Rendered: **5218** animations from 3526 skeleton folders (render errors: 8 folders).
+- Sorted: **4197 / 5218** (3097 tagged, 1100 skipped as unclear).
 - Written to library.json: 3590 items (last: 2026-12-12 09:43).
-- Sheets built: 214 (last: `sheet_0214.json`).
+- Sheets built: 216 (last: `sheet_0216.json`).
 
 | Pack | Animations | Sorted |
 |---|---|---|
 | 1 | 853 | 853 |
-| 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 544 | 252 |
+| 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 579 | 214 |
 | 2 | 767 | 767 |
 | 3 | 617 | 617 |
-| 3.8.75 | 894 | 894 |
+| 3.8.75 | 894 | 338 |
 | 4 | 708 | 708 |
 | 5 | 385 | 385 |
 | 6 | 414 | 314 |
@@ -25,31 +25,31 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 
 | Tag | Items |
 |---|---|
-| Arrow | 96 |
-| Assassin | 111 |
-| Buff | 281 |
+| Arrow | 90 |
+| Assassin | 109 |
+| Buff | 252 |
 | Build Up | 11 |
-| Electric | 149 |
-| Explosion | 1171 |
-| Falling Ice | 115 |
+| Electric | 126 |
+| Explosion | 931 |
+| Falling Ice | 81 |
 | Fire Wing Divine | 6 |
-| Flame | 452 |
-| Forces | 138 |
-| Frame | 106 |
+| Flame | 378 |
+| Forces | 126 |
+| Frame | 100 |
 | Grave | 34 |
-| Horizontal | 357 |
+| Horizontal | 258 |
 | Rare | 132 |
-| Spin | 116 |
-| Summon | 335 |
-| Sword | 305 |
-| Thorn | 88 |
-| Thunder | 30 |
-| Thrusting | 128 |
-| Upgrade | 35 |
-| Vertical | 290 |
-| Vortex | 131 |
-| Wave | 133 |
-| Wind | 83 |
+| Spin | 109 |
+| Summon | 282 |
+| Sword | 298 |
+| Thorn | 72 |
+| Thunder | 26 |
+| Thrusting | 108 |
+| Upgrade | 33 |
+| Vertical | 235 |
+| Vortex | 126 |
+| Wave | 118 |
+| Wind | 82 |
 
 ## How to continue
 
