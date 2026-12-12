@@ -1,0 +1,357 @@
+"""Tests for the "import to Spine" merge script (Spine Project Merger Tool).
+
+    python tools/tests/test_spine_merge.py              unit tests + Spine CLI tests (when Spine is installed)
+    set SPINE_MERGE_SCRIPT=<path>                       script under test (default: the user's copy in Downloads)
+    set SPINE_EXE=<path to Spine.com>                   Spine CLI (default: C:\\Program Files\\Spine\\Spine.com)
+    set SPINE_MERGE_KEEP=<folder>                       keep the CLI test output there instead of a temp folder
+
+Unit tests use small hand-made skeletons. CLI tests merge real VFX from the library, import the result with the
+Spine CLI (-r) and export it again (-e json): when Spine accepts the merged data, the round trip has the same bones,
+slots, animations and events.
+"""
+import copy
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = os.environ.get('SPINE_MERGE_SCRIPT', r'C:\Users\imglo\Downloads\gemini-code-1797084870879.py')
+SPINE = os.environ.get('SPINE_EXE', r'C:\Program Files\Spine\Spine.com')
+VFXS = Path(r'C:\Users\imglo\Downloads\VFXs')
+KEEP = os.environ.get('SPINE_MERGE_KEEP')
+
+spec = importlib.util.spec_from_file_location('spine_merge', SCRIPT)
+sm = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(sm)
+
+
+# ---------------------------------------------------------------- reference checker
+
+def skins_list(d):
+    s = d.get('skins', [])
+    return s if isinstance(s, list) else [{'name': k, 'attachments': v} for k, v in s.items()]
+
+
+def weighted_bone_indices(att):
+    v = att['vertices']
+    out, i = [], 0
+    while i < len(v):
+        n = int(v[i]); i += 1
+        for _ in range(n):
+            out.append(int(v[i])); i += 4
+    return out
+
+
+def problems(d):
+    """Every reference in a skeleton that points at nothing, or a bone listed before its parent."""
+    errs = []
+    bones = [b['name'] for b in d.get('bones', [])]
+    bset, slots = set(bones), {s['name'] for s in d.get('slots', [])}
+    seen = set()
+    for i, b in enumerate(d.get('bones', [])):
+        if i and b.get('parent') not in seen: errs.append(f'bone {b["name"]}: parent {b.get("parent")} not before it')
+        seen.add(b['name'])
+    if len(bones) != len(bset): errs.append('duplicate bone names')
+    if len(slots) != len(d.get('slots', [])): errs.append('duplicate slot names')
+    for s in d.get('slots', []):
+        if s.get('bone') not in bset: errs.append(f'slot {s["name"]}: bone {s.get("bone")} missing')
+    cons = {}
+    for ct in ('ik', 'transform', 'path', 'physics'):
+        cons[ct] = {c['name'] for c in d.get(ct, [])}
+        for c in d.get(ct, []):
+            for b in c.get('bones', []) + ([c['bone']] if 'bone' in c else []):
+                if b not in bset: errs.append(f'{ct} {c["name"]}: bone {b} missing')
+            if 'target' in c and c['target'] not in (slots if ct == 'path' else bset):
+                errs.append(f'{ct} {c["name"]}: target {c["target"]} missing')
+    for sk in skins_list(d):
+        for sn, atts in sk.get('attachments', {}).items():
+            if sn not in slots: errs.append(f'skin {sk["name"]}: slot {sn} missing')
+            for an, a in atts.items():
+                if sm.is_weighted_attachment(a):
+                    bad = [k for k in weighted_bone_indices(a) if k >= len(bones)]
+                    if bad: errs.append(f'{sn}/{an}: weight bone index {bad[0]} >= {len(bones)} bones')
+                if a.get('type') == 'clipping' and a.get('end') and a['end'] not in slots:
+                    errs.append(f'{sn}/{an}: clipping end {a["end"]} missing')
+        for b in sk.get('bones', []):
+            if b not in bset: errs.append(f'skin {sk["name"]}: bone {b} missing')
+    events = set(d.get('events', {}))
+    for an, a in d.get('animations', {}).items():
+        for b in a.get('bones', {}):
+            if b not in bset: errs.append(f'anim {an}: bone {b} missing')
+        for s in a.get('slots', {}):
+            if s not in slots: errs.append(f'anim {an}: slot {s} missing')
+        for ct in ('ik', 'transform', 'path', 'physics'):
+            for c in a.get(ct, {}):
+                if c not in cons[ct]: errs.append(f'anim {an}: {ct} {c} missing')
+        for key in ('deform', 'attachments'):
+            for sk, sd in a.get(key, {}).items():
+                for s in sd:
+                    if s not in slots: errs.append(f'anim {an}: {key} slot {s} missing')
+        for kf in a.get('drawOrder', a.get('draworder', [])):
+            for off in kf.get('offsets', []):
+                if off.get('slot') not in slots: errs.append(f'anim {an}: drawOrder slot {off.get("slot")} missing')
+        for kf in a.get('events', []):
+            if kf.get('name') not in events: errs.append(f'anim {an}: event {kf.get("name")} missing')
+    return errs
+
+
+# ---------------------------------------------------------------- small hand-made skeletons
+
+def skel(prefix='', anim='fx', weighted_bones=(1, 2)):
+    """root -> body -> arm, slot 'glow' on arm with a weighted mesh, an ik, a path on slot 'line', an event."""
+    p = prefix
+    return {
+        'skeleton': {'spine': '3.8.99', 'images': './images/'},
+        'bones': [{'name': 'root'}, {'name': 'body', 'parent': 'root', 'x': 5}, {'name': 'arm', 'parent': 'body'},
+                  {'name': p + 'tip', 'parent': 'arm'}],
+        'slots': [{'name': 'glow', 'bone': 'arm', 'attachment': 'glow'}, {'name': 'line', 'bone': 'root'},
+                  {'name': 'clip', 'bone': 'root', 'attachment': 'clip'}],
+        'ik': [{'name': 'aim', 'order': 0, 'bones': ['arm'], 'target': p + 'tip'}],
+        'path': [{'name': 'follow', 'order': 1, 'bones': ['body'], 'target': 'line'}],
+        'skins': [{'name': 'default', 'attachments': {
+            'glow': {'glow': {'type': 'mesh', 'uvs': [0, 0, 1, 0, 1, 1], 'triangles': [0, 1, 2], 'hull': 3,
+                              # 3 vertices, each bound to two bones: [n, bone, x, y, w, ...]
+                              'vertices': [2, weighted_bones[0], 0, 0, 0.5, weighted_bones[1], 0, 0, 0.5,
+                                           1, weighted_bones[1], 10, 0, 1,
+                                           1, 0, 10, 10, 1]}},
+            'line': {'line': {'type': 'path', 'vertexCount': 3, 'vertices': [0, 0, 1, 1, 2, 2], 'lengths': [1]}},
+            'clip': {'clip': {'type': 'clipping', 'end': 'glow', 'vertexCount': 3, 'vertices': [0, 0, 1, 0, 1, 1]}},
+        }}],
+        'events': {'hit': {}},
+        'animations': {anim: {
+            'bones': {'arm': {'rotate': [{'time': 0, 'angle': 10}]}},
+            'slots': {'glow': {'color': [{'time': 0, 'color': 'ff0000ff'}]}},
+            'ik': {'aim': [{'time': 0, 'mix': 1}]},
+            'path': {'follow': {'position': [{'time': 0}]}},
+            'deform': {'default': {'glow': {'glow': [{'time': 0}]}}},
+            'drawOrder': [{'time': 0, 'offsets': [{'slot': 'glow', 'offset': 1}]}],
+            'events': [{'time': 0.5, 'name': 'hit'}],
+        }},
+    }
+
+
+class MergeUnitTests(unittest.TestCase):
+    def merge(self, tgt, src, **kw):
+        return sm.merge_spine_json(target=tgt, source=src, **kw)
+
+    def test_all_references_resolve_after_name_clashes(self):
+        tgt, src = skel(), skel()
+        m = self.merge(tgt, src)
+        self.assertEqual(problems(m), [])
+        self.assertEqual(len(m['bones']), 4 + 3)          # source root maps onto target root
+        self.assertEqual(len(m['slots']), 6)
+        self.assertIn('fx_2', m['animations'])
+        self.assertIn('hit_2', m['events'])
+
+    def test_source_animation_points_at_renamed_things(self):
+        m = self.merge(skel(), skel())
+        a = m['animations']['fx_2']
+        self.assertEqual(set(a['bones']), {'arm_2'})
+        self.assertEqual(set(a['slots']), {'glow_2'})
+        self.assertEqual(set(a['ik']), {'aim_2'})
+        self.assertEqual(set(a['path']), {'follow_2'})
+        self.assertEqual(set(a['deform']['default']), {'glow_2'})
+        self.assertEqual(a['drawOrder'][0]['offsets'][0]['slot'], 'glow_2')
+        self.assertEqual(a['events'][0]['name'], 'hit_2')
+
+    def test_target_animation_untouched(self):
+        tgt = skel()
+        m = self.merge(tgt, skel())
+        self.assertEqual(m['animations']['fx'], tgt['animations']['fx'])
+
+    def test_weights_follow_the_same_bones(self):
+        src = skel()
+        m = self.merge(skel(), src)
+        old = src['skins'][0]['attachments']['glow']['glow']
+        new = m['skins'][0]['attachments']['glow_2']['glow']
+        src_names = [b['name'] for b in src['bones']]
+        names = [b['name'] for b in m['bones']]
+        rename = {'root': 'root', 'body': 'body_2', 'arm': 'arm_2', 'tip': 'tip_2'}
+        self.assertEqual([names[i] for i in weighted_bone_indices(new)],
+                         [rename[src_names[i]] for i in weighted_bone_indices(old)])
+
+    def test_constraints_and_clipping_remapped(self):
+        m = self.merge(skel(), skel())
+        ik = next(c for c in m['ik'] if c['name'] == 'aim_2')
+        self.assertEqual((ik['bones'], ik['target']), (['arm_2'], 'tip_2'))
+        path = next(c for c in m['path'] if c['name'] == 'follow_2')
+        self.assertEqual(path['target'], 'line_2')
+        self.assertEqual(m['skins'][0]['attachments']['clip_2']['clip']['end'], 'glow_2')
+        orders = [c['order'] for ct in ('ik', 'path') for c in m[ct]]
+        self.assertEqual(len(orders), len(set(orders)), 'constraint orders clash')
+
+    def test_constraint_order_zero_is_implicit(self):
+        # Spine leaves "order" out when it is 0; orders must stay 0..n-1 without gaps or repeats
+        tgt, src = skel(), skel()
+        del tgt['ik'][0]['order']; del src['ik'][0]['order']
+        m = self.merge(tgt, src)
+        orders = sorted(c.get('order', 0) for ct in ('ik', 'transform', 'path', 'physics') for c in m.get(ct, []))
+        self.assertEqual(orders, list(range(len(orders))))
+
+    def test_wrap_bone(self):
+        m = self.merge(skel(), skel(), wrap_bone_name='IMPORTED_FX')
+        self.assertEqual(problems(m), [])
+        wrap = next(b for b in m['bones'] if b['name'] == 'IMPORTED_FX')
+        self.assertEqual(wrap['parent'], 'root')
+        self.assertEqual(next(b for b in m['bones'] if b['name'] == 'body_2')['parent'], 'IMPORTED_FX')
+        # weights that pointed at the source root now point at the wrap bone
+        new = m['skins'][0]['attachments']['glow_2']['glow']
+        names = [b['name'] for b in m['bones']]
+        self.assertIn('IMPORTED_FX', [names[i] for i in weighted_bone_indices(new)])
+        slot_line = next(s for s in m['slots'] if s['name'] == 'line_2')
+        self.assertEqual(slot_line['bone'], 'IMPORTED_FX')
+
+    def test_merge_same_animation_names(self):
+        m = self.merge(skel(), skel(), merge_same_anims=True)
+        self.assertEqual(problems(m), [])
+        a = m['animations']['fx']
+        self.assertEqual(set(a['bones']), {'arm', 'arm_2'})
+        self.assertEqual([e['name'] for e in a['events']], ['hit', 'hit_2'])
+
+    def test_old_dict_skins_stay_dicts(self):
+        def old(d):
+            d = copy.deepcopy(d)
+            d['skins'] = {s['name']: s['attachments'] for s in d['skins']}
+            return d
+        m = self.merge(old(skel()), old(skel()))
+        self.assertIsInstance(m['skins'], dict)
+        self.assertEqual(problems(m), [])
+
+    def test_inputs_not_modified(self):
+        tgt, src = skel(), skel()
+        t0, s0 = copy.deepcopy(tgt), copy.deepcopy(src)
+        self.merge(tgt, src)
+        self.assertEqual((tgt, src), (t0, s0))
+
+    def test_unweighted_mesh_untouched(self):
+        src = skel()
+        src['skins'][0]['attachments']['glow']['glow']['vertices'] = [0, 0, 10, 0, 10, 10]
+        m = self.merge(skel(), src)
+        self.assertEqual(m['skins'][0]['attachments']['glow_2']['glow']['vertices'], [0, 0, 10, 0, 10, 10])
+
+    def test_images_copied(self):
+        with tempfile.TemporaryDirectory() as t:
+            src_dir, dst_dir = Path(t, 'src'), Path(t, 'dst')
+            (src_dir / 'fx').mkdir(parents=True)
+            (src_dir / 'fx' / 'glow.png').write_bytes(b'png')
+            src = skel()
+            src['skins'][0]['attachments']['glow']['glow']['path'] = 'fx/glow'
+            self.merge(skel(), src, src_images_dir=src_dir, dst_images_dir=dst_dir)
+            self.assertTrue((dst_dir / 'fx' / 'glow.png').is_file())
+
+
+# ---------------------------------------------------------------- Spine CLI round trip on real VFX
+
+def find(rel):
+    p = VFXS / rel
+    return p if p.is_file() else None
+
+
+SAMPLES = {
+    'weighted': '1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/baoxiang_1/baoxiang_1.json',
+    'path': '1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_altar_activation/effect_altar_activation.json',
+    'transform': '1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_denglu/effect_denglu.json',
+    'events': '1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/default_qx/default_qx.json',
+    'ik': '4000+ FX/4000+ FX/2/lrsc858/lrsc858.json',
+}
+
+
+def cli(*args, timeout=300):
+    r = subprocess.run([SPINE, *args], capture_output=True, text=True, timeout=timeout)
+    return r.returncode, (r.stdout or '') + (r.stderr or '')
+
+
+@unittest.skipUnless(os.path.isfile(SPINE) and VFXS.is_dir(), 'Spine CLI or the VFX library is not available')
+class SpineCliTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(KEEP) if KEEP else Path(tempfile.mkdtemp(prefix='spine_merge_'))
+        cls.tmp.mkdir(parents=True, exist_ok=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        if not KEEP: shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def load(self, key):
+        """The sample's .spine project exported to JSON by the installed Spine (the version the script works with)."""
+        p = find(SAMPLES[key])
+        if not p: self.skipTest(f'sample {key} missing')
+        proj = p.with_suffix('.spine')
+        out = self.tmp / 'samples' / key
+        if not list(out.rglob('*.json')):
+            out.mkdir(parents=True, exist_ok=True)
+            code, log = cli('-i', str(proj), '-o', str(out), '-e', 'json')
+            self.assertEqual(code, 0, f'export of {proj.name} failed:\n{log[-1200:]}')
+        f = next(out.rglob('*.json'))
+        return proj, json.loads(f.read_text(encoding='utf-8'))
+
+    def roundtrip(self, name, merged):
+        """merged JSON -> Spine project (-r) -> JSON (-e json). Returns the exported skeleton."""
+        d = self.tmp / name
+        shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
+        mj = d / f'{name}.json'
+        mj.write_text(json.dumps(merged), encoding='utf-8')
+        code, out = cli('-i', str(mj), '-o', str(d / f'{name}.spine'), '-r', name)
+        self.assertEqual(code, 0, f'import failed:\n{out[-1500:]}')
+        self.assertTrue((d / f'{name}.spine').is_file(), out[-800:])
+        code, out = cli('-i', str(d / f'{name}.spine'), '-o', str(d / 'export'), '-e', 'json')
+        self.assertEqual(code, 0, f'export failed:\n{out[-1500:]}')
+        files = list((d / 'export').rglob('*.json'))
+        self.assertTrue(files, out[-800:])
+        return json.loads(files[0].read_text(encoding='utf-8')), out
+
+    def check_pair(self, a, b, **kw):
+        pa, ta = self.load(a)
+        pb, sb = self.load(b)
+        merged = sm.merge_spine_json(target=ta, source=sb, **kw)
+        self.assertEqual(problems(merged), [])
+        back, _ = self.roundtrip(f'{a}_{b}' + ('_wrap' if kw.get('wrap_bone_name') else ''), merged)
+        for key in ('bones', 'slots'):
+            self.assertEqual(len(back.get(key, [])), len(merged.get(key, [])), key)
+        self.assertEqual(sorted(back.get('animations', {})), sorted(merged.get('animations', {})))
+        self.assertEqual(sorted(back.get('events', {})), sorted(merged.get('events', {})))
+        self.assertEqual(problems(back), [])
+        return merged, back
+
+    def test_merge_weighted_into_events(self):
+        self.check_pair('events', 'weighted')
+
+    def test_merge_path_into_transform(self):
+        self.check_pair('transform', 'path')
+
+    def test_merge_ik_into_weighted_with_wrap_bone(self):
+        self.check_pair('weighted', 'ik', wrap_bone_name='IMPORTED_FX')
+
+    def test_merge_skeleton_into_itself(self):
+        merged, back = self.check_pair('weighted', 'weighted')
+        self.assertGreater(len(back['animations']), 1)
+
+    def test_script_end_to_end_with_spine_projects(self):
+        """The script's own command line: .spine source + .spine target -> .spine output."""
+        work = self.tmp / 'e2e'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        made = []
+        for key in ('weighted', 'events'):   # copies, so the library's projects are never written
+            p, _ = self.load(key)
+            shutil.copy2(p, work / f'{key}.spine')
+            made.append(work / f'{key}.spine')
+        out_spine = work / 'merged.spine'
+        r = subprocess.run([sys.executable, SCRIPT, '--source', str(made[0]), '--target', str(made[1]),
+                            '--output', str(out_spine), '--spine-exe', SPINE], capture_output=True, text=True, timeout=900)
+        self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-2000:])
+        self.assertTrue(out_spine.is_file())
+        code, out = cli('-i', str(out_spine), '-o', str(work / 'export'), '-e', 'json')
+        self.assertEqual(code, 0, out[-800:])
+        back = json.loads(next((work / 'export').rglob('*.json')).read_text(encoding='utf-8'))
+        _, w = self.load('weighted')
+        _, e = self.load('events')
+        self.assertEqual(len(back['animations']), len(w['animations']) + len(e['animations']))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
