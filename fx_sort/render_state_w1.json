@@ -12536,6 +12536,685 @@
     }
    ],
    "hints": []
+  },
+  "4/lrsc1926": {
+   "items": [
+    {
+     "id": "695d0ba2-e83e-4e45-b9e3-c9061cfa76b8::default::skill4_1",
+     "anim": "skill4_1",
+     "skin": "default",
+     "tile": "4_lrsc1926__skill4_1__default.png",
+     "dur": 2.8333001136779785
+    }
+   ],
+   "hints": [
+    "bai"
+   ]
+  },
+  "4/lrsc1929": {
+   "items": [
+    {
+     "id": "79ff5c16-2536-45eb-b888-af3c8afa73a1::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "4_lrsc1929__animation__default.png",
+     "dur": 2.3333001136779785
+    }
+   ],
+   "hints": []
+  },
+  "4/lrsc1932": {
+   "items": [
+    {
+     "id": "67e659ca-ce5c-4bf2-ace5-3dea3f3fa0cd::default::skill0",
+     "anim": "skill0",
+     "skin": "default",
+     "tile": "4_lrsc1932__skill0__default.png",
+     "dur": 1.9666999578475952
+    }
+   ],
+   "hints": []
+  },
+  "4/lrsc1935": {
+   "items": [
+    {
+     "id": "7084df15-1b49-4926-ad7c-f37f5f400f83::default::skill4_1",
+     "anim": "skill4_1",
+     "skin": "default",
+     "tile": "4_lrsc1935__skill4_1__default.png",
+     "dur": 2.6666998863220215
+    }
+   ],
+   "hints": [
+    "yinbo01"
+   ]
+  },
+  "4/lrsc1938": {
+   "items": [
+    {
+     "id": "1b8e73a9-86a6-4e11-9689-d3c1a8592250::default::skill1",
+     "anim": "skill1",
+     "skin": "default",
+     "tile": "4_lrsc1938__skill1__default.png",
+     "dur": 4.133299827575684
+    }
+   ],
+   "hints": []
+  },
+  "4/lrsc1941": {
+   "items": [
+    {
+     "id": "94379989-71d2-45aa-9447-71e703fa8a31::default::ju",
+     "anim": "ju",
+     "skin": "default",
+     "tile": "4_lrsc1941__ju__default.png",
+     "dur": 1.2000000476837158
+    }
+   ],
+   "hints": [
+    "xiaohuo",
+    "yshuo"
+   ]
+  },
+  "4/lrsc1944": {
+   "items": [
+    {
+     "id": "33f0beb0-a58a-4740-b290-8b260241216d::default::skill4",
+     "anim": "skill4",
+     "skin": "default",
+     "tile": "4_lrsc1944__skill4__default.png",
+     "dur": 3.933300018310547
+    }
+   ],
+   "hints": [
+    "bai",
+    "xllizi"
+   ]
+  },
+  "4/lrsc1947": {
+   "items": [
+    {
+     "id": "72ee5117-0dc8-4b80-b811-4b58f8fa2da6::default::skill1",
+     "anim": "skill1",
+     "skin": "default",
+     "tile": "4_lrsc1947__skill1__default.png",
+     "dur": 1.399999976158142
+    },
+    {
+     "id": "72ee5117-0dc8-4b80-b811-4b58f8fa2da6::default::skill4",
+     "anim": "skill4",
+     "skin": "default",
+     "tile": "4_lrsc1947__skill4__default.png",
+     "dur": 2.3333001136779785
+    }
+   ],
+   "hints": [
+    "daqilangju01",
+    "heiqiuju02",
+    "huojuqi",
+    "juzha",
+    "juzha02",
+    "kuosanhuoyan02",
+    "qiuju01",
+    "xiaohuo"
+   ]
+  },
+  "4/lrsc1950": {
+   "items": [
+    {
+     "id": "af64430e-ed03-41fc-b138-33013cb845e9::default::skill4_baozha",
+     "anim": "skill4_baozha",
+     "skin": "default",
+     "tile": "4_lrsc1950__skill4_baozha__default.png",
+     "dur": 0.766700029373169
+    }
+   ],
+   "hints": [
+    "baozhadilie",
+    "dilie"
+   ]
+  },
+  "4/lrsc1953": {
+   "items": [
+    {
+     "id": "887676c1-71c2-4bb4-a53a-d696b37e1042::default::skill1",
+     "anim": "skill1",
+     "skin": "default",
+     "tile": "4_lrsc1953__skill1__default.png",
+     "dur": 3.799999952316284
+    }
+   ],
+   "hints": [
+    "b'dci",
+    "bo",
+    "cci",
+    "ci",
+    "fc",
+    "glow",
+    "huo",
+    "lz",
+    "qi",
+    "qiang",
+    "wiliu",
+    "wq"
+   ]
+  },
+  "4/lrsc1956": {
+   "items": [
+    {
+     "id": "87fde18b-15c5-46b2-9434-bbdf79dcf1c8::default::skill4",
+     "anim": "skill4",
+     "skin": "default",
+     "tile": "4_lrsc1956__skill4__default.png",
+     "dur": 1.5
+    }
+   ],
+   "hints": [
+    "bai",
+    "daoguang",
+    "qitao"
+   ]
+  },
+  "4/lrsc1959": {
+   "items": [
+    {
+     "id": "945db86c-1247-4982-a33d-05d0000135b8::default::attack",
+     "anim": "attack",
+     "skin": "default",
+     "tile": "4_lrsc1959__attack__default.png",
+     "dur": 0.5666999816894531
+    }
+   ],
+   "hints": [
+    "attack"
+   ]
+  },
+  "4/lrsc1962": {
+   "items": [
+    {
+     "id": "87160639-517c-4f83-b009-dadd11a15129::default::skill1",
+     "anim": "skill1",
+     "skin": "default",
+     "tile": "4_lrsc1962__skill1__default.png",
+     "dur": 0.8999999761581421
+    }
+   ],
+   "hints": [
+    "daoguang2",
+    "qiepian",
+    "shuihua2_add",
+    "shuihuan_add",
+    "shuishui"
+   ]
+  },
+  "4/lrsc1965": {
+   "items": [
+    {
+     "id": "d73b1cd5-48ff-4c40-a954-96572e97011b::default::skill4",
+     "anim": "skill4",
+     "skin": "default",
+     "tile": "4_lrsc1965__skill4__default.png",
+     "dur": 1.733299970626831
+    }
+   ],
+   "hints": [
+    "daoguang_add",
+    "daoweihuo02",
+    "shangshengqixuan_add",
+    "shuidaoguang_add"
+   ]
+  },
+  "4/lrsc1968": {
+   "items": [
+    {
+     "id": "b9a78aa6-3222-4155-a0e7-fa5be0efa2f3::default::lizi",
+     "anim": "lizi",
+     "skin": "default",
+     "tile": "4_lrsc1968__lizi__default.png",
+     "dur": 0.833299994468689
+    },
+    {
+     "id": "b9a78aa6-3222-4155-a0e7-fa5be0efa2f3::default::lizi2",
+     "anim": "lizi2",
+     "skin": "default",
+     "tile": "4_lrsc1968__lizi2__default.png",
+     "dur": 0.766700029373169
+    },
+    {
+     "id": "b9a78aa6-3222-4155-a0e7-fa5be0efa2f3::default::lizi3",
+     "anim": "lizi3",
+     "skin": "default",
+     "tile": "4_lrsc1968__lizi3__default.png",
+     "dur": 0.766700029373169
+    },
+    {
+     "id": "b9a78aa6-3222-4155-a0e7-fa5be0efa2f3::default::lizi4",
+     "anim": "lizi4",
+     "skin": "default",
+     "tile": "4_lrsc1968__lizi4__default.png",
+     "dur": 0.766700029373169
+    }
+   ],
+   "hints": [
+    "yanhualizi_01_lq",
+    "yanhualizi_03_lq",
+    "yanhualizi_05_lq",
+    "yanhualizi_07_lq",
+    "yanhualizi_09_lq",
+    "yanhualizi_11_lq",
+    "yanhualizi_13_lq",
+    "yanhualizi_15_lq",
+    "yanhualizi_17_lq"
+   ]
+  },
+  "4/lrsc1971": {
+   "items": [
+    {
+     "id": "77a18434-9472-4469-be4e-8e9d52ad19c4::default::skill1",
+     "anim": "skill1",
+     "skin": "default",
+     "tile": "4_lrsc1971__skill1__default.png",
+     "dur": 4.6666998863220215
+    }
+   ],
+   "hints": [
+    "ci",
+    "glow",
+    "glow2",
+    "hu",
+    "kuo",
+    "quan",
+    "shi",
+    "shi3",
+    "xian"
+   ]
+  },
+  "4/lrsc1974": {
+   "items": [
+    {
+     "id": "4bb4177f-97fd-43fa-8b7c-b3972501ca12::default::skill2",
+     "anim": "skill2",
+     "skin": "default",
+     "tile": "4_lrsc1974__skill2__default.png",
+     "dur": 1.0666999816894531
+    }
+   ],
+   "hints": [
+    "dg",
+    "fenwei01",
+    "fenwei02",
+    "glow"
+   ]
+  },
+  "4/lrsc1977": {
+   "items": [
+    {
+     "id": "22c10bfc-34d3-44fc-a23c-424ea36f5a34::default::effct_moxiang",
+     "anim": "effct_moxiang",
+     "skin": "default",
+     "tile": "4_lrsc1977__effct_moxiang__default.png",
+     "dur": 3.0332999229431152
+    }
+   ],
+   "hints": [
+    "bd",
+    "bp",
+    "dg",
+    "dg03",
+    "dgbd_01",
+    "fire01",
+    "glow",
+    "sfyh01",
+    "xlbc02",
+    "yj",
+    "zhy"
+   ]
+  },
+  "4/lrsc1980": {
+   "items": [
+    {
+     "id": "d0eb414f-02b7-482b-b1d8-9a6cd00f75a1::default::skill1_back",
+     "anim": "skill1_back",
+     "skin": "default",
+     "tile": "4_lrsc1980__skill1_back__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "sfld01"
+   ]
+  },
+  "4/lrsc1983": {
+   "items": [
+    {
+     "id": "07f9b863-6bfa-4e28-8c3d-6a25cc9b4e0e::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "4_lrsc1983__animation__default.png",
+     "dur": 1.9333000183105469
+    }
+   ],
+   "hints": [
+    "bagua",
+    "ez",
+    "lizi",
+    "qz",
+    "suduxian",
+    "taiji_00034",
+    "uz"
+   ]
+  },
+  "4/lrsc1986": {
+   "items": [
+    {
+     "id": "d1fb13c5-b741-416d-80af-8816b67bcdb1::default::effect_skill1_hit_back",
+     "anim": "effect_skill1_hit_back",
+     "skin": "default",
+     "tile": "4_lrsc1986__effect_skill1_hit_back__default.png",
+     "dur": 1.266700029373169
+    }
+   ],
+   "hints": [
+    "dm"
+   ]
+  },
+  "4/lrsc1989": {
+   "items": [
+    {
+     "id": "dbe3ae6e-2762-499d-af73-48a4da50ccaf::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "4_lrsc1989__animation__default.png",
+     "dur": 2.0006000995635986
+    }
+   ],
+   "hints": [
+    "glow"
+   ]
+  },
+  "4/lrsc1992": {
+   "items": [
+    {
+     "id": "75eab5a0-7a91-42b7-ac1b-02ee9df0b72d::default::skill0",
+     "anim": "skill0",
+     "skin": "default",
+     "tile": "4_lrsc1992__skill0__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "glow",
+    "huishou"
+   ]
+  },
+  "4/lrsc1995": {
+   "items": [
+    {
+     "id": "cc32a6a9-ba4c-46ab-8375-eb11b4f2c666::default::bullet",
+     "anim": "bullet",
+     "skin": "default",
+     "tile": "4_lrsc1995__bullet__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "4/lrsc1998": {
+   "items": [
+    {
+     "id": "4b8b46c5-7d0a-45e4-aa09-defd7054f908::default::posui",
+     "anim": "posui",
+     "skin": "default",
+     "tile": "4_lrsc1998__posui__default.png",
+     "dur": 1.3667000532150269
+    }
+   ],
+   "hints": [
+    "boadian",
+    "feixingtaoxin",
+    "glow",
+    "liewen",
+    "suipian"
+   ]
+  },
+  "5/lrsc2001": {
+   "items": [
+    {
+     "id": "1b4f3059-e90f-46a8-8497-ac920bac5d3a::default::skill1",
+     "anim": "skill1",
+     "skin": "default",
+     "tile": "5_lrsc2001__skill1__default.png",
+     "dur": 3.3333001136779785
+    }
+   ],
+   "hints": [
+    "chg",
+    "gb",
+    "jj",
+    "xy",
+    "yl"
+   ]
+  },
+  "5/lrsc2004": {
+   "items": [
+    {
+     "id": "7dd928c3-42d7-4402-9506-00f728086702::default::skill1_hhposui",
+     "anim": "skill1_hhposui",
+     "skin": "default",
+     "tile": "5_lrsc2004__skill1_hhposui__default.png",
+     "dur": 2.9000000953674316
+    }
+   ],
+   "hints": [
+    "hhdl"
+   ]
+  },
+  "5/lrsc2007": {
+   "items": [
+    {
+     "id": "d1fa7f45-c054-45a1-9c8a-7284a78522cd::default::skill1_nlq_fly",
+     "anim": "skill1_nlq_fly",
+     "skin": "default",
+     "tile": "5_lrsc2007__skill1_nlq_fly__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "glow",
+    "nlq01"
+   ]
+  },
+  "5/lrsc2010": {
+   "items": [
+    {
+     "id": "b42cf84b-c47e-46e1-a0fa-1a3d7c6cec07::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "5_lrsc2010__animation__default.png",
+     "dur": 2.0999999046325684
+    }
+   ],
+   "hints": [
+    "guang",
+    "iz",
+    "jian",
+    "rz",
+    "shan",
+    "wz",
+    "yz"
+   ]
+  },
+  "5/lrsc2013": {
+   "items": [
+    {
+     "id": "e456614d-68f0-48f5-a3fc-4c50436222c4::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "5_lrsc2013__animation__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "glow"
+   ]
+  },
+  "5/lrsc2016": {
+   "items": [
+    {
+     "id": "7199ee69-8909-41cd-8429-9aa3b79c5c35::default::skill0",
+     "anim": "skill0",
+     "skin": "default",
+     "tile": "5_lrsc2016__skill0__default.png",
+     "dur": 0.9333000183105469
+    }
+   ],
+   "hints": [
+    "glow"
+   ]
+  },
+  "5/lrsc2019": {
+   "items": [
+    {
+     "id": "c9958836-7c54-4f12-97d5-16188d184e86::default::skill1",
+     "anim": "skill1",
+     "skin": "default",
+     "tile": "5_lrsc2019__skill1__default.png",
+     "dur": 2.933300018310547
+    }
+   ],
+   "hints": [
+    "glow"
+   ]
+  },
+  "5/lrsc2022": {
+   "items": [
+    {
+     "id": "22b41b7a-dd17-4971-aff9-33feb7c49bf9::default::skill2",
+     "anim": "skill2",
+     "skin": "default",
+     "tile": "5_lrsc2022__skill2__default.png",
+     "dur": 2.1666998863220215
+    }
+   ],
+   "hints": [
+    "glow",
+    "kuo"
+   ]
+  },
+  "5/lrsc2025": {
+   "items": [
+    {
+     "id": "81a4cdb7-bc85-4323-992a-b26c4bc97d5f::default::skill1",
+     "anim": "skill1",
+     "skin": "default",
+     "tile": "5_lrsc2025__skill1__default.png",
+     "dur": 2.6666998863220215
+    }
+   ],
+   "hints": [
+    "glow",
+    "jian"
+   ]
+  },
+  "5/lrsc2028": {
+   "items": [
+    {
+     "id": "c6eccec7-ed2d-4df4-b0d6-83a559b38e23::default::skill0",
+     "anim": "skill0",
+     "skin": "default",
+     "tile": "5_lrsc2028__skill0__default.png",
+     "dur": 2.433300018310547
+    }
+   ],
+   "hints": [
+    "dg",
+    "dilie",
+    "xz"
+   ]
+  },
+  "5/lrsc2031": {
+   "items": [
+    {
+     "id": "64834a0c-648f-4509-a56c-5318be1ccb14::default::skill1",
+     "anim": "skill1",
+     "skin": "default",
+     "tile": "5_lrsc2031__skill1__default.png",
+     "dur": 5.466700077056885
+    }
+   ],
+   "hints": [
+    "db",
+    "dc",
+    "fz",
+    "guang",
+    "lizi02",
+    "ml",
+    "ms",
+    "xiantiao",
+    "yun"
+   ]
+  },
+  "5/lrsc2034": {
+   "items": [
+    {
+     "id": "bb7095b8-9ea1-45ce-9567-56378312aa09::default::skill1",
+     "anim": "skill1",
+     "skin": "default",
+     "tile": "5_lrsc2034__skill1__default.png",
+     "dur": 4
+    }
+   ],
+   "hints": [
+    "gx",
+    "lizi02",
+    "ml",
+    "mslizi",
+    "mslizi03",
+    "tiaozhuan",
+    "xc",
+    "xiantiao",
+    "yun"
+   ]
+  },
+  "5/lrsc2037": {
+   "items": [
+    {
+     "id": "da7fbcc4-0249-4874-92a7-9baac649e1af::default::hit01",
+     "anim": "hit01",
+     "skin": "default",
+     "tile": "5_lrsc2037__hit01__default.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "glow"
+   ]
+  },
+  "5/lrsc2040": {
+   "items": [
+    {
+     "id": "b4562744-756a-48bb-92f5-b949c68f9398::default::skill1",
+     "anim": "skill1",
+     "skin": "default",
+     "tile": "5_lrsc2040__skill1__default.png",
+     "dur": 1.0666999816894531
+    }
+   ],
+   "hints": []
+  },
+  "5/lrsc2043": {
+   "items": [
+    {
+     "id": "3f4faf0e-97e2-4e38-94a5-5299b718d5a6::default::hit02",
+     "anim": "hit02",
+     "skin": "default",
+     "tile": "5_lrsc2043__hit02__default.png",
+     "dur": 0.766700029373169
+    }
+   ],
+   "hints": [
+    "glow"
+   ]
   }
  },
  "errors": {}
