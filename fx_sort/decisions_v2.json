@@ -35292,5 +35292,1605 @@
   "el": [],
   "src": "legacy",
   "why": "old tags ['Frame'] -> rule ['Frame']"
+ },
+ "aa4ad94b-e7c3-458e-83d5-c10d25f33ca6::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "6672673d-bb80-4579-94c7-0dca79f3b987::default::action1": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "6672673d-bb80-4579-94c7-0dca79f3b987::default::action2": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "1983a224-94e9-483c-a495-394db851af30::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "00e8812f-7bfa-42c2-9b94-ab824f985b51::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "98ad1546-48b1-4e24-be30-b0ea5647ed9a::default::action": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "5714d5c1-d27d-4275-832b-f33cbc8aec51::default::action": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "787c3c95-3e45-4831-ab0a-12dfd234e618::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "1758fa22-a540-407e-b173-504e9754f049::default::action": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "da55eb16-ba67-4ff0-8864-2de10726e1eb::default::action": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "73e446f4-ecf4-4eeb-94e9-def99c1ffa4a::default::action1": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "73e446f4-ecf4-4eeb-94e9-def99c1ffa4a::default::action3": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "f85e3d7b-19cb-4368-a7a9-d919a9ef6914::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "4b0176d1-3543-48a7-bfb4-3bc524b7f54a::default::action2": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "25424c4c-ac21-4cef-8f60-6612ad9c34f0::default::action": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "ff4006d6-b76b-461e-9d2c-f034e29393a8::default::action2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "ff4006d6-b76b-461e-9d2c-f034e29393a8::default::action3": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [
+   "lightning"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "79380228-bdc7-45ba-9b00-a00c61e5f8d5::default::action": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "4c826b89-0b21-48bd-9ba9-04d50df09df9::default::action": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "a6603a5e-72c9-4832-b5d0-788f36bc3f78::default::action1": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "4ab315cf-a37e-49b7-a0ad-a767cd3b2471::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "dark"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "7c6a2a8b-b167-4fd8-9543-415a80cdff37::default::action1": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [
+   "water"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "7c6a2a8b-b167-4fd8-9543-415a80cdff37::default::action3": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "7fb7f4d1-3096-412c-8491-99eb3a964de3::default::action1": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "dark"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 1"
+ },
+ "7fb7f4d1-3096-412c-8491-99eb3a964de3::default::action2": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [
+   "dark"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "11bbb948-5db9-478c-a722-b5723d4567bd::default::action2": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "a2b7d4ca-4c47-4d85-82a3-8be9331429d7::default::action": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "d3159a13-2b0f-43ce-b7b7-9cd8514f889c::default::action": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "15835ca8-44fc-421a-a5f2-6f3e66802b70::default::action4": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "earth"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "51a0ed08-5bca-4f8f-a70c-9bce73ea43fb::default::action4": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "ef4e0d6a-40d4-41dd-8f3d-ad1991747641::default::action1": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "ef4e0d6a-40d4-41dd-8f3d-ad1991747641::default::action2": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "ef4e0d6a-40d4-41dd-8f3d-ad1991747641::default::action4": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "dbd2ee22-de89-4205-86d6-12f377dc78ef::default::action": {
+  "cat": 4,
+  "sub": "Barrage",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "ba7f72ab-582b-4882-88e6-70341eb56e7d::default::action2": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "acc51314-de06-4fc2-81ff-11bf58f7afe1::default::action1": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "adf34eb3-5964-4b81-8104-be8c267ef402::default::action1": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "9088058b-b9be-49cc-b627-187b5671b519::default::action1": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [
+   "dark"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "b7fd5553-cd46-4053-b508-99bdb85f121a::default::action": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "c20860bf-d29c-4f91-97d5-4977fe61ddf5::default::action1": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [
+   "water"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "c20860bf-d29c-4f91-97d5-4977fe61ddf5::default::action3": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [
+   "water"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "86a5c77f-b906-4ee1-9c59-deac3ea513d7::default::action": {
+  "cat": 6,
+  "sub": "SummonSpawn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "a747fd4d-811f-4a5c-9d30-cc9e028132f7::default::action": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "ffee7016-1e6d-436f-8994-2365bd280309::default::action": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "1947eb88-226c-45eb-a371-89236afa9ead::default::action": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [
+   "dark"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "0953c26b-b3d2-4a39-b22f-fad42f7e617a::default::action2": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "b742c270-aeef-4f55-90f6-4d58e31232f8::default::action2": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "4c97c3ad-b0d8-4daf-8da0-5634a104ea35::default::action1": {
+  "cat": 8,
+  "sub": "QuestNotification",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 2"
+ },
+ "4c97c3ad-b0d8-4daf-8da0-5634a104ea35::default::action2": {
+  "cat": 8,
+  "sub": "QuestNotification",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "4c97c3ad-b0d8-4daf-8da0-5634a104ea35::default::action3": {
+  "cat": 8,
+  "sub": "QuestNotification",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "012eb7b4-a398-46f2-840f-f8fcc3e29bae::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "e3efcbcb-ef13-4102-be28-1fa1b0357bb0::default::action": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "c4db93fb-1cce-4702-aaef-81f0335c5336::default::action2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "d12e7d6d-3970-4e06-a89f-b64acc961e9c::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "0fbe3045-f129-4577-ad04-158393c57671::default::action5": {
+  "cat": 4,
+  "sub": "Barrage",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "ef22d671-3822-41a7-a828-d7fadbc80eb3::default::action1": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "c7b68fbf-bcbe-4971-82d1-0513b54fcf8f::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "47f34e2f-7b34-4661-ac7b-0af6651fdbfc::default::action1": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "92d2281c-0088-4f71-84ed-75986b8b6080::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "80a7cbe3-6bdb-4202-8871-e15a23b8c2b6::default::action3": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [
+   "dark"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "9d88d8e9-93fc-4200-9819-28a606af481b::default::action": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "ff1976de-5696-4074-b161-bebcab2119d5::default::action2": {
+  "cat": 6,
+  "sub": "SummonSpawn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "fade53f8-7e14-4d80-8561-66bc3060c3d8::default::action2": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "6eedad3e-89fa-4cbe-8255-609fc7c7474e::default::action": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "54bcd6c0-d88b-4766-a520-5b3d9ca6a993::default::action3": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "54bcd6c0-d88b-4766-a520-5b3d9ca6a993::default::action4": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "0c85063a-0578-4944-b84e-2d97db0f5c6b::default::action": {
+  "cat": 2,
+  "sub": "Thrown",
+  "el": [
+   "water"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "b46baf43-969f-4ad9-a966-75731b05fd3c::default::action": {
+  "cat": 7,
+  "sub": "Water",
+  "el": [
+   "water"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "e5803f4a-3918-4435-88ed-5819a575252a::default::action1": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "e5803f4a-3918-4435-88ed-5819a575252a::default::action2": {
+  "cat": 2,
+  "sub": "Thrown",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "e5803f4a-3918-4435-88ed-5819a575252a::default::action3": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "205c0e4e-a9b1-4c4b-af0c-636bcedb54a1::default::action3": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 3"
+ },
+ "1c8deb64-d657-4cc8-8b54-4b67a619ddf4::default::action2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "a6eae0d3-f61c-45df-95e5-2e4ce8260e0d::default::action2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "a6eae0d3-f61c-45df-95e5-2e4ce8260e0d::default::action4": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [
+   "wind"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "a6eae0d3-f61c-45df-95e5-2e4ce8260e0d::default::action5": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "1ff1d9d0-e943-4fd5-a69f-e6593f6f9717::default::action2": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "1ff1d9d0-e943-4fd5-a69f-e6593f6f9717::default::action3": {
+  "cat": 5,
+  "sub": "ShieldBarrier",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "1ff1d9d0-e943-4fd5-a69f-e6593f6f9717::default::action4": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "24f7e81e-1b6f-4bf0-8739-d0d40d72a4a4::default::action2": {
+  "cat": 2,
+  "sub": "Homing",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "03cd66e7-6617-42dc-8caf-0b7d3d361733::default::action1": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "03cd66e7-6617-42dc-8caf-0b7d3d361733::default::action2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "95b1938a-dead-4d38-9730-cc162b6dd4a9::default::action2": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "40ea96d3-5955-4796-9e7b-c792649aa06e::default::action3": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [
+   "dark"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "dcb12f5b-1115-48d6-b9e4-50037aae83aa::default::action": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "649599f8-1386-40be-a01f-2278547c6ed1::default::action4": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "15b0ea8f-e933-4ed8-99ba-790c2394f0b3::default::action1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "367f0586-7fbe-4018-9409-6f418d5a738f::default::action1": {
+  "cat": 3,
+  "sub": "GroundCrack",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "005673a2-5027-42ec-a523-578cd9f1b412::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "b3b07fd8-269a-40b7-b60e-4e9ad72bee77::default::action2": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "5aeefeb5-3687-425b-8f0d-1bcaca4b184e::default::action2": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "508151dd-e393-49d5-bf25-5755fd816a62::default::action1": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "508151dd-e393-49d5-bf25-5755fd816a62::default::action2": {
+  "cat": 2,
+  "sub": "Thrown",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "905af4fa-03f1-44b2-b22e-9a1faf6bd27c::default::action2": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "918daebe-6a46-4ef1-bdb5-af0b53a8d7c8::default::action1": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "918daebe-6a46-4ef1-bdb5-af0b53a8d7c8::default::action2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 4"
+ },
+ "4e95b78b-61ad-49a7-b45a-61387e27d37b::default::action2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "f287acb1-1a43-46da-a85f-5b3882ecdff2::default::action4": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "3eedaffe-925f-41e1-b62b-ba65d55a1c01::default::action1": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "38a8ce31-bcd8-4787-9bad-1a6e6987b4ad::default::action1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "dd81d441-bc94-4028-a57e-914d266644af::default::action": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "dd81d441-bc94-4028-a57e-914d266644af::default::action1": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "c51890bf-1f9f-45f9-affa-40af40eed86b::default::loop1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "c51890bf-1f9f-45f9-affa-40af40eed86b::default::loop3": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "853fdd32-812c-486e-9cdb-511d81b9df82::default::loop1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "853fdd32-812c-486e-9cdb-511d81b9df82::default::loop3": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "cb68bd92-5892-48b1-9fc1-d157e5d15d7e::default::in1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "cb68bd92-5892-48b1-9fc1-d157e5d15d7e::default::in2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "cb68bd92-5892-48b1-9fc1-d157e5d15d7e::default::loop1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "cb68bd92-5892-48b1-9fc1-d157e5d15d7e::default::loop2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "39730eef-1202-4697-af06-1f22525d2d1b::default::in1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "39730eef-1202-4697-af06-1f22525d2d1b::default::in2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "39730eef-1202-4697-af06-1f22525d2d1b::default::loop1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "39730eef-1202-4697-af06-1f22525d2d1b::default::loop2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "772b06cc-ecd0-4ae2-a1c5-fc8eaf33bcd6::default::loop": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [
+   "dark"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "e47af1d2-bde5-4b71-bc3e-cf5427078ae8::default::in1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "e47af1d2-bde5-4b71-bc3e-cf5427078ae8::default::in2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "e47af1d2-bde5-4b71-bc3e-cf5427078ae8::default::in3": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "58c29cbf-a0d7-4af3-99e1-d5b618ead90a::default::in1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "58c29cbf-a0d7-4af3-99e1-d5b618ead90a::default::in2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 5"
+ },
+ "90bc0ab1-b98a-4b2c-8d4a-0deee63931a6::default::in3": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "2c2d1bf9-aaa5-4a66-a992-9aa94b1a9897::default::in1": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "2c2d1bf9-aaa5-4a66-a992-9aa94b1a9897::default::in2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "6e80d16b-a106-4033-a7ce-bfcb3fc52e52::default::in": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "eb09930d-0dc5-4393-b6b6-fdb5652f23ec::default::in1": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "eb09930d-0dc5-4393-b6b6-fdb5652f23ec::default::in2": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "f6012b25-a602-4b5c-a54f-d4e4a97395d8::default::in": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "f3c9d044-24cf-445e-abf4-d769f1dafe56::default::in": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "39ff437a-aa51-48c7-9924-0c9783ba9e34::default::in": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [
+   "earth"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "31d3af1a-3acd-40da-b5b3-f3c760c84b6a::default::in1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "97cd0abe-561a-4ae5-8578-fc609e531276::default::loop": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "274fc851-56bb-4cd5-aa66-f803aeab46c7::default::animation": {
+  "cat": 8,
+  "sub": "SparkleHighlight",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "a89aad09-da5e-4d39-a3ca-3f3e52ca3146::default::in": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "59a9ab27-53a4-4caa-bdc1-c5a8c2c64062::default::loop1": {
+  "cat": 5,
+  "sub": "Aura",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "59a9ab27-53a4-4caa-bdc1-c5a8c2c64062::default::loop2": {
+  "cat": 5,
+  "sub": "Aura",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "6dbf9e5d-cc70-4832-944d-016d4b24a7ab::default::in": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "361a27d5-248f-4682-a9a6-b7ea4dd5c790::default::loop": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "lightning"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "f77886bf-6eab-4b5f-9a61-852896dec231::default::in": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "5881219f-0017-4e0b-8025-c26c0a7204a9::default::in": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "46d9b11a-60c0-4165-a8b9-05ae79813ef7::default::in": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "3e809847-eded-4495-ab4c-c61054209114::default::in": {
+  "cat": 3,
+  "sub": "GroundCrack",
+  "el": [
+   "dark"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "7d264a22-f7ac-41f7-a3a7-d1214291edb2::default::in": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "e3dedbab-b35b-48f5-be12-d457d1b4e251::default::in": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "15b3202d-d207-48fd-8ec2-edeecc59f2d1::default::in": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 6"
+ },
+ "48ca318a-16d4-449e-9c02-1c9c93e01cde::default::loop": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "2bfb8a39-8b1d-48fd-8ee9-7141212c830c::default::in": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "8bdfa697-e195-4705-b7a3-302bc73d054b::default::in": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "8bdfa697-e195-4705-b7a3-302bc73d054b::default::in1": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "ae9b9b88-a672-42c6-9cbe-3f337ed3010d::default::loop": {
+  "cat": 5,
+  "sub": "CrowdControl",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "f9f0b41f-113f-412b-909c-3d5e41b19dee::default::animation": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [
+   "water"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "1b162a07-d79d-4019-8dbd-0b1e62ddcee8::default::in1": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "688ddfbc-fe33-4c45-a506-e40fc1cdfae1::default::in": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "72427eac-6f9f-440e-8cf5-e6fd061d4c4a::default::in1": {
+  "cat": 6,
+  "sub": "SummonSpawn",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "72427eac-6f9f-440e-8cf5-e6fd061d4c4a::default::in2": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "d8a9db59-9556-4cb8-83e5-0e2dfd6e7ab3::default::in": {
+  "cat": 8,
+  "sub": "IndicatorGuide",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "4dbec4b7-b4a5-4af0-b97b-856ba090d2f9::default::in1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "b6eeab42-9c32-45f4-b782-0c1fed777b31::default::in1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "b6eeab42-9c32-45f4-b782-0c1fed777b31::default::in2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "b6eeab42-9c32-45f4-b782-0c1fed777b31::default::in4": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "1b6f951a-412f-4f12-8ec3-6e90ec8ff793::default::in1": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "1b6f951a-412f-4f12-8ec3-6e90ec8ff793::default::in2": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "e5b5edb3-d387-4ab8-96aa-df0a193dcfd3::default::in": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "4f6e3596-0168-45b7-976a-110e906d0b3b::default::in1": {
+  "cat": 6,
+  "sub": "SummonSpawn",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "0cf5a410-b422-4706-a4ee-5c604309aac6::default::in2": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "0cf5a410-b422-4706-a4ee-5c604309aac6::default::in4": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "b5aa2d54-0dee-48ca-8d44-008917ef0f24::default::in1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "b5aa2d54-0dee-48ca-8d44-008917ef0f24::default::in2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "b5aa2d54-0dee-48ca-8d44-008917ef0f24::default::in3": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 7"
+ },
+ "3e50f8b4-8fb1-4b0e-ab98-ff55b84a2df5::default::loop": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "93307a65-ebdb-4025-ba91-83142ad3d74b::default::in": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "31d7f613-047c-4a98-a405-38c2522f5e7d::default::in": {
+  "cat": 7,
+  "sub": "Weather",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "31d7f613-047c-4a98-a405-38c2522f5e7d::default::loop": {
+  "cat": 7,
+  "sub": "Weather",
+  "el": [
+   "ice"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "223acd79-79c0-4207-ba14-b0c4aa2188e6::default::loop1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "223acd79-79c0-4207-ba14-b0c4aa2188e6::default::loop2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "b27b6f7e-8250-45d1-8ff0-df6bfadaa69a::default::loop": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "b27b6f7e-8250-45d1-8ff0-df6bfadaa69a::default::loop2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "158858e7-3cdd-4f41-9220-23520921a01e::default::loop": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "158858e7-3cdd-4f41-9220-23520921a01e::default::loop1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "fc77bb2e-198b-4068-9f1f-53d9ba5e95d8::default::loop1": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "fc77bb2e-198b-4068-9f1f-53d9ba5e95d8::default::loop2": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "8cdaf982-719e-4f09-a99c-f01c0fd78b64::default::in1": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "water"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "adff1c5a-ace7-4191-9ebe-0c62428c04cc::default::in1": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [
+   "nature"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "93f16541-011c-4e71-b0d2-0fc6f7bf7e6e::default::in1": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "6ecd1760-2d9c-40fa-8272-b2094cc3609b::default::in1": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "67c069eb-31aa-4363-b1a6-f541137ed8f2::default::in2": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "c83b4345-b70b-4ebc-b672-20a3b372b566::default::in2": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "136e5ce8-31a1-4d55-a650-bcd2dcca9de9::default::in1": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "7fde18b1-d758-430a-9607-c240cd36cf89::default::in": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [
+   "arcane"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "36985726-ff65-4cc5-bad4-18a199f63309::default::in2": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [
+   "holy"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "05328923-c65a-4a0c-9801-924851615a46::default::loop": {
+  "cat": 8,
+  "sub": "SparkleHighlight",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "9a63e828-0c2f-4be0-92d3-e0bd699af884::default::loop": {
+  "cat": 8,
+  "sub": "SparkleHighlight",
+  "el": [
+   "fire"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
+ },
+ "49d3e44e-ed34-4c93-af50-ae9724ac2343::default::in2a": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [
+   "dark"
+  ],
+  "src": "visual",
+  "why": "visual, sheet 8"
  }
 }

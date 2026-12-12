@@ -8,6 +8,7 @@ import {
   Folder as FolderIcon,
   Download,
   FolderOpen,
+  FolderPlus,
   LayoutGrid,
   Tag as TagIcon,
   Pencil,
@@ -61,9 +62,12 @@ import {
   isSeqItem,
   type LibraryKind,
   type LibraryTag,
+  type LibraryTagGroup,
 } from './types';
 
 const DRAG_MIME = 'application/x-spinestage-library-item';
+/** A tag row dragged in the Tag column (to move it into or out of a folder). */
+const TAG_MIME = 'application/x-spinestage-tag';
 const EMPTY_DATA: LibraryData = { version: 1, tags: [], items: {} };
 
 type Access = 'checking' | 'none' | 'needs-permission' | 'ready';
@@ -206,6 +210,17 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   /** Right-click menu of a tag in the left Tag list. */
   const [tagMenu, setTagMenu] = useState<{ x: number; y: number; id: string } | null>(null);
   const [deletingTag, setDeletingTag] = useState<string | null>(null);
+  /** Tag folders that are open in the Tag column. */
+  const [openGroups, setOpenGroups] = useState<Set<string>>(() => new Set());
+  const [renamingGroup, setRenamingGroup] = useState<string | null>(null);
+  const [groupMenu, setGroupMenu] = useState<{ x: number; y: number; id: string } | null>(null);
+  const [deletingGroup, setDeletingGroup] = useState<string | null>(null);
+  /** Folder the "New tag" input creates into (null = top level). */
+  const [newTagGroup, setNewTagGroup] = useState<string | null>(null);
+  const [newGroupOpen, setNewGroupOpen] = useState(false);
+  const [newGroupName, setNewGroupName] = useState('');
+  /** Folder (or '' = top level) a tag is being dragged onto. */
+  const [dropGroup, setDropGroup] = useState<string | null>(null);
   /** Tag row of the left list a thumbnail is dragged over. */
   const [dropTag, setDropTag] = useState<string | null>(null);
   const readW = (k: string, d: number) => {
@@ -377,7 +392,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   );
 
   const addTag = useCallback(
-    (name: string): boolean => {
+    (name: string, group?: string | null): boolean => {
       const n = name.trim();
       if (!n) return false;
       const cur = dataRef.current;
@@ -386,8 +401,92 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         return false;
       }
       setError(null);
-      commitData({ ...cur, tags: [...cur.tags, { id: crypto.randomUUID(), name: n, color: TAG_COLORS[cur.tags.length % TAG_COLORS.length] }] });
+      const g = group ? (cur.tagGroups ?? []).find((x) => x.id === group) : undefined;
+      const tag: LibraryTag = { id: crypto.randomUUID(), name: n, color: g?.color ?? TAG_COLORS[cur.tags.length % TAG_COLORS.length] };
+      if (g) tag.group = g.id;
+      commitData({ ...cur, tags: [...cur.tags, tag] });
       return true;
+    },
+    [commitData]
+  );
+
+  // ---------- Tag folders (only group tags in the Tag column; items are never tagged with a folder) ----------
+  const addGroup = useCallback(
+    (name: string): string | null => {
+      const n = name.trim();
+      if (!n) return null;
+      const cur = dataRef.current;
+      const groups = cur.tagGroups ?? [];
+      if (groups.some((g) => g.name.toLowerCase() === n.toLowerCase())) {
+        setError(`Folder "${n}" already exists.`);
+        return null;
+      }
+      setError(null);
+      const g: LibraryTagGroup = { id: crypto.randomUUID(), name: n, color: TAG_COLORS[groups.length % TAG_COLORS.length] };
+      commitData({ ...cur, tagGroups: [...groups, g] });
+      return g.id;
+    },
+    [commitData]
+  );
+
+  const renameGroup = useCallback(
+    (id: string, name: string): string | null => {
+      const n = name.trim();
+      const cur = dataRef.current;
+      const groups = cur.tagGroups ?? [];
+      if (!n) return "Name can't be empty";
+      if (groups.some((g) => g.id !== id && g.name.toLowerCase() === n.toLowerCase())) return 'Name already exists';
+      commitData({ ...cur, tagGroups: groups.map((g) => (g.id === id ? { ...g, name: n } : g)) });
+      return null;
+    },
+    [commitData]
+  );
+
+  /** withTags: also delete the tags inside (items lose them); otherwise the tags move to the top level. */
+  const deleteGroup = useCallback(
+    (id: string, withTags: boolean) => {
+      const cur = dataRef.current;
+      const inside = new Set(cur.tags.filter((t) => t.group === id).map((t) => t.id));
+      let items = cur.items;
+      if (withTags) {
+        items = {};
+        for (const [itemId, tagIds] of Object.entries(cur.items)) {
+          const rest = tagIds.filter((t) => !inside.has(t));
+          if (rest.length > 0) items[itemId] = rest;
+        }
+      }
+      const tags = withTags
+        ? cur.tags.filter((t) => !inside.has(t.id))
+        : cur.tags.map((t) => {
+            if (t.group !== id) return t;
+            const { group: _g, ...rest } = t;
+            return rest;
+          });
+      commitData({ ...cur, tags, items, tagGroups: (cur.tagGroups ?? []).filter((g) => g.id !== id) });
+    },
+    [commitData]
+  );
+
+  /** Moves a tag into a folder (null = top level); the tag keeps its items. */
+  const moveTag = useCallback(
+    (tagId: string, group: string | null) => {
+      const cur = dataRef.current;
+      commitData({
+        ...cur,
+        tags: cur.tags.map((t) => {
+          if (t.id !== tagId) return t;
+          const { group: _g, ...rest } = t;
+          return group ? { ...rest, group } : rest;
+        }),
+      });
+    },
+    [commitData]
+  );
+
+  const setGroupColor = useCallback(
+    (id: string, color: string) => {
+      const cur = dataRef.current;
+      commitData({ ...cur, tagGroups: (cur.tagGroups ?? []).map((g) => (g.id === id ? { ...g, color } : g)) });
     },
     [commitData]
   );
@@ -444,7 +543,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     [commitData]
   );
 
-  const setTagColor = useCallback(
+  const setTagColorReal = useCallback(
     (id: string, color: string) => {
       const cur = dataRef.current;
       commitData({ ...cur, tags: cur.tags.map((t) => (t.id === id ? { ...t, color } : t)) });
@@ -748,9 +847,19 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     });
   }, [shownItems, folder, dSearch, tagView, tagFilter, data.items, data.labels]);
 
+  /** Tags in display order: folder by folder (folder order), then the tags outside any folder. */
+  const tagGroups = useMemo(() => data.tagGroups ?? [], [data.tagGroups]);
+  const groupById = useMemo(() => new Map(tagGroups.map((g) => [g.id, g])), [tagGroups]);
+  const orderedTags = useMemo(() => {
+    const out: LibraryTag[] = [];
+    for (const g of tagGroups) out.push(...data.tags.filter((t) => t.group === g.id));
+    out.push(...data.tags.filter((t) => !t.group || !groupById.has(t.group)));
+    return out;
+  }, [data.tags, tagGroups, groupById]);
+
   const rows = useMemo(() => {
     const onlySel = tagView === 'selected' && tagFilter.size > 0;
-    const tagged = data.tags
+    const tagged = orderedTags
       .filter((tag) => !onlySel || tagFilter.has(tag.id))
       .map((tag) => ({
         tag,
@@ -758,7 +867,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       }));
     const untagged = onlySel ? [] : visibleItems.filter((it) => !data.items[it.id]?.length);
     return { tagged, untagged };
-  }, [data, visibleItems, tagView, tagFilter]);
+  }, [data, orderedTags, visibleItems, tagView, tagFilter]);
 
   const selectedItem = useMemo(
     () => everyItem.find((it) => it.id === selectedId) ?? null,
@@ -777,11 +886,12 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   // ---------- Context menu ----------
   useEffect(() => {
-    if (!menu && !folderMenu && !tagMenu) return;
+    if (!menu && !folderMenu && !tagMenu && !groupMenu) return;
     const close = () => {
       setMenu(null);
       setFolderMenu(null);
       setTagMenu(null);
+      setGroupMenu(null);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close();
@@ -794,7 +904,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       window.removeEventListener('blur', close);
       window.removeEventListener('keydown', onKey);
     };
-  }, [menu, folderMenu]);
+  }, [menu, folderMenu, tagMenu, groupMenu]);
 
   const toggleRow = (id: string) =>
     setExpandedRows((prev) => {
@@ -877,13 +987,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
         e.preventDefault();
         setChecked(new Set(orderedIdsRef.current));
-      } else if (e.key === 'Escape' && !menu && !tagMenu && !moveAsk && !deletingTag) {
+      } else if (e.key === 'Escape' && !menu && !tagMenu && !groupMenu && !moveAsk && !deletingTag && !deletingGroup) {
         clearChecked();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isActive, menu, tagMenu, moveAsk, deletingTag, clearChecked]);
+  }, [isActive, menu, tagMenu, groupMenu, moveAsk, deletingTag, deletingGroup, clearChecked]);
 
   const bulkSetTag = (tagId: string) => {
     const ids = [...checked];
@@ -1221,9 +1331,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   // Sections shown in the library (Group by tag)
   const sections = useMemo(() => {
-    const out: Array<{ id: string; name: string; color: string; items: AnyItem[]; real: boolean }> = [];
+    const out: Array<{ id: string; name: string; color: string; items: AnyItem[]; real: boolean; group?: string }> = [];
     for (const { tag, items } of rows.tagged) {
-      out.push({ id: tag.id, name: tag.name, color: tag.color ?? '#94A3B8', items, real: true });
+      out.push({ id: tag.id, name: tag.name, color: tag.color ?? '#94A3B8', items, real: true, group: tag.group ? groupById.get(tag.group)?.name : undefined });
     }
     const showUntagged = sel ? tagFilter.has(UNTAGGED) : true;
     if (showUntagged) {
@@ -1233,7 +1343,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       }
     }
     return out;
-  }, [rows, sel, tagFilter, visibleItems, data]);
+  }, [rows, sel, tagFilter, visibleItems, data, groupById]);
 
   /** Card order on screen (for Shift-click ranges and Ctrl+A). */
   const orderedIds = useMemo(
@@ -1565,7 +1675,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     e.stopPropagation();
     setMenu(null);
     setFolderMenu(null);
-    setTagMenu({ x: Math.min(e.clientX, window.innerWidth - 250), y: Math.min(e.clientY, window.innerHeight - 330), id });
+    setGroupMenu(null);
+    setTagMenu({ x: Math.min(e.clientX, window.innerWidth - 250), y: Math.max(8, Math.min(e.clientY, window.innerHeight - 330)), id });
   };
   const pill = (active: boolean): React.CSSProperties => ({
     padding: '4px 9px',
@@ -1743,33 +1854,79 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 />
               </div>
               <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
-                {[...data.tags.map((t) => ({ id: t.id, name: t.name, color: t.color ?? '#94A3B8', real: true })), { id: UNTAGGED, name: 'Untagged', color: '#64748B', real: false }]
-                  .filter((t) => t.name.toLowerCase().includes(tagSearch.trim().toLowerCase()))
-                  .map((t) => {
+                {(() => {
+                  const q = tagSearch.trim().toLowerCase();
+                  const match = (n: string) => n.toLowerCase().includes(q);
+                  const newTagInput = (group: string | null, depth: number) =>
+                    newTagOpen && newTagGroup === group ? (
+                      <form
+                        key={`new-${group ?? 'top'}`}
+                        style={{ display: 'flex', padding: `2px 8px 4px ${8 + depth * 22}px` }}
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          if (addTag(newTagName, group)) {
+                            setNewTagName('');
+                            setNewTagOpen(false);
+                          }
+                        }}
+                      >
+                        <input
+                          autoFocus
+                          value={newTagName}
+                          onChange={(e) => setNewTagName(e.target.value)}
+                          onKeyDown={(e) => e.key === 'Escape' && (setNewTagOpen(false), setNewTagName(''))}
+                          onBlur={() => !newTagName.trim() && setNewTagOpen(false)}
+                          placeholder={group ? `New tag in ${groupById.get(group)?.name ?? 'folder'}` : 'New tag name'}
+                          style={{ flex: 1, minWidth: 0, height: 32, padding: '0 8px', background: '#0B0D11', border: '1px solid #F97316', borderRadius: 8, color: '#F1F5F9', fontSize: 12 }}
+                        />
+                      </form>
+                    ) : null;
+                  const tagRow = (t: { id: string; name: string; color: string; real: boolean; group?: string }, depth: number) => {
                     const on = tagFilter.has(t.id);
                     return (
                       <div
                         key={t.id}
                         data-tag-row={t.id}
                         data-drop={dropTag === t.id || undefined}
+                        draggable={t.real && renamingTag !== t.id}
+                        onDragStart={(e) => {
+                          e.dataTransfer.setData(TAG_MIME, t.id);
+                          e.dataTransfer.effectAllowed = 'move';
+                        }}
                         onClick={() => toggleTagFilter(t.id)}
                         onContextMenu={(e) => openTagMenu(e, t.id)}
                         onDragOver={(e) => {
-                          if (!t.real || !e.dataTransfer.types.includes(DRAG_MIME)) return;
+                          if (!t.real) return;
+                          if (e.dataTransfer.types.includes(TAG_MIME)) {
+                            // dropping a tag on a tag puts it in the same folder
+                            e.preventDefault();
+                            e.dataTransfer.dropEffect = 'move';
+                            if (dropGroup !== (t.group ?? '')) setDropGroup(t.group ?? '');
+                            return;
+                          }
+                          if (!e.dataTransfer.types.includes(DRAG_MIME)) return;
                           e.preventDefault();
                           e.dataTransfer.dropEffect = 'copy';
                           if (dropTag !== t.id) setDropTag(t.id);
                         }}
                         onDragLeave={() => setDropTag((cur) => (cur === t.id ? null : cur))}
                         onDrop={(e) => {
+                          const tagId = e.dataTransfer.getData(TAG_MIME);
+                          if (tagId) {
+                            e.preventDefault();
+                            setDropGroup(null);
+                            if (tagId !== t.id) moveTag(tagId, t.group ?? null);
+                            return;
+                          }
                           const id = e.dataTransfer.getData(DRAG_MIME);
                           setDropTag(null);
                           if (!t.real || !id) return;
                           e.preventDefault();
                           dropOnTag(t.id, id);
                         }}
-                        title={t.real ? 'Click to filter · drop thumbnails here to tag them · right-click for more' : undefined}
-                        style={{ display: 'flex', alignItems: 'center', gap: 10, height: 40, boxSizing: 'border-box', padding: '0 8px', borderRadius: 8, marginBottom: 2, cursor: 'pointer', background: dropTag === t.id ? 'rgba(249,115,22,.18)' : on ? 'rgba(255,255,255,.07)' : 'transparent', outline: dropTag === t.id ? `2px dashed ${t.color}` : 'none', outlineOffset: -2, color: on ? '#FFFFFF' : '#CBD5E1', fontWeight: on ? 700 : 500 }}
+                        onDragEnd={() => setDropGroup(null)}
+                        title={t.real ? 'Click to filter · drop thumbnails here to tag them · drag onto a folder to move · right-click for more' : undefined}
+                        style={{ display: 'flex', alignItems: 'center', gap: 10, height: 36, boxSizing: 'border-box', padding: `0 8px 0 ${8 + depth * 22}px`, borderRadius: 8, marginBottom: 2, cursor: 'pointer', background: dropTag === t.id ? 'rgba(249,115,22,.18)' : on ? 'rgba(255,255,255,.07)' : 'transparent', outline: dropTag === t.id ? `2px dashed ${t.color}` : 'none', outlineOffset: -2, color: on ? '#FFFFFF' : '#CBD5E1', fontWeight: on ? 700 : 500 }}
                       >
                         <span style={{ flex: 'none', width: 16, height: 16, borderRadius: 4, boxSizing: 'border-box', border: `1.5px solid ${on ? '#F97316' : '#64748B'}`, background: on ? '#F97316' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           {on && <Check className="w-3 h-3" color="#0B0D11" strokeWidth={4} />}
@@ -1778,7 +1935,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                           type="button"
                           aria-label={`Change tag color ${t.name}`}
                           onClick={(e) => (t.real ? openColor(e, t.id, t.color) : e.stopPropagation())}
-                          style={{ flex: 'none', width: 16, height: 16, padding: 0, borderRadius: 5, border: '1px solid rgba(255,255,255,.35)', background: t.color }}
+                          style={{ flex: 'none', width: 14, height: 14, padding: 0, borderRadius: 4, border: '1px solid rgba(255,255,255,.35)', background: t.color }}
                         />
                         {t.real ? (
                           <CardTitle
@@ -1803,38 +1960,219 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                         <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{tagCount(t.id)}</span>
                       </div>
                     );
-                  })}
+                  };
+                  const out: React.ReactNode[] = [];
+                  for (const g of tagGroups) {
+                    const inside = data.tags.filter((t) => t.group === g.id);
+                    const gMatch = !q || match(g.name);
+                    const shown = gMatch ? inside : inside.filter((t) => match(t.name));
+                    if (!gMatch && shown.length === 0) continue;
+                    const open = openGroups.has(g.id) || (!!q && !gMatch);
+                    const ids = inside.map((t) => t.id);
+                    const nOn = ids.filter((id) => tagFilter.has(id)).length;
+                    const all = ids.length > 0 && nOn === ids.length;
+                    const insideSet = new Set(ids);
+                    const count = shownItems.filter((it) => data.items[it.id]?.some((id) => insideSet.has(id))).length;
+                    const color = g.color ?? '#94A3B8';
+                    const toggleOpen = () =>
+                      setOpenGroups((cur) => {
+                        const next = new Set(cur);
+                        if (next.has(g.id)) next.delete(g.id);
+                        else next.add(g.id);
+                        return next;
+                      });
+                    out.push(
+                      <div
+                        key={`g-${g.id}`}
+                        data-tag-group={g.id}
+                        className="lib-tag-group"
+                        onClick={() => {
+                          // clicking the folder filters by every tag inside it (again: clears them)
+                          setTagFilter((cur) => {
+                            const next = new Set(cur);
+                            for (const id of ids) {
+                              if (all) next.delete(id);
+                              else next.add(id);
+                            }
+                            return next;
+                          });
+                          if (!all && ids.length) setTagView('selected');
+                        }}
+                        onContextMenu={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setTagMenu(null);
+                          setGroupMenu({ x: Math.min(e.clientX, window.innerWidth - 250), y: Math.max(8, Math.min(e.clientY, window.innerHeight - 340)), id: g.id });
+                        }}
+                        onDragOver={(e) => {
+                          if (!e.dataTransfer.types.includes(TAG_MIME)) return;
+                          e.preventDefault();
+                          e.dataTransfer.dropEffect = 'move';
+                          if (dropGroup !== g.id) setDropGroup(g.id);
+                        }}
+                        onDragLeave={() => setDropGroup((cur) => (cur === g.id ? null : cur))}
+                        onDrop={(e) => {
+                          const tagId = e.dataTransfer.getData(TAG_MIME);
+                          setDropGroup(null);
+                          if (!tagId) return;
+                          e.preventDefault();
+                          moveTag(tagId, g.id);
+                          setOpenGroups((cur) => new Set(cur).add(g.id));
+                        }}
+                        title="Click to show every tag in this folder · arrow opens it · drop a tag here to move it in · right-click for more"
+                        style={{ display: 'flex', alignItems: 'center', gap: 6, height: 38, boxSizing: 'border-box', padding: '0 6px 0 0', borderRadius: 8, marginBottom: 2, cursor: 'pointer', background: dropGroup === g.id ? 'rgba(249,115,22,.18)' : all ? 'rgba(255,255,255,.07)' : 'transparent', outline: dropGroup === g.id ? `2px dashed ${color}` : 'none', outlineOffset: -2, color: '#F1F5F9', fontWeight: 600 }}
+                      >
+                        <button
+                          type="button"
+                          aria-label={open ? `Close folder ${g.name}` : `Open folder ${g.name}`}
+                          aria-expanded={open}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleOpen();
+                          }}
+                          style={{ flex: 'none', width: 22, height: 26, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 0, color: '#94A3B8' }}
+                        >
+                          {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                        </button>
+                        <span style={{ flex: 'none', width: 16, height: 16, borderRadius: 4, boxSizing: 'border-box', border: `1.5px solid ${nOn ? '#F97316' : '#64748B'}`, background: all ? '#F97316' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          {all ? <Check className="w-3 h-3" color="#0B0D11" strokeWidth={4} /> : nOn > 0 ? <span style={{ width: 8, height: 2, background: '#F97316' }} /> : null}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label={`Change folder color ${g.name}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openColor(e, `group:${g.id}`, color);
+                          }}
+                          style={{ flex: 'none', display: 'flex', padding: 0, background: 'transparent', border: 0 }}
+                        >
+                          {open ? <FolderOpen className="w-4 h-4" color={color} /> : <FolderIcon className="w-4 h-4" color={color} fill={color} fillOpacity={0.25} />}
+                        </button>
+                        <CardTitle
+                          value={g.name}
+                          editing={renamingGroup === g.id}
+                          onStart={() => setRenamingGroup(g.id)}
+                          onCommit={(n) => {
+                            const err = n.trim() === g.name ? null : renameGroup(g.id, n);
+                            if (!err) setRenamingGroup(null);
+                            return err;
+                          }}
+                          onCancel={() => setRenamingGroup(null)}
+                          height={26}
+                          floatingError
+                          fontWeight={700}
+                          textStyle={{ flex: 1, minWidth: 0 }}
+                          as="span"
+                        />
+                        <button
+                          type="button"
+                          className="lib-tag-group-add"
+                          aria-label={`New tag in ${g.name}`}
+                          title={`New tag in ${g.name}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setOpenGroups((cur) => new Set(cur).add(g.id));
+                            setNewTagGroup(g.id);
+                            setNewTagName('');
+                            setNewTagOpen(true);
+                          }}
+                          style={{ flex: 'none', width: 22, height: 22, padding: 0, alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 0, borderRadius: 6, color: '#94A3B8' }}
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                        <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8', fontWeight: 500 }}>{count}</span>
+                      </div>
+                    );
+                    if (open) {
+                      for (const t of shown) out.push(tagRow({ id: t.id, name: t.name, color: t.color ?? color, real: true, group: g.id }, 1));
+                      if (open && shown.length === 0 && !(newTagOpen && newTagGroup === g.id)) {
+                        out.push(
+                          <div key={`empty-${g.id}`} style={{ padding: '4px 8px 8px 52px', fontSize: 11, color: '#64748B' }}>
+                            No tags yet. Use + or drop a tag here.
+                          </div>
+                        );
+                      }
+                      out.push(newTagInput(g.id, 1));
+                    }
+                  }
+                  const loose = data.tags.filter((t) => !t.group || !groupById.has(t.group));
+                  if (tagGroups.length > 0 && (loose.length > 0 || dropGroup !== null)) {
+                    out.push(
+                      <div
+                        key="loose-head"
+                        onDragOver={(e) => {
+                          if (!e.dataTransfer.types.includes(TAG_MIME)) return;
+                          e.preventDefault();
+                          if (dropGroup !== '') setDropGroup('');
+                        }}
+                        onDrop={(e) => {
+                          const tagId = e.dataTransfer.getData(TAG_MIME);
+                          setDropGroup(null);
+                          if (!tagId) return;
+                          e.preventDefault();
+                          moveTag(tagId, null);
+                        }}
+                        style={{ margin: '10px 0 4px', padding: '6px 8px', borderRadius: 8, fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#64748B', outline: dropGroup === '' ? '2px dashed #64748B' : 'none', outlineOffset: -2 }}
+                      >
+                        {dropGroup !== null ? 'Drop here: no folder' : 'Other tags'}
+                      </div>
+                    );
+                  }
+                  for (const t of loose) if (match(t.name)) out.push(tagRow({ id: t.id, name: t.name, color: t.color ?? '#94A3B8', real: true }, 0));
+                  out.push(newTagInput(null, 0));
+                  if (match('Untagged')) out.push(tagRow({ id: UNTAGGED, name: 'Untagged', color: '#64748B', real: false }, 0));
+                  return out;
+                })()}
               </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                {newTagOpen ? (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {newGroupOpen ? (
                   <form
                     style={{ flex: 1, display: 'flex', gap: 6 }}
                     onSubmit={(e) => {
                       e.preventDefault();
-                      if (addTag(newTagName)) {
-                        setNewTagName('');
-                        setNewTagOpen(false);
+                      const id = addGroup(newGroupName);
+                      if (id) {
+                        setOpenGroups((cur) => new Set(cur).add(id));
+                        setNewGroupName('');
+                        setNewGroupOpen(false);
                       }
                     }}
                   >
                     <input
                       autoFocus
-                      value={newTagName}
-                      onChange={(e) => setNewTagName(e.target.value)}
-                      onKeyDown={(e) => e.key === 'Escape' && (setNewTagOpen(false), setNewTagName(''))}
-                      placeholder="New tag name"
+                      value={newGroupName}
+                      onChange={(e) => setNewGroupName(e.target.value)}
+                      onKeyDown={(e) => e.key === 'Escape' && (setNewGroupOpen(false), setNewGroupName(''))}
+                      onBlur={() => !newGroupName.trim() && setNewGroupOpen(false)}
+                      placeholder="New folder name"
                       style={{ flex: 1, minWidth: 0, height: 34, padding: '0 8px', background: '#0B0D11', border: '1px solid #F97316', borderRadius: 8, color: '#F1F5F9', fontSize: 12 }}
                     />
                   </form>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => setNewTagOpen(true)}
-                    style={{ flex: 1, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#171B24', border: '1px dashed rgba(255,255,255,.25)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600 }}
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                    New tag
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNewTagGroup(null);
+                        setNewTagName('');
+                        setNewTagOpen(true);
+                      }}
+                      title="New tag outside any folder (use + on a folder to create one inside it)"
+                      style={{ flex: '1 1 40%', height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#171B24', border: '1px dashed rgba(255,255,255,.25)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      New tag
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setNewGroupOpen(true)}
+                      title="New folder of tags"
+                      style={{ flex: '1 1 40%', height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#171B24', border: '1px dashed rgba(255,255,255,.25)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                    >
+                      <FolderPlus className="w-3.5 h-3.5" />
+                      New folder
+                    </button>
+                  </>
                 )}
                 <button
                   type="button"
@@ -1844,20 +2182,20 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     const all = [...data.tags.map((t) => ({ id: t.id, name: t.name })), { id: UNTAGGED, name: 'Untagged' }].filter((t) => t.name.toLowerCase().includes(q));
                     setTagFilter((cur) => new Set([...cur, ...all.map((t) => t.id)]));
                   }}
-                  style={{ flex: 'none', height: 34, padding: '0 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                  style={{ flex: '1 1 40%', height: 34, padding: '0 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
                 >
                   Select all
                 </button>
                 <button
                   type="button"
                   onClick={() => setTagFilter(new Set())}
-                  style={{ flex: 'none', height: 34, padding: '0 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                  style={{ flex: '1 1 40%', height: 34, padding: '0 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
                 >
                   Clear all
                 </button>
               </div>
               <div style={{ fontSize: 11, lineHeight: 1.5, color: '#94A3B8' }}>
-                Click the small square to change a tag color. Drag a thumbnail onto a tag to assign it.
+                Folders group tags: click a folder to show all its tags, the arrow opens it. Drag a thumbnail onto a tag to assign it, drag a tag onto a folder to move it. Double-click a name to rename.
               </div>
             </>
           )}
@@ -2087,34 +2425,56 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   <FolderOpen className="w-3.5 h-3.5" />
                   Move to Library
                 </button>
-                {bulkTagOpen && (
-                  <div style={{ ...panelStyle, position: 'absolute', zIndex: 30, left: 150, top: 44, width: 220, maxHeight: 280, overflowY: 'auto' }}>
-                    {data.tags.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: '#94A3B8' }}>No tags yet.</p>}
-                    {data.tags.map((t) => {
-                      const n = [...checked].filter((id) => data.items[id]?.includes(t.id)).length;
-                      return (
-                        <button key={t.id} type="button" style={menuRow()} onClick={() => bulkSetTag(t.id)} title={n === checked.size ? 'Click to remove from all selected' : 'Click to add to all selected'}>
-                          <span style={{ width: 12, flex: 'none' }}>{n === checked.size ? <Check className="w-3.5 h-3.5" color="#FB923C" /> : n > 0 ? <span style={{ display: 'block', width: 8, height: 2, background: '#FB923C' }} /> : null}</span>
-                          <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? '#94A3B8', flex: 'none' }} />
-                          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.name}</span>
-                          <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{n}/{checked.size}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
+                {bulkTagOpen && (() => {
+                  // Grouped by folder; only tags can be assigned (a folder is not a tag).
+                  const tagBtn = (t: LibraryTag, indent: boolean) => {
+                    const n = [...checked].filter((id) => data.items[id]?.includes(t.id)).length;
+                    return (
+                      <button key={t.id} type="button" style={{ ...menuRow(), paddingLeft: indent ? 30 : undefined }} onClick={() => bulkSetTag(t.id)} title={n === checked.size ? 'Click to remove from all selected' : 'Click to add to all selected'}>
+                        <span style={{ width: 12, flex: 'none' }}>{n === checked.size ? <Check className="w-3.5 h-3.5" color="#FB923C" /> : n > 0 ? <span style={{ display: 'block', width: 8, height: 2, background: '#FB923C' }} /> : null}</span>
+                        <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? '#94A3B8', flex: 'none' }} />
+                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</span>
+                        <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{n}/{checked.size}</span>
+                      </button>
+                    );
+                  };
+                  const loose = data.tags.filter((t) => !t.group || !groupById.has(t.group));
+                  return (
+                    <div style={{ ...panelStyle, position: 'absolute', zIndex: 30, left: 150, top: 44, width: 300, maxHeight: 420, overflowY: 'auto' }}>
+                      {data.tags.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: '#94A3B8' }}>No tags yet.</p>}
+                      {tagGroups.map((g) => {
+                        const inside = data.tags.filter((t) => t.group === g.id);
+                        if (inside.length === 0) return null;
+                        return (
+                          <div key={g.id}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px 4px', fontSize: 12, fontWeight: 700, color: '#E2E8F0' }}>
+                              <FolderIcon className="w-3.5 h-3.5" color={g.color ?? '#94A3B8'} />
+                              {g.name}
+                            </div>
+                            {inside.map((t) => tagBtn(t, true))}
+                          </div>
+                        );
+                      })}
+                      {loose.length > 0 && tagGroups.length > 0 && <div style={{ padding: '8px 10px 4px', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#64748B' }}>Other tags</div>}
+                      {loose.map((t) => tagBtn(t, false))}
+                    </div>
+                  );
+                })()}
                 {removeTagOpen && (() => {
-                  const present = data.tags
+                  const present = orderedTags
                     .map((t) => ({ t, n: [...checked].filter((id) => data.items[id]?.includes(t.id)).length }))
                     .filter((x) => x.n > 0);
                   return (
-                    <div style={{ ...panelStyle, position: 'absolute', zIndex: 30, left: 415, top: 44, width: 220, maxHeight: 280, overflowY: 'auto' }}>
+                    <div style={{ ...panelStyle, position: 'absolute', zIndex: 30, left: 415, top: 44, width: 300, maxHeight: 420, overflowY: 'auto' }}>
                       {present.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: '#94A3B8' }}>The selected items have no tags.</p>}
                       {present.map(({ t, n }) => (
                         <button key={t.id} type="button" style={menuRow()} onClick={() => bulkRemoveTag(t.id)} title={`Remove ${n} selected item${n === 1 ? '' : 's'} from ${t.name}`}>
                           <X className="w-3.5 h-3.5" color="#F87171" />
                           <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? '#94A3B8', flex: 'none' }} />
-                          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.name}</span>
+                          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            {t.group && groupById.get(t.group) && <span style={{ color: '#64748B' }}>{groupById.get(t.group)!.name} / </span>}
+                            {t.name}
+                          </span>
                           <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{n}/{checked.size}</span>
                         </button>
                       ))}
@@ -2152,6 +2512,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   key={sec.id}
                   id={sec.id}
                   title={sec.name}
+                  group={sec.group}
                   color={sec.color}
                   items={sec.items}
                   real={sec.real}
@@ -2317,8 +2678,12 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
       {/* Tag colour popover */}
       {colorPop && (() => {
-        const t = tagOf(colorPop.id);
+        // A folder's colour uses the same popover (id "group:<id>").
+        const gid = colorPop.id.startsWith('group:') ? colorPop.id.slice(6) : null;
+        const g = gid ? groupById.get(gid) : undefined;
+        const t = g ? { id: colorPop.id, name: g.name, color: g.color } : tagOf(colorPop.id);
         if (!t) return null;
+        const setTagColor = (id: string, c: string) => (gid ? setGroupColor(gid, c) : setTagColorReal(id, c));
         return (
           <div
             style={{ ...panelStyle, position: 'fixed', left: colorPop.x, top: colorPop.y, width: 236, padding: 12, zIndex: 60 }}
@@ -2326,7 +2691,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
               <span style={{ width: 10, height: 10, borderRadius: 3, background: t.color ?? '#94A3B8' }} />
-              <span style={{ fontWeight: 700 }}>Tag color · {t.name}</span>
+              <span style={{ fontWeight: 700 }}>{gid ? 'Folder' : 'Tag'} color · {t.name}</span>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6,1fr)', gap: 8 }}>
               {TAG_COLORS.map((c) => (
@@ -2572,7 +2937,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           </button>
         );
         return (
-          <div role="menu" aria-label={`Tag ${name}`} onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, position: 'fixed', zIndex: 60, width: 236, left: tagMenu.x, top: tagMenu.y }}>
+          <div role="menu" aria-label={`Tag ${name}`} onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, position: 'fixed', zIndex: 60, width: 236, left: tagMenu.x, top: tagMenu.y, maxHeight: `calc(100vh - ${tagMenu.y + 8}px)`, overflowY: 'auto' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 10px 8px', fontSize: 12, color: '#94A3B8', borderBottom: '1px solid rgba(255,255,255,.08)', marginBottom: 4 }}>
               <span style={{ width: 9, height: 9, borderRadius: 3, background: t?.color ?? '#64748B' }} />
               <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 700, color: '#E2E8F0' }}>{name}</span>
@@ -2583,8 +2948,105 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             {row('Show only this tag', <TagIcon className="w-4 h-4" color="#94A3B8" />, () => { setTagMenu(null); setTagFilter(new Set([tagMenu.id])); setTagView('selected'); })}
             {row(`Select its items`, <Check className="w-4 h-4" color="#94A3B8" />, () => { setTagMenu(null); setChecked(new Set(ids)); }, { disabled: ids.length === 0, hint: String(ids.length) })}
             {row('Move its items to Library', <FolderOpen className="w-4 h-4" color="#94A3B8" />, () => { setTagMenu(null); setMoveAsk(ids); }, { disabled: ids.length === 0 })}
+            {real && (tagGroups.length > 0) && (
+              <>
+                <div style={{ height: 1, background: 'rgba(255,255,255,.08)', margin: '4px 0' }} />
+                <div style={{ padding: '4px 10px 2px', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#64748B' }}>Move to folder</div>
+                <div>
+                  {[...tagGroups.map((g) => ({ id: g.id as string | null, name: g.name, color: g.color ?? '#94A3B8' })), { id: null, name: 'No folder', color: '#64748B' }].map((g) => {
+                    const here = (t!.group ?? null) === g.id;
+                    return (
+                      <button key={g.id ?? 'none'} type="button" disabled={here} style={{ ...menuRow(), opacity: here ? 0.5 : 1 }} onClick={() => { setTagMenu(null); moveTag(t!.id, g.id); if (g.id) setOpenGroups((cur) => new Set(cur).add(g.id!)); showToast(`Tag “${t!.name}” moved to ${g.id ? g.name : 'no folder'}.`); }}>
+                        {g.id ? <FolderIcon className="w-4 h-4" color={g.color} /> : <X className="w-4 h-4" color="#64748B" />}
+                        <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{g.name}</span>
+                        {here && <Check className="w-3.5 h-3.5" color="#94A3B8" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
             {real && <div style={{ height: 1, background: 'rgba(255,255,255,.08)', margin: '4px 0' }} />}
             {real && row('Delete tag', <Trash2 className="w-4 h-4" color="#FCA5A5" />, () => { setTagMenu(null); setDeletingTag(tagMenu.id); }, { danger: true })}
+          </div>
+        );
+      })()}
+
+      {groupMenu && (() => {
+        const g = groupById.get(groupMenu.id);
+        if (!g) return null;
+        const inside = data.tags.filter((t) => t.group === g.id);
+        const insideSet = new Set(inside.map((t) => t.id));
+        const ids = shownItems.filter((it) => data.items[it.id]?.some((id) => insideSet.has(id))).map((it) => it.id);
+        const idx = tagGroups.findIndex((x) => x.id === g.id);
+        const moveGroup = (d: number) => {
+          const cur = dataRef.current;
+          const list = [...(cur.tagGroups ?? [])];
+          const a = list.findIndex((x) => x.id === g.id);
+          const b = a + d;
+          if (a < 0 || b < 0 || b >= list.length) return;
+          [list[a], list[b]] = [list[b], list[a]];
+          commitData({ ...cur, tagGroups: list });
+        };
+        const row = (label: string, icon: React.ReactNode, onClick: (e: React.MouseEvent) => void, opts: { danger?: boolean; disabled?: boolean; hint?: string } = {}) => (
+          <button type="button" disabled={opts.disabled} style={{ ...menuRow(false, opts.danger), opacity: opts.disabled ? 0.45 : 1 }} onClick={onClick}>
+            {icon}
+            <span style={{ flex: 1 }}>{label}</span>
+            {opts.hint && <span style={{ fontFamily: mono, fontSize: 11, color: '#64748B' }}>{opts.hint}</span>}
+          </button>
+        );
+        return (
+          <div role="menu" aria-label={`Folder ${g.name}`} onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, position: 'fixed', zIndex: 60, width: 236, left: groupMenu.x, top: groupMenu.y, maxHeight: `calc(100vh - ${groupMenu.y + 8}px)`, overflowY: 'auto' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 10px 8px', fontSize: 12, color: '#94A3B8', borderBottom: '1px solid rgba(255,255,255,.08)', marginBottom: 4 }}>
+              <FolderIcon className="w-3.5 h-3.5" color={g.color ?? '#94A3B8'} />
+              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 700, color: '#E2E8F0' }}>{g.name}</span>
+              <span style={{ fontFamily: mono }}>{inside.length} tags</span>
+            </div>
+            {row('New tag in this folder', <Plus className="w-4 h-4" color="#94A3B8" />, () => { setGroupMenu(null); setLeftCollapsed(false); setLeftMode('tags'); setOpenGroups((cur) => new Set(cur).add(g.id)); setNewTagGroup(g.id); setNewTagName(''); setNewTagOpen(true); })}
+            {row('Rename', <Pencil className="w-4 h-4" color="#94A3B8" />, () => { setGroupMenu(null); setLeftCollapsed(false); setLeftMode('tags'); setRenamingGroup(g.id); }, { hint: 'dbl-click' })}
+            {row('Change color', <span style={{ width: 16, height: 16, borderRadius: 5, background: g.color ?? '#94A3B8', border: '1px solid rgba(255,255,255,.35)', flex: 'none' }} />, (e) => { setGroupMenu(null); openColor(e, `group:${g.id}`, g.color ?? '#94A3B8'); })}
+            {row('Move up', <ChevronDown className="w-4 h-4" color="#94A3B8" style={{ transform: 'rotate(180deg)' }} />, () => moveGroup(-1), { disabled: idx <= 0 })}
+            {row('Move down', <ChevronDown className="w-4 h-4" color="#94A3B8" />, () => moveGroup(1), { disabled: idx < 0 || idx >= tagGroups.length - 1 })}
+            {row('Show only this folder', <TagIcon className="w-4 h-4" color="#94A3B8" />, () => { setGroupMenu(null); setTagFilter(new Set(inside.map((t) => t.id))); setTagView('selected'); }, { disabled: inside.length === 0 })}
+            {row('Select its items', <Check className="w-4 h-4" color="#94A3B8" />, () => { setGroupMenu(null); setChecked(new Set(ids)); }, { disabled: ids.length === 0, hint: String(ids.length) })}
+            <div style={{ height: 1, background: 'rgba(255,255,255,.08)', margin: '4px 0' }} />
+            {row('Delete folder', <Trash2 className="w-4 h-4" color="#FCA5A5" />, () => { setGroupMenu(null); setDeletingGroup(g.id); }, { danger: true })}
+          </div>
+        );
+      })()}
+
+      {deletingGroup && (() => {
+        const g = groupById.get(deletingGroup);
+        if (!g) return null;
+        const inside = data.tags.filter((t) => t.group === g.id);
+        const insideSet = new Set(inside.map((t) => t.id));
+        const n = Object.values(data.items).filter((v) => v.some((id) => insideSet.has(id))).length;
+        const btn: React.CSSProperties = { height: 34, padding: '0 14px', borderRadius: 8, fontSize: 13, fontWeight: 600 };
+        const done = (withTags: boolean) => {
+          deleteGroup(g.id, withTags);
+          if (withTags) setTagFilter((cur) => new Set([...cur].filter((id) => !insideSet.has(id))));
+          setDeletingGroup(null);
+          showToast(withTags ? `Folder “${g.name}” and its ${inside.length} tags deleted.` : `Folder “${g.name}” deleted; its tags moved out.`);
+        };
+        return (
+          <div onClick={() => setDeletingGroup(null)} style={{ position: 'fixed', inset: 0, zIndex: 70, background: 'rgba(0,0,0,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div role="dialog" aria-label="Delete folder" onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, width: 440, padding: 20 }}>
+              <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 17, fontWeight: 600, marginBottom: 8 }}>Delete folder “{g.name}”?</div>
+              <p style={{ fontSize: 13, color: '#CBD5E1', lineHeight: 1.5 }}>
+                It holds {inside.length} tag{inside.length === 1 ? '' : 's'} used by {n} item{n === 1 ? '' : 's'}. Keep the tags (they move out of the folder) or delete them too. No file is deleted.
+              </p>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18 }}>
+                <button type="button" onClick={() => setDeletingGroup(null)} style={{ ...btn, background: 'transparent', border: '1px solid rgba(255,255,255,.2)', color: '#E2E8F0' }}>
+                  Cancel
+                </button>
+                <button type="button" autoFocus onClick={() => done(false)} style={{ ...btn, background: '#171B24', border: '1px solid rgba(255,255,255,.2)', color: '#F1F5F9' }}>
+                  Keep tags
+                </button>
+                <button type="button" onClick={() => done(true)} style={{ ...btn, background: '#DC2626', border: 0, color: '#fff', fontWeight: 700 }}>
+                  Delete tags too
+                </button>
+              </div>
+            </div>
           </div>
         );
       })()}
@@ -2692,6 +3154,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 interface SectionProps {
   id: string;
   title: string;
+  /** Name of the tag folder the tag sits in. */
+  group?: string;
   color: string;
   items: AnyItem[];
   real: boolean;
@@ -2705,7 +3169,7 @@ interface SectionProps {
   cardW: number;
 }
 
-function Section({ title, color, items, real, expanded, onToggleExpanded, onRename, onDelete, onDropItem, renderCard, cols, cardW }: SectionProps) {
+function Section({ title, group, color, items, real, expanded, onToggleExpanded, onRename, onDelete, onDropItem, renderCard, cols, cardW }: SectionProps) {
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [dragOver, setDragOver] = useState(false);
@@ -2732,6 +3196,7 @@ function Section({ title, color, items, real, expanded, onToggleExpanded, onRena
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 30, marginBottom: 8 }}>
         <span style={{ width: 10, height: 10, borderRadius: 3, background: color }} />
+        {group && <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500, color: '#64748B', whiteSpace: 'nowrap' }}>{group} /</span>}
         {real ? (
           <CardTitle
             value={title}

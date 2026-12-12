@@ -1,44 +1,59 @@
 # VFX sorting progress (8 gameplay categories)
 
-Sorting follows `fx_sort/vfx_taxonomy.json` (8 categories + subcategories + element/lifecycle/size tags) and replaces
+Sorting follows `fx_sort/vfx_taxonomy.json`: the 8 categories are tag folders in the app, each FX gets one tag (merged
+subcategories, see `tag_groups` in `fx_sort/vfx_sort_config.json`). This replaces
 the old 25 tags. FX are sorted **by looking at the rendered thumbnails**, not by file names. Files are never moved
 (virtual library): results are in `fx_sort/decisions_v2.json`, `fx_sort/vfx_index.db` and, after `apply`, as tags in
 each library's `_library/library.json`. FX that cannot be identified stay in `_Unsorted` (no category).
 
 ## Status
 
-- Rendered FX: **10261**.
-- Reviewed: **4709 / 10261**; with a category: **4709** (4709 converted from the old 25-tag decisions, 0 sorted visually); 0 unclear (_Unsorted).
+- Rendered FX: **11042**.
+- Reviewed: **4901 / 11042**; with a category: **4844** (4709 converted from the old 25-tag decisions, 135 sorted visually); 57 unclear (_Unsorted).
 - Written to library.json: 0 FX (last: never).
-- Size percentiles of max(width, height): P33=100, P75=587, P95=1624 over 3322 skeletons
 
 | Category | FX |
 |---|---|
-| 1 Melee & Slash | 559 |
-| 2 Projectiles & Beams | 509 |
-| 3 Impacts & Explosions | 1512 |
-| 4 Magic & AOE | 997 |
-| 5 Buffs, Debuffs & Status | 620 |
-| 6 Movement & Action | 0 |
-| 7 Environment & Ambient | 0 |
-| 8 UI, Loot & Feedback | 512 |
+| 1 Melee & Slash | 564 |
+| 2 Projectiles & Beams | 524 |
+| 3 Impacts & Explosions | 1566 |
+| 4 Magic & AOE | 1019 |
+| 5 Buffs, Debuffs & Status | 640 |
+| 6 Movement & Action | 4 |
+| 7 Environment & Ambient | 8 |
+| 8 UI, Loot & Feedback | 519 |
 
-| Lifecycle | FX |
+| Folder / tag | FX |
 |---|---|
-| Instant | 7336 |
-| Loop | 389 |
-| StartLoopEnd | 540 |
-
-| Size | FX |
-|---|---|
-| S | 1315 |
-| M | 1857 |
-| L | 1258 |
-| Boss | 292 |
+| Melee & Slash / Slash | 512 |
+| Melee & Slash / Thrust | 52 |
+| Projectiles & Beams / Arrow & Bullet | 110 |
+| Projectiles & Beams / Beam & Lightning | 128 |
+| Projectiles & Beams / Bolt & Orb | 14 |
+| Projectiles & Beams / Charge | 12 |
+| Projectiles & Beams / Projectiles & Beams | 260 |
+| Impacts & Explosions / Explosion | 1389 |
+| Impacts & Explosions / Hit & Spark | 39 |
+| Impacts & Explosions / Shockwave & Crack | 138 |
+| Magic & AOE / Area & Barrage | 8 |
+| Magic & AOE / Magic & AOE | 285 |
+| Magic & AOE / Magic Circle | 425 |
+| Magic & AOE / Pillar | 301 |
+| Buffs, Debuffs & Status / Buff & Heal | 414 |
+| Buffs, Debuffs & Status / Debuff & Curse | 58 |
+| Buffs, Debuffs & Status / Shield | 168 |
+| Movement & Action / Spawn & Transform | 4 |
+| Environment & Ambient / Magical Ambient | 2 |
+| Environment & Ambient / Weather & Nature | 6 |
+| UI, Loot & Feedback / Indicator | 154 |
+| UI, Loot & Feedback / Level Up | 73 |
+| UI, Loot & Feedback / Loot & Reward | 286 |
+| UI, Loot & Feedback / Notification | 3 |
+| UI, Loot & Feedback / Sparkle | 3 |
 
 | Pack | FX | Reviewed |
 |---|---|---|
-| 1 | 853 | 599 |
+| 1 | 853 | 791 |
 | 2 | 767 | 543 |
 | 3 | 617 | 428 |
 | 4 | 708 | 419 |
@@ -47,6 +62,7 @@ each library's `_library/library.json`. FX that cannot be identified stay in `_U
 | Library | 1 | 1 |
 | VFXs/1000+ FX Buff,UI...-20261212T020339Z-1-001 | 862 | 660 |
 | VFXs/1000+ UI FX-20261212T020336Z-1-001 | 1413 | 772 |
+| VFXs/200+ Character VFX-20261212T020517Z-1-001 | 781 | 0 |
 | VFXs/35+ FX-20261212T020612Z-1-001 | 46 | 42 |
 | VFXs/490+ FX-20261212T020359Z-1-001 | 25 | 16 |
 | VFXs/50+ Shadow Character VFX-20261212T020607Z-1-001 | 352 | 26 |

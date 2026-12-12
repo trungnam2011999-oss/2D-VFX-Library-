@@ -67,6 +67,18 @@ export interface LibraryTag {
   name: string;
   /** Hex colour of the tag chip (optional for tags created before colours existed). */
   color?: string;
+  /** Id of the tag folder (LibraryData.tagGroups) the tag sits in; none = top level. */
+  group?: string;
+  /** Set by tools/vfx_sort.py on the tags it manages; kept as-is by the app. */
+  key?: string;
+}
+
+/** A folder in the Tag column. Folders only group tags: items are tagged with the tags inside, never the folder. */
+export interface LibraryTagGroup {
+  id: string;
+  name: string;
+  color?: string;
+  key?: string;
 }
 
 export const TAG_COLORS = [
@@ -88,6 +100,8 @@ export const TAG_COLORS = [
 export interface LibraryData {
   version: 1;
   tags: LibraryTag[];
+  /** Folders of the Tag column, in display order. */
+  tagGroups?: LibraryTagGroup[];
   /** item id -> tag ids */
   items: Record<string, string[]>;
   /** item id -> display name chosen by the user (double-click rename). Files on disk are never renamed. */

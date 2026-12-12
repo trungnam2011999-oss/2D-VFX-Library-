@@ -189,3 +189,19 @@
   border-color: #f97316 !important;
   box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.55) !important;
 }
+
+/* Tag folders in the Tag column: the "+ new tag" button shows on hover. */
+.lib-tag-group:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.lib-tag-group .lib-tag-group-add {
+  display: none;
+}
+.lib-tag-group:hover .lib-tag-group-add,
+.lib-tag-group .lib-tag-group-add:focus-visible {
+  display: flex;
+}
+.lib-tag-group .lib-tag-group-add:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f1f5f9;
+}

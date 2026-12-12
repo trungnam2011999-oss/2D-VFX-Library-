@@ -72,6 +72,16 @@ class Taxonomy:
                 if t not in self.cfg['legacy_tags']: errs.append(f'legacy rule {r}: unknown old tag "{t}"')
         for t, e in self.cfg.get('legacy_elements', {}).items():
             if e not in self.elements: errs.append(f'legacy_elements: "{e}" is not an element in the taxonomy')
+        self.merge = {}  # (category id, taxonomy subcategory) -> tag name
+        for cid, tags in self.cfg.get('tag_groups', {}).items():
+            c = self.cats.get(int(cid))
+            if not c: errs.append(f'tag_groups: unknown category {cid}'); continue
+            for tag, subs in tags.items():
+                for sub in subs:
+                    if sub not in c['subcategories']: errs.append(f'tag_groups {cid}/{tag}: "{sub}" is not a subcategory of {cid}')
+                    self.merge[(c['id'], sub)] = tag
+            for sub in c['subcategories']:
+                if (c['id'], sub) not in self.merge: errs.append(f'tag_groups {cid}: subcategory "{sub}" is in no tag')
         lr = self.tx.get('lifecycle_rules', {})
         for k in ('loop_names', 'start_names', 'end_names', 'instant_names', 'short_duration_seconds'):
             if k not in lr: errs.append(f'lifecycle_rules.{k} is missing')
@@ -85,21 +95,12 @@ class Taxonomy:
             if s.lower() == name.lower(): return s
         return None
 
-    # names of the tags written into the app
-    def tag_name(self, kind, **v):
-        fmt = self.cfg['tag_names'][kind]
-        if kind == 'element': v['Element'] = v['element'].capitalize()
-        return fmt.format(**v)
-
-    def all_generated_names(self):
-        n = set()
-        for c in self.cats.values():
-            n.add(self.tag_name('category', **c))
-            for s in c['subcategories']: n.add(self.tag_name('subcategory', short=c['short'], sub=s))
-        for e in self.elements: n.add(self.tag_name('element', element=e))
-        for l in self.tx['tag_dimensions'].get('lifecycle', []): n.add(self.tag_name('lifecycle', lifecycle=l))
-        for s in self.tx['tag_dimensions'].get('size', []): n.add(self.tag_name('size', size=s))
-        return n
+    def tag_of(self, dec):
+        """(category id, tag name) of one decision; the tag is the merged subcategory, or the category name when the
+        subcategory is unknown. None when there is no category."""
+        if not dec or not dec.get('cat'): return None
+        c = self.cats[dec['cat']]
+        return c['id'], (self.merge.get((c['id'], dec['sub'])) if dec.get('sub') else None) or c['name']
 
 
 # ---------- rendered items ----------
@@ -234,7 +235,7 @@ def migrate(tx):
     """Old visual decisions (25 tags) -> category/subcategory/elements, by the ordered rules in vfx_sort_config.json."""
     old = load_json(OLD_DECISIONS, {})
     dec = decisions()
-    rules, els = tx.cfg['legacy_rules'], tx.cfg['legacy_elements']
+    rules, els = tx.cfg['legacy_rules'], tx.cfg.get('legacy_elements', {})
     n_cat = n_review = kept = 0
     for iid, tags in old.items():
         if iid in dec and dec[iid].get('src') == 'visual':
@@ -326,15 +327,8 @@ def results(tx, recompute_sizes=False):
     return res, th
 
 def tag_names_for(tx, r):
-    d = r['dec']
-    if not d or not d.get('cat'): return []
-    c = tx.cats[d['cat']]
-    names = [tx.tag_name('category', **c)]
-    if d.get('sub'): names.append(tx.tag_name('subcategory', short=c['short'], sub=d['sub']))
-    names += [tx.tag_name('element', element=e) for e in d.get('el', [])]
-    if r['lifecycle']: names.append(tx.tag_name('lifecycle', lifecycle=r['lifecycle']))
-    if r['size']: names.append(tx.tag_name('size', size=r['size']))
-    return names
+    t = tx.tag_of(r['dec'])
+    return [t[1]] if t else []
 
 def write_index(tx, res):
     db = sqlite3.connect(INDEX)
@@ -368,56 +362,68 @@ def library_paths(cfg):
             if os.path.isfile(p) and p not in paths: paths.append(p)
     return paths
 
-def colour_for(tx, name):
-    cols = tx.cfg['tag_colors']
+def convert_library(tx, lib, wanted, force=False):
+    """One library dict, in place: removes the old 25 tags, makes one tag folder per category (tagGroups) and tags
+    the FX with their (merged) subcategory tag. Folders and tags made here carry a "key" so a later run finds them
+    again even after the user renamed or recoloured them. FX that already have one of these tags keep what they have
+    (manual sorting in the app wins) unless force is set."""
+    legacy = set(tx.cfg['legacy_tags'])
+    cols = tx.cfg['folder_colors']
+    old_ids = {t['id'] for t in lib['tags'] if t['name'] in legacy and not t.get('key')}
+    items = lib.setdefault('items', {})
+    for iid in list(items):
+        items[iid] = [t for t in items[iid] if t not in old_ids]
+        if not items[iid]: del items[iid]
+    lib['tags'] = [t for t in lib['tags'] if t['id'] not in old_ids]
+    groups = lib.setdefault('tagGroups', [])
+    gby = {g.get('key'): g for g in groups if g.get('key')}
     for c in tx.cats.values():
-        if name == tx.tag_name('category', **c): return cols['category'][(c['id'] - 1) % len(cols['category'])]
-        if any(name == tx.tag_name('subcategory', short=c['short'], sub=s) for s in c['subcategories']): return cols['subcategory']
-    if any(name == tx.tag_name('element', element=e) for e in tx.elements): return cols['element']
-    if any(name == tx.tag_name('lifecycle', lifecycle=l) for l in tx.tx['tag_dimensions'].get('lifecycle', [])): return cols['lifecycle']
-    return cols['size']
+        k = f"cat{c['id']}"
+        if k not in gby:
+            g = {'id': str(uuid.uuid4()), 'name': c['name'], 'color': cols[(c['id'] - 1) % len(cols)], 'key': k}
+            groups.append(g); gby[k] = g
+    # folders in category order, user folders after them
+    groups.sort(key=lambda g: (0, int(g['key'][3:])) if str(g.get('key', '')).startswith('cat') else (1, 0))
+    tby = {t.get('key'): t for t in lib['tags'] if t.get('key')}
+    managed = set()
+    for c in tx.cats.values():
+        names = list(tx.cfg['tag_groups'].get(str(c['id']), {})) + [c['name']]
+        for n in names: managed.add(f"cat{c['id']}/{n}")
+    managed_ids = {t['id'] for k, t in tby.items() if k in managed}
+    added = 0
+    for iid, (cid, name) in wanted.items():
+        cur = items.get(iid, [])
+        if not force and any(t in managed_ids for t in cur): continue
+        k = f'cat{cid}/{name}'
+        if k not in tby:
+            g = gby[f'cat{cid}']
+            t = {'id': str(uuid.uuid4()), 'name': name, 'color': g['color'], 'group': g['id'], 'key': k}
+            lib['tags'].append(t); tby[k] = t; managed_ids.add(t['id'])
+        if force: cur = [t for t in cur if t not in managed_ids]
+        if tby[k]['id'] not in cur: cur = cur + [tby[k]['id']]; added += 1
+        items[iid] = cur
+    # tag order inside each folder: the order of tag_groups, catch-all tag last
+    order = {}
+    for c in tx.cats.values():
+        for n, name in enumerate(list(tx.cfg['tag_groups'].get(str(c['id']), {})) + [c['name']]): order[f"cat{c['id']}/{name}"] = (c['id'], n)
+    lib['tags'].sort(key=lambda t: order.get(t.get('key'), (99, 0)))
+    return added, len(old_ids)
 
-def apply(tx):
+def apply(tx, force=False):
     res, _ = results(tx)
     write_index(tx, res)
-    wanted = {r['item']['id']: tag_names_for(tx, r) for r in res}
-    generated = tx.all_generated_names()
-    legacy = set(tx.cfg['legacy_tags'])
-    # Tag order in the app: categories first, then subcategories, elements, lifecycle, size.
-    order = {n: k for k, n in enumerate(sorted(generated, key=lambda n: (colour_for(tx, n) != tx.cfg['tag_colors']['category'][0] and not re.match(r'\d\d ', n), n)))}
+    wanted = {r['item']['id']: tx.tag_of(r['dec']) for r in res if tx.tag_of(r['dec'])}
     os.makedirs(os.path.join(OUT, 'backups'), exist_ok=True)
     stamp = time.strftime('%Y%m%d-%H%M%S')
     for lib_path in library_paths(tx.cfg):
         lib = load_json(lib_path)
         tag = re.sub(r'[^A-Za-z0-9]+', '_', os.path.relpath(os.path.dirname(os.path.dirname(lib_path)), 'C:/Users/imglo/Downloads'))
         shutil.copy2(lib_path, os.path.join(OUT, 'backups', f'library-{tag}-pre-v2-{stamp}.json'))
-        managed = {t['id'] for t in lib['tags'] if t['name'] in legacy or t['name'] in generated}
-        removed_legacy = sum(1 for t in lib['tags'] if t['name'] in legacy)
-        items = lib.setdefault('items', {})
-        for iid in list(items):
-            items[iid] = [t for t in items[iid] if t not in managed]
-            if not items[iid]: del items[iid]
-        keep = [t for t in lib['tags'] if t['name'] not in legacy]
-        by_name = {t['name']: t for t in keep}
-        used = {n for names in wanted.values() for n in names}
-        for n in sorted(used, key=lambda n: order.get(n, 0)):
-            if n not in by_name:
-                t = {'id': str(uuid.uuid4()), 'name': n, 'color': colour_for(tx, n)}
-                keep.append(t); by_name[n] = t
-        # unused generated tags are dropped so the tag list only shows what is in use
-        keep = [t for t in keep if t['name'] not in generated or t['name'] in used]
-        lib['tags'] = [t for t in keep if t['name'] not in generated] + sorted((t for t in keep if t['name'] in generated), key=lambda t: order.get(t['name'], 0))
-        added = 0
-        for iid, names in wanted.items():
-            for n in names:
-                cur = items.setdefault(iid, [])
-                if by_name[n]['id'] not in cur: cur.append(by_name[n]['id']); added += 1
-        for iid in [k for k, v in items.items() if not v]: del items[iid]
+        added, removed_legacy = convert_library(tx, lib, wanted, force)
         save_json(lib_path, lib)
         print(f'{added} tag assignments, {removed_legacy} old tags removed -> {lib_path}')
-    n_cat = sum(1 for r in res if r['dec'] and r['dec'].get('cat'))
-    save_json(os.path.join(OUT, 'applied_v2.json'), {'count': n_cat, 'at': time.strftime('%Y-%m-%d %H:%M')})
-    print(f'{n_cat} FX with a category; index -> {INDEX}')
+    save_json(os.path.join(OUT, 'applied_v2.json'), {'count': len(wanted), 'at': time.strftime('%Y-%m-%d %H:%M')})
+    print(f'{len(wanted)} FX with a category; index -> {INDEX}')
 
 
 # ---------- reports ----------
@@ -429,8 +435,9 @@ def progress(tx):
     with_cat = [r for r in dec if r['dec'].get('cat')]
     per_cat = {c: sum(1 for r in with_cat if r['dec']['cat'] == c) for c in tx.cats}
     per_src = {s: sum(1 for r in with_cat if r['dec'].get('src') == s) for s in ('legacy', 'visual')}
-    lc = {l: sum(1 for r in res if r['lifecycle'] == l) for l in tx.tx['tag_dimensions']['lifecycle']}
-    sz = {s: sum(1 for r in res if r['size'] == s) for s in tx.tx['tag_dimensions']['size']}
+    per_tag = {}
+    for r in with_cat:
+        cid, name = tx.tag_of(r['dec']); per_tag[(cid, name)] = per_tag.get((cid, name), 0) + 1
     per_pack = {}
     for r in res:
         p = label(r['item']).split('/')[0] if r['item']['name'] != 'vfxs' else 'VFXs/' + r['item']['rel'].split('/')[0]
@@ -438,7 +445,8 @@ def progress(tx):
     applied = load_json(os.path.join(OUT, 'applied_v2.json'), {})
     lines = [
         '# VFX sorting progress (8 gameplay categories)', '',
-        'Sorting follows `fx_sort/vfx_taxonomy.json` (8 categories + subcategories + element/lifecycle/size tags) and replaces',
+        'Sorting follows `fx_sort/vfx_taxonomy.json`: the 8 categories are tag folders in the app, each FX gets one tag (merged',
+        'subcategories, see `tag_groups` in `fx_sort/vfx_sort_config.json`). This replaces',
         'the old 25 tags. FX are sorted **by looking at the rendered thumbnails**, not by file names. Files are never moved',
         '(virtual library): results are in `fx_sort/decisions_v2.json`, `fx_sort/vfx_index.db` and, after `apply`, as tags in',
         "each library's `_library/library.json`. FX that cannot be identified stay in `" + tx.unsorted + "` (no category).", '',
@@ -448,10 +456,9 @@ def progress(tx):
         f'({per_src["legacy"]} converted from the old 25-tag decisions, {per_src["visual"]} sorted visually); '
         f'{len(dec) - len(with_cat)} unclear ({tx.unsorted}).',
         f'- Written to library.json: {applied.get("count", 0)} FX (last: {applied.get("at", "never")}).',
-        f'- Size percentiles of max(width, height): ' + (f'P33={th["P33"]:.0f}, P75={th["P75"]:.0f}, P95={th["P95"]:.0f} over {th["count"]} skeletons' if th else 'not computed'), '',
+        '',
         '| Category | FX |', '|---|---|', *[f'| {c} {tx.cats[c]["name"]} | {k} |' for c, k in per_cat.items()], '',
-        '| Lifecycle | FX |', '|---|---|', *[f'| {k} | {v} |' for k, v in lc.items()], '',
-        '| Size | FX |', '|---|---|', *[f'| {k} | {v} |' for k, v in sz.items()], '',
+        '| Folder / tag | FX |', '|---|---|', *[f'| {tx.cats[c]["name"]} / {n} | {k} |' for (c, n), k in sorted(per_tag.items())], '',
         '| Pack | FX | Reviewed |', '|---|---|---|', *[f'| {p} | {a[0]} | {a[1]} |' for p, a in sorted(per_pack.items())], '',
         '## How to continue', '',
         '1. Render missing thumbnails (needs `npx vite preview --port 4173`), resumable:',
@@ -527,7 +534,7 @@ if __name__ == '__main__':
     if cmd == 'migrate': migrate(tx)
     elif cmd == 'next': build_next(tx)
     elif cmd == 'decide': decide(tx, sys.argv[2], sys.argv[3:])
-    elif cmd == 'apply': apply(tx)
+    elif cmd == 'apply': apply(tx, '--force' in sys.argv)
     elif cmd == 'progress': progress(tx)
     elif cmd == 'explain': explain(tx, ' '.join(sys.argv[2:]))
     elif cmd == 'search': search(tx, sys.argv[2:])

@@ -6,49 +6,314 @@
     "vfx260": "C:/Users/imglo/Downloads/VFXs/260+ VFX/260+ VFX",
     "vfxs": "C:/Users/imglo/Downloads/VFXs"
   },
-  "tag_names": {
-    "category": "{id:02d} {name}",
-    "subcategory": "{short} · {sub}",
-    "element": "{Element}",
-    "lifecycle": "{lifecycle}",
-    "size": "Size {size}"
-  },
-  "tag_colors": {
-    "category": ["#EF4444", "#F97316", "#EAB308", "#8B5CF6", "#22C55E", "#06B6D4", "#14B8A6", "#EC4899"],
-    "subcategory": "#64748B",
-    "element": "#F59E0B",
-    "lifecycle": "#3B82F6",
-    "size": "#94A3B8"
-  },
-  "legacy_tags": ["Arrow", "Assassin", "Buff", "Build Up", "Electric", "Explosion", "Falling Ice", "Fire Wing Divine", "Flame",
-                  "Forces", "Frame", "Grave", "Horizontal", "Rare", "Spin", "Summon", "Sword", "Thorn", "Thunder", "Thrusting",
-                  "Upgrade", "Vertical", "Vortex", "Wave", "Wind"],
+  "legacy_tags": [
+    "Arrow",
+    "Assassin",
+    "Buff",
+    "Build Up",
+    "Electric",
+    "Explosion",
+    "Falling Ice",
+    "Fire Wing Divine",
+    "Flame",
+    "Forces",
+    "Frame",
+    "Grave",
+    "Horizontal",
+    "Rare",
+    "Spin",
+    "Summon",
+    "Sword",
+    "Thorn",
+    "Thunder",
+    "Thrusting",
+    "Upgrade",
+    "Vertical",
+    "Vortex",
+    "Wave",
+    "Wind"
+  ],
   "legacy_rules_note": "Old visual decisions (25 tags) -> category. Rules are tried in order; the first rule whose 'all' tags are all present wins. An item that matches no rule (only element tags, Spin, or skipped) goes back to the visual review queue.",
   "legacy_rules": [
-    {"all": ["Upgrade"], "category": 8, "sub": "LevelUp"},
-    {"all": ["Rare"], "category": 8, "sub": "ChestLoot"},
-    {"all": ["Grave"], "category": 5, "sub": "Curse"},
-    {"all": ["Buff"], "category": 5, "sub": "Buff"},
-    {"all": ["Forces"], "category": 5, "sub": "ShieldBarrier"},
-    {"all": ["Fire Wing Divine"], "category": 5, "sub": "Aura"},
-    {"all": ["Summon"], "category": 4, "sub": "CircleRune"},
-    {"all": ["Vertical"], "category": 4, "sub": "PillarColumn"},
-    {"all": ["Arrow"], "category": 2, "sub": "ArrowBullet"},
-    {"all": ["Horizontal", "Thrusting"], "category": 2, "sub": "BeamLaser"},
-    {"all": ["Build Up"], "category": 2, "sub": "ChargeMuzzle"},
-    {"all": ["Sword"], "category": 1, "sub": "Slash"},
-    {"all": ["Assassin"], "category": 1, "sub": "Slash"},
-    {"all": ["Thrusting"], "category": 1, "sub": "Thrust"},
-    {"all": ["Explosion"], "category": 3, "sub": "Explosion"},
-    {"all": ["Wave"], "category": 3, "sub": "Shockwave"},
-    {"all": ["Thunder"], "category": 4, "sub": null},
-    {"all": ["Thorn"], "category": 4, "sub": null},
-    {"all": ["Vortex"], "category": 4, "sub": null},
-    {"all": ["Frame"], "category": 8, "sub": "IndicatorGuide"},
-    {"all": ["Horizontal"], "category": 2, "sub": null}
+    {
+      "all": [
+        "Upgrade"
+      ],
+      "category": 8,
+      "sub": "LevelUp"
+    },
+    {
+      "all": [
+        "Rare"
+      ],
+      "category": 8,
+      "sub": "ChestLoot"
+    },
+    {
+      "all": [
+        "Grave"
+      ],
+      "category": 5,
+      "sub": "Curse"
+    },
+    {
+      "all": [
+        "Buff"
+      ],
+      "category": 5,
+      "sub": "Buff"
+    },
+    {
+      "all": [
+        "Forces"
+      ],
+      "category": 5,
+      "sub": "ShieldBarrier"
+    },
+    {
+      "all": [
+        "Fire Wing Divine"
+      ],
+      "category": 5,
+      "sub": "Aura"
+    },
+    {
+      "all": [
+        "Summon"
+      ],
+      "category": 4,
+      "sub": "CircleRune"
+    },
+    {
+      "all": [
+        "Vertical"
+      ],
+      "category": 4,
+      "sub": "PillarColumn"
+    },
+    {
+      "all": [
+        "Arrow"
+      ],
+      "category": 2,
+      "sub": "ArrowBullet"
+    },
+    {
+      "all": [
+        "Horizontal",
+        "Thrusting"
+      ],
+      "category": 2,
+      "sub": "BeamLaser"
+    },
+    {
+      "all": [
+        "Build Up"
+      ],
+      "category": 2,
+      "sub": "ChargeMuzzle"
+    },
+    {
+      "all": [
+        "Sword"
+      ],
+      "category": 1,
+      "sub": "Slash"
+    },
+    {
+      "all": [
+        "Assassin"
+      ],
+      "category": 1,
+      "sub": "Slash"
+    },
+    {
+      "all": [
+        "Thrusting"
+      ],
+      "category": 1,
+      "sub": "Thrust"
+    },
+    {
+      "all": [
+        "Explosion"
+      ],
+      "category": 3,
+      "sub": "Explosion"
+    },
+    {
+      "all": [
+        "Wave"
+      ],
+      "category": 3,
+      "sub": "Shockwave"
+    },
+    {
+      "all": [
+        "Thunder"
+      ],
+      "category": 4,
+      "sub": null
+    },
+    {
+      "all": [
+        "Thorn"
+      ],
+      "category": 4,
+      "sub": null
+    },
+    {
+      "all": [
+        "Vortex"
+      ],
+      "category": 4,
+      "sub": null
+    },
+    {
+      "all": [
+        "Frame"
+      ],
+      "category": 8,
+      "sub": "IndicatorGuide"
+    },
+    {
+      "all": [
+        "Horizontal"
+      ],
+      "category": 2,
+      "sub": null
+    }
   ],
-  "legacy_elements": {
-    "Flame": "fire", "Falling Ice": "ice", "Electric": "lightning", "Thunder": "lightning", "Wind": "wind",
-    "Thorn": "nature", "Grave": "dark", "Assassin": "dark", "Fire Wing Divine": "holy"
+  "tag_note": "Only tags are assigned to FX. The 8 categories become folders of the Tag column (tagGroups in library.json). Similar subcategories of the taxonomy are merged into one tag; FX whose category is known but not the subcategory get a tag named like the category. Element, lifecycle and size tags are not written (user's choice).",
+  "folder_colors": [
+    "#EF4444",
+    "#F97316",
+    "#EAB308",
+    "#8B5CF6",
+    "#22C55E",
+    "#06B6D4",
+    "#14B8A6",
+    "#EC4899"
+  ],
+  "tag_groups": {
+    "1": {
+      "Slash": [
+        "Slash",
+        "WeaponTrail",
+        "ComboFinisher"
+      ],
+      "Thrust": [
+        "Thrust"
+      ],
+      "Strike & Claw": [
+        "Smash",
+        "Unarmed",
+        "CreatureAttack"
+      ]
+    },
+    "2": {
+      "Bolt & Orb": [
+        "BoltOrb",
+        "Homing",
+        "Thrown"
+      ],
+      "Arrow & Bullet": [
+        "ArrowBullet"
+      ],
+      "Beam & Lightning": [
+        "BeamLaser",
+        "ChainLightning"
+      ],
+      "Charge": [
+        "ChargeMuzzle"
+      ]
+    },
+    "3": {
+      "Hit & Spark": [
+        "HitImpact",
+        "SparkDebris",
+        "BlockParry"
+      ],
+      "Explosion": [
+        "Explosion",
+        "BreakDestroy"
+      ],
+      "Shockwave & Crack": [
+        "Shockwave",
+        "GroundCrack"
+      ]
+    },
+    "4": {
+      "Magic Circle": [
+        "CircleRune",
+        "NovaRing"
+      ],
+      "Pillar": [
+        "PillarColumn",
+        "UltimateCast"
+      ],
+      "Area & Barrage": [
+        "ZoneField",
+        "Barrage"
+      ]
+    },
+    "5": {
+      "Buff & Heal": [
+        "Buff",
+        "Heal",
+        "Aura"
+      ],
+      "Shield": [
+        "ShieldBarrier"
+      ],
+      "Debuff & Curse": [
+        "DebuffDoT",
+        "CrowdControl",
+        "Curse"
+      ]
+    },
+    "6": {
+      "Dash & Teleport": [
+        "FootstepRun",
+        "JumpLand",
+        "DashDodge",
+        "TeleportBlink"
+      ],
+      "Spawn & Transform": [
+        "SummonSpawn",
+        "Transform"
+      ]
+    },
+    "7": {
+      "Weather & Nature": [
+        "Weather",
+        "Atmosphere",
+        "FloraCritters",
+        "Water",
+        "Fire"
+      ],
+      "Magical Ambient": [
+        "MagicalAmbient"
+      ]
+    },
+    "8": {
+      "Level Up": [
+        "LevelUp"
+      ],
+      "Loot & Reward": [
+        "ChestLoot",
+        "Pickup",
+        "Currency"
+      ],
+      "Sparkle": [
+        "SparkleHighlight"
+      ],
+      "Indicator": [
+        "IndicatorGuide"
+      ],
+      "Notification": [
+        "QuestNotification"
+      ]
+    }
   }
 }
