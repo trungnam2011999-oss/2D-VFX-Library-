@@ -6,50 +6,50 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 
 ## Status
 
-- Rendered: **5324** animations from 3631 skeleton folders (render errors: 9 folders).
-- Sorted: **4845 / 5324** (3646 tagged, 1199 skipped as unclear).
-- Written to library.json: 3646 items (last: 2026-12-12 09:48).
-- Sheets built: 242 (last: `sheet_0242.json`).
+- Rendered: **5429** animations from 3719 skeleton folders (render errors: 11 folders).
+- Sorted: **5408 / 5429** (4096 tagged, 1312 skipped as unclear).
+- Written to library.json: 4096 items (last: 2026-12-12 09:50).
+- Sheets built: 266 (last: `sheet_0266.json`).
 
 | Pack | Animations | Sorted |
 |---|---|---|
 | 1 | 853 | 853 |
-| 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 685 | 685 |
+| 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 790 | 769 |
 | 2 | 767 | 767 |
 | 3 | 617 | 617 |
-| 3.8.75 | 894 | 515 |
+| 3.8.75 | 894 | 894 |
 | 4 | 708 | 708 |
 | 5 | 385 | 385 |
-| 6 | 414 | 314 |
+| 6 | 414 | 414 |
 | Library | 1 | 1 |
 
 | Tag | Items |
 |---|---|
-| Arrow | 100 |
-| Assassin | 115 |
-| Buff | 284 |
+| Arrow | 106 |
+| Assassin | 132 |
+| Buff | 313 |
 | Build Up | 13 |
-| Electric | 159 |
-| Explosion | 1161 |
-| Falling Ice | 115 |
+| Electric | 177 |
+| Explosion | 1355 |
+| Falling Ice | 140 |
 | Fire Wing Divine | 6 |
-| Flame | 461 |
-| Forces | 153 |
-| Frame | 137 |
-| Grave | 34 |
-| Horizontal | 333 |
-| Rare | 132 |
-| Spin | 119 |
-| Summon | 345 |
-| Sword | 329 |
-| Thorn | 85 |
-| Thunder | 29 |
-| Thrusting | 121 |
-| Upgrade | 33 |
-| Vertical | 311 |
-| Vortex | 152 |
-| Wave | 136 |
-| Wind | 94 |
+| Flame | 537 |
+| Forces | 160 |
+| Frame | 158 |
+| Grave | 37 |
+| Horizontal | 408 |
+| Rare | 140 |
+| Spin | 131 |
+| Summon | 382 |
+| Sword | 354 |
+| Thorn | 110 |
+| Thunder | 31 |
+| Thrusting | 152 |
+| Upgrade | 35 |
+| Vertical | 347 |
+| Vortex | 157 |
+| Wave | 157 |
+| Wind | 96 |
 
 ## How to continue
 
@@ -87,6 +87,8 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/dun_gudingzhi`: no thumbnails
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/judunbing_skill1_2`: no thumbnails
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/貂蝉技能002`: no thumbnails
+- `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/锦帆贼_skill1`: no thumbnails
+- `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/shandianzi1`: no thumbnails
 - `6/FX_liyuanfang_Critical`: no thumbnails
 - `6/FX_mengpo_Active_A_Damaged`: no thumbnails
 - `6/FX_wangzhaojun_Attack_A`: no thumbnails
