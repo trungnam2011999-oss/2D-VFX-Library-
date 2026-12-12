@@ -2521,7 +2521,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 </button>
                 <button type="button" onClick={() => { setRemoveTagOpen((v) => !v); setBulkTagOpen(false); }} aria-expanded={removeTagOpen} style={selBtn()} title="Remove the selected thumbnails from a tag">
                   <X className="w-3.5 h-3.5" />
-                  Remove from tag
+                  Remove from this tag
                   <ChevronDown className="w-3.5 h-3.5" />
                 </button>
                 {pickedSpine.length > 0 && (
