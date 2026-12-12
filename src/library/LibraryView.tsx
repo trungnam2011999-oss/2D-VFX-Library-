@@ -744,9 +744,11 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   // ---------- Derived data ----------
   const rootName = root?.name ?? '';
+  // Picking "Untagged" on the left shows the untagged sequences too (they are hidden otherwise).
+  const wantUntagged = tagFilter.has('__untagged');
   const shownSeqItems = useMemo(
-    () => (showAllSeq ? seqItems : seqItems.filter((q) => (data.items[q.id]?.length ?? 0) > 0)),
-    [showAllSeq, seqItems, data.items]
+    () => (showAllSeq || wantUntagged ? seqItems : seqItems.filter((q) => (data.items[q.id]?.length ?? 0) > 0)),
+    [showAllSeq, wantUntagged, seqItems, data.items]
   );
   const hiddenSeqCount = seqItems.length - shownSeqItems.length;
   const tree = useMemo(
@@ -862,7 +864,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       }
       if (tagView === 'selected' && tagFilter.size > 0) {
         const ids = data.items[it.id] ?? [];
-        if (!ids.some((t) => tagFilter.has(t))) return false;
+        // "Untagged" in the filter keeps the items that have no tag
+        if (!ids.some((t) => tagFilter.has(t)) && !(ids.length === 0 && tagFilter.has('__untagged'))) return false;
       }
       if (!q) return true;
       const lb = (data.labels?.[it.id] ?? it.label).toLowerCase();
