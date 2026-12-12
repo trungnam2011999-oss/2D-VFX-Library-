@@ -1119,6 +1119,21 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     clearChecked();
   };
 
+  /** Removes every checked item from the given tags (the tags picked on the left), then clears the selection. */
+  const removeCheckedFrom = (tagIds: string[]) => {
+    let n = 0;
+    for (const id of checked) {
+      const cur = dataRef.current.items[id] ?? [];
+      let hit = false;
+      for (const t of tagIds) if (cur.includes(t)) { setItemTag(id, t, false); hit = true; }
+      if (hit) n++;
+    }
+    const names = tagIds.map((t) => dataRef.current.tags.find((x) => x.id === t)?.name ?? 'tag').join(', ');
+    showToast(`Removed ${n} item${n === 1 ? '' : 's'} from ${names}.`);
+    setRemoveTagOpen(false);
+    clearChecked();
+  };
+
   /** Re-renders the thumbnails of several spine items one after the other (one rescan at the end). */
   const rerenderMany = async (items: LibraryItem[]) => {
     if (!root || rerendering || items.length === 0) return;
@@ -2519,11 +2534,23 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   Assign tag
                   <ChevronDown className="w-3.5 h-3.5" />
                 </button>
-                <button type="button" onClick={() => { setRemoveTagOpen((v) => !v); setBulkTagOpen(false); }} aria-expanded={removeTagOpen} style={selBtn()} title="Remove the selected thumbnails from a tag">
-                  <X className="w-3.5 h-3.5" />
-                  Remove from this tag
-                  <ChevronDown className="w-3.5 h-3.5" />
-                </button>
+                {(() => {
+                  // "This tag" = the tags picked on the left. With none picked the button lists the tags instead.
+                  const picked = [...tagFilter].filter((id) => data.tags.some((t) => t.id === id));
+                  const names = picked.map((id) => data.tags.find((t) => t.id === id)!.name).join(', ');
+                  return picked.length > 0 ? (
+                    <button type="button" onClick={() => removeCheckedFrom(picked)} style={selBtn()} title={`Remove the ${checked.size} selected item${checked.size === 1 ? '' : 's'} from ${names}`}>
+                      <X className="w-3.5 h-3.5" />
+                      Remove from this tag
+                    </button>
+                  ) : (
+                    <button type="button" onClick={() => { setRemoveTagOpen((v) => !v); setBulkTagOpen(false); }} aria-expanded={removeTagOpen} style={selBtn()} title="Pick a tag on the left, or choose the tag here">
+                      <X className="w-3.5 h-3.5" />
+                      Remove from this tag
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    </button>
+                  );
+                })()}
                 {pickedSpine.length > 0 && (
                   <button type="button" disabled={!!rerendering} onClick={() => void rerenderMany(pickedSpine)} style={selBtn()} title="Render the thumbnails again with the current framing">
                     <RefreshCw className="w-3.5 h-3.5" />
