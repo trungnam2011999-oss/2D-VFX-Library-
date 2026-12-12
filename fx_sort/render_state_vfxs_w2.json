@@ -933,6 +933,163 @@
     "daoguang",
     "diquan"
    ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/ELE/xiandengsishi_phyattack": {
+   "items": [
+    {
+     "id": "4ead3499-ae43-42c1-a1c8-8d152974731d::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_ELE_xiandengsishi_phyattack__animation__default.png",
+     "dur": 0.699999988079071
+    }
+   ],
+   "hints": [
+    "tx_1",
+    "tx_2"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/ELE/xiandengsishi_skill4001": {
+   "items": [
+    {
+     "id": "0053d1ce-cb60-41f1-b3d2-957123b29b87::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_ELE_xiandengsishi_skill4001__animation__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "tx_2",
+    "tx_3"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/ELE/xiangbing_phyattack001": {
+   "items": [
+    {
+     "id": "54b300c2-a614-443f-8345-653c7306021a::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_ELE_xiangbing_phyattack001__animation__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "tx"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/ELE/xiangbing_skill2": {
+   "items": [
+    {
+     "id": "9a6c952f-3ea7-451d-bb42-fe39df43af91::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_ELE_xiangbing_skill2__animation__default.png",
+     "dur": 1.833299994468689
+    }
+   ],
+   "hints": [
+    "tx_2",
+    "tx_3",
+    "tx_4"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/ELE/yaowangjinzhen001": {
+   "items": [
+    {
+     "id": "c03c68fe-75e9-49ed-adcc-b6e400000c08::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_ELE_yaowangjinzhen001__animation__default.png",
+     "dur": 4.400000095367432
+    }
+   ],
+   "hints": [
+    "_0051_stage",
+    "cgyx",
+    "dd",
+    "qq",
+    "tx_gdqun",
+    "tx_xlh (2)",
+    "xingxing",
+    "xz"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/ELE/yishi_skill2_001": {
+   "items": [
+    {
+     "id": "895846e7-f795-4401-a609-900e2db5c5d5::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_ELE_yishi_skill2_001__animation__default.png",
+     "dur": 1.399999976158142
+    }
+   ],
+   "hints": [
+    "yishi_skill2_shouji"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/ELE/zhayaobing_skill1_001": {
+   "items": [
+    {
+     "id": "a6b2ccc3-23cc-4aec-945a-695fb97927be::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_ELE_zhayaobing_skill1_001__animation__default.png",
+     "dur": 2.166599988937378
+    }
+   ],
+   "hints": [
+    "tx",
+    "tx_2"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/ELE/zhayaobing_skill2_001": {
+   "items": [
+    {
+     "id": "49faf8cc-ead8-4e7d-8f9a-e93b1431bcd4::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_ELE_zhayaobing_skill2_001__animation__default.png",
+     "dur": 0.6000000238418579
+    }
+   ],
+   "hints": [
+    "tx_2",
+    "tx_3"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/ELE/zhenfashi_phyattack": {
+   "items": [
+    {
+     "id": "bfb6433b-41b6-4e54-8291-64274503c8c4::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_ELE_zhenfashi_phyattack__animation__default.png",
+     "dur": 1.1332999467849731
+    }
+   ],
+   "hints": [
+    "bao",
+    "guangzhu"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/ELE/zhenfashi_skill2": {
+   "items": [
+    {
+     "id": "59ce715b-9172-4d45-adb1-ef4edb6bab60::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_ELE_zhenfashi_skill2__animation__default.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "bao",
+    "guangdian",
+    "guangzhu",
+    "zidan"
+   ]
   }
  },
  "errors": {
