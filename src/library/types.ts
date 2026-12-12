@@ -106,6 +106,8 @@ export interface LibraryData {
   items: Record<string, string[]>;
   /** item id -> display name chosen by the user (double-click rename). Files on disk are never renamed. */
   labels?: Record<string, string>;
+  /** PNG sequence id -> frame count, to find a tagged sequence again after it was moved in Explorer. */
+  seqFrames?: Record<string, number>;
 }
 
 /** Stable key of a loaded bundle (bundle.id changes every session). */

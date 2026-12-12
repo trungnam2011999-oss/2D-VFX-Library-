@@ -304,7 +304,9 @@ export class SharedLibrary {
     for (const [k, v] of Object.entries(data.items)) items[f(k)] = v;
     const labels: Record<string, string> = {};
     for (const [k, v] of Object.entries(data.labels ?? {})) labels[f(k)] = v;
-    return { ...data, items, labels };
+    const seqFrames: Record<string, number> = {};
+    for (const [k, v] of Object.entries(data.seqFrames ?? {})) seqFrames[f(k)] = v;
+    return { ...data, items, labels, seqFrames };
   }
 
   private toLocal(data: LibraryData) {

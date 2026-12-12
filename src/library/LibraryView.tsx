@@ -257,6 +257,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const dataRef = useRef(data);
   dataRef.current = data;
   const saveTimer = useRef<number | undefined>(undefined);
+  const relinkRef = useRef<((all: SeqItem[]) => void) | null>(null);
   // The shared library (library-data/library.json + pack metas), or null when only the root's own file is used.
   const sharedRef = useRef<SharedLibrary | null>(null);
   const [savedWhere, setSavedWhere] = useState('_library/library.json');
@@ -322,7 +323,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           }
         )
           .then((all) => {
-            if (token === scanToken.current) setSeqItems(all);
+            if (token !== scanToken.current) return;
+            setSeqItems(all);
+            relinkRef.current?.(all);
           })
           .catch(() => undefined)
           .finally(() => {
@@ -418,6 +421,78 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     },
     [root, persist]
   );
+
+  /**
+   * PNG sequence ids hold their folder path, so a sequence moved in Explorer comes back with a new id and no tags.
+   * After a full sequence scan: a tagged id that no longer exists moves to the one untagged sequence with the same
+   * name, extension and frame count (only when that match is unique on both sides). Frame counts of tagged
+   * sequences are kept in seqFrames for this.
+   */
+  relinkRef.current = (all: SeqItem[]) => {
+    const cur = dataRef.current;
+    const present = new Map(all.map((q) => [q.id, q]));
+    const frames = { ...(cur.seqFrames ?? {}) };
+    let changed = false;
+    for (const q of all) {
+      if (cur.items[q.id]?.length && frames[q.id] !== q.seq.frames.length) {
+        frames[q.id] = q.seq.frames.length;
+        changed = true;
+      }
+    }
+    const nameOf = (id: string) => id.split('::').slice(2).join('::').toLowerCase();
+    const known = (id: string) => id.startsWith('seq::') && !id.startsWith('seq::@');
+    const lost = [...new Set([...Object.keys(cur.items), ...Object.keys(cur.labels ?? {})])].filter(
+      (id) => known(id) && !present.has(id) && (cur.items[id]?.length || cur.labels?.[id])
+    );
+    const free = all.filter((q) => !cur.items[q.id]?.length && !cur.labels?.[q.id]);
+    const sig = (name: string, n: number | undefined) => `${name}|${n ?? '?'}`;
+    const freeBy = new Map<string, SeqItem[]>();
+    for (const q of free) {
+      for (const k of [sig(nameOf(q.id), q.seq.frames.length), sig(nameOf(q.id), undefined)]) {
+        freeBy.set(k, [...(freeBy.get(k) ?? []), q]);
+      }
+    }
+    const lostBy = new Map<string, string[]>();
+    for (const id of lost) {
+      const k = sig(nameOf(id), frames[id]);
+      lostBy.set(k, [...(lostBy.get(k) ?? []), id]);
+    }
+    const items = { ...cur.items };
+    const labels = { ...(cur.labels ?? {}) };
+    let moved = 0;
+    const taken = new Set<string>();
+    for (const [k, ids] of lostBy) {
+      if (ids.length !== 1) continue;
+      const from = ids[0];
+      let cands = (freeBy.get(k) ?? []).filter((q) => !taken.has(q.id));
+      if (cands.length > 1) {
+        // same name elsewhere too: keep the ones closest to where it was (most leading folders in common)
+        const was = from.split('::')[1].split('/');
+        const near = (q: SeqItem) => {
+          const now = q.id.split('::')[1].split('/');
+          let n = 0;
+          while (n < was.length && n < now.length && was[n] === now[n]) n++;
+          return n;
+        };
+        const best = Math.max(...cands.map(near));
+        cands = cands.filter((q) => near(q) === best);
+      }
+      if (cands.length !== 1) continue;
+      const to = cands[0].id;
+      taken.add(to);
+      if (items[from]) items[to] = items[from];
+      if (labels[from]) labels[to] = labels[from];
+      delete items[from];
+      delete labels[from];
+      frames[to] = cands[0].seq.frames.length;
+      delete frames[from];
+      moved++;
+    }
+    for (const id of Object.keys(frames)) if (known(id) && !present.has(id) && !items[id]) delete frames[id];
+    if (!moved && !changed) return;
+    commitData({ ...cur, items, labels, seqFrames: frames });
+    if (moved) showToast(`${moved} moved sequence${moved > 1 ? 's' : ''} found again: tags kept.`);
+  };
 
   const addTag = useCallback(
     (name: string, group?: string | null): boolean => {
