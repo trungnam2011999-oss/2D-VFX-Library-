@@ -18,9 +18,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path  # noqa: E402
 
-SCRIPT = os.environ.get('SPINE_MERGE_SCRIPT', r'C:\Users\imglo\Downloads\gemini-code-1797084870879.py')
+SCRIPT = os.environ.get('SPINE_MERGE_SCRIPT', str(Path(__file__).resolve().parents[1] / 'spine_merge.py'))
 SPINE = os.environ.get('SPINE_EXE', r'C:\Program Files\Spine\Spine.com')
 VFXS = Path(r'C:\Users\imglo\Downloads\VFXs')
 KEEP = os.environ.get('SPINE_MERGE_KEEP')
@@ -234,6 +234,34 @@ class MergeUnitTests(unittest.TestCase):
         m = self.merge(skel(), src)
         self.assertEqual(m['skins'][0]['attachments']['glow_2']['glow']['vertices'], [0, 0, 10, 0, 10, 10])
 
+    def test_image_name_clash_gets_own_folder(self):
+        with tempfile.TemporaryDirectory() as t:
+            src_dir, dst_dir = Path(t, 'src'), Path(t, 'dst')
+            src_dir.mkdir(); dst_dir.mkdir()
+            (src_dir / 'glow.png').write_bytes(b'source')
+            (dst_dir / 'glow.png').write_bytes(b'target')
+            (src_dir / 'same.png').write_bytes(b'same')
+            (dst_dir / 'same.png').write_bytes(b'same')
+            src = skel()
+            atts = src['skins'][0]['attachments']
+            atts['line'] = {'same': {'x': 0}}
+            m = self.merge(skel(), src, src_images_dir=src_dir, dst_images_dir=dst_dir, image_prefix='fx')
+            new = m['skins'][0]['attachments']
+            self.assertEqual(new['glow_2']['glow']['path'], 'fx/glow')
+            self.assertEqual((dst_dir / 'fx' / 'glow.png').read_bytes(), b'source')
+            self.assertEqual((dst_dir / 'glow.png').read_bytes(), b'target', 'target image overwritten')
+            self.assertNotIn('path', new['line_2']['same'])
+
+    def test_sequence_images_copied(self):
+        with tempfile.TemporaryDirectory() as t:
+            src_dir, dst_dir = Path(t, 'src'), Path(t, 'dst')
+            src_dir.mkdir(); dst_dir.mkdir()
+            for i in range(1, 4): (src_dir / f'fire{i:02d}.png').write_bytes(b'f')
+            src = skel()
+            src['skins'][0]['attachments']['clip'] = {'fire': {'sequence': {'count': 3, 'start': 1, 'digits': 2}}}
+            self.merge(skel(), src, src_images_dir=src_dir, dst_images_dir=dst_dir)
+            self.assertEqual(sorted(p.name for p in dst_dir.iterdir()), ['fire01.png', 'fire02.png', 'fire03.png'])
+
     def test_images_copied(self):
         with tempfile.TemporaryDirectory() as t:
             src_dir, dst_dir = Path(t, 'src'), Path(t, 'dst')
@@ -351,6 +379,94 @@ class SpineCliTests(unittest.TestCase):
         _, w = self.load('weighted')
         _, e = self.load('events')
         self.assertEqual(len(back['animations']), len(w['animations']) + len(e['animations']))
+
+
+    # ---------------- other Spine versions
+
+    def run_script(self, *args):
+        r = subprocess.run([sys.executable, SCRIPT, *map(str, args), '--spine-exe', SPINE],
+                           capture_output=True, text=True, timeout=1800, encoding='utf-8', errors='replace')
+        return r.returncode, r.stdout + r.stderr
+
+    def project_41(self, key, work):
+        """A Spine 4.1 project made from a library sample (in the test folder)."""
+        _, data = self.load(key)
+        j = work / f'{key}41.json'
+        j.write_text(json.dumps(data), encoding='utf-8')
+        code, out = cli('-u', '4.1.24', '-i', str(j), '-o', str(work / f'{key}41.spine'), '-r', key)
+        self.assertEqual(code, 0, out[-800:])
+        return work / f'{key}41.spine', data
+
+    def export_json(self, project, work):
+        code, out = cli('-u', '4.1.24', '-i', str(project), '-o', str(work / 'export'), '-e', 'json')
+        self.assertEqual(code, 0, out[-800:])
+        return json.loads(next((work / 'export').rglob('*.json')).read_text(encoding='utf-8'))
+
+    def test_json_38_into_41_project(self):
+        work = self.tmp / 'v38_41'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        target, tdata = self.project_41('events', work)
+        src = find(SAMPLES['weighted'])            # Spine 3.8.75 JSON straight from the library
+        sdata = json.loads(src.read_text(encoding='utf-8'))
+        self.assertTrue(sdata['skeleton']['spine'].startswith('3.8'))
+        code, out = self.run_script('--source', src, '--target', target, '--output', work / 'merged.spine',
+                                    '--dst-images', work / 'images', '--wrap-bone', 'IMPORTED_FX')
+        self.assertEqual(code, 0, out[-2500:])
+        self.assertIn('Kết quả: Spine 4.1.24', out)
+        back = self.export_json(work / 'merged.spine', work)
+        self.assertTrue(back['skeleton']['spine'].startswith('4.1'))
+        self.assertEqual(len(back['animations']), len(tdata['animations']) + len(sdata['animations']))
+        self.assertIn('IMPORTED_FX', [b['name'] for b in back['bones']])
+        self.assertEqual(problems(back), [])
+        self.assertTrue(any((work / 'images').rglob('*.png')), 'source images not copied')
+
+    def test_old_36_data_file_gives_clear_error(self):
+        skel = next(iter(sorted((VFXS / '200+ Character VFX-20261212T020517Z-1-001').rglob('effect_skill0.skel'))), None)
+        if not skel: self.skipTest('no 3.6 .skel sample')
+        work = self.tmp / 'v36'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        code, out = self.run_script('--source', skel, '--target', find(SAMPLES['events']), '--output', work / 'x.json', '--no-images')
+        self.assertNotEqual(code, 0)
+        self.assertIn('.spine', out.splitlines()[-1])
+
+    def test_spine_36_project_into_41_json(self):
+        """A Spine 3.6 project opens in 4.1 and is merged as 4.1 data."""
+        proj = next(iter(sorted((VFXS / '200+ Character VFX-20261212T020517Z-1-001').rglob('10001/skeleton.spine'))), None)
+        if not proj: self.skipTest('no 3.6 .spine sample')
+        work = self.tmp / 'v36_41'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        shutil.copy2(proj, work / 'old36.spine')      # a copy: the library project is never written
+        _, tdata = self.load('events')
+        tj = work / 'target41.json'
+        tj.write_text(json.dumps(tdata), encoding='utf-8')
+        code, out = self.run_script('--source', work / 'old36.spine', '--target', tj, '--output', work / 'merged.json', '--no-images')
+        self.assertEqual(code, 0, out[-2500:])
+        self.assertIn('Nguồn: Spine 3.6', out)
+        merged = json.loads((work / 'merged.json').read_text(encoding='utf-8'))
+        self.assertTrue(merged['skeleton']['spine'].startswith('4.1'))
+        self.assertGreater(len(merged['animations']), len(tdata['animations']))
+        self.assertEqual(problems(merged), [])
+        back, _ = self.roundtrip('v36_41_check', merged)
+        self.assertEqual(sorted(back['animations']), sorted(merged['animations']))
+
+    def test_cannot_go_down_a_version(self):
+        work = self.tmp / 'down'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        _, sdata = self.load('weighted')               # 4.1 JSON
+        sj = work / 'src41.json'
+        sj.write_text(json.dumps(sdata), encoding='utf-8')
+        tgt = find(SAMPLES['events'])                  # 3.8 JSON
+        code, out = self.run_script('--source', sj, '--target', tgt, '--output', work / 'x.json',
+                                    '--spine-version', '3.8.75', '--no-images')
+        self.assertNotEqual(code, 0)
+        self.assertIn('không hạ version', out)
+        self.assertFalse((work / 'x.json').exists())
+
+    def test_output_must_differ_from_target(self):
+        tgt = find(SAMPLES['events'])
+        code, out = self.run_script('--source', tgt, '--target', tgt, '--output', tgt)
+        self.assertNotEqual(code, 0)
+        self.assertIn('--output', out)
 
 
 if __name__ == '__main__':
