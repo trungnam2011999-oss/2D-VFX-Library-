@@ -6,47 +6,47 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 
 ## Status
 
-- Rendered: **3093** animations from 1915 skeleton folders (render errors: 0 folders).
-- Sorted: **3039 / 3093** (2334 tagged, 705 skipped as unclear).
-- Written to library.json: 2334 items (last: 2026-12-12 09:17).
-- Sheets built: 136 (last: `sheet_0136.json`).
+- Rendered: **3187** animations from 1963 skeleton folders (render errors: 0 folders).
+- Sorted: **3183 / 3187** (2432 tagged, 751 skipped as unclear).
+- Written to library.json: 2432 items (last: 2026-12-12 09:19).
+- Sheets built: 142 (last: `sheet_0142.json`).
 
 | Pack | Animations | Sorted |
 |---|---|---|
 | 1 | 853 | 853 |
 | 2 | 767 | 767 |
 | 3 | 617 | 617 |
-| 3.8.75 | 428 | 421 |
-| 4 | 427 | 380 |
+| 3.8.75 | 466 | 466 |
+| 4 | 483 | 479 |
 | 6 | 1 | 1 |
 
 | Tag | Items |
 |---|---|
 | Arrow | 75 |
 | Assassin | 67 |
-| Buff | 136 |
+| Buff | 149 |
 | Build Up | 2 |
-| Electric | 94 |
-| Explosion | 746 |
-| Falling Ice | 78 |
+| Electric | 101 |
+| Explosion | 767 |
+| Falling Ice | 85 |
 | Fire Wing Divine | 6 |
-| Flame | 305 |
-| Forces | 71 |
-| Frame | 66 |
+| Flame | 317 |
+| Forces | 76 |
+| Frame | 69 |
 | Grave | 26 |
-| Horizontal | 217 |
-| Rare | 123 |
-| Spin | 62 |
-| Summon | 232 |
-| Sword | 154 |
+| Horizontal | 220 |
+| Rare | 124 |
+| Spin | 66 |
+| Summon | 252 |
+| Sword | 173 |
 | Thorn | 52 |
-| Thunder | 23 |
-| Thrusting | 73 |
+| Thunder | 24 |
+| Thrusting | 80 |
 | Upgrade | 33 |
-| Vertical | 199 |
-| Vortex | 95 |
-| Wave | 89 |
-| Wind | 54 |
+| Vertical | 209 |
+| Vortex | 100 |
+| Wave | 92 |
+| Wind | 56 |
 
 ## How to continue
 

@@ -8449,5 +8449,390 @@
  "b69eb604-4b83-4e27-8c13-150581723164::default::idle_1": [],
  "fb63c17d-88ad-487e-9a3c-9b387a8c0526::default::md_atk_mingzhong": [
   "Explosion"
- ]
+ ],
+ "2989186f-830f-44c5-ae99-af9574147bed::default::md_atk_mingzhong": [
+  "Explosion"
+ ],
+ "fb63c17d-88ad-487e-9a3c-9b387a8c0526::default::md_skill_buff1": [
+  "Buff",
+  "Flame"
+ ],
+ "2989186f-830f-44c5-ae99-af9574147bed::default::md_skill_buff1": [
+  "Buff",
+  "Flame"
+ ],
+ "fb63c17d-88ad-487e-9a3c-9b387a8c0526::default::md_skill_buff2": [
+  "Buff",
+  "Summon"
+ ],
+ "2989186f-830f-44c5-ae99-af9574147bed::default::md_skill_buff2": [
+  "Buff",
+  "Summon"
+ ],
+ "fb63c17d-88ad-487e-9a3c-9b387a8c0526::default::md_up_mingzhong": [
+  "Explosion"
+ ],
+ "2989186f-830f-44c5-ae99-af9574147bed::default::md_up_mingzhong": [
+  "Explosion"
+ ],
+ "54506da7-1833-4aff-8299-136c6530dc7f::default::skill1_buff": [],
+ "30979de1-3f9f-4a1f-9ef2-f3620840fc76::default::skill3_hit": [
+  "Wind",
+  "Vortex"
+ ],
+ "6850986e-570e-465e-a27f-ccdbbaa44156::default::blue": [
+  "Sword",
+  "Falling Ice"
+ ],
+ "6850986e-570e-465e-a27f-ccdbbaa44156::default::purple": [
+  "Sword",
+  "Falling Ice"
+ ],
+ "6850986e-570e-465e-a27f-ccdbbaa44156::default::red": [
+  "Sword",
+  "Falling Ice"
+ ],
+ "e8ab60f5-6151-42d7-8e28-c085e43686a1::default::skill0_hit": [
+  "Thunder"
+ ],
+ "fa178e5b-3ec2-4112-9ae3-9cd32a2a2e3d::default::skill1_wu": [],
+ "fa178e5b-3ec2-4112-9ae3-9cd32a2a2e3d::default::skill1_wu2": [],
+ "b23821d8-6d4f-4986-9459-f30a95b100a6::default::skill0": [
+  "Sword",
+  "Explosion"
+ ],
+ "5f06dd08-5122-4c96-947c-581a182fa8b0::default::skill0": [
+  "Sword"
+ ],
+ "1e2aada1-4c75-4ba6-b3cd-137c8ce09b96::default::skill1": [
+  "Explosion"
+ ],
+ "aa9af085-478a-461d-9aee-239d000d82ca::default::skill0_hit": [
+  "Explosion"
+ ],
+ "93ed55e6-419e-4074-a1d6-afa37e67cd4b::default::skill1": [
+  "Sword",
+  "Thrusting"
+ ],
+ "82281c34-c0a2-473c-a71f-c453fb66ed99::default::skill1_juqi": [
+  "Wave",
+  "Frame"
+ ],
+ "a08c3cd5-8192-4789-9a8d-cc67d78b0b10::default::skill1_juqi": [
+  "Wave",
+  "Horizontal"
+ ],
+ "8e8bc962-3344-47a1-9751-87085553cb9a::default::animation": [],
+ "c9ee9041-a39e-4eb6-bf27-161f3c7ad789::default::skill0": [
+  "Explosion"
+ ],
+ "45333b69-4eda-4770-9f99-256ba00bcd31::default::skill1": [
+  "Electric"
+ ],
+ "6ac0d689-4376-491c-bba6-4ce8411f04c0::default::skill2": [
+  "Vortex",
+  "Summon"
+ ],
+ "6eaf48d7-788f-4458-8219-c19a3f280c26::default::skill0": [],
+ "21d1ffb2-5866-400d-a39f-c4334740231d::default::skill1": [
+  "Explosion"
+ ],
+ "d51bebdf-79f7-498d-852b-208875761452::default::skill0": [],
+ "5ec98aec-3ba9-48ab-8512-7d04f7be672f::default::skill2": [
+  "Summon",
+  "Falling Ice"
+ ],
+ "939496fc-ccec-4242-b22a-01308df09185::default::skill2": [],
+ "ed925f6e-82d6-445d-9a2b-fef13549886b::default::skill0": [
+  "Summon",
+  "Frame"
+ ],
+ "c6c48fea-183b-4aa0-ab0c-7a5c80eca3cc::default::skill1_hit": [],
+ "e19c5847-246b-4bfa-981d-025a44c1793e::default::skill1_hit": [
+  "Explosion"
+ ],
+ "734ec19a-fdf4-481a-ad79-327f85c3a436::default::animation": [],
+ "250157e6-e381-4c50-a23c-fbc381d75a09::default::skill1_back": [
+  "Summon"
+ ],
+ "250157e6-e381-4c50-a23c-fbc381d75a09::default::skill1_hit_back": [
+  "Summon"
+ ],
+ "250157e6-e381-4c50-a23c-fbc381d75a09::default::skill3": [
+  "Summon"
+ ],
+ "250157e6-e381-4c50-a23c-fbc381d75a09::default::skill3_hit": [
+  "Summon"
+ ],
+ "aec40461-93e0-43a2-9649-9e9c4b024acc::default::skill3_back": [],
+ "65c1820d-b6ea-43a4-9e6e-22b882294150::default::skill1": [
+  "Summon"
+ ],
+ "1b6ab9f9-4375-44a2-a919-cb91b3c6cef7::default::skill2": [],
+ "54ae637a-cf13-4b01-8d8c-dbbd3634b6cd::default::animation": [
+  "Vertical"
+ ],
+ "612a6186-3059-45c3-88ae-f75c80a03999::default::skill2": [
+  "Thrusting",
+  "Horizontal"
+ ],
+ "be80fc76-4c6d-428b-9bbf-6c3034c7215e::default::skill1": [],
+ "a8e25806-1c48-4bb8-ac90-a566083c3860::default::skill1": [
+  "Forces",
+  "Electric"
+ ],
+ "09d12ad9-9bd4-422c-93c7-d2e093e6db4e::default::skill1": [
+  "Sword"
+ ],
+ "8dbf3e8a-6e9c-45c4-a337-4744d7f8baae::default::skill2_longci": [
+  "Explosion",
+  "Flame"
+ ],
+ "8136a1f7-3fc4-4ba1-a509-b01b9d29f5ce::default::skill0": [
+  "Sword"
+ ],
+ "8136a1f7-3fc4-4ba1-a509-b01b9d29f5ce::default::skill1": [],
+ "573e5bf5-8938-44fb-ba42-b48e39dd9c84::default::skill1": [],
+ "c5cd0dce-26a0-43b8-9b33-a3b2e3bd0730::default::skill1_hit2": [
+  "Summon"
+ ],
+ "51879bf9-82b2-4b95-9400-5b48c0c55d93::default::skill1": [
+  "Explosion"
+ ],
+ "51879bf9-82b2-4b95-9400-5b48c0c55d93::default::skill2": [],
+ "51879bf9-82b2-4b95-9400-5b48c0c55d93::default::skill3": [
+  "Explosion"
+ ],
+ "51879bf9-82b2-4b95-9400-5b48c0c55d93::default::skill4": [],
+ "7e0705d6-e9a3-4375-8964-266a1f879ede::default::skill1": [
+  "Spin"
+ ],
+ "bc34d612-31b9-4b67-8d4b-d891241c856c::default::luojian": [
+  "Sword",
+  "Falling Ice"
+ ],
+ "bc34d612-31b9-4b67-8d4b-d891241c856c::default::skill1": [
+  "Sword",
+  "Thrusting"
+ ],
+ "bc34d612-31b9-4b67-8d4b-d891241c856c::default::skill3": [
+  "Sword"
+ ],
+ "bc34d612-31b9-4b67-8d4b-d891241c856c::default::skill4": [
+  "Sword"
+ ],
+ "bc34d612-31b9-4b67-8d4b-d891241c856c::default::skill5": [
+  "Sword"
+ ],
+ "bc34d612-31b9-4b67-8d4b-d891241c856c::default::skill6": [
+  "Sword"
+ ],
+ "47b13995-87ed-4e81-8555-22e2e10b813b::default::skill0": [
+  "Sword"
+ ],
+ "7bce6f2a-f70d-4c74-beaf-e781f8e3ea8a::default::skill1_huanjing": [
+  "Wave"
+ ],
+ "e69ef6b8-15c5-4c46-ba56-e2f293e8269d::default::skill1_xuli": [],
+ "3dc51784-64d0-4066-8e61-c931dcb9aa35::default::skill1_kaishi_xiaoshi": [],
+ "3dc51784-64d0-4066-8e61-c931dcb9aa35::default::skill1_lizixunhuan": [],
+ "0b5294b2-b3fc-4b58-82f1-61f33f6666cf::default::skill1_shenjian": [
+  "Sword",
+  "Thrusting"
+ ],
+ "583f564c-b709-4795-bce6-b53150cb2b57::default::skill0": [
+  "Forces",
+  "Electric"
+ ],
+ "583f564c-b709-4795-bce6-b53150cb2b57::default::skill0_fly": [
+  "Forces",
+  "Electric"
+ ],
+ "878b42ee-e625-400d-8aea-124f3f1a8fa9::default::skill1": [],
+ "0bef4a50-e413-4449-8599-cfd344d55d87::default::skill2": [],
+ "87774f69-cadd-4f38-acfd-5a5e79f82aea::default::skill1": [
+  "Rare"
+ ],
+ "68840cd1-443b-4892-b15d-3182d45e0b0b::default::skill0": [
+  "Summon",
+  "Frame"
+ ],
+ "dd945cae-73a2-48e9-9e4a-9e77ab766fce::default::animation": [
+  "Sword"
+ ],
+ "96ccf3a8-78c8-4a3b-ba86-d95aae80aa8d::default::skill0": [
+  "Wind",
+  "Spin"
+ ],
+ "39cd2817-9477-49e5-b333-f749f1c07c96::default::animation": [],
+ "685bce0b-ac9a-4a7d-9226-08ac670beebd::default::animation": [],
+ "b8ddd9fd-a21a-49bf-b035-11dd9c588966::default::skill1_hit": [
+  "Flame"
+ ],
+ "55185adf-2a10-49a0-89e6-9b79f35fb040::default::skill1_buff": [
+  "Summon",
+  "Buff"
+ ],
+ "8c8bb551-6113-4de5-b8f1-09663c217294::default::skill1_hit": [],
+ "95258ca2-7283-4116-92de-627343e2f703::default::skill3": [],
+ "6fea3a48-2bcd-4d5f-b939-3fe0ae97817b::default::skill0": [],
+ "44d86ed5-5926-47a3-8eba-48276e3821a1::default::skill1": [
+  "Summon"
+ ],
+ "4c3063ca-6985-4b78-b927-7bdeafdb02f1::default::skill1_hit": [],
+ "9f31e8c0-79df-4843-98da-c8d3ee578138::default::in": [
+  "Vortex"
+ ],
+ "efe4bf52-9e54-4ddc-9209-0c7771dc5b22::default::skill3_fore": [
+  "Flame"
+ ],
+ "5f3813c6-3679-4807-bd7a-bb8185044f77::default::skill2": [],
+ "ba55f190-f5a6-45ef-8292-dd21935c2b48::default::skill0": [
+  "Sword",
+  "Flame"
+ ],
+ "65d3925a-9a40-4f04-a533-0254b8368775::default::animation": [],
+ "4c07cb3f-d881-48c0-b43d-f6ee1f41c539::default::skill2": [],
+ "a4713234-e6ee-4f3b-9df7-0fd00d1795c0::default::skill1": [],
+ "c62394d6-129c-4079-bc65-75b9051726a5::default::animation": [
+  "Sword"
+ ],
+ "8e5633df-3c5d-401e-b31e-c4fdf7056651::default::skill1_ci": [
+  "Horizontal",
+  "Thrusting",
+  "Flame"
+ ],
+ "e218aacc-5517-46c6-b7cf-5d70502cfe6e::default::skill2_longci": [
+  "Explosion",
+  "Flame"
+ ],
+ "eaf1084c-67fb-45e5-aea1-123fa7731a11::default::mzsh_atk_mingzhong1": [
+  "Vertical"
+ ],
+ "6e7298b7-9cd2-4842-9594-065db6e21e05::default::mzsh_atk_mingzhong1": [
+  "Vertical"
+ ],
+ "eaf1084c-67fb-45e5-aea1-123fa7731a11::default::mzsh_atk_mingzhong2": [
+  "Summon",
+  "Vortex"
+ ],
+ "6e7298b7-9cd2-4842-9594-065db6e21e05::default::mzsh_atk_mingzhong2": [
+  "Summon",
+  "Vortex"
+ ],
+ "eaf1084c-67fb-45e5-aea1-123fa7731a11::default::mzsh_skill_mingzhong1": [
+  "Explosion",
+  "Thrusting"
+ ],
+ "6e7298b7-9cd2-4842-9594-065db6e21e05::default::mzsh_skill_mingzhong1": [
+  "Explosion",
+  "Thrusting"
+ ],
+ "eaf1084c-67fb-45e5-aea1-123fa7731a11::default::mzsh_skill_mingzhong2": [],
+ "6e7298b7-9cd2-4842-9594-065db6e21e05::default::mzsh_skill_mingzhong2": [],
+ "eaf1084c-67fb-45e5-aea1-123fa7731a11::default::mzsh_up_mingzhong": [
+  "Vertical",
+  "Electric"
+ ],
+ "6e7298b7-9cd2-4842-9594-065db6e21e05::default::mzsh_up_mingzhong": [
+  "Vertical",
+  "Electric"
+ ],
+ "eaf1084c-67fb-45e5-aea1-123fa7731a11::default::mzsh_up_mingzhong2": [
+  "Summon"
+ ],
+ "6e7298b7-9cd2-4842-9594-065db6e21e05::default::mzsh_up_mingzhong2": [
+  "Summon"
+ ],
+ "eaf1084c-67fb-45e5-aea1-123fa7731a11::default::mzsh_up_mingzhong3": [],
+ "6e7298b7-9cd2-4842-9594-065db6e21e05::default::mzsh_up_mingzhong3": [],
+ "aa992ef4-1da3-4979-8499-5a931b746ffa::default::idle_1": [
+  "Buff",
+  "Spin"
+ ],
+ "ae653f55-b790-4f15-b9a7-eb423094ac5b::default::death_1": [
+  "Explosion"
+ ],
+ "ae653f55-b790-4f15-b9a7-eb423094ac5b::default::death_2": [
+  "Explosion",
+  "Electric"
+ ],
+ "f0326efe-e325-47fa-acae-b36af61355c1::default::idle_1": [
+  "Buff"
+ ],
+ "e6ff27ca-dad7-486b-85dc-27ebf26f0957::default::njrd_atk1_mingzhong": [],
+ "5bdc03a5-e59b-43bf-a081-b5f3145b6b97::default::njrd_atk1_mingzhong": [],
+ "e6ff27ca-dad7-486b-85dc-27ebf26f0957::default::njrd_skill_mingzhong": [],
+ "5bdc03a5-e59b-43bf-a081-b5f3145b6b97::default::njrd_skill_mingzhong": [],
+ "e6ff27ca-dad7-486b-85dc-27ebf26f0957::default::njrd_up_mingzhong": [],
+ "5bdc03a5-e59b-43bf-a081-b5f3145b6b97::default::njrd_up_mingzhong": [],
+ "2b3509f9-e897-466a-9f0d-609b1bc31263::default::death_1": [
+  "Explosion"
+ ],
+ "2b3509f9-e897-466a-9f0d-609b1bc31263::default::death_2": [
+  "Explosion",
+  "Spin"
+ ],
+ "0cc6aea4-e773-467d-bcfd-d69c4ead02e9::default::nkl_skill_dandao": [
+  "Buff"
+ ],
+ "e538bd67-529e-46c9-8869-4767a3fbf7c4::default::nkl_skill_dandao": [
+  "Buff"
+ ],
+ "0cc6aea4-e773-467d-bcfd-d69c4ead02e9::default::nkl_skill_mingzhong": [
+  "Explosion",
+  "Forces"
+ ],
+ "e538bd67-529e-46c9-8869-4767a3fbf7c4::default::nkl_skill_mingzhong": [
+  "Explosion",
+  "Forces"
+ ],
+ "0cc6aea4-e773-467d-bcfd-d69c4ead02e9::default::nkl_up_buff": [
+  "Vertical",
+  "Buff"
+ ],
+ "e538bd67-529e-46c9-8869-4767a3fbf7c4::default::nkl_up_buff": [
+  "Vertical",
+  "Buff"
+ ],
+ "0cc6aea4-e773-467d-bcfd-d69c4ead02e9::default::nkl_up_mingzhong1": [
+  "Vertical"
+ ],
+ "e538bd67-529e-46c9-8869-4767a3fbf7c4::default::nkl_up_mingzhong1": [
+  "Vertical"
+ ],
+ "0cc6aea4-e773-467d-bcfd-d69c4ead02e9::default::nkl_up_mingzhong2": [
+  "Summon"
+ ],
+ "e538bd67-529e-46c9-8869-4767a3fbf7c4::default::nkl_up_mingzhong2": [
+  "Summon"
+ ],
+ "b7d0b3d3-1b3e-47da-b330-e8c1a35684e5::default::nl_buff": [
+  "Buff"
+ ],
+ "d5f49b9b-36cd-43cc-a1b7-02f3b42341e4::default::nl_buff": [
+  "Buff"
+ ],
+ "1945ef97-9a01-48b8-b80a-30613980774c::default::skill1": [
+  "Flame"
+ ],
+ "1945ef97-9a01-48b8-b80a-30613980774c::default::skill4": [
+  "Flame"
+ ],
+ "74689641-bb7f-4072-aa6b-16ac54614ceb::default::skill1": [
+  "Flame",
+  "Falling Ice"
+ ],
+ "74689641-bb7f-4072-aa6b-16ac54614ceb::default::skill4": [
+  "Flame",
+  "Falling Ice"
+ ],
+ "368b5409-7741-4473-82ed-47950f1fc504::default::texiao01": [],
+ "368b5409-7741-4473-82ed-47950f1fc504::default::texiao02": [],
+ "de7be65a-59fe-4a8a-9d94-5182fc42038b::default::skill1": [],
+ "057c5c9e-31cf-4d6d-acfc-581c293b337b::default::skill1": [],
+ "fdd60c3a-fbfe-4aa1-97d5-ac580440e486::default::animation": [
+  "Vertical"
+ ],
+ "458aff1d-627f-42ae-a912-fd161250d637::default::skill0": []
 }
