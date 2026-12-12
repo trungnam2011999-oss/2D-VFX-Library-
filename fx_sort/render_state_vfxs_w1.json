@@ -10339,6 +10339,2548 @@
     "jian",
     "xuan"
    ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_xinyangjuanzhou": {
+   "items": [
+    {
+     "id": "32ad68d2-078e-469f-9f15-9cb61ed4971b::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_xinyangjuanzhou__effect__default_32ad68d2.png",
+     "dur": 1.0299999713897705
+    }
+   ],
+   "hints": [
+    "light",
+    "light_chengse",
+    "pao",
+    "star"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_xixueguanghuan": {
+   "items": [
+    {
+     "id": "c7082810-d16b-451e-97a2-b992f1290c76::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_xixueguanghuan__effect__default_c7082810.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "light_hongse",
+    "shanghaiguanghuan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_xuanfengchui": {
+   "items": [
+    {
+     "id": "dca6f7ac-510d-4502-8776-a20110a510eb::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_xuanfengchui__effect__default_dca6f7ac.png",
+     "dur": 1.4700000286102295
+    }
+   ],
+   "hints": [
+    "dilie",
+    "energy_02",
+    "shitou",
+    "shouji11",
+    "shuye",
+    "tx_a_yan",
+    "tx_s1_gcq",
+    "tx_s1_st",
+    "tx_xt_g",
+    "yy_a"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_xuanyun": {
+   "items": [
+    {
+     "id": "9a6bfa2f-3363-4a4b-91d2-069f70fc263b::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_xuanyun__effect__default_9a6bfa2f.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "star"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_xuanzhuanzhuang": {
+   "items": [
+    {
+     "id": "3998f173-ac30-40fc-97c2-4a040e7c4a51::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_xuanzhuanzhuang__effect__default_3998f173.png",
+     "dur": 1.0700000524520874
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_xukongshu_2": {
+   "items": [
+    {
+     "id": "8694ca58-423b-4c21-a704-827f04b95891::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_xukongshu_2__effect__default_8694ca58.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "dianshine"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_xuwubaoxiang": {
+   "items": [
+    {
+     "id": "8bab7b16-79f0-4ece-85e4-896da735872c::default::appear",
+     "anim": "appear",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_xuwubaoxiang__appear__default_8bab7b16.png",
+     "dur": 1.3300000429153442
+    },
+    {
+     "id": "8bab7b16-79f0-4ece-85e4-896da735872c::default::break",
+     "anim": "break",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_xuwubaoxiang__break__default_8bab7b16.png",
+     "dur": 2
+    },
+    {
+     "id": "8bab7b16-79f0-4ece-85e4-896da735872c::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_xuwubaoxiang__effect__default_8bab7b16.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "01b2bbc2c1ef80d518219c8587cc4bfa6bd528d62ca4b-djdoov_fw",
+    "0ab53a5f627c8361ab972d9a990c7cf913a356332d4d6-9krzrj",
+    "blue",
+    "dianshine",
+    "yan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yanchen": {
+   "items": [
+    {
+     "id": "147d047c-b604-4e56-8f67-1d512501e70e::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yanchen__effect__default_147d047c.png",
+     "dur": 1.5
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yangyanlizipao": {
+   "items": [
+    {
+     "id": "f8ff66dd-f508-459a-8b71-eb58d38f5013::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yangyanlizipao__effect__default_f8ff66dd.png",
+     "dur": 0.96670001745224
+    }
+   ],
+   "hints": [
+    "08a4ce8e5c158f8dda6198d3848d1c4dc4f6e376146958-a90tpc",
+    "fq",
+    "huozhu"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yefengfeiwu": {
+   "items": [
+    {
+     "id": "6b7dab33-9f23-4e41-b2e3-1eeb284e9071::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yefengfeiwu__effect__default_6b7dab33.png",
+     "dur": 0.733299970626831
+    }
+   ],
+   "hints": [
+    "gangqinjia"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yiciyuanzhishou": {
+   "items": [
+    {
+     "id": "fe6c5653-a763-4041-9143-b761ab13657c::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yiciyuanzhishou__effect__default_fe6c5653.png",
+     "dur": 1.3700000047683716
+    }
+   ],
+   "hints": [
+    "effect_yiciyuanzhishou",
+    "light_lanse",
+    "pixelpurple"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yiertexing_jazz": {
+   "items": [
+    {
+     "id": "04d357b0-37ea-47d2-b8e1-8669be82a7ce::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yiertexing_jazz__effect__default_04d357b0.png",
+     "dur": 1.0299999713897705
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yijijiushuzhe1_1": {
+   "items": [
+    {
+     "id": "1bbb8854-f3aa-4d21-9558-a6a43924fdea::default::changzhu",
+     "anim": "changzhu",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yijijiushuzhe1_1__changzhu__default_1bbb8854.png",
+     "dur": 1
+    },
+    {
+     "id": "1bbb8854-f3aa-4d21-9558-a6a43924fdea::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yijijiushuzhe1_1__effect__default_1bbb8854.png",
+     "dur": 0.8666999936103821
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yinbidonghua": {
+   "items": [
+    {
+     "id": "f7c2e805-6dab-48f1-ab0c-fec4b78507f3::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yinbidonghua__effect__default_f7c2e805.png",
+     "dur": 3
+    }
+   ],
+   "hints": [
+    "jb",
+    "light_hongse",
+    "star",
+    "touying"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yinghuashu": {
+   "items": [
+    {
+     "id": "38b676a5-231a-4445-b718-2b0f17f212ed::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yinghuashu__effect__default_38b676a5.png",
+     "dur": 6.670000076293945
+    }
+   ],
+   "hints": [
+    "dianshine"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yingziguai": {
+   "items": [
+    {
+     "id": "a5b4fc6b-4195-41fd-92a7-6324b3ea7c76::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yingziguai__effect__default_a5b4fc6b.png",
+     "dur": 1.2999999523162842
+    },
+    {
+     "id": "a5b4fc6b-4195-41fd-92a7-6324b3ea7c76::default::effect_1",
+     "anim": "effect_1",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yingziguai__effect_1__default_a5b4fc6b.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "pengjian",
+    "yingzi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yinlishexian": {
+   "items": [
+    {
+     "id": "cc3c9299-80b4-4202-be88-1392f12dd0c7::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yinlishexian__effect__default_cc3c9299.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "huozhu",
+    "light_hongse",
+    "particle",
+    "tx_quan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yinselifangguai_2": {
+   "items": [
+    {
+     "id": "56314389-aff7-4dd7-aedf-b74b02b21bd3::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yinselifangguai_2__effect__default_56314389.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "shinedi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yirong": {
+   "items": [
+    {
+     "id": "c34ea69d-d216-4ea5-a4d3-b0cbeb17a1e9::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yirong__effect__default_c34ea69d.png",
+     "dur": 0.8999999761581421
+    }
+   ],
+   "hints": [
+    "effect_yirong",
+    "pixelyellow",
+    "star"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yishudiaoxiang": {
+   "items": [
+    {
+     "id": "b25ffc43-a31b-41e9-a3a3-8db2ab9644e8::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yishudiaoxiang__effect__default_b25ffc43.png",
+     "dur": 2.6700000762939453
+    }
+   ],
+   "hints": [
+    "dian",
+    "effect_yishudiaoxiang-animation"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yitailizipao": {
+   "items": [
+    {
+     "id": "ec7a7b0d-219f-4d2e-9b77-640da374e283::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yitailizipao__effect__default_ec7a7b0d.png",
+     "dur": 1.5
+    }
+   ],
+   "hints": [
+    "light_lanse",
+    "pixelred",
+    "star"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yizhenjianxue": {
+   "items": [
+    {
+     "id": "4a8267ad-84a1-4fa1-9cd6-bade8a11b5d2::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yizhenjianxue__effect__default_4a8267ad.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "water_03"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yongchang_huang": {
+   "items": [
+    {
+     "id": "d7422790-65fa-4131-9555-2166d534e9fb::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yongchang_huang__effect__default_d7422790.png",
+     "dur": 1.3300000429153442
+    }
+   ],
+   "hints": [
+    "beijiguang",
+    "light_zise"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_youfupenquan": {
+   "items": [
+    {
+     "id": "726ffcc2-a0fc-4738-bd7a-fdfc052c4e41::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_youfupenquan__effect__default_726ffcc2.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "di",
+    "guangdian",
+    "shang",
+    "shui",
+    "shuibo",
+    "shuichi",
+    "shuiiliu",
+    "shuiliu",
+    "shuiliuguang",
+    "xing",
+    "yueliang",
+    "yueliangguang"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yuansubei__2": {
+   "items": [
+    {
+     "id": "fa1717a8-d726-41ec-81c6-8a46d88f0f2d::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yuansubei__2__effect__default_fa1717a8.png",
+     "dur": 1.3300000429153442
+    }
+   ],
+   "hints": [
+    "yinlimofang"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yuanwuqu": {
+   "items": [
+    {
+     "id": "379817c2-8b98-452d-9e03-f7bb068187a3::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yuanwuqu__effect__default_379817c2.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "dianguang",
+    "gangqinjia",
+    "guangzhu",
+    "huan",
+    "lizi",
+    "qin",
+    "tuotuo",
+    "yanwu",
+    "zhuan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yueencunrukou": {
+   "items": [
+    {
+     "id": "374e0d33-9ef6-45df-bc21-6f037085291b::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yueencunrukou__effect__default_374e0d33.png",
+     "dur": 1.0299999713897705
+    }
+   ],
+   "hints": [
+    "godstar",
+    "\u7ea6\u6069\u6751"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yujing": {
+   "items": [
+    {
+     "id": "650e12ff-b725-4daf-acfa-8c4c75ac1a9f::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yujing__effect__default_650e12ff.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "forbidden"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yunnugui_bullet": {
+   "items": [
+    {
+     "id": "e65412f0-16b9-4423-8385-5a5add3a910d::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yunnugui_bullet__effect__default_e65412f0.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "jianhuo",
+    "jianshi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yuqun": {
+   "items": [
+    {
+     "id": "030d424d-b589-4825-ad51-d5c22f780418::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yuqun__effect__default_030d424d.png",
+     "dur": 2.700000047683716
+    }
+   ],
+   "hints": [
+    "yu"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_yushuzhufu": {
+   "items": [
+    {
+     "id": "bb902486-dfd0-46b2-8555-8efd5e19c488::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_yushuzhufu__effect__default_bb902486.png",
+     "dur": 1.3300000429153442
+    }
+   ],
+   "hints": [
+    "1 (2)",
+    "light_lanse",
+    "pixelcyan",
+    "shu",
+    "star",
+    "zhu"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zaisheng": {
+   "items": [
+    {
+     "id": "f121280c-2f63-44a7-830f-f401a3a8e9a5::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zaisheng__effect__default_f121280c.png",
+     "dur": 0.9333000183105469
+    }
+   ],
+   "hints": [
+    "feidanzhen",
+    "tx_kk",
+    "tx_yz2",
+    "tx_yzi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhanchang_rukou": {
+   "items": [
+    {
+     "id": "2e5d083d-ef63-4996-b3d4-1a956aaf242d::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhanchang_rukou__effect__default_2e5d083d.png",
+     "dur": 0.733299970626831
+    }
+   ],
+   "hints": [
+    "zhanchang",
+    "\u6218\u573a"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhanshuhexianka": {
+   "items": [
+    {
+     "id": "e05475ab-b29a-4ce3-9c2a-8b4f05fa1101::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhanshuhexianka__effect__default_e05475ab.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "light_huoguang",
+    "pixelwhite",
+    "ring",
+    "star",
+    "yanchen",
+    "yanchen (2)",
+    "youjiao",
+    "zhanshuhexianka",
+    "zhu"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhaohuanshuren": {
+   "items": [
+    {
+     "id": "e3a59dd2-3b12-4cf8-aa38-6fc125679494::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhaohuanshuren__effect__default_e3a59dd2.png",
+     "dur": 1.2300000190734863
+    }
+   ],
+   "hints": [
+    "dian",
+    "dianguang",
+    "huan",
+    "huichen",
+    "tuowei",
+    "yezi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhendiquan": {
+   "items": [
+    {
+     "id": "478b7bbd-6b2c-4c1c-9226-4f5e8415c234::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhendiquan__effect__default_478b7bbd.png",
+     "dur": 1.5
+    }
+   ],
+   "hints": [
+    "dizhengquan",
+    "effect_jisheng",
+    "lvse",
+    "shikuai",
+    "suduxian"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhensheshenpan": {
+   "items": [
+    {
+     "id": "97f7f479-0693-4454-88b6-e60cabab45d2::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhensheshenpan__effect__default_97f7f479.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhiliaozhongdu": {
+   "items": [
+    {
+     "id": "48dd2083-ba20-4ca6-9e58-eb7c9ec7656f::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhiliaozhongdu__effect__default_48dd2083.png",
+     "dur": 1.2699999809265137
+    }
+   ],
+   "hints": [
+    "effect_ailisizhiyu",
+    "light",
+    "light_lvse",
+    "pixelgreen",
+    "shizi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhipei": {
+   "items": [
+    {
+     "id": "8fa9640b-f760-4e47-99e2-1bf7685194e9::default::1",
+     "anim": "1",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhipei__1__default_8fa9640b.png",
+     "dur": 0.5
+    },
+    {
+     "id": "8fa9640b-f760-4e47-99e2-1bf7685194e9::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhipei__effect__default_8fa9640b.png",
+     "dur": 1.1699999570846558
+    }
+   ],
+   "hints": [
+    "sk2_shouzhang",
+    "sk2_zhi",
+    "tx_dq",
+    "tx_duye",
+    "tx_sj1"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhiyuguanghuan": {
+   "items": [
+    {
+     "id": "13df9bd4-3857-4fc1-b6aa-028be0e91f3b::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhiyuguanghuan__effect__default_13df9bd4.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "dian",
+    "light_lvse",
+    "zhiyuguanghuan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhiyuzhiyu_1": {
+   "items": [
+    {
+     "id": "ccc13f75-29b8-4df9-8af5-44ba71c673d3::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhiyuzhiyu_1__effect__default_ccc13f75.png",
+     "dur": 1.2699999809265137
+    }
+   ],
+   "hints": [
+    "dianxing",
+    "guangshu",
+    "huan",
+    "tuowei",
+    "zhaozi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhizhu": {
+   "items": [
+    {
+     "id": "8b56b16b-8749-4f7b-be8d-53b66960bd5b::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhizhu__effect__default_8b56b16b.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhizuodacan": {
+   "items": [
+    {
+     "id": "cf05b98f-cc77-4ac8-86d9-ab3af01fda8b::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhizuodacan__effect__default_cf05b98f.png",
+     "dur": 1
+    },
+    {
+     "id": "cf05b98f-cc77-4ac8-86d9-ab3af01fda8b::default::effect2",
+     "anim": "effect2",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhizuodacan__effect2__default_cf05b98f.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "guo",
+    "guochan",
+    "skill2_1"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhongliqiu": {
+   "items": [
+    {
+     "id": "cc088bd6-d5b4-44c1-8bea-56b0dd7771c8::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhongliqiu__effect__default_cc088bd6.png",
+     "dur": 1.0700000524520874
+    }
+   ],
+   "hints": [
+    "guang",
+    "hudun",
+    "sg",
+    "yuanquan",
+    "zhongli"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhuagongji": {
+   "items": [
+    {
+     "id": "833b3d59-61c2-425f-9e5b-ff19fcd2aa5a::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhuagongji__effect__default_833b3d59.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhuhuo": {
+   "items": [
+    {
+     "id": "bfe11790-d5ac-48e3-aee8-8d7fea39f2a6::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhuhuo__effect__default_bfe11790.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "chengbaotiehua",
+    "dianguang"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhunxing": {
+   "items": [
+    {
+     "id": "0d2cdb80-47e0-497b-9187-ececfb54df9b::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhunxing__effect__default_0d2cdb80.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "zhunxing"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhuoshaoyichang": {
+   "items": [
+    {
+     "id": "2ad416c6-2fed-4eea-af79-27244e37b102::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zhuoshaoyichang__effect__default_2ad416c6.png",
+     "dur": 0.800000011920929
+    }
+   ],
+   "hints": [
+    "huo4",
+    "light_hongse"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zibao2": {
+   "items": [
+    {
+     "id": "664cfba5-00ad-4193-a0ff-7d8ec9b97928::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zibao2__effect__default_664cfba5.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "_0000_zibao",
+    "_0001_zibao",
+    "_0002_zibao",
+    "_0003_zibao",
+    "_0004_zibao",
+    "_0005_zibao",
+    "_0006_zibao",
+    "_0007_zibao",
+    "_0008_zibao",
+    "_0009_zibao"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zirandeaifu": {
+   "items": [
+    {
+     "id": "f5a321cc-2fac-43ff-a842-84f5f9599ef3::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zirandeaifu__effect__default_f5a321cc.png",
+     "dur": 0.766700029373169
+    }
+   ],
+   "hints": [
+    "jingji",
+    "shuye"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_ziwotaozui": {
+   "items": [
+    {
+     "id": "f21a1fb4-5cf4-4845-a1fd-a4274b4afede::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_ziwotaozui__effect__default_f21a1fb4.png",
+     "dur": 0.833299994468689
+    }
+   ],
+   "hints": [
+    "dian",
+    "frame_yz_bg",
+    "jianbian"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zoumingqu": {
+   "items": [
+    {
+     "id": "cbfb2803-0667-45b8-9b51-3b2b5ece3177::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zoumingqu__effect__default_cbfb2803.png",
+     "dur": 0.8666999936103821
+    }
+   ],
+   "hints": [
+    "jianbian"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zuichumaoxianzhe1_3": {
+   "items": [
+    {
+     "id": "adc1bc09-fbff-458e-b2bc-ed83c4aa04f1::default::changzhu",
+     "anim": "changzhu",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zuichumaoxianzhe1_3__changzhu__default_adc1bc09.png",
+     "dur": 2.3299999237060547
+    },
+    {
+     "id": "adc1bc09-fbff-458e-b2bc-ed83c4aa04f1::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zuichumaoxianzhe1_3__effect__default_adc1bc09.png",
+     "dur": 1.6299999952316284
+    }
+   ],
+   "hints": [
+    "bg",
+    "kuang",
+    "lizi",
+    "youchibang"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zuoguilian": {
+   "items": [
+    {
+     "id": "1a867c88-8263-4fb0-9bfc-8f9b27a464ce::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_zuoguilian__effect__default_1a867c88.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "guangdian",
+    "light_lanse",
+    "ring"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/elona2fengmian_logo": {
+   "items": [
+    {
+     "id": "9ff4eb93-fe49-4098-8a19-db026922c7a6::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_elona2fengmian_logo__effect__default_9ff4eb93.png",
+     "dur": 1.3300000429153442
+    },
+    {
+     "id": "9ff4eb93-fe49-4098-8a19-db026922c7a6::default::effect_2",
+     "anim": "effect_2",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_elona2fengmian_logo__effect_2__default_9ff4eb93.png",
+     "dur": 1.3300000429153442
+    }
+   ],
+   "hints": []
+  },
+  "35+ FX-20261212T020612Z-1-001/35+ FX/citong": {
+   "items": [
+    {
+     "id": "a9af5d01-0c99-4cbb-a44a-1e8b4015c1b2::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_citong__animation__default_a9af5d01.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "tt"
+   ]
+  },
+  "35+ FX-20261212T020612Z-1-001/35+ FX/effect_tongyong": {
+   "items": [
+    {
+     "id": "0a2d551d-2de6-4b58-b826-2636362b0336::default::effect_hurt",
+     "anim": "effect_hurt",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_effect_tongyong__effect_hurt__default_0a2d551d.png",
+     "dur": 0.5
+    },
+    {
+     "id": "0a2d551d-2de6-4b58-b826-2636362b0336::default::effect_smoke",
+     "anim": "effect_smoke",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_effect_tongyong__effect_smoke__default_0a2d551d.png",
+     "dur": 0.8999999761581421
+    }
+   ],
+   "hints": [
+    "del",
+    "hit"
+   ]
+  },
+  "35+ FX-20261212T020612Z-1-001/35+ FX/huixue": {
+   "items": [
+    {
+     "id": "7d08f857-a5f1-47da-8ad3-6f37082ba5c6::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_huixue__animation__default_7d08f857.png",
+     "dur": 0.9666666388511658
+    }
+   ],
+   "hints": [
+    "zld",
+    "zls"
+   ]
+  },
+  "35+ FX-20261212T020612Z-1-001/35+ FX/jiancihudun": {
+   "items": [
+    {
+     "id": "da9c19d6-cb29-461e-9bd0-194b044a6d86::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_jiancihudun__animation__default_da9c19d6.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "fshd"
+   ]
+  },
+  "35+ FX-20261212T020612Z-1-001/35+ FX/qusan": {
+   "items": [
+    {
+     "id": "5b5a93f2-078c-456d-ab95-febee621ca35::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_qusan__animation__default_5b5a93f2.png",
+     "dur": 0.9666666388511658
+    }
+   ],
+   "hints": [
+    "qs"
+   ]
+  },
+  "35+ FX-20261212T020612Z-1-001/35+ FX/shenglinghudun": {
+   "items": [
+    {
+     "id": "2b10728a-5cd6-4ce7-9824-9380514bc2d4::default::shenglinghudun",
+     "anim": "shenglinghudun",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_shenglinghudun__shenglinghudun__default_2b10728a.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "dun"
+   ]
+  },
+  "35+ FX-20261212T020612Z-1-001/35+ FX/silie(chay mau": {
+   "items": [
+    {
+     "id": "811efca9-40bc-4fc5-be74-e3e01d090ff9::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_silie_chay_mau__animation__default_811efca9.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "lx"
+   ]
+  },
+  "35+ FX-20261212T020612Z-1-001/35+ FX/talousji(eff light )": {
+   "items": [
+    {
+     "id": "ab0cb14f-74b9-4623-8e48-8c8554054078::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_talousji_eff_light___animation__default_ab0cb14f.png",
+     "dur": 1.0666667222976685
+    }
+   ],
+   "hints": []
+  },
+  "35+ FX-20261212T020612Z-1-001/35+ FX/xuexingbaofa(no)": {
+   "items": [
+    {
+     "id": "a4d6ddec-dd47-42c1-bad0-dcced63aea0f::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_xuexingbaofa_no___animation__default_a4d6ddec.png",
+     "dur": 0.6000000238418579
+    }
+   ],
+   "hints": []
+  },
+  "35+ FX-20261212T020612Z-1-001/35+ FX/zaijuhecheng( energy focus )": {
+   "items": [
+    {
+     "id": "174d3e10-b83e-457c-9cff-acb6d697b60b::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_zaijuhecheng_energy_focus___animation__default_174d3e10.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "gq",
+    "hit",
+    "hit2",
+    "lizi",
+    "yd"
+   ]
+  },
+  "35+ FX-20261212T020612Z-1-001/35+ FX/zhongdu(baidoc)": {
+   "items": [
+    {
+     "id": "d8344889-7d94-4165-ab9e-d111d25c3e33::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_35_FX-20261212T020612Z-1-001_35_FX_zhongdu_baidoc___animation__default_d8344889.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/430 ZZZ slspdown2": {
+   "items": [
+    {
+     "id": "8f3ecf7d-53f6-40e6-8c71-016e25570082::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_490_FX-20261212T020359Z-1-001_490_FX_490_FX_490_FX_SPINE_430_ZZZ_slspdown2__animation__default_8f3ecf7d.png",
+     "dur": 1.166599988937378
+    }
+   ],
+   "hints": [
+    "slh0.",
+    "slst"
+   ]
+  },
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/433 ZZZ ssckfd": {
+   "items": [
+    {
+     "id": "1fe2eac9-be7b-4fe6-bd95-29f600144de2::default::down",
+     "anim": "down",
+     "skin": "default",
+     "tile": "vfxs_490_FX-20261212T020359Z-1-001_490_FX_490_FX_490_FX_SPINE_433_ZZZ_ssckfd__down__default_1fe2eac9.png",
+     "dur": 1.56659996509552
+    },
+    {
+     "id": "1fe2eac9-be7b-4fe6-bd95-29f600144de2::default::up",
+     "anim": "up",
+     "skin": "default",
+     "tile": "vfxs_490_FX-20261212T020359Z-1-001_490_FX_490_FX_490_FX_SPINE_433_ZZZ_ssckfd__up__default_1fe2eac9.png",
+     "dur": 1.56659996509552
+    }
+   ],
+   "hints": [
+    "ssqdsx",
+    "sszd"
+   ]
+  },
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/436 ZZZ uijjc-cx": {
+   "items": [
+    {
+     "id": "82211048-be21-49c6-b4b3-6244c0c6d9ef::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_490_FX-20261212T020359Z-1-001_490_FX_490_FX_490_FX_SPINE_436_ZZZ_uijjc-cx__animation__default_82211048.png",
+     "dur": 1.966599941253662
+    }
+   ],
+   "hints": [
+    "zpxg0."
+   ]
+  },
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/439 ZZZ uijjc-end2": {
+   "items": [
+    {
+     "id": "ef8def16-7a24-40c7-bfff-d8f8dc8c8fbd::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_490_FX-20261212T020359Z-1-001_490_FX_490_FX_490_FX_SPINE_439_ZZZ_uijjc-end2__animation__default_ef8def16.png",
+     "dur": 0.6665999889373779
+    }
+   ],
+   "hints": [
+    "zhbf0."
+   ]
+  },
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/442 ZZZ uirwsj-bz": {
+   "items": [
+    {
+     "id": "536d9b8f-cf6f-41dd-a917-047d3b900203::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_490_FX-20261212T020359Z-1-001_490_FX_490_FX_490_FX_SPINE_442_ZZZ_uirwsj-bz__animation__default_536d9b8f.png",
+     "dur": 0.866599977016449
+    }
+   ],
+   "hints": [
+    "lz0."
+   ]
+  },
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/445 ZZZ uisjsj": {
+   "items": [
+    {
+     "id": "65dcea7d-5d71-498f-9286-43edc3b9732f::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_490_FX-20261212T020359Z-1-001_490_FX_490_FX_490_FX_SPINE_445_ZZZ_uisjsj__animation__default_65dcea7d.png",
+     "dur": 1.899999976158142
+    }
+   ],
+   "hints": [
+    "sj0."
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(10)": {
+   "items": [
+    {
+     "id": "9c53c2fa-4028-4bb3-a22f-c2cd87ba1845::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_10___action1__default_9c53c2fa.png",
+     "dur": 1.3667000532150269
+    },
+    {
+     "id": "9c53c2fa-4028-4bb3-a22f-c2cd87ba1845::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_10___action2__default_9c53c2fa.png",
+     "dur": 1.833299994468689
+    },
+    {
+     "id": "9c53c2fa-4028-4bb3-a22f-c2cd87ba1845::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_10___action3__default_9c53c2fa.png",
+     "dur": 2.5999999046325684
+    },
+    {
+     "id": "9c53c2fa-4028-4bb3-a22f-c2cd87ba1845::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_10___run__default_9c53c2fa.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "9c53c2fa-4028-4bb3-a22f-c2cd87ba1845::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_10___stand2__default_9c53c2fa.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "b_pifeng",
+    "b_shou",
+    "b_shoubi",
+    "datui",
+    "jiao",
+    "maozi",
+    "pifeng",
+    "pigu",
+    "pijian",
+    "shenti",
+    "shou",
+    "tou"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(13)": {
+   "items": [
+    {
+     "id": "8913b046-baac-4a37-ae07-bda9dafe69cc::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_13___action1__default_8913b046.png",
+     "dur": 1.333299994468689
+    },
+    {
+     "id": "8913b046-baac-4a37-ae07-bda9dafe69cc::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_13___action2__default_8913b046.png",
+     "dur": 1.666700005531311
+    },
+    {
+     "id": "8913b046-baac-4a37-ae07-bda9dafe69cc::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_13___run__default_8913b046.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "8913b046-baac-4a37-ae07-bda9dafe69cc::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_13___stand2__default_8913b046.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "bingjing",
+    "fubu",
+    "maozi",
+    "pifeng",
+    "shenti",
+    "tou",
+    "tuofa",
+    "wuqi",
+    "yaodai",
+    "yaoxia",
+    "ying",
+    "youdatui"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(16)": {
+   "items": [
+    {
+     "id": "6369e10b-4f32-49b7-bd26-33ac82574e99::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_16___action1__default_6369e10b.png",
+     "dur": 2.066699981689453
+    },
+    {
+     "id": "6369e10b-4f32-49b7-bd26-33ac82574e99::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_16___action2__default_6369e10b.png",
+     "dur": 1.333299994468689
+    },
+    {
+     "id": "6369e10b-4f32-49b7-bd26-33ac82574e99::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_16___action3__default_6369e10b.png",
+     "dur": 2.066699981689453
+    },
+    {
+     "id": "6369e10b-4f32-49b7-bd26-33ac82574e99::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_16___run__default_6369e10b.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "6369e10b-4f32-49b7-bd26-33ac82574e99::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_16___stand2__default_6369e10b.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "b_dun",
+    "beihoudetoufa",
+    "dabi",
+    "daizi",
+    "datui",
+    "er",
+    "jiao",
+    "piaodai",
+    "shenti",
+    "shentia",
+    "sho",
+    "toufa"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(19)": {
+   "items": [
+    {
+     "id": "4e63151d-eed4-4baf-87b6-8ed5801a1d31::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_19___action1__default_4e63151d.png",
+     "dur": 1.333299994468689
+    },
+    {
+     "id": "4e63151d-eed4-4baf-87b6-8ed5801a1d31::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_19___action2__default_4e63151d.png",
+     "dur": 1.333299994468689
+    },
+    {
+     "id": "4e63151d-eed4-4baf-87b6-8ed5801a1d31::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_19___action3__default_4e63151d.png",
+     "dur": 1.5
+    },
+    {
+     "id": "4e63151d-eed4-4baf-87b6-8ed5801a1d31::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_19___run__default_4e63151d.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "4e63151d-eed4-4baf-87b6-8ed5801a1d31::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_19___stand2__default_4e63151d.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "fazhang",
+    "huzishang",
+    "huzixia",
+    "pifeng",
+    "qugan",
+    "qujia",
+    "texiao",
+    "tou",
+    "yaodai",
+    "yingyi",
+    "youdatui",
+    "youjianjia"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(21)": {
+   "items": [
+    {
+     "id": "b19c863a-4e0a-4436-b33b-93cdb900f0d3::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_21___action1__default_b19c863a.png",
+     "dur": 1.333299994468689
+    },
+    {
+     "id": "b19c863a-4e0a-4436-b33b-93cdb900f0d3::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_21___action2__default_b19c863a.png",
+     "dur": 2.700000047683716
+    },
+    {
+     "id": "b19c863a-4e0a-4436-b33b-93cdb900f0d3::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_21___action3__default_b19c863a.png",
+     "dur": 1.333299994468689
+    },
+    {
+     "id": "b19c863a-4e0a-4436-b33b-93cdb900f0d3::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_21___run__default_b19c863a.png",
+     "dur": 0.800000011920929
+    },
+    {
+     "id": "b19c863a-4e0a-4436-b33b-93cdb900f0d3::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_21___stand2__default_b19c863a.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "b_tu",
+    "b_tui",
+    "chibang",
+    "chujiao",
+    "houfa",
+    "jingling",
+    "lian",
+    "qianfa",
+    "qunzi",
+    "shangyi",
+    "shotao",
+    "yaodai"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(25)": {
+   "items": [
+    {
+     "id": "e1c25224-8ec9-40a5-b35b-b73ea28b471d::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_25___action1__default_e1c25224.png",
+     "dur": 1.7000000476837158
+    },
+    {
+     "id": "e1c25224-8ec9-40a5-b35b-b73ea28b471d::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_25___action2__default_e1c25224.png",
+     "dur": 1.399999976158142
+    },
+    {
+     "id": "e1c25224-8ec9-40a5-b35b-b73ea28b471d::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_25___action3__default_e1c25224.png",
+     "dur": 1.666700005531311
+    },
+    {
+     "id": "e1c25224-8ec9-40a5-b35b-b73ea28b471d::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_25___run__default_e1c25224.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "e1c25224-8ec9-40a5-b35b-b73ea28b471d::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_25___stand2__default_e1c25224.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "b_dabao",
+    "b_shou",
+    "b_wuqi1a",
+    "b_wuqi2a",
+    "chenyi",
+    "daotao",
+    "erduo",
+    "huli",
+    "hulitou",
+    "huliweiba",
+    "huliyin",
+    "jiaoh"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(28)": {
+   "items": [
+    {
+     "id": "137eab58-3a22-4a9f-861a-730b61744a8c::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_28___action1__default_137eab58.png",
+     "dur": 0.8999999761581421
+    },
+    {
+     "id": "137eab58-3a22-4a9f-861a-730b61744a8c::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_28___action2__default_137eab58.png",
+     "dur": 2.1333000659942627
+    },
+    {
+     "id": "137eab58-3a22-4a9f-861a-730b61744a8c::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_28___run__default_137eab58.png",
+     "dur": 0.53329998254776
+    },
+    {
+     "id": "137eab58-3a22-4a9f-861a-730b61744a8c::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_28___stand2__default_137eab58.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "arm_light",
+    "armad",
+    "armau",
+    "armbd",
+    "armbu",
+    "body",
+    "collara",
+    "collarb",
+    "eff_nail",
+    "eff_nail_red",
+    "finger_thumba",
+    "finger_thumbb"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(30)": {
+   "items": [
+    {
+     "id": "441a0880-2f06-4a9b-81ed-8b2df4ae0bbf::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_30___action1__default_441a0880.png",
+     "dur": 2
+    },
+    {
+     "id": "441a0880-2f06-4a9b-81ed-8b2df4ae0bbf::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_30___action2__default_441a0880.png",
+     "dur": 2.5
+    },
+    {
+     "id": "441a0880-2f06-4a9b-81ed-8b2df4ae0bbf::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_30___run__default_441a0880.png",
+     "dur": 0.53329998254776
+    },
+    {
+     "id": "441a0880-2f06-4a9b-81ed-8b2df4ae0bbf::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_30___stand2__default_441a0880.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "arm",
+    "body",
+    "chain",
+    "eff_publight",
+    "eff_shadow",
+    "foot",
+    "hand",
+    "head",
+    "jianbang",
+    "leg",
+    "neck",
+    "pelvis"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(33)": {
+   "items": [
+    {
+     "id": "cdafd868-db73-4c9d-8771-3ecb8e9e822a::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_33___action1__default_cdafd868.png",
+     "dur": 1.100000023841858
+    },
+    {
+     "id": "cdafd868-db73-4c9d-8771-3ecb8e9e822a::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_33___action2__default_cdafd868.png",
+     "dur": 1.666700005531311
+    },
+    {
+     "id": "cdafd868-db73-4c9d-8771-3ecb8e9e822a::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_33___run__default_cdafd868.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "cdafd868-db73-4c9d-8771-3ecb8e9e822a::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_33___stand2__default_cdafd868.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "dajian",
+    "pifeng",
+    "pifengbozi",
+    "pifengjiantou",
+    "qugan",
+    "tou",
+    "toufa",
+    "yao",
+    "yaodaibu",
+    "yinzi",
+    "youdatui",
+    "youjianjia"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(36)": {
+   "items": [
+    {
+     "id": "452c09b7-ffb7-4296-901c-c5a94b46d917::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_36___action1__default_452c09b7.png",
+     "dur": 1.333299994468689
+    },
+    {
+     "id": "452c09b7-ffb7-4296-901c-c5a94b46d917::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_36___action2__default_452c09b7.png",
+     "dur": 1.5333000421524048
+    },
+    {
+     "id": "452c09b7-ffb7-4296-901c-c5a94b46d917::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_36___action3__default_452c09b7.png",
+     "dur": 1.5
+    },
+    {
+     "id": "452c09b7-ffb7-4296-901c-c5a94b46d917::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_36___run__default_452c09b7.png",
+     "dur": 0.800000011920929
+    },
+    {
+     "id": "452c09b7-ffb7-4296-901c-c5a94b46d917::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_36___stand2__default_452c09b7.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "hjdz"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(39)": {
+   "items": [
+    {
+     "id": "47441f8e-9dcb-4797-acb3-a8c6622fbfcb::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_39___action1__default_47441f8e.png",
+     "dur": 1.166700005531311
+    },
+    {
+     "id": "47441f8e-9dcb-4797-acb3-a8c6622fbfcb::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_39___action2__default_47441f8e.png",
+     "dur": 1.399999976158142
+    },
+    {
+     "id": "47441f8e-9dcb-4797-acb3-a8c6622fbfcb::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_39___action3__default_47441f8e.png",
+     "dur": 1.399999976158142
+    },
+    {
+     "id": "47441f8e-9dcb-4797-acb3-a8c6622fbfcb::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_39___run__default_47441f8e.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "47441f8e-9dcb-4797-acb3-a8c6622fbfcb::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_39___stand2__default_47441f8e.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "b1_shou",
+    "b_shou",
+    "b_shoubi",
+    "guashi",
+    "juedoupan",
+    "kapai",
+    "kua",
+    "l_dabi",
+    "l_datui",
+    "l_jiao",
+    "l_shou",
+    "l_xiaobi"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(41)": {
+   "items": [
+    {
+     "id": "d6490c70-d867-4037-842e-48079ba9950d::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_41___action1__default_d6490c70.png",
+     "dur": 1.5333000421524048
+    },
+    {
+     "id": "d6490c70-d867-4037-842e-48079ba9950d::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_41___action2__default_d6490c70.png",
+     "dur": 1.9666999578475952
+    },
+    {
+     "id": "d6490c70-d867-4037-842e-48079ba9950d::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_41___action3__default_d6490c70.png",
+     "dur": 1.7999999523162842
+    },
+    {
+     "id": "d6490c70-d867-4037-842e-48079ba9950d::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_41___run__default_d6490c70.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "d6490c70-d867-4037-842e-48079ba9950d::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_41___stand2__default_d6490c70.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "b1",
+    "b2",
+    "dabi",
+    "datui",
+    "erduo",
+    "jianjia",
+    "jiao",
+    "lian",
+    "qugan",
+    "shou",
+    "toufa",
+    "toufa6_a"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(44)": {
+   "items": [
+    {
+     "id": "2ee7ba07-6bed-4421-9c99-85bd32d59158::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_44___action1__default_2ee7ba07.png",
+     "dur": 1.333299994468689
+    },
+    {
+     "id": "2ee7ba07-6bed-4421-9c99-85bd32d59158::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_44___action2__default_2ee7ba07.png",
+     "dur": 1.2000000476837158
+    },
+    {
+     "id": "2ee7ba07-6bed-4421-9c99-85bd32d59158::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_44___action3__default_2ee7ba07.png",
+     "dur": 1.333299994468689
+    },
+    {
+     "id": "2ee7ba07-6bed-4421-9c99-85bd32d59158::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_44___run__default_2ee7ba07.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "2ee7ba07-6bed-4421-9c99-85bd32d59158::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_44___stand2__default_2ee7ba07.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "beishi",
+    "boling",
+    "bu_tou",
+    "pifeng",
+    "pifeng01_a",
+    "shenti",
+    "tou_a",
+    "tou_b",
+    "toufa",
+    "wuqi",
+    "xiong",
+    "yao"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(48)": {
+   "items": [
+    {
+     "id": "cdfec6fe-f154-41ae-a310-d7780ef8d22a::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_48___action1__default_cdfec6fe.png",
+     "dur": 1.5
+    },
+    {
+     "id": "cdfec6fe-f154-41ae-a310-d7780ef8d22a::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_48___action2__default_cdfec6fe.png",
+     "dur": 2.5
+    },
+    {
+     "id": "cdfec6fe-f154-41ae-a310-d7780ef8d22a::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_48___action3__default_cdfec6fe.png",
+     "dur": 2.3333001136779785
+    },
+    {
+     "id": "cdfec6fe-f154-41ae-a310-d7780ef8d22a::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_48___run__default_cdfec6fe.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "cdfec6fe-f154-41ae-a310-d7780ef8d22a::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_48___stand2__default_cdfec6fe.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "b_tu",
+    "fashi",
+    "hudiejie",
+    "jin",
+    "lian",
+    "linjie",
+    "liuhai",
+    "mawei",
+    "quan",
+    "quanzhan",
+    "qunzi",
+    "shanyi"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(50)": {
+   "items": [
+    {
+     "id": "8b543869-c91c-4171-ad9b-9e46a733e5fc::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_50___action1__default_8b543869.png",
+     "dur": 2.0332999229431152
+    },
+    {
+     "id": "8b543869-c91c-4171-ad9b-9e46a733e5fc::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_50___action2__default_8b543869.png",
+     "dur": 1.899999976158142
+    },
+    {
+     "id": "8b543869-c91c-4171-ad9b-9e46a733e5fc::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_50___action3__default_8b543869.png",
+     "dur": 1.4666999578475952
+    },
+    {
+     "id": "8b543869-c91c-4171-ad9b-9e46a733e5fc::default::chaifen2",
+     "anim": "chaifen2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_50___chaifen2__default_8b543869.png",
+     "dur": 1.1332999467849731
+    },
+    {
+     "id": "8b543869-c91c-4171-ad9b-9e46a733e5fc::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_50___run__default_8b543869.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "8b543869-c91c-4171-ad9b-9e46a733e5fc::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_50___stand2__default_8b543869.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "dao",
+    "fagu",
+    "lshou",
+    "ltui",
+    "lyixiu",
+    "piaodai",
+    "rshou",
+    "rshouzhi",
+    "rtui",
+    "ryixiu",
+    "shengti",
+    "tou"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/CHARACTER/role(8)": {
+   "items": [
+    {
+     "id": "99b8569f-f602-4d96-b218-8934959a1b2e::default::action1",
+     "anim": "action1",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_8___action1__default_99b8569f.png",
+     "dur": 1.266700029373169
+    },
+    {
+     "id": "99b8569f-f602-4d96-b218-8934959a1b2e::default::action2",
+     "anim": "action2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_8___action2__default_99b8569f.png",
+     "dur": 2.5
+    },
+    {
+     "id": "99b8569f-f602-4d96-b218-8934959a1b2e::default::action3",
+     "anim": "action3",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_8___action3__default_99b8569f.png",
+     "dur": 1.6332999467849731
+    },
+    {
+     "id": "99b8569f-f602-4d96-b218-8934959a1b2e::default::run",
+     "anim": "run",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_8___run__default_99b8569f.png",
+     "dur": 0.666700005531311
+    },
+    {
+     "id": "99b8569f-f602-4d96-b218-8934959a1b2e::default::stand2",
+     "anim": "stand2",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_CHARACTER_role_8___stand2__default_99b8569f.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "b_beimian",
+    "bu_jiao",
+    "bu_shou",
+    "bu_xiabai",
+    "shenti",
+    "tou",
+    "toufa",
+    "yao",
+    "yaodai",
+    "yaohuo",
+    "yin",
+    "youdatui"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/action(2)": {
+   "items": [
+    {
+     "id": "c8ee68b2-98f6-4419-b58b-1d33ed7491fe::default::action",
+     "anim": "action",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_action_2___action__default_c8ee68b2.png",
+     "dur": 1.100000023841858
+    },
+    {
+     "id": "c8ee68b2-98f6-4419-b58b-1d33ed7491fe::default::pseudo_setup_pose",
+     "anim": "pseudo_setup_pose",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_action_2___pseudo_setup_pose__default_c8ee68b2.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(100)": {
+   "items": [
+    {
+     "id": "6d2d4759-93ac-42ea-aae3-f0c5a30e9f66::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_100___effect__default_6d2d4759.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "action3_blast_2",
+    "action3_blast_3",
+    "action3_blast_4",
+    "action3_longjuanfeng"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(103)": {
+   "items": [
+    {
+     "id": "8109d49f-914d-45bc-afcc-a7402e8bb1d5::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_103___effect__default_8109d49f.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "ffffff",
+    "root",
+    "\u56fe\u5c42",
+    "\u56fe\u5c42 3 \u62f7\u8d1d",
+    "\u77e9\u5f62",
+    "\u89e3\u9501\u65b0\u7ae0\u8282"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(106)": {
+   "items": [
+    {
+     "id": "c15ceabd-d964-4ffa-a9e3-9010a90ed325::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_106___effect__default_c15ceabd.png",
+     "dur": 2.1333000659942627
+    }
+   ],
+   "hints": [
+    "dust_after",
+    "dustup",
+    "eff_buff_cri00",
+    "eff_circle",
+    "eff_line",
+    "eff_paperpiece",
+    "eff_pati",
+    "eff_publight",
+    "eff_slash",
+    "eff_sword"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(11)": {
+   "items": [
+    {
+     "id": "6e35d558-03f2-4f7f-9a49-4df337671534::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_11___effect__default_6e35d558.png",
+     "dur": 1.899999976158142
+    }
+   ],
+   "hints": [
+    "action2_effect_1",
+    "action2_feng_1"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(116)": {
+   "items": [
+    {
+     "id": "9ba5da09-a0e5-4aed-ad29-1951d03b98ce::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_116___effect__default_9ba5da09.png",
+     "dur": 0.6000000238418579
+    }
+   ],
+   "hints": [
+    "\u56fe\u5c42"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(119)": {
+   "items": [
+    {
+     "id": "6ca88c16-51e2-4a74-be66-72589f9b5921::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_119___effect__default_6ca88c16.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "cookie base",
+    "cookiebase",
+    "dust1",
+    "dust_after",
+    "dustup",
+    "earthquake",
+    "eff",
+    "eff_aexplosion",
+    "eff_circle02",
+    "eff_cookieex",
+    "eff_dash",
+    "eff_jump"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(125)": {
+   "items": [
+    {
+     "id": "262a5622-fbdc-4f48-9820-b389c220390e::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_125___effect__default_262a5622.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(128)": {
+   "items": [
+    {
+     "id": "22532f1f-d2e5-42a1-9bc6-e607a2961769::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_128___effect__default_22532f1f.png",
+     "dur": 3.6333000659942627
+    }
+   ],
+   "hints": [
+    "zi"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(130)": {
+   "items": [
+    {
+     "id": "3b41a066-2ed5-4b4e-85f9-32212f1b2213::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_130___effect__default_3b41a066.png",
+     "dur": 1.4666999578475952
+    }
+   ],
+   "hints": [
+    "dishuibo"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(14)": {
+   "items": [
+    {
+     "id": "59b0d255-1e72-477d-b2b4-56bcb1d59022::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_14___effect__default_59b0d255.png",
+     "dur": 1.3667000532150269
+    }
+   ],
+   "hints": [
+    "action3_effect_1"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(17)": {
+   "items": [
+    {
+     "id": "f06f1862-2ef9-414f-89af-f991f806514c::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_17___effect__default_f06f1862.png",
+     "dur": 2.566699981689453
+    }
+   ],
+   "hints": [
+    "action3_fazhen",
+    "skill3_loop_effect"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(20)": {
+   "items": [
+    {
+     "id": "9ebd2de5-1468-44bc-b662-9780449ca1a2::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_20___effect__default_9ebd2de5.png",
+     "dur": 1.666700005531311
+    }
+   ],
+   "hints": [
+    "fazhen"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(23)": {
+   "items": [
+    {
+     "id": "60bfd203-ab6f-4342-8b05-021f72af9cb6::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_23___effect__default_60bfd203.png",
+     "dur": 4
+    }
+   ],
+   "hints": [
+    "cardzz",
+    "effectimg",
+    "ka",
+    "ka3effect",
+    "light",
+    "star"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(26)": {
+   "items": [
+    {
+     "id": "be8ccfb8-5a2d-4afd-8ecb-6561a067a52e::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_26___effect__default_be8ccfb8.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "gb",
+    "jiancai",
+    "\u5408\u6210 1",
+    "\u56fe\u5c42",
+    "\u77e9\u5f62"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(29)": {
+   "items": [
+    {
+     "id": "c2b0f443-c0d8-4e91-b77e-8d26002970b9::default::di",
+     "anim": "di",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_29___di__default_c2b0f443.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "shandiandi"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(31)": {
+   "items": [
+    {
+     "id": "151a0b85-e9cc-46a5-bd42-f07a3f4933cc::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_31___effect__default_151a0b85.png",
+     "dur": 6.599999904632568
+    }
+   ],
+   "hints": [
+    "ayan",
+    "bg",
+    "card",
+    "cy",
+    "dian4",
+    "dian_q",
+    "energy_l",
+    "guangyun",
+    "hei",
+    "leid",
+    "lg",
+    "yun"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(34)": {
+   "items": [
+    {
+     "id": "10afb812-40e9-4ee8-b2cd-bd0a746f2797::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_34___effect__default_10afb812.png",
+     "dur": 1.2000000476837158
+    }
+   ],
+   "hints": [
+    "effect_u00"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(37)": {
+   "items": [
+    {
+     "id": "7384cc2f-0433-4477-84a7-1765ad7b8758::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_37___effect__default_7384cc2f.png",
+     "dur": 2.066699981689453
+    }
+   ],
+   "hints": [
+    "action2_blast_1",
+    "action2_blast_2",
+    "action2_blast_3"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(40)": {
+   "items": [
+    {
+     "id": "e7a90708-de6a-46e6-8913-fe3e0409f05c::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_40___effect__default_e7a90708.png",
+     "dur": 1.666700005531311
+    }
+   ],
+   "hints": [
+    "action2_effect"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(44)": {
+   "items": [
+    {
+     "id": "b86aab3b-7a07-480a-bbec-b39508374339::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_44___effect__default_b86aab3b.png",
+     "dur": 0.8666999936103821
+    }
+   ],
+   "hints": [
+    "dust1",
+    "dustup",
+    "eff_back_gi",
+    "eff_cirpati",
+    "eff_dash",
+    "eff_jump",
+    "eff_line",
+    "eff_paticle",
+    "eff_publight",
+    "eff_simpleline"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(47)": {
+   "items": [
+    {
+     "id": "b0a3fe31-b1eb-4226-b694-2ec8f147541f::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_47___effect__default_b0a3fe31.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "action3_effect_2"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(52)": {
+   "items": [
+    {
+     "id": "59622bf2-22a8-41c8-8378-8c2ded712c03::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_52___effect__default_59622bf2.png",
+     "dur": 1.2999999523162842
+    }
+   ],
+   "hints": [
+    "\u5408\u6210 1"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(55)": {
+   "items": [
+    {
+     "id": "fb6b462d-980c-45d0-b9b6-8c027711852d::JSCG::effect",
+     "anim": "effect",
+     "skin": "JSCG",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_55___effect__JSCG_fb6b462d.png",
+     "dur": 2.6666998863220215
+    }
+   ],
+   "hints": [
+    "beijing_light",
+    "fanguang"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(58)": {
+   "items": [
+    {
+     "id": "2fff9508-4d11-4b0c-914b-e5b83abea5ee::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_58___effect__default_2fff9508.png",
+     "dur": 1.600000023841858
+    }
+   ],
+   "hints": [
+    "action2_effect_1",
+    "action2_effect_2"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(61)": {
+   "items": [
+    {
+     "id": "7402aa2f-72a5-47e3-bd84-e956f97b9b37::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_61___effect__default_7402aa2f.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "atk_bullet"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(64)": {
+   "items": [
+    {
+     "id": "bbe6bfae-60d6-4356-b709-2b3e3d92544b::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_64___effect__default_bbe6bfae.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(70)": {
+   "items": [
+    {
+     "id": "cf15542e-88ff-45f1-9628-5d665ffdb8d9::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_70___effect__default_cf15542e.png",
+     "dur": 2.5
+    }
+   ],
+   "hints": [
+    "daoguang",
+    "xuli",
+    "\u864e\u5934\u7279\u6548"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(73)": {
+   "items": [
+    {
+     "id": "b18eb1ac-2d65-4175-b6d5-71d24fb2cc20::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_73___effect__default_b18eb1ac.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "shouji"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(76)": {
+   "items": [
+    {
+     "id": "55df3582-cf7d-4b70-85ba-1bed456a71dc::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_76___effect__default_55df3582.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "effect",
+    "g_0083_\u56fe\u5c42",
+    "g_0084_\u56fe\u5c42",
+    "g_0085_\u56fe\u5c42",
+    "g_0086_\u56fe\u5c42",
+    "g_0087_\u56fe\u5c42",
+    "g_0088_\u56fe\u5c42",
+    "g_0089_\u56fe\u5c42",
+    "g_0090_\u56fe\u5c42",
+    "g_0091_\u56fe\u5c42",
+    "g_0092_\u56fe\u5c42",
+    "g_0093_\u56fe\u5c42"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(79)": {
+   "items": [
+    {
+     "id": "054e4d17-29f1-4182-a3cb-b5996e6996b3::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_79___effect__default_054e4d17.png",
+     "dur": 0.53329998254776
+    }
+   ],
+   "hints": [
+    "blast_1",
+    "shine"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(81)": {
+   "items": [
+    {
+     "id": "c69a67f1-8f15-475b-acea-0fe6a44da902::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_81___effect__default_c69a67f1.png",
+     "dur": 1.1332999467849731
+    }
+   ],
+   "hints": [
+    "action3_blast",
+    "blast_1",
+    "shine"
+   ]
+  },
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(84)": {
+   "items": [
+    {
+     "id": "436c0a40-f0ea-4d06-b96b-3e159b31af0d::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_50_Shadow_Character_VFX-20261212T020607Z-1-001_50_Shadow_Character_VFX_50_Shadow_Character_VFX_50_Shadow_Character_VFX_VFX_effect_84___effect__default_436c0a40.png",
+     "dur": 2.5
+    }
+   ],
+   "hints": [
+    "xbf"
+   ]
   }
  },
  "errors": {
@@ -10351,10 +12893,40 @@
    "animation | skin default \u00b7 dun_gudingzhi | Error | \u2013",
    "animation | skin default \u00b7 diaochan_skill1_2 | Error | \u2013",
    "animation | skin default \u00b7 jinfanzei_skill1 | Error | \u2013",
-   "effect | skin default \u00b7 effect_liehuoquan_1 | Error | \u2013"
+   "effect | skin default \u00b7 effect_liehuoquan_1 | Error | \u2013",
+   "effect | skin default \u00b7 effect | Error | \u2013"
   ],
   "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u8c82\u8749\u6280\u80fd002": "no thumbnails",
   "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/\u9526\u5e06\u8d3c_skill1": "no thumbnails",
-  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_liehuoquan_1": "no thumbnails"
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_liehuoquan_1": "no thumbnails",
+  "200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01\u4e09\u56fd\u5fd7/10001": "no thumbnails",
+  "200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01\u4e09\u56fd\u5fd7/10004": "no thumbnails",
+  "200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01\u4e09\u56fd\u5fd7/10100": "no thumbnails",
+  "200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01\u4e09\u56fd\u5fd7/10101/weapon_1": "no thumbnails",
+  "200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01\u4e09\u56fd\u5fd7/10201": "no thumbnails",
+  "200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02\u4e09\u56fd\u5fd7/900800": "no thumbnails",
+  "200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02\u4e09\u56fd\u5fd7/bingling/90030": "no thumbnails",
+  "200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02\u4e09\u56fd\u5fd7/bingling/90060": "no thumbnails",
+  "200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02\u4e09\u56fd\u5fd7/bingling/90090": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/120 MYNVZD E50000": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/123 MYNVZD E50003": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/126 MYNVZD E50006": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/129 MYNVZD E50009": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/132 MYNVZD E50012": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/195 MYNVZD E52005": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/198 MYNVZD E52008": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/201 MYNVZD E52013": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/204 MYNVZD E52017": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/207 MYNVZD E52021": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/210 MYNVZD E52024": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/213 MYNVZD E52028": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/216 MYNVZD E52031": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/219 MYNVZD E52034": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/448 MYNVZD E53000": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/451 MYNVZD E53003": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/454 MYNVZD E53006": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/457 MYNVZD E53009": "no thumbnails",
+  "490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/460 MYNVZD E53012": "no thumbnails",
+  "50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/VFX/effect(67)": "no thumbnails"
  }
 }

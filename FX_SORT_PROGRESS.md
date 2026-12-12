@@ -6,51 +6,54 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 
 ## Status
 
-- Rendered: **6745** animations from 4795 skeleton folders (render errors: 15 folders).
-- Sorted: **6734 / 6745** (4841 tagged, 1893 skipped as unclear).
-- Written to library.json: 4841 items (last: 2026-12-12 10:18).
-- Sheets built: 322 (last: `sheet_0322.json`).
+- Rendered: **7320** animations from 5136 skeleton folders (render errors: 124 folders).
+- Sorted: **7118 / 7320** (5038 tagged, 2080 skipped as unclear).
+- Written to library.json: 5038 items (last: 2026-12-12 10:40).
+- Sheets built: 339 (last: `sheet_0339.json`).
 
 | Pack | Animations | Sorted |
 |---|---|---|
 | 1 | 853 | 853 |
 | 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 862 | 862 |
-| 1000+ UI FX-20261212T020336Z-1-001 | 1244 | 1233 |
+| 1000+ UI FX-20261212T020336Z-1-001 | 1413 | 1413 |
 | 2 | 767 | 767 |
 | 3 | 617 | 617 |
 | 3.8.75 | 894 | 894 |
+| 35+ FX-20261212T020612Z-1-001 | 46 | 46 |
 | 4 | 708 | 708 |
+| 490+ FX-20261212T020359Z-1-001 | 25 | 25 |
 | 5 | 385 | 385 |
+| 50+ Shadow Character VFX-20261212T020607Z-1-001 | 335 | 133 |
 | 6 | 414 | 414 |
 | Library | 1 | 1 |
 
 | Tag | Items |
 |---|---|
-| Arrow | 114 |
-| Assassin | 142 |
-| Buff | 391 |
-| Build Up | 16 |
-| Electric | 200 |
-| Explosion | 1486 |
-| Falling Ice | 167 |
-| Fire Wing Divine | 8 |
-| Flame | 597 |
-| Forces | 194 |
-| Frame | 216 |
-| Grave | 45 |
-| Horizontal | 488 |
-| Rare | 290 |
-| Spin | 157 |
-| Summon | 448 |
-| Sword | 402 |
-| Thorn | 130 |
+| Arrow | 115 |
+| Assassin | 144 |
+| Buff | 423 |
+| Build Up | 18 |
+| Electric | 206 |
+| Explosion | 1530 |
+| Falling Ice | 175 |
+| Fire Wing Divine | 9 |
+| Flame | 613 |
+| Forces | 211 |
+| Frame | 233 |
+| Grave | 50 |
+| Horizontal | 493 |
+| Rare | 317 |
+| Spin | 163 |
+| Summon | 469 |
+| Sword | 410 |
+| Thorn | 142 |
 | Thunder | 39 |
-| Thrusting | 197 |
-| Upgrade | 58 |
-| Vertical | 404 |
-| Vortex | 205 |
-| Wave | 170 |
-| Wind | 111 |
+| Thrusting | 198 |
+| Upgrade | 73 |
+| Vertical | 424 |
+| Vortex | 212 |
+| Wave | 171 |
+| Wind | 115 |
 
 ## How to continue
 
@@ -94,7 +97,42 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 - `1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_heidong`: no thumbnails
 - `1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_jianglitexiao`: no thumbnails
 - `1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_liehuoquan_1`: no thumbnails
-- `6/FX_liyuanfang_Critical`: no thumbnails
-- `6/FX_mengpo_Active_A_Damaged`: no thumbnails
-- `6/FX_wangzhaojun_Attack_A`: no thumbnails
-- `6/FX_yangjian_Active_A`: no thumbnails
+- `1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_zhuijiguanghuan`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10001`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10002`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10003`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10004`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10005`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10006`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10100`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10100/weapon_1`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10101`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10101/weapon_1`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10200`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10200/weapon_1`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10201`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10201/weapon_1`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10300`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/01三国志/10400`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02三国志/900800`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02三国志/bingling/90020`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02三国志/bingling/90030`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02三国志/bingling/90040`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02三国志/bingling/90050`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02三国志/bingling/90060`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02三国志/bingling/90070`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02三国志/bingling/90080`: no thumbnails
+- `200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/02三国志/bingling/90090`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/120 MYNVZD E50000`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/121 MYNVZD E50001`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/122 MYNVZD E50002`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/123 MYNVZD E50003`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/124 MYNVZD E50004`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/125 MYNVZD E50005`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/126 MYNVZD E50006`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/127 MYNVZD E50007`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/128 MYNVZD E50008`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/129 MYNVZD E50009`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/130 MYNVZD E50010`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/131 MYNVZD E50011`: no thumbnails
+- `490+ FX-20261212T020359Z-1-001/490+ FX/490+ FX/490+ FX/SPINE/132 MYNVZD E50012`: no thumbnails
