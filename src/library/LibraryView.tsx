@@ -1115,6 +1115,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     const name = dataRef.current.tags.find((t) => t.id === tagId)?.name ?? 'tag';
     showToast(`Removed ${ids.length} item${ids.length === 1 ? '' : 's'} from ${name}.`);
     setRemoveTagOpen(false);
+    // the removed items usually leave the view: start a fresh selection
+    clearChecked();
   };
 
   /** Re-renders the thumbnails of several spine items one after the other (one rescan at the end). */
@@ -2883,6 +2885,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
               onClick={() => {
                 setItemTag(menuItem.id, menu.tagId!, false);
                 setMenu(null);
+                clearChecked();
               }}
             >
               <X className="w-4 h-4" />
