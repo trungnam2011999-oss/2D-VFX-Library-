@@ -26,3 +26,4 @@ fx_sort/render_log.txt
 # shared library data (written by the app)
 library-data/
 out-new/
+out-new2/

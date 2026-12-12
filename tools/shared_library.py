@@ -70,11 +70,13 @@ class Packs:
                 full = os.path.join(VFXS_ROOT, d)
                 if os.path.isdir(full) and d not in SKIP_PACKS and not d.startswith('VFXs.'):
                     self._add(full, create)
-            # metas made by the app deeper down (two levels, like the app looks)
-            for d in list(self.by_path.values()):
-                for sub in self._subdirs(d[0]):
+            # metas deeper down (up to four levels below VFXs, like the app looks; skeleton folders hold none)
+            def deeper(p, depth):
+                for sub in self._subdirs(p):
+                    if os.path.isdir(os.path.join(sub, '_thumbs')): continue
                     self._add(sub, False)
-                    for sub2 in self._subdirs(sub): self._add(sub2, False)
+                    if depth < 4: deeper(sub, depth + 1)
+            for d in list(self.by_path.values()): deeper(d[0], 2)
         self.by_id = {m['packId']: (p, m) for p, m in self.by_path.values()}
 
     @staticmethod

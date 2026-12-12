@@ -123,13 +123,14 @@ async function subDirs(dir: FileSystemDirectoryHandle): Promise<FileSystemDirect
   return out;
 }
 
-/** Pack folders: the root and folders up to two levels down that have _library/vfx-meta.json. */
+/** Pack folders: the root and folders up to four levels down that have _library/vfx-meta.json. */
 async function discoverPacks(root: FileSystemDirectoryHandle): Promise<Pack[]> {
   const packs: Pack[] = [];
   const visit = async (dir: FileSystemDirectoryHandle, rel: string, depth: number) => {
     const m = await readPackMeta(dir);
     if (m) packs.push({ rel, dir, meta: m.meta, written: m.text, isNew: false });
-    if (depth >= 2) return;
+    // skeleton folders (with _thumbs) hold no packs
+    if (depth >= 4 || (await dir.getDirectoryHandle('_thumbs').then(() => true, () => false))) return;
     const kids = await subDirs(dir).catch(() => []);
     await Promise.all(kids.map((k) => visit(k, rel ? `${rel}/${k.name}` : k.name, depth + 1)));
   };
