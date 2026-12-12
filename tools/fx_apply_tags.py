@@ -2,27 +2,31 @@
 A copy of library.json is kept in fx_sort/backups/ first.
 Usage: python tools/fx_apply_tags.py [--root "C:/Users/imglo/Downloads/4000+ FX/4000+ FX"]
 """
-import argparse, json, os, shutil, time
+import argparse, json, os, re, shutil, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), 'fx_sort')
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--root', default='C:/Users/imglo/Downloads/4000+ FX/4000+ FX')
+    ap = argparse.ArgumentParser(); ap.add_argument('--root', action='append', help='library root (repeatable)')
     a = ap.parse_args()
+    roots = a.root or ['C:/Users/imglo/Downloads/4000+ FX/4000+ FX', 'C:/Users/imglo/Downloads/260+ VFX/260+ VFX']
     dec = json.load(open(os.path.join(OUT, 'decisions.json')))
     # Every library the user may open: the root and any pack folder that has its own _library (spine ids are UUIDs,
     # so the same assignments work in each; ids a library does not contain are simply unused there).
-    paths = [os.path.join(a.root, '_library', 'library.json')]
-    for d in sorted(os.listdir(a.root)):
-        p = os.path.join(a.root, d, '_library', 'library.json')
+    paths = []
+    for root in roots:
+        p = os.path.join(root, '_library', 'library.json')
         if os.path.isfile(p): paths.append(p)
+        for d in sorted(os.listdir(root)):
+            p = os.path.join(root, d, '_library', 'library.json')
+            if os.path.isfile(p): paths.append(p)
     os.makedirs(os.path.join(OUT, 'backups'), exist_ok=True)
     stamp = time.strftime('%Y%m%d-%H%M%S')
     for lib_path in paths:
         lib = json.load(open(lib_path, encoding='utf-8'))
         by_name = {t['name'].lower(): t['id'] for t in lib['tags']}
-        tag = os.path.basename(os.path.dirname(os.path.dirname(lib_path)))
+        tag = re.sub(r'[^A-Za-z0-9]+', '_', os.path.relpath(os.path.dirname(os.path.dirname(lib_path)), 'C:/Users/imglo/Downloads'))
         shutil.copy2(lib_path, os.path.join(OUT, 'backups', f'library-{tag}-{stamp}.json'))
         items = lib.setdefault('items', {}); added = 0; missing = set()
         for item_id, names in dec.items():

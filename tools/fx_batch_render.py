@@ -145,8 +145,8 @@ def hints(root, rel):
     names = {n for n in names if n and not n.isdigit() and len(n) > 1}
     return sorted(names)[:12], anims
 
-async def worker(i, nworkers, root, todo, batch):
-    state_path = os.path.join(OUT, f'render_state_w{i}.json')
+async def worker(i, nworkers, root, todo, batch, name=''):
+    state_path = os.path.join(OUT, f'render_state_{name + "_" if name else ""}w{i}.json')
     state = json.load(open(state_path)) if os.path.exists(state_path) else {'done': {}, 'errors': {}}
     mine = [r for k, r in enumerate(todo) if k % nworkers == i and r not in state['done']]
     print(f'[w{i}] {len(mine)} skeleton folders to render', flush=True)
@@ -169,7 +169,7 @@ async def worker(i, nworkers, root, todo, batch):
                 entries = []
                 for a in meta['assets']:
                     for th in a['thumbs']:
-                        key = tile_key(rel, th['animation'], th['skin'])
+                        key = tile_key((name + '/' + rel) if name else rel, th['animation'], th['skin'])
                         tile = d['tiles'].get(th['animation'] + '|' + th['skin'])
                         if tile: open(os.path.join(TILES, key + '.png'), 'wb').write(base64.b64decode(tile))
                         entries.append({'id': f"{a['assetId']}::{th['skin']}::{th['animation']}", 'anim': th['animation'], 'skin': th['skin'], 'tile': key + '.png', 'dur': th['durationSec']})
@@ -181,12 +181,12 @@ async def worker(i, nworkers, root, todo, batch):
         await b.close()
 
 async def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--root', required=True); ap.add_argument('--workers', type=int, default=3)
+    ap = argparse.ArgumentParser(); ap.add_argument('--root', required=True); ap.add_argument('--workers', type=int, default=3); ap.add_argument('--name', default='', help='separate state files for another root')
     ap.add_argument('--batch', type=int, default=40); ap.add_argument('--only', nargs='*')
     a = ap.parse_args()
     todo = a.only or skeleton_dirs(a.root)
     print(f'{len(todo)} skeleton folders under {a.root}', flush=True)
-    await asyncio.gather(*(worker(i, a.workers, a.root, todo, a.batch) for i in range(a.workers)))
+    await asyncio.gather(*(worker(i, a.workers, a.root, todo, a.batch, a.name) for i in range(a.workers)))
 
 if __name__ == '__main__':
     asyncio.run(main())

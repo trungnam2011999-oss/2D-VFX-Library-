@@ -24,7 +24,7 @@ COLS, ROWS = 3, 8
 def items():
     """Every rendered FX in a stable order: [{id, rel, anim, skin, tile, hints}]."""
     out = []
-    for f in sorted(glob.glob(os.path.join(OUT, 'render_state_w*.json'))):
+    for f in sorted(glob.glob(os.path.join(OUT, 'render_state_*w*.json'))):
         st = json.load(open(f))
         for rel, d in st['done'].items():
             for it in d['items']:
@@ -80,7 +80,7 @@ def decide(sheet, specs):
 def progress():
     all_items = items(); dec = decisions()
     st_err = {}
-    for f in glob.glob(os.path.join(OUT, 'render_state_w*.json')):
+    for f in glob.glob(os.path.join(OUT, 'render_state_*w*.json')):
         st_err.update({k: v for k, v in json.load(open(f))['errors'].items() if k != '_rows'})
     tagged = {k: v for k, v in dec.items() if v}; skipped = [k for k, v in dec.items() if not v]
     per_tag = {t: sum(t in v for v in tagged.values()) for t in TAGS}
