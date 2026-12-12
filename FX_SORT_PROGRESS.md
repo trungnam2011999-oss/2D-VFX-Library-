@@ -6,18 +6,18 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 
 ## Status
 
-- Rendered: **5218** animations from 3526 skeleton folders (render errors: 8 folders).
-- Sorted: **4197 / 5218** (3097 tagged, 1100 skipped as unclear).
-- Written to library.json: 3590 items (last: 2026-12-12 09:43).
-- Sheets built: 216 (last: `sheet_0216.json`).
+- Rendered: **5324** animations from 3631 skeleton folders (render errors: 9 folders).
+- Sorted: **4845 / 5324** (3646 tagged, 1199 skipped as unclear).
+- Written to library.json: 3646 items (last: 2026-12-12 09:48).
+- Sheets built: 242 (last: `sheet_0242.json`).
 
 | Pack | Animations | Sorted |
 |---|---|---|
 | 1 | 853 | 853 |
-| 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 579 | 214 |
+| 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 685 | 685 |
 | 2 | 767 | 767 |
 | 3 | 617 | 617 |
-| 3.8.75 | 894 | 338 |
+| 3.8.75 | 894 | 515 |
 | 4 | 708 | 708 |
 | 5 | 385 | 385 |
 | 6 | 414 | 314 |
@@ -25,31 +25,31 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 
 | Tag | Items |
 |---|---|
-| Arrow | 90 |
-| Assassin | 109 |
-| Buff | 252 |
-| Build Up | 11 |
-| Electric | 126 |
-| Explosion | 931 |
-| Falling Ice | 81 |
+| Arrow | 100 |
+| Assassin | 115 |
+| Buff | 284 |
+| Build Up | 13 |
+| Electric | 159 |
+| Explosion | 1161 |
+| Falling Ice | 115 |
 | Fire Wing Divine | 6 |
-| Flame | 378 |
-| Forces | 126 |
-| Frame | 100 |
+| Flame | 461 |
+| Forces | 153 |
+| Frame | 137 |
 | Grave | 34 |
-| Horizontal | 258 |
+| Horizontal | 333 |
 | Rare | 132 |
-| Spin | 109 |
-| Summon | 282 |
-| Sword | 298 |
-| Thorn | 72 |
-| Thunder | 26 |
-| Thrusting | 108 |
+| Spin | 119 |
+| Summon | 345 |
+| Sword | 329 |
+| Thorn | 85 |
+| Thunder | 29 |
+| Thrusting | 121 |
 | Upgrade | 33 |
-| Vertical | 235 |
-| Vortex | 126 |
-| Wave | 118 |
-| Wind | 82 |
+| Vertical | 311 |
+| Vortex | 152 |
+| Wave | 136 |
+| Wind | 94 |
 
 ## How to continue
 
@@ -86,6 +86,7 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/daqiao_skill1_2`: no thumbnails
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/dun_gudingzhi`: no thumbnails
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/judunbing_skill1_2`: no thumbnails
+- `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/貂蝉技能002`: no thumbnails
 - `6/FX_liyuanfang_Critical`: no thumbnails
 - `6/FX_mengpo_Active_A_Damaged`: no thumbnails
 - `6/FX_wangzhaojun_Attack_A`: no thumbnails
