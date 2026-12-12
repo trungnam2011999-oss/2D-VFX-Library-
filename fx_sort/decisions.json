@@ -19107,5 +19107,45 @@
  ],
  "60bfd203-ab6f-4342-8b05-021f72af9cb6::default::effect": [
   "Rare"
- ]
+ ],
+ "139f7444-74e1-44a1-b8cb-a23120e523f0::default::effect": [
+  "Electric"
+ ],
+ "5b3ab8e5-fb96-4f87-a1ab-294b1223576d::default::effect": [],
+ "351b33df-85e2-42cf-90b2-b14745c13b80::default::action1": [],
+ "351b33df-85e2-42cf-90b2-b14745c13b80::default::action2": [],
+ "351b33df-85e2-42cf-90b2-b14745c13b80::default::action3": [],
+ "351b33df-85e2-42cf-90b2-b14745c13b80::default::run": [],
+ "351b33df-85e2-42cf-90b2-b14745c13b80::default::stand2": [],
+ "5fe97f00-c505-4197-9a52-286136e9b34d::default::danchu": [
+  "Forces",
+  "Electric"
+ ],
+ "5fe97f00-c505-4197-9a52-286136e9b34d::default::jinru": [
+  "Forces",
+  "Electric"
+ ],
+ "5fe97f00-c505-4197-9a52-286136e9b34d::default::xunhuan": [
+  "Forces",
+  "Electric"
+ ],
+ "e1c25224-8ec9-40a5-b35b-b73ea28b471d::default::action1": [],
+ "e1c25224-8ec9-40a5-b35b-b73ea28b471d::default::action2": [],
+ "e1c25224-8ec9-40a5-b35b-b73ea28b471d::default::action3": [],
+ "e1c25224-8ec9-40a5-b35b-b73ea28b471d::default::run": [],
+ "e1c25224-8ec9-40a5-b35b-b73ea28b471d::default::stand2": [],
+ "03d86b3d-cde5-45e2-b900-ae39fb09e425::default::effect": [
+  "Explosion",
+  "Vertical"
+ ],
+ "f00734da-7ebc-48bb-bd63-066050c79fda::default::action1": [],
+ "f00734da-7ebc-48bb-bd63-066050c79fda::default::action2": [],
+ "f00734da-7ebc-48bb-bd63-066050c79fda::default::action3": [],
+ "f00734da-7ebc-48bb-bd63-066050c79fda::default::run": [],
+ "f00734da-7ebc-48bb-bd63-066050c79fda::default::stand2": [],
+ "be8ccfb8-5a2d-4afd-8ecb-6561a067a52e::default::effect": [
+  "Frame"
+ ],
+ "63821eff-7df0-4358-b5cb-62f82242f85a::default::action1": [],
+ "63821eff-7df0-4358-b5cb-62f82242f85a::default::action3": []
 }
