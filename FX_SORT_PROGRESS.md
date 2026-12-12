@@ -6,49 +6,49 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 
 ## Status
 
-- Rendered: **4245** animations from 2589 skeleton folders (render errors: 1 folders).
-- Sorted: **3769 / 4245** (2856 tagged, 913 skipped as unclear).
-- Written to library.json: 2856 items (last: 2026-12-12 09:32).
-- Sheets built: 170 (last: `sheet_0170.json`).
+- Rendered: **4406** animations from 2745 skeleton folders (render errors: 5 folders).
+- Sorted: **4033 / 4406** (3058 tagged, 975 skipped as unclear).
+- Written to library.json: 3058 items (last: 2026-12-12 09:33).
+- Sheets built: 181 (last: `sheet_0181.json`).
 
 | Pack | Animations | Sorted |
 |---|---|---|
 | 1 | 853 | 853 |
-| 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 9 | 0 |
+| 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 88 | 88 |
 | 2 | 767 | 767 |
 | 3 | 617 | 617 |
-| 3.8.75 | 894 | 832 |
-| 4 | 708 | 618 |
-| 5 | 324 | 81 |
-| 6 | 73 | 1 |
+| 3.8.75 | 894 | 894 |
+| 4 | 708 | 708 |
+| 5 | 324 | 105 |
+| 6 | 155 | 1 |
 
 | Tag | Items |
 |---|---|
-| Arrow | 82 |
-| Assassin | 78 |
-| Buff | 175 |
-| Build Up | 4 |
-| Electric | 116 |
-| Explosion | 998 |
-| Falling Ice | 97 |
+| Arrow | 86 |
+| Assassin | 80 |
+| Buff | 240 |
+| Build Up | 6 |
+| Electric | 125 |
+| Explosion | 1056 |
+| Falling Ice | 106 |
 | Fire Wing Divine | 6 |
-| Flame | 374 |
-| Forces | 86 |
-| Frame | 74 |
-| Grave | 29 |
-| Horizontal | 278 |
-| Rare | 124 |
-| Spin | 79 |
-| Summon | 279 |
-| Sword | 194 |
-| Thorn | 61 |
+| Flame | 404 |
+| Forces | 114 |
+| Frame | 77 |
+| Grave | 31 |
+| Horizontal | 296 |
+| Rare | 131 |
+| Spin | 83 |
+| Summon | 286 |
+| Sword | 211 |
+| Thorn | 64 |
 | Thunder | 27 |
-| Thrusting | 103 |
+| Thrusting | 106 |
 | Upgrade | 35 |
-| Vertical | 238 |
-| Vortex | 106 |
-| Wave | 102 |
-| Wind | 62 |
+| Vertical | 246 |
+| Vortex | 114 |
+| Wave | 109 |
+| Wind | 65 |
 
 ## How to continue
 
@@ -82,3 +82,7 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 ## Render errors
 
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/buff_my_tiejia`: no thumbnails
+- `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/daqiao_skill1_2`: no thumbnails
+- `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/dun_gudingzhi`: no thumbnails
+- `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/judunbing_skill1_2`: no thumbnails
+- `6/FX_mengpo_Active_A_Damaged`: no thumbnails
