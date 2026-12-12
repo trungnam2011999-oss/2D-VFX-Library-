@@ -36892,5 +36892,5388 @@
   ],
   "src": "visual",
   "why": "visual, sheet 8"
+ },
+ "seq::200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/引索1::引索1::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::200+ Character VFX-20261212T020517Z-1-001/200+ Character VFX/200+ Character VFX/200+ Character VFX/引索2::引索2::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::50+ Shadow Character VFX-20261212T020607Z-1-001/50+ Shadow Character VFX/50+ Shadow Character VFX/50+ Shadow Character VFX/PNG::role::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX PNG Sequence-20261212T020349Z-1-002/500+ VFX PNG Sequence/Demo::001 mynszd e53054::.png": {
+  "cat": 2,
+  "sub": "ArrowBullet",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX PNG Sequence-20261212T020349Z-1-003/500+ VFX PNG Sequence/Demo::001 mynszd e53054::.png": {
+  "cat": 2,
+  "sub": "ArrowBullet",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX PNG Sequence-20261212T020349Z-1-004/500+ VFX PNG Sequence/Demo::001 mynszd e53054::.png": {
+  "cat": 2,
+  "sub": "ArrowBullet",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/001::001::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/002::002::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/003::003::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/004::004::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/005::005::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/006::006::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/007::007::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/008::008::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/009::009::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/010::010::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/011::011::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/012::012::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/013::013::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/014::014::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/015::015::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/016::016::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/017::017::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/018::018::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 9"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/019::019::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/020::020::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/021::021::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/022::022::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/023::023::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/024::024::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/025::025::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/026::026::.png": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/027::027::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/028::028::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/029::029::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/030::030::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/031::031::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/032::032::.png": {
+  "cat": 2,
+  "sub": "BeamLaser",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/033::033::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/034::034::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/035::035::.png": {
+  "cat": 6,
+  "sub": "SummonSpawn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/036::036::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/037::037::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/038::038::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/039::039::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/040::040::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/041::041::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/042::042::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 10"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/043::043::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/044::044::.png": {
+  "cat": 2,
+  "sub": "Homing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/045::045::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/046::046::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/047::047::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/048::048::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/049::049::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/050::050::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/051::051::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/052::052::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/053::053::.png": {
+  "cat": 2,
+  "sub": "BeamLaser",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/054::054::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/055::055::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/056::056::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/057::057::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/058::058::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/059::059::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/060::060::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/061::061::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/062::062::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/063::063::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/064::064::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/065::065::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/066::066::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 11"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/067::067::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/068::068::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/069::069::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/070::070::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/071::071::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/072::072::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/073::073::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/074::074::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/075::075::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/076::076::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/077::077::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/078::078::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/079::079::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/080::080::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/081::081::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/082::082::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/083::083::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/084::084::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/085::085::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/086::086::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/087::087::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/088::088::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/089::089::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/090::090::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 12"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/091::091::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/092::092::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/093::093::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/094::094::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/095::095::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/096::096::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/097::097::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/098::098::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/099::099::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/100::100::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/101::101::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/102::102::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/103::103::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/104::104::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/105::105::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/106::106::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/107::107::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/108::108::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/109::109::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/110::110::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/111::111::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/112::112::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/113::113::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/114::114::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 13"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/115::115::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/116::116::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/117::117::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/118::118::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/119::119::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/120::120::.png": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/121::121::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/122::122::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/123::123::.png": {
+  "cat": 2,
+  "sub": "ChargeMuzzle",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/124::124::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/125::125::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/126::126::.png": {
+  "cat": 2,
+  "sub": "ArrowBullet",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/127::127::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/128::128::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/129::129::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/130::130::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/131::131::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/132::132::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/133::133::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/134::134::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/135::135::.png": {
+  "cat": 8,
+  "sub": "IndicatorGuide",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/136::136::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/137::137::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/138::138::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 14"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/139::139::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/140::140::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/141::141::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/142::142::.png": {
+  "cat": 7,
+  "sub": "Weather",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/143::143::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/144::144::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/145::145::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/146::146::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/147::147::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/148::148::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/149::149::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/150::150::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/151::151::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/152::152::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/153::153::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/154::154::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/155::155::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/156::effect_buff-skill1_buff::.png": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/156::effect_buff-skill2_buff::.png": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/157::effect_back-skill1::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/157::effect_back-skill1_yuan::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/157::effect_back-skill2::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/158::158::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/159::159::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 15"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/160::160::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/161::161::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/162::162::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/163::163::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/164::164::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/165::165::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/166::166::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/167::167::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/168::168::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/169::169::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/170::170::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/171::171::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/172::172::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/173::173::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/174::174::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/175::175::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/176::176::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/177::177::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/178::178::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/179::179::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/180::180::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/181::181::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/182::182::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/183::183::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 16"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/184::184::.png": {
+  "cat": 1,
+  "sub": "Thrust",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/185::185::.png": {
+  "cat": 2,
+  "sub": "ArrowBullet",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/186::186::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/187::187::.png": {
+  "cat": 2,
+  "sub": "ChargeMuzzle",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/188::188::.png": {
+  "cat": 2,
+  "sub": "ArrowBullet",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/189::189::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/190::190::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/191::191::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/192::192::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/193::193::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/194::194::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/195::195::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/196::196::.png": {
+  "cat": 7,
+  "sub": "FloraCritters",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/197::197::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/198::198::.png": {
+  "cat": 5,
+  "sub": "Heal",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/199::199::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/200::200::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/201::201::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/202::202::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/203::203::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/204::204::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/205::205::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/206::206::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/207::207::.png": {
+  "cat": 5,
+  "sub": "Heal",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 17"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/208::208::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/209::209::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/210::210::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/211::211::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/212::212::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/213::213::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/214::214::.png": {
+  "cat": 2,
+  "sub": "Thrown",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/215::215::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/216::216::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/217::217::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/218::218::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/219::219::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/220::220::.png": {
+  "cat": 2,
+  "sub": "BeamLaser",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/221::221::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/222::222::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/223::223::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/224::224::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/225::225::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/226::226::.png": {
+  "cat": 2,
+  "sub": "ArrowBullet",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/227::227::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/228::228::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/229::229::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/230::230::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/231::231::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 18"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/232::232::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/233::233::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/234::234::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/235::235::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/236::236::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/237::237::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/238::238::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/239::239::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/240::240::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/241::241::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/242::242::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/243::243::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/244::244::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/245::245::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/246::246::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/247::247::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/248::248::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/249::249::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/250::250::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/251::251::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/252::252::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/253::253::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/254::254::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/255::255::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 19"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/256::256::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/257::257::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/258::258::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/259::259::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/260::260::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/261::261::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/262::262::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/263::263::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/264::264::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/265::265::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/266::266::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/267::267::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/268::268::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/269::269::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/270::270::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/271::271::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/272::272::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/273::273::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/274::274::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/275::275::.png": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/276::276::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/277::277::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/278::278::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/279::279::.png": {
+  "cat": 5,
+  "sub": "Buff",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 20"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/280::280::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/281::281::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/282::282::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/283::283::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/284::284::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/285::285::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/286::286::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/287::287::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/288::288::.png": {
+  "cat": 3,
+  "sub": "GroundCrack",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/289::289::.png": {
+  "cat": 5,
+  "sub": "Heal",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/290::290::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/291::291::.png": {
+  "cat": 5,
+  "sub": "Heal",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/292::292::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/293::293::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/294::294::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/295::295::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/296::296::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/297::297::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/298::298::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/299::299::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/300::300::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/301::301::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/302::302::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/303::303::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 21"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/304::304::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/305::305::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/306::306::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/307::307::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/308::308::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/309::309::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/310::310::.png": {
+  "cat": 5,
+  "sub": "Aura",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/311::311::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/312::312::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/313::313::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/314::314::.png": {
+  "cat": 7,
+  "sub": "Fire",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/315::315::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/316::316::.png": {
+  "cat": 7,
+  "sub": "Fire",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/317::317::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/318::318::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/319::319::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/320::320::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/321::321::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/322::322::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/323::323::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/324::324::.png": {
+  "cat": 2,
+  "sub": "BeamLaser",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/325::325::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/326::326::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/327::327::.png": {
+  "cat": 7,
+  "sub": "Fire",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 22"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/328::328::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/329::329::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/330::330::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/331::331::.png": {
+  "cat": 1,
+  "sub": "Thrust",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/332::332::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/333::333::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/334::334::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/335::335::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/336::336::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/337::337::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/338::338::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/339::339::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/340::340::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/341::341::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/342::342::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/343::343::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/344::344::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/345::345::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/346::346::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/347::347::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/348::348::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/349::349::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/350::350::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/351::351::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 23"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/352::352::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/353::353::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/354::354::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/355::355::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/356::356::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/357::357::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/358::358::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/359::359::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/360::360::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/361::361::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/362::362::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/363::363::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/364::364::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/365::365::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/366::366::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/367::367::.png": {
+  "cat": 8,
+  "sub": "IndicatorGuide",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/368::368::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/369::369::.png": {
+  "cat": 8,
+  "sub": "SparkleHighlight",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/370::370::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/371::371::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/372::372::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/373::373::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/374::374::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/375::375::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 24"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/376::376::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/377::377::.png": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/378::378::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/379::379::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/380::380::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/381::381::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/382::382::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/383::383::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/384::384::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/385::385::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/386::386::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/387::387::.png": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/388::388::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/389::389::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/390::390::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/391::391::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/392::392::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/393::393::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/394::394::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/395::395::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/396::396::.png": {
+  "cat": 2,
+  "sub": "ArrowBullet",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/397::397::.png": {
+  "cat": 2,
+  "sub": "ArrowBullet",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/398::398::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/399::399::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 25"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/400::400::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/401::401::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/402::402::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/403::403::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/404::404::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/405::405::.png": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/406::406::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/407::407::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/408::408::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/409::409::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/410::410::.png": {
+  "cat": 4,
+  "sub": "Barrage",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/411::411::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/412::412::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/413::413::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/414::414::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/415::415::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/416::416::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/417::417::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/418::418::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/419::419::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/420::420::.png": {
+  "cat": 2,
+  "sub": "ChargeMuzzle",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/421::421::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/422::422::.png": {
+  "cat": 5,
+  "sub": "Heal",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/423::423::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 26"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/424::424::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/425::425::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/426::426::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/427::427::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/428::428::.png": {
+  "cat": 3,
+  "sub": "GroundCrack",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/429::429::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/430::430::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/431::431::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/432::432::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/433::433::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/434::434::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/435::435::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/436::436::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/437::437::.png": {
+  "cat": 5,
+  "sub": "CrowdControl",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/438::438::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/439::439::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/440::440::.png": {
+  "cat": 7,
+  "sub": "Fire",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/441::441::.png": {
+  "cat": 7,
+  "sub": "Fire",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/442::442::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/443::443::.png": {
+  "cat": 7,
+  "sub": "Fire",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/444::444::.png": {
+  "cat": 7,
+  "sub": "Fire",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/445::445::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/446::446::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/447::447::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 27"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/448::448::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/449::449::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/450::450::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/451::451::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/452::452::.png": {
+  "cat": 2,
+  "sub": "Homing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/453::453::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/454::454::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/455::455::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/456::456::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/457::457::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/458::458::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/459::459::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/460::460::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/461::461::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/462::462::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/463::463::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/464::464::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/465::465::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/466::466::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/467::467::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/468::468::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/469::469::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/470::470::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/471::471::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 28"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/472::472::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/473::473::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/474::474::.png": {
+  "cat": 5,
+  "sub": "Curse",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/475::475::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/476::476::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/477::477::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/478::478::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/479::479::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/480::480::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/481::481::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/482::482::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/483::483::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/484::484::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/485::485::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/486::486::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/487::487::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/488::488::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/489::489::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/490::490::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/491::491::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/492::492::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/493::493::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/494::494::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/495::495::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 29"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/496::496::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/497::497::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/498::498::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/499::499::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::500+ VFX-001/500+ VFX/PNG/500::500::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_attack/effect/attack/sf/gq::0::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_attack/effect/skill/sf/d::0::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_attack/effect/skill/sf/dc::0::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_attack/effect/skill/sf/yun::0::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_attack_hit/effect/attack/sj/cjb::0::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_attack_hit/effect/attack/sj/d::0::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_attack_hit/effect/attack/sj/hd::0::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_attack_hit/effect/attack/sj/q::0::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_attack_hit/effect/attack/sj/zk::0::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_skill/effect/skill/sf/d::0::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_skill/effect/skill/sf/dc::0::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_skill/effect/skill/sf/ds::0::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_skill/effect/skill/sf/q::0::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_skill/effect/skill/sf/yun::0::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_skill_hit/effect/skill/hit::0::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_attack_hit/images/effect/attack/sj/d::0::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_attack_hit/images/effect/attack/sj/hd::0::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_attack_hit/images/effect/attack/sj/q::0::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_attack_hit/images/effect/attack/sj/zk::0::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 30"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_skill/images/effect/skill/sf/d::0::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_skill/images/effect/skill/sf/dc::0::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_skill/images/effect/skill/sf/dh::0::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_skill/images/effect/skill/sf/ds::0::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_skill/images/effect/skill/sf/q::0::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_skill/images/effect/skill/sf/yun::0::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300230_attack_hit/images/FX/attack_hit::attack_hit::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300230_skill_hit/images/FX/skill_hit::skill_hit::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300250_attack_hit/images/images/ef/shuibo::shuibo::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300900_attack/images/images/effects/attack/huan::huan::.png": {
+  "cat": 8,
+  "sub": "IndicatorGuide",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300900_attack/images/images/effects/attack/shiziS::shizis::.png": {
+  "cat": 8,
+  "sub": "IndicatorGuide",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300900_attack_hit/images/images/effects/attack/dimian::dimian::.png": {
+  "cat": 3,
+  "sub": "GroundCrack",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300920_attack/images/effects/lang::lang::.png": {
+  "cat": 2,
+  "sub": "Thrown",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300920_attack/images/effects/shifa::shifa::.png": {
+  "cat": 3,
+  "sub": "BreakDestroy",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300920_skill/images/effects/ju::ju::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300920_skill/images/effects/shuiqiu::shuiqiu::.png": {
+  "cat": 5,
+  "sub": "ShieldBarrier",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300930_attack/images/effects/at_ju::at_ju::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300930_attack_hit/images/effects/at_hit::at_hit::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300930_skill/images/effects/skill_ju::skill_ju::.png": {
+  "cat": 2,
+  "sub": "BeamLaser",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300930_skill_hit/images/effects/at_hit::at_hit::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300940_attack/images/eff/dg::dg::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300950_attack/images/effects/at_dlsj::at_dlsj::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300950_attack/images/effects/at_dmsj::at_dmsj::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300950_attack/images/effects/at_guangzhu::at_guangzhu::.png": {
+  "cat": 2,
+  "sub": "BeamLaser",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 31"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300950_attack/images/effects/at_sf::at_sf::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300950_attack_hit/images/effects/hit::hit::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300970_skill_hit/images/effects/hit::hit::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300980_attack/images/effects/水球::水球::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300980_attack_hit/images/effects/受击::受击::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300980_attack_hit/images/effects/受击光晕::受击光晕::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301060_skill_hit/images/effect/wuli::wuli::.png": {
+  "cat": 5,
+  "sub": "ShieldBarrier",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_attack/images/images/fx::fire1::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_attack/images/images/fx::kuo1::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_attack/images/images/fx::kuo2::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_attack/images/images/fx::yan1::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_attack_hit/images/images/fx::baozha::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_skill/images/images/fx::ef_glow::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_skill/images/images/fx::fire1::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_skill/images/images/fx::ju1::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_skill/images/images/fx::kuo2::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_skill/images/images/fx::kuo3::.png": {
+  "cat": 2,
+  "sub": "ChargeMuzzle",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_skill/images/images/fx::yan1::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_skill/images/images/fx::yuan::.png": {
+  "cat": 8,
+  "sub": "IndicatorGuide",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301080_skill_hit/images/images/fx::yuan::.png": {
+  "cat": 8,
+  "sub": "IndicatorGuide",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301090_attack/images/images/fx::fire1::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301090_attack/images/images/fx::kuo1::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301090_attack/images/images/fx::kuo2::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301090_attack/images/images/fx::yan1::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 32"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/301090_attack_hit/images/images/fx::baozha::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_attack/images/effect/attack/danke::danke::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_attack/images/effect/attack/kaihuojia/atk-kaihuojia::atk-kaihuojia::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_attack/images/effect/attack/kaihuoyan::kaihuoyan::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_attack/images/effect/attack/shenhouyan::shenhouyan::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_attack_hit/images/effect/attack/hit::hit::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_attack_hit/images/effect/attack/hitjia/atk-hitjia::atk-hitjia::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill/images/effect/skill/kaihuojia::kaihuojia::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill/images/effect/skill/kaihuoxia::kaihuoxia::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill/images/effect/skill/kaihuoyan::kaihuoyan::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill/images/effect/skill/shenhouyan::shenhouyan::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill/images/effect/skill/xiantiaoan::xiantiaoan::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill/images/effect/skill/xiantiaojia::xiantiaojia::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill/images/effect/skill/xuliyan::xuliyan::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill_hit/images/effect/attack/danke::danke::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill_hit/images/effect/attack/shenhouyan::shenhouyan::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill_hit/images/effect/skill/bao-an::bao-an::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill_hit/images/effect/skill/bao-jia::bao-jia::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302440_attack/effect/attack/kaihuojia/atk-kaihuojia::atk-kaihuojia::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302440_attack_hit/effect/attack/hitjia/atk-hitjia::atk-hitjia::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400160_attack/images/effects/atk/shifa::dao::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400160_skill/images/effects/skill/baidao::baidao::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/500040_skill/images/images/effects/shifa::shifa::.png": {
+  "cat": 3,
+  "sub": "GroundCrack",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40010/effect/chuxianyan::1::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 33"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40040/effect/sg::sg::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40040/effect/yw::yw::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40060/idle/sg::saog2::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40060/idle/shandian::sdx::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40060/idle/yanwu::yanwu::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40060/show/baodian::bd::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40060/show/j_sg::j_sg::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40060/show/lvse_shandian::lvse_shandian::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40060/show/shandian_xia::sd_xia::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40060/show/shangdian_shang::sd_shang ::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/huahuan::huahuan::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/liuguang::liuguang::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40080/effect/idle_shengzi::0::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40080/effect/idle_yanwu::0::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40080/effect/show_jinshu::0::.png": {
+  "cat": 3,
+  "sub": "BreakDestroy",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40080/effect/show_shengzi::0::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40080/effect/show_yanwu::0::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50010/effect/sg::sf::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50020/effects/diqi::diqi::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50020/effects/lva::lva::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50020/effects/lvaa::lvaa::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50020/effects/lvb::lvb::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50020/effects/lvc::lvc::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50020/effects/lvd::lvd::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 34"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50020/effects/lvqi::lvqi::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50020/effects/lvyan::lvyan::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50040/effect/sucai::sucai::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50090/effect/guang::1::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50090/effect/quan::1::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50090/effect/xiaceng::1::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50120/eff/bianyuan::0::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50120/eff/neiliang::0::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50120/eff/qingxian::0::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50120/eff/shangliang::0::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50120/eff/wailiang::0::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50120/eff/xiamian::0::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50130/eff/saoguang::1::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50130/eff/wanhuo::1::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50130/eff/xiaceng::1::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_attack1/images/effect/attack/sf/gq::0::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_attack1/images/effect/skill/sf/d::0::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_attack1/images/effect/skill/sf/dc::0::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_attack1/images/effect/skill/sf/yun::0::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_attack_hit1/images/effect/attack/sj/cjb::0::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300230_skill1/images/FX/dxuli::dxuli::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300230_attack2/images/FX/attack::attack::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300230_skill2/images/images/FX/skill_faguang::skill_faguang::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300250_attack/images/images/ef/chushou1::chushou1::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 35"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300250_attack/images/images/ef/shui2::shui2::.png": {
+  "cat": 3,
+  "sub": "BreakDestroy",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300900_attack/images/images/effects/attack/ju1::ju1::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300900_attack_hit1/images/effects/attack/shouji::shouji::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300900_attack/images/images/effects/attack/ju2::ju2::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300900_attack_hit2/images/effects/attack/GuangZhu::guangzhu::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300920_skill/images/effects/shui4::shui4::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300950_attack1/images/effects/at_dl::at_dl::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300950_skill_hit/images/effects/skill_hit1::skill_hit1::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300970_attack/images/effects/at_sf1::at_sf1::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300980_attack/images/effects/普攻聚气 1::普攻聚气 1::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300980_attack_hit1/images/effects/大水花上::大水花上::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300980_skill/images/effects/技能施法1::技能施法1::.png": {
+  "cat": 5,
+  "sub": "ShieldBarrier",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300980_attack_hit2/images/effects/大水花下::大水花下::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300980_skill2/images/effects/技能受击::技能受击::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill/images/effect/skill/yan1::yan1::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302430_skill/images/effect/skill/yan2::yan2::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302510_skill3/images/images/effect/bingdong::bingdong::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400010_attack/images/effect/sk0/di::0::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400010_attack/images/effect/sk0/xl::xl::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400010_attack_hit/images/effect/sk0/d::d::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400010_attack_hit/images/effect/sk0/sj::hit::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400010_skill/images/effect/sk1/ds::0::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400010_skill/images/effect/sk1/xx::0::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill2/images/effect/skill/xuanguang::xuanguang::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 36"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill3/images/effect/skill/faguang::faguang::.png": {
+  "cat": 2,
+  "sub": "Homing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_attack_hit/images/effect/attack/4::xiaobaodian::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400120_skill_hit2/images/effects/skill/zha::boom::.png": {
+  "cat": 3,
+  "sub": "Explosion",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400160_skill_hit1/images/effects/atk/hit::hit1::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400160_skill_hit2/images/effects/skill/lz::lz::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400160_skill_hit2/images/effects/skill/yan::yan::.png": {
+  "cat": 7,
+  "sub": "Fire",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/500020_attack/images/effect/attack/4::4::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40010/effect/baoshi1::1::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40010/effect/liuguang1::1::.png": {
+  "cat": 7,
+  "sub": "Fire",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40010/effect/shaoguang1::1::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40010/effect/shazi1::1::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40010/effect/liuguang2::1::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40010/effect/shaoguang2::1::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40010/effect/shazi2::1::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40040/effect/sg2::sg2::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40050/images/effects/huo1::huo1::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40050/images/effects/yan1::yan1::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40050/images/effects/huo2::huo2::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40050/images/effects/yan2::yan2::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40050/images/effects/huo3::huo3::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40060/idle/lizi1::lizi1::.png": {
+  "cat": 7,
+  "sub": "MagicalAmbient",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40060/idle/sg2::sg2::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50010/effect/sf1::sf::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50010/effect/sf2::sf::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 37"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50010/effect/sf3::sf::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50010/effect/sf4::sf::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50010/effect/sf5::sf::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/beiG1::beig1::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/dg1::dg1::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/dg2::dg2::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/shui2::shui2::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/dg3::dg3::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/shui3::shui3::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/yan3::yan3::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/shui4::shui4::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/shui5::shui5::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/shui6::shui6::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/shui7::shui7::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/shui8::shui8::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/shui9::shui9::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50130/eff/shandian1::1::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50130/eff/shandian2::1::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50130/eff/shandian3::1::.png": {
+  "cat": 2,
+  "sub": "ChainLightning",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/200000_skill1/images/effect/skill_hit/1guangxian::guangxian::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/210000_skill1/images/effect/skill_hit/1guangxian::guangxian::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300920_attack_hit1/images/effects/act2::act2::.png": {
+  "cat": 3,
+  "sub": "Shockwave",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300930_attack1/images/effects/at_fire1::at_fire1::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300930_attack1/images/effects/at_sj1::at_sj1::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 38"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300930_attack1/images/effects/at_yan1::at_yan1::.png": {
+  "cat": 7,
+  "sub": "Atmosphere",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300930_attack1/images/effects/at_fire2::at_fire2::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300950_skill_hit1/images/effects/skill_hit2::skill_hit2::.png": {
+  "cat": 4,
+  "sub": "CircleRune",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300960_attack1/images/attack/attack1::attack1::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300960_attack1/images/attack/attack2::attack2::.png": {
+  "cat": 2,
+  "sub": "BeamLaser",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300970_attack1/images/effects/at_sf2::at_sf2::.png": {
+  "cat": 4,
+  "sub": "ZoneField",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300980_skill1/images/effects/技能施法2::技能施法2::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/300980_skill2/images/effects/技能施法3::技能施法3::.png": {
+  "cat": 2,
+  "sub": "BeamLaser",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302010_skill_hit1/images/skill/6shoujibaodian::shoujibaodian::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302010_skill2/images/image/skill/2shunshen::shunshen::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302010_skill_hit2/images/skill/6shoujibaodian::shoujibaodian::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302010_skill3/images/skill/3xuli::xuli::.png": {
+  "cat": 2,
+  "sub": "BoltOrb",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302030_skill2/image/skill/2shunshen::shunshen::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302030_skill4/images/skill/4dunpai::dunpai::.png": {
+  "cat": 8,
+  "sub": "Pickup",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/302040_skill4/images/skill/4dunpai::dunpai::.png": {
+  "cat": 8,
+  "sub": "Pickup",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400010_skill/images/effect/sk1/x2::0::.png": {
+  "cat": 5,
+  "sub": "ShieldBarrier",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill1/images/effect/skill/4::qitiaoyan::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_attack1/images/effect/attack/5::huiquandaoguang::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill1/images/effect/skill/5::canliulizi::.png": {
+  "cat": null,
+  "sub": null,
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_attack2/images/effect/attack/1::smoke::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_attack2/images/effect/attack/2::xuyanquan::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill_hit/images/effect/skill/22::baodian::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill_hit/images/effect/skill/23::canliushandian::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill2/images/effect/skill/9::xishouquan2::.png": {
+  "cat": 4,
+  "sub": "NovaRing",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 39"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill4/images/effect/skill/ci1::ci1::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill5/images/effect/skill/ci2_add::ci2_add::.png": {
+  "cat": 2,
+  "sub": "ArrowBullet",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400120_skill1/images/effect/skill/2::yan::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400120_skill1/images/effect/skill/3::xulishangshengqiliu::.png": {
+  "cat": 4,
+  "sub": "PillarColumn",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/500020_skill/images/images/effect/skill2/2skill_di::skill_di::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/01::01::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/shui/shui01::shui01::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/02::02::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/shui/shui02::shui02::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/03::03::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/shui/shui03::shui03::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/04::04::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/shui/shui04::shui04::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/05::05::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/shui/shui08::shui08::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/40070/effects/shui/shui09::shui09::.png": {
+  "cat": 5,
+  "sub": "DebuffDoT",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/00武器召唤特效/50060/effects/shui10::shui10::.png": {
+  "cat": 6,
+  "sub": "DashDodge",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400010_skill1/images/effect/sk1/h1::h1::.png": {
+  "cat": 2,
+  "sub": "BeamLaser",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400010_skill_hit1/images/effect/sk1/h2::h2::.png": {
+  "cat": 3,
+  "sub": "HitImpact",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill1/images/effect/skill/15::dayanwu::.png": {
+  "cat": 6,
+  "sub": "FootstepRun",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill1/images/effect/skill/16::jiantouxian::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill1/images/effect/skill/24::yanquan::.png": {
+  "cat": 1,
+  "sub": "Slash",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill2/images/effect/skill/14::xishousanjiaokuai::.png": {
+  "cat": 3,
+  "sub": "SparkDebris",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/400030_skill3/images/effect/skill/12::weicishanguang::.png": {
+  "cat": 8,
+  "sub": "SparkleHighlight",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 40"
+ },
+ "seq::700+ VFX-20261212T020346Z-1-002/700+ VFX/绯红神约特效/500020_attack_hit1/images/images/effect/attack/12::12::.png": {
+  "cat": 7,
+  "sub": "Fire",
+  "el": [],
+  "src": "visual",
+  "why": "visual, sheet 41"
  }
 }

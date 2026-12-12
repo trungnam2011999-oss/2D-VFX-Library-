@@ -9,7 +9,7 @@ Files are never moved or renamed (virtual library): results live in fx_sort/deci
 fx_sort/vfx_index.db and, after `apply`, as tags in each library's _library/library.json.
 
   python tools/vfx_sort.py migrate                 old visual decisions (25 tags) -> categories; unmapped items go back to review
-  python tools/vfx_sort.py next                    contact sheet of the next unsorted FX (fx_sort/sheets_v2/sheet_NNNN.png)
+  python tools/vfx_sort.py next [seq|vfxs|vfx260]   contact sheet of the next unsorted FX (fx_sort/sheets_v2/sheet_NNNN.png)
   python tools/vfx_sort.py decide N "1:3.Explosion+fire" "2:8" "3:-"
                                                    category id, optional .Subcategory, optional +element(s); "-" = unclear (_Unsorted)
   python tools/vfx_sort.py apply                   write categories + subcategory/element/lifecycle/size tags into library.json
@@ -257,10 +257,10 @@ def font(size):
         if os.path.exists(f): return ImageFont.truetype(f, size)
     return ImageFont.load_default()
 
-def build_next(tx):
+def build_next(tx, only=None):
     os.makedirs(SHEETS, exist_ok=True)
     dec = decisions()
-    todo = [it for it in items(tx.cfg) if it['id'] not in dec and os.path.exists(os.path.join(TILES, it['tile']))]
+    todo = [it for it in items(tx.cfg) if it['id'] not in dec and (only is None or it['name'] == only) and os.path.exists(os.path.join(TILES, it['tile']))]
     if not todo:
         print('nothing left to sort'); return
     pick = todo[:COLS * ROWS]
@@ -532,7 +532,7 @@ if __name__ == '__main__':
     tx = Taxonomy()
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'next'
     if cmd == 'migrate': migrate(tx)
-    elif cmd == 'next': build_next(tx)
+    elif cmd == 'next': build_next(tx, sys.argv[2] if len(sys.argv) > 2 else None)
     elif cmd == 'decide': decide(tx, sys.argv[2], sys.argv[3:])
     elif cmd == 'apply': apply(tx, '--force' in sys.argv)
     elif cmd == 'progress': progress(tx)
