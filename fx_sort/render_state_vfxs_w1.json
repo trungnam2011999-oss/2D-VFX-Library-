@@ -4392,6 +4392,1385 @@
     "xx",
     "zt"
    ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/ui_jihuoguangquan": {
+   "items": [
+    {
+     "id": "f6d85048-0dde-4fc1-8aed-7300ff026b12::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_jihuoguangquan__animation__default_f6d85048.png",
+     "dur": 0.833299994468689
+    }
+   ],
+   "hints": []
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/ui_keji1": {
+   "items": [
+    {
+     "id": "fa460bbf-805a-4453-b027-8e6b5b21b49d::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_keji1__animation__default_fa460bbf.png",
+     "dur": 2.666599988937378
+    }
+   ],
+   "hints": [
+    "guangdian",
+    "guangzhu"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/ui_pingjia": {
+   "items": [
+    {
+     "id": "5f06bf8f-f34e-4348-930b-e6cec63a36a9::default::bad",
+     "anim": "bad",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_pingjia__bad__default_5f06bf8f.png",
+     "dur": 0.7666000127792358
+    },
+    {
+     "id": "5f06bf8f-f34e-4348-930b-e6cec63a36a9::default::good",
+     "anim": "good",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_pingjia__good__default_5f06bf8f.png",
+     "dur": 0.7666000127792358
+    },
+    {
+     "id": "5f06bf8f-f34e-4348-930b-e6cec63a36a9::default::great",
+     "anim": "great",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_pingjia__great__default_5f06bf8f.png",
+     "dur": 0.7666000127792358
+    },
+    {
+     "id": "5f06bf8f-f34e-4348-930b-e6cec63a36a9::default::perfect",
+     "anim": "perfect",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_pingjia__perfect__default_5f06bf8f.png",
+     "dur": 0.7666000127792358
+    }
+   ],
+   "hints": [
+    "ba",
+    "go",
+    "gr",
+    "pe",
+    "pingjia"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/ui_shenbing1": {
+   "items": [
+    {
+     "id": "189f7255-c20d-4e17-8950-2b2b9093b84a::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_shenbing1__animation__default_189f7255.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "guang",
+    "quan",
+    "qun"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/ui_shenbing2_003": {
+   "items": [
+    {
+     "id": "0d945284-ce5b-4eb6-be78-ebd2ebf7ec0f::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_shenbing2_003__animation__default_0d945284.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "fx",
+    "fx05",
+    "fx08",
+    "fx_03"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/ui_shengbingnengliang": {
+   "items": [
+    {
+     "id": "9aac22ca-e32a-4d1f-b25e-b5379c62331b::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_shengbingnengliang__animation__default_9aac22ca.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "h1"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/ui_tequandingyue": {
+   "items": [
+    {
+     "id": "4e1878f6-1fef-4cd0-b2ca-068f28a253c5::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_tequandingyue__animation__default_4e1878f6.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "gqq",
+    "guang",
+    "guangq",
+    "tb",
+    "tbg"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/ui_tishiguangquan_3": {
+   "items": [
+    {
+     "id": "4f0ee80d-d41b-4181-9eb9-1608e0f11205::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_tishiguangquan_3__animation__default_4f0ee80d.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "guang",
+    "guangquan"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/ui_xinzhangjie": {
+   "items": [
+    {
+     "id": "283834b2-0f4c-4cff-b785-b4c095847f02::default::enter",
+     "anim": "enter",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_xinzhangjie__enter__default_283834b2.png",
+     "dur": 1.7000000476837158
+    },
+    {
+     "id": "283834b2-0f4c-4cff-b785-b4c095847f02::default::exit",
+     "anim": "exit",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_xinzhangjie__exit__default_283834b2.png",
+     "dur": 0.8999999761581421
+    },
+    {
+     "id": "283834b2-0f4c-4cff-b785-b4c095847f02::default::loop",
+     "anim": "loop",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_xinzhangjie__loop__default_283834b2.png",
+     "dur": 4
+    }
+   ],
+   "hints": [
+    "baod",
+    "gdd",
+    "gq",
+    "jzb",
+    "jzdda",
+    "jzuyun",
+    "jzz",
+    "qc",
+    "tx_gxxx"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/ui_yindaodianji_finger": {
+   "items": [
+    {
+     "id": "41610762-bcbd-4696-b76a-35566987907f::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_yindaodianji_finger__animation__default_41610762.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "finger",
+    "guangdian",
+    "guangqiu",
+    "guangquan"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/ui_zhuanpan": {
+   "items": [
+    {
+     "id": "be880674-4029-4730-8e36-2b9f601aaf92::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_ui_zhuanpan__animation__default_be880674.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "zhuanpan"
+   ]
+  },
+  "1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/yaogan": {
+   "items": [
+    {
+     "id": "279439a6-8d92-41f7-826f-b2e3d15b4df0::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_yaogan__animation__default_279439a6.png",
+     "dur": 0.5
+    },
+    {
+     "id": "279439a6-8d92-41f7-826f-b2e3d15b4df0::default::animation2",
+     "anim": "animation2",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_yaogan__animation2__default_279439a6.png",
+     "dur": 0.5
+    },
+    {
+     "id": "279439a6-8d92-41f7-826f-b2e3d15b4df0::default::animation3",
+     "anim": "animation3",
+     "skin": "default",
+     "tile": "vfxs_1000_FX_Buff_UI...-20261212T020339Z-1-001_1000_FX_Buff_UI____1000_FX_Buff_UI_1000_FX_Buff_UI..__SPINE_UI_yaogan__animation3__default_279439a6.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "_0000_yaogan",
+    "_0001_yaogan",
+    "_0002_yaogan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/baoxiang_1": {
+   "items": [
+    {
+     "id": "52516a09-f5ab-411a-8c14-a3671f86404f::default::appear",
+     "anim": "appear",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_1__appear__default_52516a09.png",
+     "dur": 1.399999976158142
+    },
+    {
+     "id": "52516a09-f5ab-411a-8c14-a3671f86404f::default::break",
+     "anim": "break",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_1__break__default_52516a09.png",
+     "dur": 1.2999999523162842
+    },
+    {
+     "id": "52516a09-f5ab-411a-8c14-a3671f86404f::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_1__effect__default_52516a09.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "exp",
+    "light",
+    "light_hongse",
+    "wujiaoxing_b"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/baoxiang_3": {
+   "items": [
+    {
+     "id": "cec94d20-ef54-4142-9ea6-e7a242894dd8::default::appear",
+     "anim": "appear",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_3__appear__default_cec94d20.png",
+     "dur": 1.399999976158142
+    },
+    {
+     "id": "cec94d20-ef54-4142-9ea6-e7a242894dd8::default::break",
+     "anim": "break",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_3__break__default_cec94d20.png",
+     "dur": 1.2999999523162842
+    },
+    {
+     "id": "cec94d20-ef54-4142-9ea6-e7a242894dd8::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_3__effect__default_cec94d20.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "exp",
+    "light",
+    "light_hongse",
+    "wujiaoxing_b"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/baoxiang_6": {
+   "items": [
+    {
+     "id": "81f2473d-083c-4b63-b90d-24f2e8a220fe::default::appear",
+     "anim": "appear",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_6__appear__default_81f2473d.png",
+     "dur": 1.399999976158142
+    },
+    {
+     "id": "81f2473d-083c-4b63-b90d-24f2e8a220fe::default::break",
+     "anim": "break",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_6__break__default_81f2473d.png",
+     "dur": 1.2999999523162842
+    },
+    {
+     "id": "81f2473d-083c-4b63-b90d-24f2e8a220fe::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_6__effect__default_81f2473d.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "exp",
+    "light",
+    "light_hongse",
+    "wujiaoxing_b"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/baoxiang_9": {
+   "items": [
+    {
+     "id": "79181447-5056-4c0b-9869-7ae49f5beccb::default::appear",
+     "anim": "appear",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_9__appear__default_79181447.png",
+     "dur": 1.399999976158142
+    },
+    {
+     "id": "79181447-5056-4c0b-9869-7ae49f5beccb::default::break",
+     "anim": "break",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_9__break__default_79181447.png",
+     "dur": 1.2999999523162842
+    },
+    {
+     "id": "79181447-5056-4c0b-9869-7ae49f5beccb::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_baoxiang_9__effect__default_79181447.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "exp",
+    "light",
+    "light_hongse",
+    "wujiaoxing_b"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_4lianRPG": {
+   "items": [
+    {
+     "id": "ea205add-7cc3-4349-850f-309e103f2922::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_4lianRPG__effect__default_ea205add.png",
+     "dur": 3.2699999809265137
+    }
+   ],
+   "hints": [
+    "4lianhuojian",
+    "4lianhuojianbaozha",
+    "4lianhuojiantong",
+    "light_huoguang",
+    "pixelwhite",
+    "star",
+    "yanchen",
+    "yanchen (2)",
+    "youjiao",
+    "zhu"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_ailisizhiyu": {
+   "items": [
+    {
+     "id": "c9af70a2-72eb-40a4-97a1-e3cb7cbce028::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_ailisizhiyu__effect__default_c9af70a2.png",
+     "dur": 1.1699999570846558
+    }
+   ],
+   "hints": [
+    "keyin",
+    "qiu",
+    "quan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_aixin": {
+   "items": [
+    {
+     "id": "087479f9-4c9c-41d1-bff0-0f90bde1b8a3::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_aixin__effect__default_087479f9.png",
+     "dur": 3
+    }
+   ],
+   "hints": [
+    "xin"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_anheishexian": {
+   "items": [
+    {
+     "id": "48fa19ad-9b4f-432f-996f-6efcecdb3915::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_anheishexian__effect__default_48fa19ad.png",
+     "dur": 1.3300000429153442
+    }
+   ],
+   "hints": [
+    "effect_anheishexian",
+    "pixelblus"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_anhongshikuai": {
+   "items": [
+    {
+     "id": "2a1a7e3f-bfed-4381-b389-3d2238fa6e12::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_anhongshikuai__effect__default_2a1a7e3f.png",
+     "dur": 1.1699999570846558
+    }
+   ],
+   "hints": [
+    "pixelwhite"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_anyingbeici": {
+   "items": [
+    {
+     "id": "bd5588e8-1615-4ba4-8142-a39d60662713::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_anyingbeici__effect__default_bd5588e8.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "zhanshou"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_anyingzhidun": {
+   "items": [
+    {
+     "id": "80224333-98dd-47b6-b4e4-d30e4fa2fa24::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_anyingzhidun__effect__default_80224333.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "light_qingse"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_anyingzhilian": {
+   "items": [
+    {
+     "id": "688ba6d0-c87d-4d1b-9c3d-fc4b549fd44d::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_anyingzhilian__effect__default_688ba6d0.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_attack_mutant_enter": {
+   "items": [
+    {
+     "id": "55171aa6-9e22-4d15-916c-5fe8537b789c::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_attack_mutant_enter__effect__default_55171aa6.png",
+     "dur": 1.3300000429153442
+    }
+   ],
+   "hints": [
+    "blue",
+    "guangli",
+    "light_lanse"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_b_chest": {
+   "items": [
+    {
+     "id": "bb151c18-ecdf-4e85-ae21-3a86712e60d8::default::break",
+     "anim": "break",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_b_chest__break__default_bb151c18.png",
+     "dur": 1.6699999570846558
+    },
+    {
+     "id": "bb151c18-ecdf-4e85-ae21-3a86712e60d8::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_b_chest__effect__default_bb151c18.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "01b2bbc2c1ef80d518219c8587cc4bfa6bd528d62ca4b-djdoov_fw",
+    "0ab53a5f627c8361ab972d9a990c7cf913a356332d4d6-9krzrj",
+    "blue",
+    "dianshine"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_bangke": {
+   "items": [
+    {
+     "id": "d8baa415-be77-4a66-bebc-54c021e53e8c::default::break",
+     "anim": "break",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bangke__break__default_d8baa415.png",
+     "dur": 2
+    },
+    {
+     "id": "d8baa415-be77-4a66-bebc-54c021e53e8c::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bangke__effect__default_d8baa415.png",
+     "dur": 1.4700000286102295
+    }
+   ],
+   "hints": [
+    "beike",
+    "guangdian"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_baohudaoyan": {
+   "items": [
+    {
+     "id": "40230146-d149-494e-9b79-8348545aa3c6::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_baohudaoyan__effect__default_40230146.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "light_lvse"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_baomihua": {
+   "items": [
+    {
+     "id": "f5a7cc7f-c618-4575-ae82-50ae9a59b1bf::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_baomihua__effect__default_f5a7cc7f.png",
+     "dur": 0.5
+    },
+    {
+     "id": "f5a7cc7f-c618-4575-ae82-50ae9a59b1bf::default::effect_blast",
+     "anim": "effect_blast",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_baomihua__effect_blast__default_f5a7cc7f.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "baomihua",
+    "pengjian"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_baoxianghuiguang": {
+   "items": [
+    {
+     "id": "09a40073-c818-488f-989d-f5ec678fda89::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_baoxianghuiguang__effect__default_09a40073.png",
+     "dur": 1.3300000429153442
+    }
+   ],
+   "hints": [
+    "dianshine",
+    "guangdian",
+    "xing"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_barrel": {
+   "items": [
+    {
+     "id": "821ee870-e1e6-4f7c-a2ef-4d605e7e567f::default::break",
+     "anim": "break",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_barrel__break__default_821ee870.png",
+     "dur": 2.5
+    },
+    {
+     "id": "821ee870-e1e6-4f7c-a2ef-4d605e7e567f::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_barrel__effect__default_821ee870.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "muxiang",
+    "xiang"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_beipohuai": {
+   "items": [
+    {
+     "id": "ad5200cf-2fe1-47ad-a1f9-01a65ee2e320::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_beipohuai__effect__default_ad5200cf.png",
+     "dur": 0.833299994468689
+    }
+   ],
+   "hints": [
+    "xing",
+    "yan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_bianselong": {
+   "items": [
+    {
+     "id": "c25b83b9-77a0-4619-b07b-e41188d0834d::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bianselong__effect__default_c25b83b9.png",
+     "dur": 4
+    }
+   ],
+   "hints": [
+    "bianse",
+    "faguang",
+    "pixelblus"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_bianyideyanshen": {
+   "items": [
+    {
+     "id": "66181d5e-f48d-4ffc-b376-e40e087828b8::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bianyideyanshen__effect__default_66181d5e.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "guanghuan",
+    "keyin",
+    "yan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_biedaraowo": {
+   "items": [
+    {
+     "id": "d98d0889-0b91-41d4-9d94-85b6e6cdb102::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_biedaraowo__effect__default_d98d0889.png",
+     "dur": 0.800000011920929
+    }
+   ],
+   "hints": [
+    "diban",
+    "frame_yz_bg",
+    "fuwen"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_bingdongliequan": {
+   "items": [
+    {
+     "id": "3f1d5392-e7fd-4c9d-a53d-bd74916f428c::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bingdongliequan__effect__default_3f1d5392.png",
+     "dur": 0.53329998254776
+    }
+   ],
+   "hints": [
+    "tx_pw"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_bingdongshexian": {
+   "items": [
+    {
+     "id": "25ddea62-b79c-495c-b203-966710717fc3::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bingdongshexian__effect__default_25ddea62.png",
+     "dur": 1.3300000429153442
+    }
+   ],
+   "hints": [
+    "effect_bingdongshexian",
+    "light_lanse"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_bingling__2": {
+   "items": [
+    {
+     "id": "5438b6ad-062b-436d-ba1f-bf059427e3ef::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bingling__2__effect__default_5438b6ad.png",
+     "dur": 1.3300000429153442
+    }
+   ],
+   "hints": [
+    "yinlimofang"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_bingsiwang": {
+   "items": [
+    {
+     "id": "402bb7e8-bb0d-404b-9941-8495aa18e5bb::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bingsiwang__effect__default_402bb7e8.png",
+     "dur": 2.1700000762939453
+    }
+   ],
+   "hints": [
+    "2 (2)",
+    "3x",
+    "4 (2)",
+    "light_qingse"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_blue_crit_1": {
+   "items": [
+    {
+     "id": "4b842c6e-fe8f-4b1e-a8fe-a6f79bd7cafe::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_blue_crit_1__effect__default_4b842c6e.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "huo"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_boqiubuff": {
+   "items": [
+    {
+     "id": "fffa74e9-4f9d-4c58-9a9f-491d127126b1::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_boqiubuff__effect__default_fffa74e9.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "dianguang",
+    "kuai",
+    "lizi",
+    "wangguan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_boqiudeath": {
+   "items": [
+    {
+     "id": "16f5f849-29b6-4ff8-b3b8-802195679531::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_boqiudeath__effect__default_16f5f849.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "dianguang",
+    "kuai",
+    "lizi",
+    "wangguan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_boqiuxiehui": {
+   "items": [
+    {
+     "id": "4f0c6db0-b0cb-4b2a-8cc8-80bc83922611::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_boqiuxiehui__effect__default_4f0c6db0.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "dianxing",
+    "yezi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_bossshenfen": {
+   "items": [
+    {
+     "id": "c3d3ef4b-1ca9-462b-8a69-a21ab5830863::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bossshenfen__effect__default_c3d3ef4b.png",
+     "dur": 2
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_buanding": {
+   "items": [
+    {
+     "id": "17944830-9ace-4db2-9d0a-f9f1444ab1d5::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_buanding__effect__default_17944830.png",
+     "dur": 1.0700000524520874
+    }
+   ],
+   "hints": [
+    "hd",
+    "tx_pw"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_bullet_diyuzhijian": {
+   "items": [
+    {
+     "id": "bf5024a1-d67f-4d9e-ae93-0f25fa0f618d::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bullet_diyuzhijian__effect__default_bf5024a1.png",
+     "dur": 0.800000011920929
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_bullet_huoqiu": {
+   "items": [
+    {
+     "id": "6693d948-6859-44af-ae48-e1d829ec51b9::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bullet_huoqiu__effect__default_6693d948.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_bullet_shuiqiu": {
+   "items": [
+    {
+     "id": "f439b75a-3a01-431b-8cf6-f29a5faa7a09::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_bullet_shuiqiu__effect__default_f439b75a.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_butterflyblue": {
+   "items": [
+    {
+     "id": "9198fe03-abd9-4c1c-a357-5b3ca251eeaf::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_butterflyblue__effect__default_9198fe03.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "butterfly_blue"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_butterflywhite": {
+   "items": [
+    {
+     "id": "2a9fa3d5-b79e-493e-a049-ea27c27c5323::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_butterflywhite__effect__default_2a9fa3d5.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "butterfly_blue"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_caijiwu02": {
+   "items": [
+    {
+     "id": "a9201255-a863-4e85-9359-893f20f1ce43::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_caijiwu02__effect__default_a9201255.png",
+     "dur": 2.6700000762939453
+    }
+   ],
+   "hints": [
+    "dian"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_cangfengzhijian": {
+   "items": [
+    {
+     "id": "b28af1f0-a2df-4f6c-b71b-b30bdbbedd7d::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_cangfengzhijian__effect__default_b28af1f0.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "dian",
+    "hongquanzhuang",
+    "lanjian",
+    "pixelyellow"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_changanshengdian": {
+   "items": [
+    {
+     "id": "547ad44b-9dd5-4957-aa61-ae02d8b8075b::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_changanshengdian__effect__default_547ad44b.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "ddddd",
+    "lizi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_changqiangsaotui": {
+   "items": [
+    {
+     "id": "76656dd2-46b7-43ba-b236-f318baca4304::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_changqiangsaotui__effect__default_76656dd2.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "effect_xuanfengzhan",
+    "pixelyellow"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_changqiangtouzhi": {
+   "items": [
+    {
+     "id": "3d599e05-19a3-46d6-b5c7-cf0d8eedd25b::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_changqiangtouzhi__effect__default_3d599e05.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "lanjian",
+    "pixelyellow"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chaofeng_1": {
+   "items": [
+    {
+     "id": "037c6280-c33a-4dfc-82e5-12811acd14db::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chaofeng_1__effect__default_037c6280.png",
+     "dur": 4
+    }
+   ],
+   "hints": [
+    "guanghuan",
+    "huan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chaozhongzhanchuimingzhong": {
+   "items": [
+    {
+     "id": "6b59ecf7-8011-41d7-93f3-d1a4fa7eb678::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chaozhongzhanchuimingzhong__effect__default_6b59ecf7.png",
+     "dur": 0.5666999816894531
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chengbao": {
+   "items": [
+    {
+     "id": "e458c1c4-16f5-4cc3-b4aa-9f3c18eb5f0a::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chengbao__effect__default_e458c1c4.png",
+     "dur": 5.329999923706055
+    }
+   ],
+   "hints": [
+    "dg_chengbao",
+    "yan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chengjielieshou1_2": {
+   "items": [
+    {
+     "id": "ac139871-d5df-4da4-82c3-cc90eee6724c::default::changzhu",
+     "anim": "changzhu",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chengjielieshou1_2__changzhu__default_ac139871.png",
+     "dur": 1.3300000429153442
+    },
+    {
+     "id": "ac139871-d5df-4da4-82c3-cc90eee6724c::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chengjielieshou1_2__effect__default_ac139871.png",
+     "dur": 1.3700000047683716
+    }
+   ],
+   "hints": [
+    "kuang",
+    "piaodai"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chenmo": {
+   "items": [
+    {
+     "id": "ad0b8cd9-60a6-4fb0-816b-6877ea41a55a::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chenmo__effect__default_ad0b8cd9.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chest": {
+   "items": [
+    {
+     "id": "3b8dc77d-f920-4eaf-a373-7cc5a8e88e2c::default::break",
+     "anim": "break",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chest__break__default_3b8dc77d.png",
+     "dur": 2.6700000762939453
+    },
+    {
+     "id": "3b8dc77d-f920-4eaf-a373-7cc5a8e88e2c::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chest__effect__default_3b8dc77d.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "muxiang",
+    "xiang"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chireshexian_1": {
+   "items": [
+    {
+     "id": "df6cb07f-b3de-4a88-b373-b40f371492c7::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chireshexian_1__effect__default_df6cb07f.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "hy",
+    "lizi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chongdian": {
+   "items": [
+    {
+     "id": "acede3f2-b6e1-4d3c-8437-6aedc8008429::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chongdian__effect__default_acede3f2.png",
+     "dur": 1.3300000429153442
+    }
+   ],
+   "hints": [
+    "effect_jisheng",
+    "light_hongse",
+    "star"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chongjibodong": {
+   "items": [
+    {
+     "id": "05978da7-73c3-453a-84a3-554be057c19f::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chongjibodong__effect__default_05978da7.png",
+     "dur": 1.3300000429153442
+    }
+   ],
+   "hints": [
+    "effect_chongjibodong",
+    "pixelgreen"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chuan3": {
+   "items": [
+    {
+     "id": "8c4c64bc-3b38-4f09-893a-f2614900e5b2::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chuan3__effect__default_8c4c64bc.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "chuan"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chuanjiagangjian": {
+   "items": [
+    {
+     "id": "ca0463d6-77a6-4d7e-9731-57dc0018d3e9::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chuanjiagangjian__effect__default_ca0463d6.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "1 (2)",
+    "2 (2)",
+    "4 (2)",
+    "5 (2)",
+    "jian",
+    "light_huangse"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chuansong2": {
+   "items": [
+    {
+     "id": "e80baf1f-e3bb-4682-92a7-abfa5d1883a0::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chuansong2__effect__default_e80baf1f.png",
+     "dur": 1.600000023841858
+    }
+   ],
+   "hints": [
+    "guangquan",
+    "huawen",
+    "light_hongse",
+    "lizi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chuansongshi": {
+   "items": [
+    {
+     "id": "b6225cff-9513-4043-b99d-01ae11a73bab::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chuansongshi__effect__default_b6225cff.png",
+     "dur": 2.6700000762939453
+    }
+   ],
+   "hints": [
+    "blue",
+    "light_lanse",
+    "xing",
+    "\u56fe\u5c42"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chuansongzhenda": {
+   "items": [
+    {
+     "id": "6ceb1c21-3a82-4d74-9616-19ba1a9a075f::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chuansongzhenda__effect__default_6ceb1c21.png",
+     "dur": 10
+    }
+   ],
+   "hints": [
+    "03 (2)",
+    "04 (2)",
+    "light_qingse",
+    "pixelcyan",
+    "star"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chuiji": {
+   "items": [
+    {
+     "id": "8b4ddd96-3a18-4a98-8d23-29fc2375dc51::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chuiji__effect__default_8b4ddd96.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "baokai",
+    "caguang",
+    "ddddd"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_chuxueyichang": {
+   "items": [
+    {
+     "id": "a54bc8be-c0cf-4949-aa87-50fe20b345fd::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_chuxueyichang__effect__default_a54bc8be.png",
+     "dur": 1.2699999809265137
+    }
+   ],
+   "hints": [
+    "duye3",
+    "shuiluo"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_collimation": {
+   "items": [
+    {
+     "id": "abcb68eb-e562-48cb-a066-4f001f42d15e::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_collimation__effect__default_abcb68eb.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "zhunxing"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_coral_3": {
+   "items": [
+    {
+     "id": "7dd4085d-e08d-406d-8369-3d3fdc2aec4c::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_coral_3__effect__default_7dd4085d.png",
+     "dur": 2
+    }
+   ],
+   "hints": []
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_cuiruozhiwu_1": {
+   "items": [
+    {
+     "id": "83768b90-81bc-4e49-ae69-dc89bc04e495::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_cuiruozhiwu_1__effect__default_83768b90.png",
+     "dur": 0.800000011920929
+    }
+   ],
+   "hints": [
+    "dian",
+    "lizi",
+    "ring",
+    "shuxian",
+    "wu",
+    "xuanzhuan",
+    "yan",
+    "zhebizhiwu"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_dadiedi": {
+   "items": [
+    {
+     "id": "0cd06811-229d-42f9-b670-1deda0e1f54d::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_dadiedi__effect__default_0cd06811.png",
+     "dur": 0.5666999816894531
+    }
+   ],
+   "hints": [
+    "zhuantou"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_dankeyaosai": {
+   "items": [
+    {
+     "id": "6c23c329-144f-4e41-bb6f-97b78593f0d9::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_dankeyaosai__effect__default_6c23c329.png",
+     "dur": 1.6299999952316284
+    }
+   ],
+   "hints": [
+    "dankeyaosai",
+    "dingguang",
+    "jianbian",
+    "saihong"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_daoguang_1": {
+   "items": [
+    {
+     "id": "3321d7fc-24dd-4ae7-9934-49c743278636::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_daoguang_1__effect__default_3321d7fc.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "daoguang",
+    "dianguang",
+    "lizi"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_daojishikaizhan": {
+   "items": [
+    {
+     "id": "de235657-f453-45a1-9874-544abec168e8::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_daojishikaizhan__effect__default_de235657.png",
+     "dur": 4.300000190734863
+    }
+   ],
+   "hints": [
+    "frame_jjcjfs_daojishi",
+    "frame_jjcjfs_daojishidiwen",
+    "frame_jjcjfs_daojishiguang",
+    "huohua"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_dashiguan": {
+   "items": [
+    {
+     "id": "47a8770d-375b-4266-8d7c-6d4e86ec2f53::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_dashiguan__effect__default_47a8770d.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "guangdian",
+    "\u5927\u4f7f\u9986"
+   ]
+  },
+  "1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_dazhuanpan01": {
+   "items": [
+    {
+     "id": "e236ede3-3cc0-4ca2-91f4-a51ed61ddb51::default::effect",
+     "anim": "effect",
+     "skin": "default",
+     "tile": "vfxs_1000_UI_FX-20261212T020336Z-1-001_1000_UI_FX_1000_UI_FX_1000_UI_FX_spine_effect_dazhuanpan01__effect__default_e236ede3.png",
+     "dur": 4
+    }
+   ],
+   "hints": [
+    "caideng",
+    "dian"
+   ]
   }
  },
  "errors": {
