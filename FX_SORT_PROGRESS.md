@@ -8,45 +8,46 @@ each library's `_library/library.json`. FX that cannot be identified stay in `_U
 
 ## Status
 
-- Rendered FX: **12569**.
-- Reviewed: **5670 / 12569**; with a category: **5540** (4709 converted from the old 25-tag decisions, 831 sorted visually); 130 unclear (_Unsorted).
-- Written to library.json: 0 FX (last: never).
+- Rendered FX: **13748**.
+- Reviewed: **5962 / 13748**; with a category: **5831** (4709 converted from the old 25-tag decisions, 1122 sorted visually); 131 unclear (_Unsorted).
+- Written to library.json: 5831 FX (last: 2026-12-12 15:00).
 
 | Category | FX |
 |---|---|
-| 1 Melee & Slash | 681 |
-| 2 Projectiles & Beams | 590 |
-| 3 Impacts & Explosions | 1857 |
-| 4 Magic & AOE | 1096 |
-| 5 Buffs, Debuffs & Status | 682 |
-| 6 Movement & Action | 54 |
-| 7 Environment & Ambient | 51 |
-| 8 UI, Loot & Feedback | 529 |
+| 1 Melee & Slash | 722 |
+| 2 Projectiles & Beams | 612 |
+| 3 Impacts & Explosions | 1951 |
+| 4 Magic & AOE | 1117 |
+| 5 Buffs, Debuffs & Status | 744 |
+| 6 Movement & Action | 59 |
+| 7 Environment & Ambient | 95 |
+| 8 UI, Loot & Feedback | 531 |
 
 | Folder / tag | FX |
 |---|---|
-| Melee & Slash / Slash | 627 |
+| Melee & Slash / Slash | 666 |
+| Melee & Slash / Strike & Claw | 2 |
 | Melee & Slash / Thrust | 54 |
-| Projectiles & Beams / Arrow & Bullet | 120 |
-| Projectiles & Beams / Beam & Lightning | 152 |
-| Projectiles & Beams / Bolt & Orb | 42 |
-| Projectiles & Beams / Charge | 16 |
+| Projectiles & Beams / Arrow & Bullet | 124 |
+| Projectiles & Beams / Beam & Lightning | 157 |
+| Projectiles & Beams / Bolt & Orb | 53 |
+| Projectiles & Beams / Charge | 18 |
 | Projectiles & Beams / Projectiles & Beams | 260 |
-| Impacts & Explosions / Explosion | 1443 |
-| Impacts & Explosions / Hit & Spark | 253 |
-| Impacts & Explosions / Shockwave & Crack | 161 |
-| Magic & AOE / Area & Barrage | 33 |
+| Impacts & Explosions / Explosion | 1448 |
+| Impacts & Explosions / Hit & Spark | 331 |
+| Impacts & Explosions / Shockwave & Crack | 172 |
+| Magic & AOE / Area & Barrage | 38 |
 | Magic & AOE / Magic & AOE | 285 |
-| Magic & AOE / Magic Circle | 454 |
-| Magic & AOE / Pillar | 324 |
-| Buffs, Debuffs & Status / Buff & Heal | 425 |
-| Buffs, Debuffs & Status / Debuff & Curse | 85 |
-| Buffs, Debuffs & Status / Shield | 172 |
-| Movement & Action / Dash & Teleport | 49 |
-| Movement & Action / Spawn & Transform | 5 |
+| Magic & AOE / Magic Circle | 462 |
+| Magic & AOE / Pillar | 332 |
+| Buffs, Debuffs & Status / Buff & Heal | 461 |
+| Buffs, Debuffs & Status / Debuff & Curse | 106 |
+| Buffs, Debuffs & Status / Shield | 177 |
+| Movement & Action / Dash & Teleport | 52 |
+| Movement & Action / Spawn & Transform | 7 |
 | Environment & Ambient / Magical Ambient | 18 |
-| Environment & Ambient / Weather & Nature | 33 |
-| UI, Loot & Feedback / Indicator | 160 |
+| Environment & Ambient / Weather & Nature | 77 |
+| UI, Loot & Feedback / Indicator | 162 |
 | UI, Loot & Feedback / Level Up | 73 |
 | UI, Loot & Feedback / Loot & Reward | 288 |
 | UI, Loot & Feedback / Notification | 3 |
@@ -54,25 +55,25 @@ each library's `_library/library.json`. FX that cannot be identified stay in `_U
 
 | Pack | FX | Reviewed |
 |---|---|---|
-| 1 | 853 | 791 |
-| 2 | 767 | 543 |
-| 3 | 617 | 428 |
-| 4 | 708 | 419 |
-| 5 | 385 | 217 |
-| 6 | 414 | 268 |
+| 1 | 853 | 796 |
+| 2 | 767 | 608 |
+| 3 | 617 | 455 |
+| 4 | 708 | 464 |
+| 5 | 385 | 243 |
+| 6 | 414 | 296 |
 | Library | 1 | 1 |
-| VFXs/1000+ FX Buff,UI...-20261212T020339Z-1-001 | 862 | 660 |
-| VFXs/1000+ UI FX-20261212T020336Z-1-001 | 1413 | 772 |
-| VFXs/200+ Character VFX-20261212T020517Z-1-001 | 1539 | 0 |
-| VFXs/35+ FX-20261212T020612Z-1-001 | 46 | 42 |
-| VFXs/490+ FX-20261212T020359Z-1-001 | 25 | 16 |
-| VFXs/50+ Shadow Character VFX-20261212T020607Z-1-001 | 352 | 26 |
+| VFXs/1000+ FX Buff,UI...-20261212T020339Z-1-001 | 862 | 683 |
+| VFXs/1000+ UI FX-20261212T020336Z-1-001 | 1413 | 822 |
+| VFXs/200+ Character VFX-20261212T020517Z-1-001 | 2718 | 0 |
+| VFXs/35+ FX-20261212T020612Z-1-001 | 46 | 43 |
+| VFXs/490+ FX-20261212T020359Z-1-001 | 25 | 18 |
+| VFXs/50+ Shadow Character VFX-20261212T020607Z-1-001 | 352 | 28 |
 | VFXs/500+ VFX Action 2-20261212T020354Z-1-001 | 1410 | 0 |
 | VFXs/70+ FX Buff, Aura,...-001 | 756 | 0 |
 | VFXs/700+ VFX-20261212T020346Z-1-001 | 756 | 0 |
 | VFXs/FX-20261212T020227Z-1-001 | 2 | 0 |
 | seq | 769 | 769 |
-| vfx260 | 894 | 718 |
+| vfx260 | 894 | 736 |
 
 ## How to continue
 

@@ -260,7 +260,10 @@ def font(size):
 def build_next(tx, only=None):
     os.makedirs(SHEETS, exist_ok=True)
     dec = decisions()
-    todo = [it for it in items(tx.cfg) if it['id'] not in dec and (only is None or it['name'] == only) and os.path.exists(os.path.join(TILES, it['tile']))]
+    keep = None
+    if only == 'legacy':  # FX that carry one of the old 25 tags but have no category yet (they would lose their tag on apply)
+        keep = {i for i, t in load_json(OLD_DECISIONS, {}).items() if t}
+    todo = [it for it in items(tx.cfg) if it['id'] not in dec and (only is None or (it['id'] in keep if keep is not None else it['name'] == only)) and os.path.exists(os.path.join(TILES, it['tile']))]
     if not todo:
         print('nothing left to sort'); return
     pick = todo[:COLS * ROWS]
@@ -351,16 +354,50 @@ def write_index(tx, res):
 
 # ---------- apply to the app's library.json ----------
 
-def library_paths(cfg):
-    paths = []
+VFXS_ROOT = 'C:/Users/imglo/Downloads/VFXs'
+SKIP_PACKS = {'_library', '_TRUNG_LAP_co_the_xoa', '__MACOSX'}
+
+def library_targets(cfg):
+    """(library.json path, library root) for every library to write: the whole VFXs library, one per pack folder
+    (created when missing, so each pack opens on its own in the app) and any other existing library under the roots."""
+    out = {}
+    def add(root, create):
+        p = os.path.join(root, '_library', 'library.json')
+        if os.path.isfile(p) or create: out[os.path.normcase(os.path.abspath(p))] = (p, root)
+    if os.path.isdir(VFXS_ROOT):
+        add(VFXS_ROOT, True)
+        for d in sorted(os.listdir(VFXS_ROOT)):
+            full = os.path.join(VFXS_ROOT, d)
+            if os.path.isdir(full) and d not in SKIP_PACKS and not d.startswith('VFXs.'): add(full, True)
     for root in dict.fromkeys(cfg['library_roots'].values()):
         if not os.path.isdir(root): continue
-        p = os.path.join(root, '_library', 'library.json')
-        if os.path.isfile(p): paths.append(p)
+        add(root, False)
         for d in sorted(os.listdir(root)):
-            p = os.path.join(root, d, '_library', 'library.json')
-            if os.path.isfile(p) and p not in paths: paths.append(p)
-    return paths
+            add(os.path.join(root, d), False)
+    return list(out.values())
+
+def library_paths(cfg):
+    return [p for p, _ in library_targets(cfg)]
+
+def wanted_for(res, tx, lib_root):
+    """{item id as seen from lib_root: (category, tag)} for the FX inside lib_root. PNG sequence ids hold the folder
+    path from the library root, so they are rebased; spine ids (from _thumbs/meta.json) do not depend on the root."""
+    base = os.path.normcase(os.path.abspath(lib_root))
+    out = {}
+    for r in res:
+        t = tx.tag_of(r['dec'])
+        it = r['item']
+        if not t or not it['root']: continue
+        folder = os.path.abspath(os.path.join(it['root'], it['rel']))
+        f = os.path.normcase(folder)
+        if not (f == base or f.startswith(base + os.sep)): continue
+        iid = it['id']
+        if iid.startswith('seq::'):
+            rest = iid[len('seq::' + it['rel']):]
+            rel = os.path.relpath(folder, lib_root).replace('\\', '/')
+            iid = 'seq::' + ('' if rel == '.' else rel) + rest
+        out[iid] = t
+    return out
 
 def convert_library(tx, lib, wanted, force=False):
     """One library dict, in place: removes the old 25 tags, makes one tag folder per category (tagGroups) and tags
@@ -371,9 +408,14 @@ def convert_library(tx, lib, wanted, force=False):
     cols = tx.cfg['folder_colors']
     old_ids = {t['id'] for t in lib['tags'] if t['name'] in legacy and not t.get('key')}
     items = lib.setdefault('items', {})
+    # an FX that has an old tag but no category yet keeps its old tags, so nothing sorted by hand is lost
+    keep = {t for iid, ts in items.items() if iid not in wanted for t in ts if t in old_ids}
+    old_ids -= keep
     for iid in list(items):
         items[iid] = [t for t in items[iid] if t not in old_ids]
         if not items[iid]: del items[iid]
+    used = {t for ts in items.values() for t in ts}
+    old_ids |= {t['id'] for t in lib['tags'] if t['name'] in legacy and not t.get('key') and t['id'] not in used}
     lib['tags'] = [t for t in lib['tags'] if t['id'] not in old_ids]
     groups = lib.setdefault('tagGroups', [])
     gby = {g.get('key'): g for g in groups if g.get('key')}
@@ -412,18 +454,29 @@ def convert_library(tx, lib, wanted, force=False):
 def apply(tx, force=False):
     res, _ = results(tx)
     write_index(tx, res)
-    wanted = {r['item']['id']: tx.tag_of(r['dec']) for r in res if tx.tag_of(r['dec'])}
     os.makedirs(os.path.join(OUT, 'backups'), exist_ok=True)
     stamp = time.strftime('%Y%m%d-%H%M%S')
-    for lib_path in library_paths(tx.cfg):
-        lib = load_json(lib_path)
-        tag = re.sub(r'[^A-Za-z0-9]+', '_', os.path.relpath(os.path.dirname(os.path.dirname(lib_path)), 'C:/Users/imglo/Downloads'))
-        shutil.copy2(lib_path, os.path.join(OUT, 'backups', f'library-{tag}-pre-v2-{stamp}.json'))
+    master = os.path.normcase(os.path.abspath(VFXS_ROOT))
+    # ids of FX whose folder is known: a pack library drops the ones that live in another pack
+    known = {r['item']['id'] for r in res} | set(wanted_for(res, tx, VFXS_ROOT))
+    for lib_path, lib_root in library_targets(tx.cfg):
+        wanted = wanted_for(res, tx, lib_root)
+        exists = os.path.isfile(lib_path)
+        if not wanted and not exists: continue
+        lib = load_json(lib_path) if exists else {'version': 1, 'tags': [], 'items': {}, 'labels': {}}
+        if os.path.normcase(os.path.abspath(lib_root)) != master:
+            for key in ('items', 'labels'):
+                lib[key] = {i: v for i, v in lib.get(key, {}).items() if i in wanted or i not in known}
+        if exists:
+            tag = re.sub(r'[^A-Za-z0-9]+', '_', os.path.relpath(lib_root, 'C:/Users/imglo/Downloads'))
+            shutil.copy2(lib_path, os.path.join(OUT, 'backups', f'library-{tag}-pre-v2-{stamp}.json'))
+        os.makedirs(os.path.dirname(lib_path), exist_ok=True)
         added, removed_legacy = convert_library(tx, lib, wanted, force)
         save_json(lib_path, lib)
-        print(f'{added} tag assignments, {removed_legacy} old tags removed -> {lib_path}')
-    save_json(os.path.join(OUT, 'applied_v2.json'), {'count': len(wanted), 'at': time.strftime('%Y-%m-%d %H:%M')})
-    print(f'{len(wanted)} FX with a category; index -> {INDEX}')
+        print(f'{len(wanted):5d} FX, {added:5d} new tag assignments, {removed_legacy:2d} old tags removed -> {lib_path}' + ('' if exists else ' (new)'))
+    n = sum(1 for r in res if tx.tag_of(r['dec']))
+    save_json(os.path.join(OUT, 'applied_v2.json'), {'count': n, 'at': time.strftime('%Y-%m-%d %H:%M')})
+    print(f'{n} FX with a category; index -> {INDEX}')
 
 
 # ---------- reports ----------
