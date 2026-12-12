@@ -8,6 +8,10 @@ export interface SpinestageNative {
   trashItem(p: string): Promise<boolean>;
   startDrag(p: string): void;
   exists(p: string): Promise<boolean>;
+  /** The shared library file (library-data/library.json), one section per library kind. */
+  libraryRead?(kind: string): Promise<string | null>;
+  libraryWrite?(kind: string, text: string): Promise<boolean>;
+  libraryPath?(): Promise<string>;
 }
 
 export function getNative(): SpinestageNative | null {

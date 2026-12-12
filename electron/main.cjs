@@ -1,6 +1,15 @@
 const { app, BrowserWindow, Menu, dialog, ipcMain, shell, nativeImage } = require('electron');
 const fs = require('fs');
 const path = require('path');
+const { findDataDir, createStore } = require('./libraryStore.cjs');
+
+// The shared library: library-data/library.json in the project folder that holds this app (see libraryStore.cjs).
+let store = null;
+const getStore = () =>
+  store || (store = createStore(findDataDir([path.dirname(process.execPath), app.getAppPath()])));
+ipcMain.handle('library:path', () => getStore().file);
+ipcMain.handle('library:read', (_e, kind) => getStore().read(kind));
+ipcMain.handle('library:write', (_e, kind, text) => getStore().write(kind, text));
 
 function createWindow(targetUrl) {
   const win = new BrowserWindow({

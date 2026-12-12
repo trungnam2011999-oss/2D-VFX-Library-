@@ -3,7 +3,35 @@ import react from '@vitejs/plugin-react';
 import {spawn, type ChildProcess} from 'child_process';
 import fs from 'fs';
 import path from 'path';
+import {createRequire} from 'module';
 import {defineConfig, type Connect} from 'vite';
+
+// Browser preview (npm run dev) reads and writes the same shared library file as the desktop app.
+function attachSharedLibrary(middlewares: Connect.Server): void {
+  const {findDataDir, createStore} = createRequire(import.meta.url)('./electron/libraryStore.cjs');
+  const store = createStore(findDataDir([__dirname]));
+  middlewares.use('/api/library', (req, res) => {
+    const kind = new URL(req.url || '/', 'http://localhost').searchParams.get('kind') || '';
+    res.setHeader('Cache-Control', 'no-store');
+    if (req.method === 'PUT') {
+      let body = '';
+      req.setEncoding('utf8');
+      req.on('data', (c) => (body += c));
+      req.on('end', () => {
+        try {
+          store.write(kind, body);
+          res.end('ok');
+        } catch (err) {
+          res.statusCode = 400;
+          res.end(String((err as Error).message || err));
+        }
+      });
+      return;
+    }
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify({path: store.file, text: store.read(kind)}));
+  });
+}
 
 const WINDOWS_ZIP_CHUNK_SIZE = 8 * 1024 * 1024; // 8 MB chunks stay safely under proxy/Cloud Run body limits
 let prepareProcess: ChildProcess | null = null;
@@ -161,6 +189,7 @@ export default defineConfig(() => {
         name: 'windows-release-download',
         configureServer(server) {
           attachWindowsDownloadMiddleware(server.middlewares);
+          attachSharedLibrary(server.middlewares);
         },
         configurePreviewServer(server) {
           attachWindowsDownloadMiddleware(server.middlewares);

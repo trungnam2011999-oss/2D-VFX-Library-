@@ -25,6 +25,7 @@ import { SeqEditor } from './SeqEditor';
 import { CardTitle } from './CardTitle';
 import { loadBundleForAsset } from './bundleLoader';
 import { renderThumbnailWebM } from './thumbRenderer';
+import { getBackend, SharedLibrary } from './sharedLibrary';
 import type { ExternalPlayback } from '../vfxStudio/components/PreviewPanel';
 import { SeqPreviewPane } from './SeqPreviewPane';
 import { Splitter } from './Splitter';
@@ -256,6 +257,32 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const dataRef = useRef(data);
   dataRef.current = data;
   const saveTimer = useRef<number | undefined>(undefined);
+  // The shared library (library-data/library.json + pack metas), or null when only the root's own file is used.
+  const sharedRef = useRef<SharedLibrary | null>(null);
+  const [savedWhere, setSavedWhere] = useState('_library/library.json');
+  const assetsRef = useRef<LibraryAsset[]>([]);
+  assetsRef.current = assets;
+  const persist = useCallback(async (handle: FileSystemDirectoryHandle, next: LibraryData) => {
+    const shared = sharedRef.current;
+    if (!shared) return writeLibraryData(handle, next);
+    const folders = new Map(assetsRef.current.map((a) => [a.assetId, a.relPath.join('/')]));
+    await shared.save(next, { folderOf: (id) => folders.get(id.split('::')[0]) ?? null });
+  }, []);
+  const loadData = useCallback(
+    async (handle: FileSystemDirectoryHandle): Promise<LibraryData> => {
+      const backend = await getBackend();
+      if (!backend) {
+        sharedRef.current = null;
+        setSavedWhere('_library/library.json');
+        return readLibraryData(handle);
+      }
+      const { lib, data } = await SharedLibrary.open(backend, kind, handle);
+      sharedRef.current = lib;
+      setSavedWhere(lib.where);
+      return data;
+    },
+    [kind]
+  );
 
   // ---------- Loading ----------
   const scan = useCallback(async (handle: FileSystemDirectoryHandle) => {
@@ -271,7 +298,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           },
           isCancelled: () => token !== scanToken.current,
         }),
-        readLibraryData(handle),
+        loadData(handle),
       ]);
       if (token !== scanToken.current) return;
       found.sort(
@@ -280,6 +307,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           a.skeletonFile.localeCompare(b.skeletonFile)
       );
       setAssets(found);
+      assetsRef.current = found;
       setData(lib);
       // Image sequences are scanned in the background so the library is usable right away.
       if (kind === 'vfx') {
@@ -311,7 +339,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         setScanMsg('');
       }
     }
-  }, [kind]);
+  }, [kind, loadData]);
 
   useEffect(() => {
     let cancelled = false;
@@ -381,14 +409,14 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       if (!root) return;
       window.clearTimeout(saveTimer.current);
       saveTimer.current = window.setTimeout(() => {
-        writeLibraryData(root, dataRef.current)
+        persist(root, dataRef.current)
           .then(() => setLastSaved(new Date().toTimeString().slice(0, 5)))
           .catch((err) =>
           setError(`Could not save tags: ${errorText(err)}`)
         );
       }, 300);
     },
-    [root]
+    [root, persist]
   );
 
   const addTag = useCallback(
@@ -1175,7 +1203,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     setData(next);
     dataRef.current = next;
     try {
-      await writeLibraryData(root, next);
+      await persist(root, next);
     } catch (err) {
       fails.push(`library.json: ${errorText(err)}`);
     }
@@ -1401,7 +1429,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     <>The saved folder needs read/write permission again after restarting the app. </>
                   ) : null}
                   Thumbnails are saved next to the source files in <span style={{ fontFamily: monoFont, color: '#CBD5E1' }}>_thumbs</span>, tags are saved in{' '}
-                  <span style={{ fontFamily: monoFont, color: '#CBD5E1' }}>_library/library.json</span>. Nothing is stored outside this folder.
+                  <span style={{ fontFamily: monoFont, color: '#CBD5E1' }}>{savedWhere}</span>
+                  {savedWhere === '_library/library.json' ? '. Nothing is stored outside this folder.' : ' (one library for every folder) and in _library/vfx-meta.json of each pack.'}
                 </p>
               </div>
               {canPickDirectory() ? (
@@ -2672,7 +2701,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <Check className="w-3.5 h-3.5" color="#4ADE80" />
           {lastSaved ? `Tags saved at ${lastSaved} · ` : 'Tags stored in '}
-          <span style={{ fontFamily: mono }}>_library/library.json</span>
+          <span style={{ fontFamily: mono }} title={savedWhere}>{savedWhere.split(/[\\/]/).slice(-2).join('/')}</span>
         </span>
       </footer>
 

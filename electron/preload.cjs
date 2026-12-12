@@ -14,4 +14,8 @@ contextBridge.exposeInMainWorld('spinestageNative', {
   /** Start a native OS file drag (e.g. onto the Spine window). Call from a dragstart handler. */
   startDrag: (p) => ipcRenderer.send('native:start-drag', p),
   exists: (p) => ipcRenderer.invoke('native:exists', p),
+  /** Shared library file next to the project (library-data/library.json). */
+  libraryRead: (kind) => ipcRenderer.invoke('library:read', kind),
+  libraryWrite: (kind, text) => ipcRenderer.invoke('library:write', kind, text),
+  libraryPath: () => ipcRenderer.invoke('library:path'),
 });

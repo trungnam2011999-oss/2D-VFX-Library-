@@ -102,7 +102,7 @@ export function thumbFileName(skeletonFile: string, animation: string, skin: str
   return safe === raw ? `${safe}.webm` : `${safe}-${shortHash(raw)}.webm`;
 }
 
-async function readJson<T>(dir: FileSystemDirectoryHandle, fileName: string): Promise<T | null> {
+export async function readJson<T>(dir: FileSystemDirectoryHandle, fileName: string): Promise<T | null> {
   try {
     const fh = await dir.getFileHandle(fileName);
     const file = await fh.getFile();
@@ -112,7 +112,7 @@ async function readJson<T>(dir: FileSystemDirectoryHandle, fileName: string): Pr
   }
 }
 
-async function writeBlob(
+export async function writeBlob(
   dir: FileSystemDirectoryHandle,
   fileName: string,
   data: Blob | string

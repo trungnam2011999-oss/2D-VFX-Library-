@@ -452,28 +452,27 @@ def convert_library(tx, lib, wanted, force=False):
     return added, len(old_ids)
 
 def apply(tx, force=False):
+    """Writes the categories into the shared library (library-data/library.json) and every pack's
+    _library/vfx-meta.json. Close the app first: it keeps the library in memory and would write it back."""
+    sys.path.insert(0, HERE)
+    import shared_library as sl
     res, _ = results(tx)
     write_index(tx, res)
-    os.makedirs(os.path.join(OUT, 'backups'), exist_ok=True)
-    stamp = time.strftime('%Y%m%d-%H%M%S')
-    master = os.path.normcase(os.path.abspath(VFXS_ROOT))
-    # ids of FX whose folder is known: a pack library drops the ones that live in another pack
-    known = {r['item']['id'] for r in res} | set(wanted_for(res, tx, VFXS_ROOT))
-    for lib_path, lib_root in library_targets(tx.cfg):
-        wanted = wanted_for(res, tx, lib_root)
-        exists = os.path.isfile(lib_path)
-        if not wanted and not exists: continue
-        lib = load_json(lib_path) if exists else {'version': 1, 'tags': [], 'items': {}, 'labels': {}}
-        if os.path.normcase(os.path.abspath(lib_root)) != master:
-            for key in ('items', 'labels'):
-                lib[key] = {i: v for i, v in lib.get(key, {}).items() if i in wanted or i not in known}
-        if exists:
-            tag = re.sub(r'[^A-Za-z0-9]+', '_', os.path.relpath(lib_root, 'C:/Users/imglo/Downloads'))
-            shutil.copy2(lib_path, os.path.join(OUT, 'backups', f'library-{tag}-pre-v2-{stamp}.json'))
-        os.makedirs(os.path.dirname(lib_path), exist_ok=True)
-        added, removed_legacy = convert_library(tx, lib, wanted, force)
-        save_json(lib_path, lib)
-        print(f'{len(wanted):5d} FX, {added:5d} new tag assignments, {removed_legacy:2d} old tags removed -> {lib_path}' + ('' if exists else ' (new)'))
+    packs = sl.Packs(create=True)
+    wanted, outside = {}, 0
+    for r in res:
+        t = tx.tag_of(r['dec'])
+        it = r['item']
+        if not t or not it['root']: continue
+        gid = sl.to_global(packs, it['root'], it['id'])
+        if gid: wanted[gid] = t
+        else: outside += 1
+    lib = sl.load_central('vfx')
+    added, removed_legacy = convert_library(tx, lib, wanted, force)
+    sl.save_central(lib)
+    print(f'{len(wanted):5d} FX, {added:5d} new tag assignments, {removed_legacy:2d} old tags removed -> {sl.CENTRAL}'
+          + (f' ({outside} outside every pack skipped)' if outside else ''))
+    for p, c in sl.write_metas(lib, packs).items(): print(f'{c:6d} items -> {os.path.join(p, "_library", sl.META)}')
     n = sum(1 for r in res if tx.tag_of(r['dec']))
     save_json(os.path.join(OUT, 'applied_v2.json'), {'count': n, 'at': time.strftime('%Y-%m-%d %H:%M')})
     print(f'{n} FX with a category; index -> {INDEX}')
@@ -502,7 +501,7 @@ def progress(tx):
         'subcategories, see `tag_groups` in `fx_sort/vfx_sort_config.json`). This replaces',
         'the old 25 tags. FX are sorted **by looking at the rendered thumbnails**, not by file names. Files are never moved',
         '(virtual library): results are in `fx_sort/decisions_v2.json`, `fx_sort/vfx_index.db` and, after `apply`, as tags in',
-        "each library's `_library/library.json`. FX that cannot be identified stay in `" + tx.unsorted + "` (no category).", '',
+        "the shared library `library-data/library.json` (one file for the app) and each pack's `_library/vfx-meta.json`. FX that cannot be identified stay in `" + tx.unsorted + "` (no category).", '',
         '## Status', '',
         f'- Rendered FX: **{n}**.',
         f'- Reviewed: **{len(dec)} / {n}**; with a category: **{len(with_cat)}** '
@@ -519,7 +518,7 @@ def progress(tx):
         '   About 1000 folders cannot be rendered: Spine 3.6 binary `.skel` / `.spine` project files only.',
         '2. Loop: `python tools/vfx_sort.py next` -> look at the sheet -> `python tools/vfx_sort.py decide <sheet> "1:3.Explosion+fire" "2:8.ChestLoot" "3:-"`',
         '   (category id, optional `.Subcategory`, optional `+element`; `-` = unclear).',
-        '3. `python tools/vfx_sort.py apply` (the app must not be editing tags at that moment; press Rescan in the app afterwards).',
+        '3. `python tools/vfx_sort.py apply` (close the app first; it writes library-data/library.json and the pack metas).',
         '4. `python tools/vfx_sort.py progress` refreshes this file. `explain <id>` / `search --cat 3 --tag fire` query the index.', '',
         '## Categories (what to look for in the thumbnail)', '',
         '- 1 Melee & Slash: blade arcs, weapon trails, punches, claws. 2 Projectiles & Beams: things that fly from A to B,',
