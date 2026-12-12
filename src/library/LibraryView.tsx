@@ -724,15 +724,11 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     if (root && access === 'ready') void resolveAbsRoot(root);
   }, [root, access, resolveAbsRoot]);
 
-  /** The absolute root, waiting for (or starting) the lookup; asks the user only if it is not found. */
+  /** The absolute root, waiting for (or starting) the lookup. Never opens a folder picker. */
   const needAbsRoot = async (): Promise<string> => {
     let p = absRoot;
     if (!p && root) p = await (resolveRef.current ?? resolveAbsRoot(root));
-    if (!p && native) {
-      showToast('Could not find this folder on disk. Pick it once to link it.');
-      p = (await native.pickFolderPath()) ?? '';
-      if (p) applyAbsRoot(p);
-    }
+    if (!p) showToast('Could not find this folder on disk. Use "Link Explorer path" in the header to set it.');
     return p;
   };
   const absOf = (rel: string[], base = absRoot): string | null => (base ? joinAbs(base, rel) : null);
