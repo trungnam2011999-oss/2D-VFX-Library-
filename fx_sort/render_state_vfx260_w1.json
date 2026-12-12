@@ -3052,6 +3052,265 @@
     "hero_1029_huanb",
     "hero_1029_js"
    ]
+  },
+  "3.8.75/siwei_gj": {
+   "items": [
+    {
+     "id": "f6ca8a84-b6c3-4ca4-b38f-205da89dcf24::default::death_1",
+     "anim": "death_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_siwei_gj__death_1__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "chongjihuan",
+    "guang",
+    "hero_1033_baokai",
+    "jianshe",
+    "qilang"
+   ]
+  },
+  "3.8.75/skill01_1_1_df_skeletondata": {
+   "items": [
+    {
+     "id": "88cac481-711c-4327-b8f5-97bbd0f026d4::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_1_1_df_skeletondata__animation__default.png",
+     "dur": 0.53329998254776
+    }
+   ],
+   "hints": [
+    "s_sj",
+    "s_sjglow1",
+    "s_sjglow2"
+   ]
+  },
+  "3.8.75/skill01_1_2_cjzx2_skeletondata": {
+   "items": [
+    {
+     "id": "4083eb10-7ad0-4481-8b1e-dfdb1d2427ef::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_1_2_cjzx2_skeletondata__animation__default.png",
+     "dur": 3.9000000953674316
+    }
+   ],
+   "hints": [
+    "beijing01",
+    "liuxing"
+   ]
+  },
+  "3.8.75/skill01_1_2_zs_skeletondata": {
+   "items": [
+    {
+     "id": "53660033-7f40-4285-b91c-9190eb3b5985::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_1_2_zs_skeletondata__animation__default.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "baofa00add",
+    "baofa02",
+    "baofa02add",
+    "baofa03add",
+    "baofa04"
+   ]
+  },
+  "3.8.75/skill01_1_3_zs_skeletondata": {
+   "items": [
+    {
+     "id": "d5aeed18-deda-4d04-9051-c64c6408c27d::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_1_3_zs_skeletondata__animation__default.png",
+     "dur": 1.5
+    }
+   ],
+   "hints": [
+    "xuli11",
+    "xuli12"
+   ]
+  },
+  "3.8.75/skill01_1_5_zs_skeletondata": {
+   "items": [
+    {
+     "id": "a93f1edb-c471-4113-a4b1-765e90b63ec0::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_1_5_zs_skeletondata__animation__default.png",
+     "dur": 2.0999999046325684
+    }
+   ],
+   "hints": [
+    "baofa01add"
+   ]
+  },
+  "3.8.75/skill01_2_1_zs_skeletondata": {
+   "items": [
+    {
+     "id": "4ad024a5-5d67-46cb-8593-2d940eebc332::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_2_1_zs_skeletondata__animation__default.png",
+     "dur": 4.033299922943115
+    }
+   ],
+   "hints": [
+    "bianfufei",
+    "fenwei",
+    "yue",
+    "yueadd",
+    "yun1",
+    "yun2"
+   ]
+  },
+  "3.8.75/skill01_2_2_zs_skeletondata": {
+   "items": [
+    {
+     "id": "12a06545-aefc-4228-97cc-536692c1e00c::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_2_2_zs_skeletondata__animation__default.png",
+     "dur": 3.8333001136779785
+    }
+   ],
+   "hints": [
+    "xiaobaodian",
+    "xiaobaodianadd",
+    "xiaobaodianlizi"
+   ]
+  },
+  "3.8.75/skill01_2_3_zs_skeletondata": {
+   "items": [
+    {
+     "id": "98ae5385-2f4a-4880-a580-12c2aab60fc8::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_2_3_zs_skeletondata__animation__default.png",
+     "dur": 4.366700172424316
+    }
+   ],
+   "hints": [
+    "bianfufei",
+    "dabaofa11"
+   ]
+  },
+  "3.8.75/skill01_3_1_df_skeletondata": {
+   "items": [
+    {
+     "id": "f3fc3911-bced-4940-807f-c3e5da5d7324::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_3_1_df_skeletondata__animation__default.png",
+     "dur": 2.799999952316284
+    }
+   ],
+   "hints": []
+  },
+  "3.8.75/skill01_3_1_zs_skeletondata": {
+   "items": [
+    {
+     "id": "7573dd44-51f6-43c7-a7f2-a897305176b3::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_3_1_zs_skeletondata__animation__default.png",
+     "dur": 5.300000190734863
+    }
+   ],
+   "hints": [
+    "e_dilie",
+    "skill_fazhen_nengliang",
+    "skill_fazhen_shou1",
+    "skill_fazhen_xian",
+    "skill_fazhen_xuanwo",
+    "skill_luodi_baodian_nor",
+    "skill_luodi_ci",
+    "skill_luodi_yanwu1",
+    "skill_tuowei"
+   ]
+  },
+  "3.8.75/skill01_3_2_zs_skeletondata": {
+   "items": [
+    {
+     "id": "eb1f2a34-58c0-40a3-a600-b75abff7d10b::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_3_2_zs_skeletondata__animation__default.png",
+     "dur": 4
+    }
+   ],
+   "hints": [
+    "cry_ci",
+    "cry_haun",
+    "halo2",
+    "skill_fazhen_shou",
+    "skill_fazhen_shou2",
+    "skill_luodi_baodian_add",
+    "skill_luodi_yanwu2",
+    "skilltiaodai1"
+   ]
+  },
+  "3.8.75/skill01_3_3_zs_skeletondata": {
+   "items": [
+    {
+     "id": "78a7d747-4bb8-4111-8a4b-10273ceac628::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_3_3_zs_skeletondata__animation__default.png",
+     "dur": 2.9667000770568848
+    }
+   ],
+   "hints": []
+  },
+  "3.8.75/skill01_4_1_cjzx_skeletondata": {
+   "items": [
+    {
+     "id": "3cb0a279-6ff9-46d4-a58e-c4c382c4dadb::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_4_1_cjzx_skeletondata__animation__default.png",
+     "dur": 3.6666998863220215
+    }
+   ],
+   "hints": [
+    "skill01_ef4_1_cjzx"
+   ]
+  },
+  "3.8.75/skill01_4_2_zs_skeletondata": {
+   "items": [
+    {
+     "id": "e2992ab3-39af-4aa9-a381-298bad60ce55::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_4_2_zs_skeletondata__animation__default.png",
+     "dur": 4.73330020904541
+    }
+   ],
+   "hints": [
+    "skill_baodian_daci",
+    "skill_baodian_dihuan",
+    "skill_baodian_heibaoqi",
+    "skill_baodian_yanwu",
+    "skill_luodi_yanwu2"
+   ]
+  },
+  "3.8.75/skill01_5_1_zs_skeletondata": {
+   "items": [
+    {
+     "id": "33c32983-add3-4869-91d4-5fdfec5ce896::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_skill01_5_1_zs_skeletondata__animation__default.png",
+     "dur": 2.9667000770568848
+    }
+   ],
+   "hints": [
+    "skill01_5_1"
+   ]
   }
  },
  "errors": {}
