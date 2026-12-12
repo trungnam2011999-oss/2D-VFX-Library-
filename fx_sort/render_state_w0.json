@@ -16183,6 +16183,604 @@
    "hints": [
     "mz2"
    ]
+  },
+  "6/FX_niumo_Critical": {
+   "items": [
+    {
+     "id": "02dc4b69-1b0c-47d5-97d0-5b8d5a4b64e3::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_niumo_Critical__Birth__default.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_nongchen_Attack_A": {
+   "items": [
+    {
+     "id": "af4962c6-4c87-4efa-9455-710be86413ef::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_nongchen_Attack_A__Birth__default.png",
+     "dur": 0.800000011920929
+    }
+   ],
+   "hints": [
+    "quanq"
+   ]
+  },
+  "6/FX_nvwa_Active_Damaged": {
+   "items": [
+    {
+     "id": "ae055ddb-2415-4d39-94d8-914c7389922a::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_nvwa_Active_Damaged__Birth__default.png",
+     "dur": 0.8999999761581421
+    }
+   ],
+   "hints": [
+    "aaa",
+    "bbb",
+    "bzchi",
+    "guang",
+    "tuowei"
+   ]
+  },
+  "6/FX_nvwa_Critical": {
+   "items": [
+    {
+     "id": "fc012e4b-0282-4f93-96c2-a35dd5333555::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_nvwa_Critical__Birth__default.png",
+     "dur": 1.3667000532150269
+    }
+   ],
+   "hints": [
+    "bbb",
+    "circle_df",
+    "glow_cpdr_xy",
+    "jhtf (57)",
+    "jhtf (58)",
+    "jhtf (59)",
+    "jhtf (60)",
+    "jhtf (61)",
+    "jhtf (62)"
+   ]
+  },
+  "6/FX_pangu_Active_A_buff": {
+   "items": [
+    {
+     "id": "ee27607f-f50f-46f0-8a28-79c1622c846b::default::Stand",
+     "anim": "Stand",
+     "skin": "default",
+     "tile": "6_FX_pangu_Active_A_buff__Stand__default.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_pangu_Attack_A_ground": {
+   "items": [
+    {
+     "id": "44f70a9d-3b9e-40f6-9cd9-30e4bd8b92e1::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_pangu_Attack_A_ground__Birth__default.png",
+     "dur": 0.8666999936103821
+    }
+   ],
+   "hints": [
+    "pugdg"
+   ]
+  },
+  "6/FX_pjxj_Active_A": {
+   "items": [
+    {
+     "id": "b93b21ae-4840-4ddc-b3ef-c6047b46f0de::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_pjxj_Active_A__Birth__default.png",
+     "dur": 1.1332999467849731
+    }
+   ],
+   "hints": [
+    "4g",
+    "4zd"
+   ]
+  },
+  "6/FX_qinger_Attack_A": {
+   "items": [
+    {
+     "id": "4e1cc896-5521-4b8e-9195-d93f8643c5ed::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_qinger_Attack_A__Birth__default.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "gd",
+    "qq"
+   ]
+  },
+  "6/FX_ronghe_Attack_A": {
+   "items": [
+    {
+     "id": "30b3e0d6-61b1-4c09-a6b3-fc87daa48d72::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_ronghe_Attack_A__Birth__default.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_shecao_Attack_A": {
+   "items": [
+    {
+     "id": "f6916edc-4eb5-40c0-9cec-faf5e781f286::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_shecao_Attack_A__Birth__default.png",
+     "dur": 0.9333000183105469
+    }
+   ],
+   "hints": [
+    "zhuang"
+   ]
+  },
+  "6/FX_shengongbao_Attack_A": {
+   "items": [
+    {
+     "id": "ffeb5fe1-d335-4e4d-b060-09030b20e5cf::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_shengongbao_Attack_A__Birth__default.png",
+     "dur": 0.699999988079071
+    }
+   ],
+   "hints": [
+    "fgh (407)",
+    "fgh (408)",
+    "fgh (409)",
+    "fgh (410)",
+    "fgh (411)",
+    "fgh (412)",
+    "fgh (413)",
+    "fgh (414)",
+    "fs (1)",
+    "fs (2)",
+    "fs (3)",
+    "fs (4)"
+   ]
+  },
+  "6/FX_smyl_Attack_A": {
+   "items": [
+    {
+     "id": "0181852f-14b1-404b-9a27-8b9d8a64a40a::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_smyl_Attack_A__Birth__default.png",
+     "dur": 1.2999999523162842
+    }
+   ],
+   "hints": [
+    "dg",
+    "zhu"
+   ]
+  },
+  "6/FX_songjiang_Active_A_ground": {
+   "items": [
+    {
+     "id": "1c20da4f-7b1d-4d99-8480-b10de0a1e4fd::default::animation",
+     "anim": "animation",
+     "skin": "default",
+     "tile": "6_FX_songjiang_Active_A_ground__animation__default.png",
+     "dur": 1.4666999578475952
+    }
+   ],
+   "hints": [
+    "blast_xq",
+    "guang",
+    "nb",
+    "rpg_etherblasting_magicring"
+   ]
+  },
+  "6/FX_stsr_Attack_A": {
+   "items": [
+    {
+     "id": "ac1f2335-0fad-44ec-aee7-5c4b28c2933f::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_stsr_Attack_A__Birth__default.png",
+     "dur": 0.8999999761581421
+    }
+   ],
+   "hints": [
+    "sha"
+   ]
+  },
+  "6/FX_sunce_Active_A": {
+   "items": [
+    {
+     "id": "f22bdeaf-e648-4558-be1f-83650c2a42e6::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_sunce_Active_A__Birth__default.png",
+     "dur": 1.5
+    }
+   ],
+   "hints": [
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "dd",
+    "dm",
+    "yw",
+    "yyy"
+   ]
+  },
+  "6/FX_sunquan_Attack_A": {
+   "items": [
+    {
+     "id": "a3fbe2e1-77a5-47a9-b0b3-49c396cc7afc::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_sunquan_Attack_A__Birth__default.png",
+     "dur": 0.8999999761581421
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_sunwu_Attack_A": {
+   "items": [
+    {
+     "id": "13832907-2c13-4d4e-96fd-4083c7446cfc::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_sunwu_Attack_A__Birth__default.png",
+     "dur": 0.96670001745224
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_sunwukong_Active_A_ground": {
+   "items": [
+    {
+     "id": "fc394559-33fa-4355-b70d-ade1b4484d1b::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_sunwukong_Active_A_ground__Birth__default.png",
+     "dur": 2.700000047683716
+    }
+   ],
+   "hints": [
+    "dm"
+   ]
+  },
+  "6/FX_sunwukong_Critical_ground": {
+   "items": [
+    {
+     "id": "532a859d-5762-4bec-a50d-86076f22ae7b::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_sunwukong_Critical_ground__Birth__default.png",
+     "dur": 0.96670001745224
+    }
+   ],
+   "hints": [
+    "dm"
+   ]
+  },
+  "6/FX_tbjx_Attack_A": {
+   "items": [
+    {
+     "id": "5532924a-c458-47fd-b552-793ee4c0b0dd::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_tbjx_Attack_A__Birth__default.png",
+     "dur": 1.399999976158142
+    }
+   ],
+   "hints": [
+    "k1"
+   ]
+  },
+  "6/FX_tiejiaxi_Attack_A": {
+   "items": [
+    {
+     "id": "e3bda74e-2631-4610-9db4-634c6817a418::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_tiejiaxi_Attack_A__Birth__default.png",
+     "dur": 0.8666999936103821
+    }
+   ],
+   "hints": [
+    "zhua"
+   ]
+  },
+  "6/FX_tlxj_Critical": {
+   "items": [
+    {
+     "id": "03f3fbee-1288-4a4d-8afd-b2d7afa68630::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_tlxj_Critical__Birth__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_tudigong_Active_A": {
+   "items": [
+    {
+     "id": "26411ec1-b0ee-4b37-a1dc-70df77e0969d::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_tudigong_Active_A__Birth__default.png",
+     "dur": 1.6332999467849731
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_wangzhaojun_Critical": {
+   "items": [
+    {
+     "id": "3d95aed6-de04-4d0d-b316-96eeb94a6a70::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_wangzhaojun_Critical__Birth__default.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "dd",
+    "yw"
+   ]
+  },
+  "6/FX_wenqxj_Active_A": {
+   "items": [
+    {
+     "id": "50e1664c-003b-4379-b6a8-52f3a49b539b::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_wenqxj_Active_A__Birth__default.png",
+     "dur": 0.8999999761581421
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_wqxj_Active_A": {
+   "items": [
+    {
+     "id": "18e7b28f-2117-4ce8-8963-1a6d850fc8d5::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_wqxj_Active_A__Birth__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_wumian_Attack_A": {
+   "items": [
+    {
+     "id": "aaf24b99-c2ce-4d0f-809c-9a6246ccb045::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_wumian_Attack_A__Birth__default.png",
+     "dur": 0.766700029373169
+    }
+   ],
+   "hints": [
+    "qq",
+    "xyw"
+   ]
+  },
+  "6/FX_wuzetian_Attack_A": {
+   "items": [
+    {
+     "id": "f338638d-740d-4297-beb2-c6f22160836b::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_wuzetian_Attack_A__Birth__default.png",
+     "dur": 1.2999999523162842
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_xhyc_Attack_A": {
+   "items": [
+    {
+     "id": "0d00bc68-d619-4cb0-a59b-cf20709bb74f::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xhyc_Attack_A__Birth__default.png",
+     "dur": 0.833299994468689
+    }
+   ],
+   "hints": [
+    "cha1"
+   ]
+  },
+  "6/FX_xiabing_Critical": {
+   "items": [
+    {
+     "id": "227674b5-6460-41b1-9b9d-d7731814470b::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xiabing_Critical__Birth__default.png",
+     "dur": 0.666700005531311
+    }
+   ],
+   "hints": [
+    "xia"
+   ]
+  },
+  "6/FX_xiahoudun_Active_A_ground": {
+   "items": [
+    {
+     "id": "021303ee-4f8e-4607-b6b2-b5b9f62a81cc::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xiahoudun_Active_A_ground__Birth__default.png",
+     "dur": 1.1332999467849731
+    }
+   ],
+   "hints": [
+    "dm"
+   ]
+  },
+  "6/FX_xiangyu_Active_A": {
+   "items": [
+    {
+     "id": "64670506-82c3-4037-8868-555b18f330d7::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xiangyu_Active_A__Birth__default.png",
+     "dur": 1.0666999816894531
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_xiangyu_Critical": {
+   "items": [
+    {
+     "id": "1f3c83d6-18d9-4a5f-85d1-980a96d5ceb8::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xiangyu_Critical__Birth__default.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": []
+  },
+  "6/FX_xiaobailong_Active_A2": {
+   "items": [
+    {
+     "id": "8f422fca-5255-4e7d-8b32-7101efdf1aad::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xiaobailong_Active_A2__Birth__default.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "lg",
+    "xian",
+    "xyw"
+   ]
+  },
+  "6/FX_xiaofantian_Attack_A": {
+   "items": [
+    {
+     "id": "1afb1157-849d-45dc-b6ef-748ca4858461::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xiaofantian_Attack_A__Birth__default.png",
+     "dur": 1.333299994468689
+    }
+   ],
+   "hints": [
+    "224959yyyouj9y3n37quj",
+    "za"
+   ]
+  },
+  "6/FX_xiwangmu_Critical": {
+   "items": [
+    {
+     "id": "cebc7d67-29ba-4ede-bd55-5fb8f1f4ece7::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xiwangmu_Critical__Birth__default.png",
+     "dur": 1.166700005531311
+    }
+   ],
+   "hints": [
+    "gd"
+   ]
+  },
+  "6/FX_xueguiwang_Active_1": {
+   "items": [
+    {
+     "id": "3c28762e-c9da-4786-a6a3-ae7fb2b5d394::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xueguiwang_Active_1__Birth__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "bzchi",
+    "smoke_1",
+    "yun",
+    "zg"
+   ]
+  },
+  "6/FX_xueguiwang_Active_2_ground": {
+   "items": [
+    {
+     "id": "cc4e8924-659d-4c02-a1bc-d1b4655d264d::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xueguiwang_Active_2_ground__Birth__default.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "dim",
+    "guang",
+    "nb"
+   ]
+  },
+  "6/FX_xueguiwang_Active_3_Damaged": {
+   "items": [
+    {
+     "id": "80f1996c-50a1-46b1-bf6b-bf7d754562cb::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xueguiwang_Active_3_Damaged__Birth__default.png",
+     "dur": 2.9667000770568848
+    }
+   ],
+   "hints": [
+    "143308js81ase44s5c6c",
+    "26ss",
+    "bzchi",
+    "fer_400_bomb",
+    "guang",
+    "gz",
+    "qiu",
+    "smoke_1",
+    "zg",
+    "zi"
+   ]
+  },
+  "6/FX_xueguiwang_Active_4_yan": {
+   "items": [
+    {
+     "id": "14b96e36-782c-4357-8238-19d7a44146d3::default::Birth",
+     "anim": "Birth",
+     "skin": "default",
+     "tile": "6_FX_xueguiwang_Active_4_yan__Birth__default.png",
+     "dur": 2
+    },
+    {
+     "id": "14b96e36-782c-4357-8238-19d7a44146d3::default::Stand",
+     "anim": "Stand",
+     "skin": "default",
+     "tile": "6_FX_xueguiwang_Active_4_yan__Stand__default.png",
+     "dur": 2
+    }
+   ],
+   "hints": [
+    "quaningyan"
+   ]
   }
  },
  "errors": {
