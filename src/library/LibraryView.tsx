@@ -200,6 +200,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
   const checkAnchor = useRef<string | null>(null);
   const [bulkTagOpen, setBulkTagOpen] = useState(false);
+  const [removeTagOpen, setRemoveTagOpen] = useState(false);
   const [moveAsk, setMoveAsk] = useState<string[] | null>(null);
   const [moving, setMoving] = useState<string | null>(null);
   /** Right-click menu of a tag in the left Tag list. */
@@ -667,18 +668,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const syncSnapshot = useRef<Set<string> | null>(null);
   const everyIdsRef = useRef<string[]>([]);
   everyIdsRef.current = everyItem.map((it) => it.id);
-  const lastSyncAt = useRef(0);
-  useEffect(() => {
-    if (!isActive || !root) return;
-    const onFocus = () => {
-      if (scanning || Date.now() - lastSyncAt.current < 3000) return;
-      lastSyncAt.current = Date.now();
-      syncSnapshot.current = new Set(everyIdsRef.current);
-      void scan(root);
-    };
-    window.addEventListener('focus', onFocus);
-    return () => window.removeEventListener('focus', onFocus);
-  }, [isActive, root, scanning, scan]);
+  // The library scans once when a folder is opened and again only when the user presses Rescan
+  // (no automatic rescan on window focus or on a timer).
   useEffect(() => {
     const snap = syncSnapshot.current;
     if (snap) setSyncNew(everyItem.filter((it) => !snap.has(it.id)).length);
@@ -899,6 +890,15 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     const all = ids.every((id) => dataRef.current.items[id]?.includes(tagId));
     for (const id of ids) setItemTag(id, tagId, !all);
     showToast(all ? `Tag removed from ${ids.length} items.` : `Tag added to ${ids.length} items.`);
+  };
+
+  /** Removes one tag from every checked item that has it (items without the tag are left alone). */
+  const bulkRemoveTag = (tagId: string) => {
+    const ids = [...checked].filter((id) => dataRef.current.items[id]?.includes(tagId));
+    for (const id of ids) setItemTag(id, tagId, false);
+    const name = dataRef.current.tags.find((t) => t.id === tagId)?.name ?? 'tag';
+    showToast(`Removed ${ids.length} item${ids.length === 1 ? '' : 's'} from ${name}.`);
+    setRemoveTagOpen(false);
   };
 
   /** Re-renders the thumbnails of several spine items one after the other (one rescan at the end). */
@@ -1712,11 +1712,10 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
               </div>
               <button
                 type="button"
-                title="Folders rescan when you come back to the app. Click to rescan now."
+                title="Folders are scanned when opened and when you press Rescan. Click to rescan now."
                 onClick={() => {
                   if (!root) return;
                   syncSnapshot.current = new Set(everyIdsRef.current);
-                  lastSyncAt.current = Date.now();
                   void scan(root);
                 }}
                 style={{ display: 'flex', alignItems: 'center', gap: 8, height: 30, boxSizing: 'border-box', padding: '0 10px', borderRadius: 8, background: 'rgba(74,222,128,.08)', border: '1px solid rgba(74,222,128,.3)', fontSize: 12, color: '#BBF7D0', cursor: 'pointer', textAlign: 'left' }}
@@ -1729,7 +1728,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 {renderTree(tree, 0)}
               </div>
               <div style={{ fontSize: 11, lineHeight: 1.5, color: '#94A3B8' }}>
-                Rename, delete and create apply directly to the real folders on disk. Changes made in Explorer update here automatically.
+                Rename, delete and create apply directly to the real folders on disk. Changes made in Explorer show up after Rescan.
               </div>
             </>
           ) : (
@@ -2068,9 +2067,14 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   Clear
                 </button>
                 <span style={{ width: 1, height: 20, background: 'rgba(255,255,255,.14)' }} />
-                <button type="button" onClick={() => setBulkTagOpen((v) => !v)} aria-expanded={bulkTagOpen} style={selBtn()}>
+                <button type="button" onClick={() => { setBulkTagOpen((v) => !v); setRemoveTagOpen(false); }} aria-expanded={bulkTagOpen} style={selBtn()}>
                   <TagIcon className="w-3.5 h-3.5" />
                   Assign tag
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </button>
+                <button type="button" onClick={() => { setRemoveTagOpen((v) => !v); setBulkTagOpen(false); }} aria-expanded={removeTagOpen} style={selBtn()} title="Remove the selected thumbnails from a tag">
+                  <X className="w-3.5 h-3.5" />
+                  Remove from tag
                   <ChevronDown className="w-3.5 h-3.5" />
                 </button>
                 {pickedSpine.length > 0 && (
@@ -2099,6 +2103,24 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     })}
                   </div>
                 )}
+                {removeTagOpen && (() => {
+                  const present = data.tags
+                    .map((t) => ({ t, n: [...checked].filter((id) => data.items[id]?.includes(t.id)).length }))
+                    .filter((x) => x.n > 0);
+                  return (
+                    <div style={{ ...panelStyle, position: 'absolute', zIndex: 30, left: 415, top: 44, width: 220, maxHeight: 280, overflowY: 'auto' }}>
+                      {present.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: '#94A3B8' }}>The selected items have no tags.</p>}
+                      {present.map(({ t, n }) => (
+                        <button key={t.id} type="button" style={menuRow()} onClick={() => bulkRemoveTag(t.id)} title={`Remove ${n} selected item${n === 1 ? '' : 's'} from ${t.name}`}>
+                          <X className="w-3.5 h-3.5" color="#F87171" />
+                          <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? '#94A3B8', flex: 'none' }} />
+                          <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.name}</span>
+                          <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{n}/{checked.size}</span>
+                        </button>
+                      ))}
+                    </div>
+                  );
+                })()}
               </div>
             );
           })()}
