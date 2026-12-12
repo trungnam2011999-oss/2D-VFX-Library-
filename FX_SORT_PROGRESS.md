@@ -6,16 +6,16 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 
 ## Status
 
-- Rendered: **5756** animations from 3969 skeleton folders (render errors: 11 folders).
-- Sorted: **5744 / 5756** (4299 tagged, 1445 skipped as unclear).
-- Written to library.json: 4299 items (last: 2026-12-12 09:57).
-- Sheets built: 280 (last: `sheet_0280.json`).
+- Rendered: **6242** animations from 4375 skeleton folders (render errors: 15 folders).
+- Sorted: **6222 / 6242** (4585 tagged, 1637 skipped as unclear).
+- Written to library.json: 4585 items (last: 2026-12-12 10:07).
+- Sheets built: 300 (last: `sheet_0300.json`).
 
 | Pack | Animations | Sorted |
 |---|---|---|
 | 1 | 853 | 853 |
 | 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 862 | 862 |
-| 1000+ UI FX-20261212T020336Z-1-001 | 255 | 243 |
+| 1000+ UI FX-20261212T020336Z-1-001 | 741 | 721 |
 | 2 | 767 | 767 |
 | 3 | 617 | 617 |
 | 3.8.75 | 894 | 894 |
@@ -26,31 +26,31 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 
 | Tag | Items |
 |---|---|
-| Arrow | 109 |
-| Assassin | 134 |
-| Buff | 326 |
-| Build Up | 13 |
-| Electric | 179 |
-| Explosion | 1380 |
-| Falling Ice | 151 |
-| Fire Wing Divine | 6 |
-| Flame | 552 |
-| Forces | 165 |
-| Frame | 187 |
-| Grave | 38 |
-| Horizontal | 444 |
-| Rare | 193 |
-| Spin | 136 |
-| Summon | 398 |
-| Sword | 362 |
-| Thorn | 113 |
-| Thunder | 32 |
-| Thrusting | 169 |
-| Upgrade | 42 |
-| Vertical | 362 |
-| Vortex | 167 |
-| Wave | 160 |
-| Wind | 99 |
+| Arrow | 111 |
+| Assassin | 138 |
+| Buff | 356 |
+| Build Up | 15 |
+| Electric | 190 |
+| Explosion | 1424 |
+| Falling Ice | 160 |
+| Fire Wing Divine | 8 |
+| Flame | 576 |
+| Forces | 177 |
+| Frame | 203 |
+| Grave | 41 |
+| Horizontal | 468 |
+| Rare | 266 |
+| Spin | 147 |
+| Summon | 421 |
+| Sword | 382 |
+| Thorn | 125 |
+| Thunder | 35 |
+| Thrusting | 186 |
+| Upgrade | 50 |
+| Vertical | 376 |
+| Vortex | 182 |
+| Wave | 164 |
+| Wind | 104 |
 
 ## How to continue
 
@@ -90,6 +90,10 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/貂蝉技能002`: no thumbnails
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/MORE/锦帆贼_skill1`: no thumbnails
 - `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/UI/shandianzi1`: no thumbnails
+- `1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_gongsheng`: no thumbnails
+- `1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_heidong`: no thumbnails
+- `1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_jianglitexiao`: no thumbnails
+- `1000+ UI FX-20261212T020336Z-1-001/1000+ UI FX/1000+ UI FX/1000+ UI FX/spine/effect_liehuoquan_1`: no thumbnails
 - `6/FX_liyuanfang_Critical`: no thumbnails
 - `6/FX_mengpo_Active_A_Damaged`: no thumbnails
 - `6/FX_wangzhaojun_Attack_A`: no thumbnails
