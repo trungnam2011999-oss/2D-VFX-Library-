@@ -1826,6 +1826,365 @@
     "shuidi",
     "touguang_1"
    ]
+  },
+  "3.8.75/lu_cao_texiao": {
+   "items": [
+    {
+     "id": "2f43be19-481a-49dc-99b7-2f86ee4359c6::default::lc_attack_mingzhong",
+     "anim": "lc_attack_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_lu_cao_texiao__lc_attack_mingzhong__default.png",
+     "dur": 3.000000476837158
+    },
+    {
+     "id": "2f43be19-481a-49dc-99b7-2f86ee4359c6::default::lc_skill_mingzhong",
+     "anim": "lc_skill_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_lu_cao_texiao__lc_skill_mingzhong__default.png",
+     "dur": 0.5666667222976685
+    },
+    {
+     "id": "2f43be19-481a-49dc-99b7-2f86ee4359c6::default::lc_up_mingzhong",
+     "anim": "lc_up_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_lu_cao_texiao__lc_up_mingzhong__default.png",
+     "dur": 1.133333444595337
+    },
+    {
+     "id": "46d95660-efbb-4159-8e73-fc4816ecc640::default::lc_attack_mingzhong",
+     "anim": "lc_attack_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_lu_cao_texiao__lc_attack_mingzhong__default.png",
+     "dur": 3
+    },
+    {
+     "id": "46d95660-efbb-4159-8e73-fc4816ecc640::default::lc_skill_mingzhong",
+     "anim": "lc_skill_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_lu_cao_texiao__lc_skill_mingzhong__default.png",
+     "dur": 0.5666999816894531
+    },
+    {
+     "id": "46d95660-efbb-4159-8e73-fc4816ecc640::default::lc_up_mingzhong",
+     "anim": "lc_up_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_lu_cao_texiao__lc_up_mingzhong__default.png",
+     "dur": 1.1332999467849731
+    }
+   ],
+   "hints": [
+    "baoka",
+    "buff",
+    "g2",
+    "g3",
+    "glow",
+    "hit",
+    "hit2",
+    "pai"
+   ]
+  },
+  "3.8.75/luo_gj": {
+   "items": [
+    {
+     "id": "6716dbcc-bdda-48d6-837b-29b4b0bd12f2::default::death_1",
+     "anim": "death_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_luo_gj__death_1__default.png",
+     "dur": 0.6333000063896179
+    },
+    {
+     "id": "6716dbcc-bdda-48d6-837b-29b4b0bd12f2::default::death_2",
+     "anim": "death_2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_luo_gj__death_2__default.png",
+     "dur": 0.9333000183105469
+    }
+   ],
+   "hints": [
+    "hero_1025_ready_guangxian",
+    "xing",
+    "zd"
+   ]
+  },
+  "3.8.75/luokeli_gj": {
+   "items": [
+    {
+     "id": "f1921b35-400b-4399-b37c-2c1dc9961785::default::death_1",
+     "anim": "death_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_luokeli_gj__death_1__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "f1921b35-400b-4399-b37c-2c1dc9961785::default::death_2",
+     "anim": "death_2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_luokeli_gj__death_2__default.png",
+     "dur": 1.600000023841858
+    }
+   ],
+   "hints": [
+    "chong",
+    "hero_1005_huan",
+    "zd",
+    "zz"
+   ]
+  },
+  "3.8.75/luqiya_gj": {
+   "items": [
+    {
+     "id": "faf70941-2ea3-4bcc-b386-eb8971f74226::default::death_1",
+     "anim": "death_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_luqiya_gj__death_1__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "faf70941-2ea3-4bcc-b386-eb8971f74226::default::death_2",
+     "anim": "death_2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_luqiya_gj__death_2__default.png",
+     "dur": 1.2999999523162842
+    }
+   ],
+   "hints": [
+    "kill2fx2",
+    "skill2fx3",
+    "zha",
+    "zz (1)",
+    "zz (2)",
+    "zz (3)",
+    "zz (4)"
+   ]
+  },
+  "3.8.75/luwan_gj": {
+   "items": [
+    {
+     "id": "9ceb55d8-5766-42a0-b541-c607a3fcf7dc::default::death_1",
+     "anim": "death_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_luwan_gj__death_1__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "9ceb55d8-5766-42a0-b541-c607a3fcf7dc::default::death_2",
+     "anim": "death_2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_luwan_gj__death_2__default.png",
+     "dur": 0.5666999816894531
+    },
+    {
+     "id": "9ceb55d8-5766-42a0-b541-c607a3fcf7dc::default::idle_1",
+     "anim": "idle_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_luwan_gj__idle_1__default.png",
+     "dur": 0.5
+    }
+   ],
+   "hints": [
+    "dz (2)",
+    "dz (3)",
+    "dz (4)",
+    "dz (5)",
+    "dz (6)",
+    "henji",
+    "ju",
+    "kuwu",
+    "light"
+   ]
+  },
+  "3.8.75/lyxsljuexing_gj": {
+   "items": [
+    {
+     "id": "171bf232-1574-4f71-b155-48b8f2dabfb4::default::death_1",
+     "anim": "death_1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_lyxsljuexing_gj__death_1__default.png",
+     "dur": 1.1332999467849731
+    },
+    {
+     "id": "171bf232-1574-4f71-b155-48b8f2dabfb4::default::death_2",
+     "anim": "death_2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_lyxsljuexing_gj__death_2__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "171bf232-1574-4f71-b155-48b8f2dabfb4::default::death_3",
+     "anim": "death_3",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_lyxsljuexing_gj__death_3__default.png",
+     "dur": 1.166700005531311
+    }
+   ],
+   "hints": [
+    "baodian",
+    "guang",
+    "hero_1022_buff",
+    "hero_1022_qilang",
+    "huoyandaoguang",
+    "shouji",
+    "skill2fx2",
+    "skill2fx3",
+    "skill2fx4"
+   ]
+  },
+  "3.8.75/ma_pei_er_texiao": {
+   "items": [
+    {
+     "id": "2cc259a3-690d-4fe0-ada7-728f152323c5::default::ma_pei_er_atk_mingzhong1",
+     "anim": "ma_pei_er_atk_mingzhong1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_atk_mingzhong1__default.png",
+     "dur": 0.5333333611488342
+    },
+    {
+     "id": "2cc259a3-690d-4fe0-ada7-728f152323c5::default::ma_pei_er_atk_mingzhong2",
+     "anim": "ma_pei_er_atk_mingzhong2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_atk_mingzhong2__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "2cc259a3-690d-4fe0-ada7-728f152323c5::default::ma_pei_er_skill_mingzhong",
+     "anim": "ma_pei_er_skill_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_skill_mingzhong__default.png",
+     "dur": 0.8333333730697632
+    },
+    {
+     "id": "2cc259a3-690d-4fe0-ada7-728f152323c5::default::ma_pei_er_up_mingzhong",
+     "anim": "ma_pei_er_up_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_up_mingzhong__default.png",
+     "dur": 1.4000000953674316
+    },
+    {
+     "id": "2cc259a3-690d-4fe0-ada7-728f152323c5::default::ma_pei_er_up_mingzhong2",
+     "anim": "ma_pei_er_up_mingzhong2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_up_mingzhong2__default.png",
+     "dur": 1.133333444595337
+    },
+    {
+     "id": "2cc259a3-690d-4fe0-ada7-728f152323c5::default::ma_pei_er_up_mingzhong3",
+     "anim": "ma_pei_er_up_mingzhong3",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_up_mingzhong3__default.png",
+     "dur": 0.8666667342185974
+    },
+    {
+     "id": "cb0ef71d-8e1f-4ff6-b573-13f2bf09cf46::default::ma_pei_er_atk_mingzhong1",
+     "anim": "ma_pei_er_atk_mingzhong1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_atk_mingzhong1__default.png",
+     "dur": 0.53329998254776
+    },
+    {
+     "id": "cb0ef71d-8e1f-4ff6-b573-13f2bf09cf46::default::ma_pei_er_atk_mingzhong2",
+     "anim": "ma_pei_er_atk_mingzhong2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_atk_mingzhong2__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "cb0ef71d-8e1f-4ff6-b573-13f2bf09cf46::default::ma_pei_er_skill_mingzhong",
+     "anim": "ma_pei_er_skill_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_skill_mingzhong__default.png",
+     "dur": 0.833299994468689
+    },
+    {
+     "id": "cb0ef71d-8e1f-4ff6-b573-13f2bf09cf46::default::ma_pei_er_up_mingzhong",
+     "anim": "ma_pei_er_up_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_up_mingzhong__default.png",
+     "dur": 1.399999976158142
+    },
+    {
+     "id": "cb0ef71d-8e1f-4ff6-b573-13f2bf09cf46::default::ma_pei_er_up_mingzhong2",
+     "anim": "ma_pei_er_up_mingzhong2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_up_mingzhong2__default.png",
+     "dur": 1.1332999467849731
+    },
+    {
+     "id": "cb0ef71d-8e1f-4ff6-b573-13f2bf09cf46::default::ma_pei_er_up_mingzhong3",
+     "anim": "ma_pei_er_up_mingzhong3",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_ma_pei_er_texiao__ma_pei_er_up_mingzhong3__default.png",
+     "dur": 0.8666999936103821
+    }
+   ],
+   "hints": [
+    "baokai",
+    "dilie",
+    "glow",
+    "mao"
+   ]
+  },
+  "3.8.75/man_di_texiao": {
+   "items": [
+    {
+     "id": "fb63c17d-88ad-487e-9a3c-9b387a8c0526::default::md_atk_mingzhong",
+     "anim": "md_atk_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_man_di_texiao__md_atk_mingzhong__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "fb63c17d-88ad-487e-9a3c-9b387a8c0526::default::md_skill_buff1",
+     "anim": "md_skill_buff1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_man_di_texiao__md_skill_buff1__default.png",
+     "dur": 0.8000000715255737
+    },
+    {
+     "id": "fb63c17d-88ad-487e-9a3c-9b387a8c0526::default::md_skill_buff2",
+     "anim": "md_skill_buff2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_man_di_texiao__md_skill_buff2__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "fb63c17d-88ad-487e-9a3c-9b387a8c0526::default::md_up_mingzhong",
+     "anim": "md_up_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_man_di_texiao__md_up_mingzhong__default.png",
+     "dur": 1
+    },
+    {
+     "id": "2989186f-830f-44c5-ae99-af9574147bed::default::md_atk_mingzhong",
+     "anim": "md_atk_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_man_di_texiao__md_atk_mingzhong__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "2989186f-830f-44c5-ae99-af9574147bed::default::md_skill_buff1",
+     "anim": "md_skill_buff1",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_man_di_texiao__md_skill_buff1__default.png",
+     "dur": 0.800000011920929
+    },
+    {
+     "id": "2989186f-830f-44c5-ae99-af9574147bed::default::md_skill_buff2",
+     "anim": "md_skill_buff2",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_man_di_texiao__md_skill_buff2__default.png",
+     "dur": 0.5
+    },
+    {
+     "id": "2989186f-830f-44c5-ae99-af9574147bed::default::md_up_mingzhong",
+     "anim": "md_up_mingzhong",
+     "skin": "default",
+     "tile": "vfx260_3.8.75_man_di_texiao__md_up_mingzhong__default.png",
+     "dur": 1
+    }
+   ],
+   "hints": [
+    "g2"
+   ]
   }
  },
  "errors": {}
