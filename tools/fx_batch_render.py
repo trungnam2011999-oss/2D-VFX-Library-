@@ -183,8 +183,11 @@ async def worker(i, nworkers, root, todo, batch, name=''):
 async def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--root', required=True); ap.add_argument('--workers', type=int, default=3); ap.add_argument('--name', default='', help='separate state files for another root')
     ap.add_argument('--batch', type=int, default=40); ap.add_argument('--only', nargs='*')
+    ap.add_argument('--exclude', nargs='*', default=[], help='relative folders under --root to skip (packs rendered elsewhere, duplicates)')
     a = ap.parse_args()
     todo = a.only or skeleton_dirs(a.root)
+    ex = [e.strip('/') for e in a.exclude]
+    todo = [r for r in todo if not any(r == e or r.startswith(e + '/') for e in ex)]
     print(f'{len(todo)} skeleton folders under {a.root}', flush=True)
     await asyncio.gather(*(worker(i, a.workers, a.root, todo, a.batch, a.name) for i in range(a.workers)))
 

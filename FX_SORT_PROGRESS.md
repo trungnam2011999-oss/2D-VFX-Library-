@@ -6,54 +6,60 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
 
 ## Status
 
-- Rendered: **3577** animations from 2195 skeleton folders (render errors: 0 folders).
-- Sorted: **3577 / 3577** (2695 tagged, 882 skipped as unclear).
-- Written to library.json: 2695 items (last: 2026-12-12 09:24).
-- Sheets built: 161 (last: `sheet_0161.json`).
+- Rendered: **4245** animations from 2589 skeleton folders (render errors: 1 folders).
+- Sorted: **3769 / 4245** (2856 tagged, 913 skipped as unclear).
+- Written to library.json: 2856 items (last: 2026-12-12 09:32).
+- Sheets built: 170 (last: `sheet_0170.json`).
 
 | Pack | Animations | Sorted |
 |---|---|---|
 | 1 | 853 | 853 |
+| 1000+ FX Buff,UI...-20261212T020339Z-1-001 | 9 | 0 |
 | 2 | 767 | 767 |
 | 3 | 617 | 617 |
-| 3.8.75 | 640 | 640 |
-| 4 | 618 | 618 |
-| 5 | 81 | 81 |
-| 6 | 1 | 1 |
+| 3.8.75 | 894 | 832 |
+| 4 | 708 | 618 |
+| 5 | 324 | 81 |
+| 6 | 73 | 1 |
 
 | Tag | Items |
 |---|---|
-| Arrow | 77 |
-| Assassin | 74 |
-| Buff | 163 |
+| Arrow | 82 |
+| Assassin | 78 |
+| Buff | 175 |
 | Build Up | 4 |
-| Electric | 111 |
-| Explosion | 898 |
-| Falling Ice | 91 |
+| Electric | 116 |
+| Explosion | 998 |
+| Falling Ice | 97 |
 | Fire Wing Divine | 6 |
-| Flame | 357 |
-| Forces | 82 |
-| Frame | 70 |
-| Grave | 27 |
-| Horizontal | 254 |
+| Flame | 374 |
+| Forces | 86 |
+| Frame | 74 |
+| Grave | 29 |
+| Horizontal | 278 |
 | Rare | 124 |
-| Spin | 77 |
-| Summon | 269 |
-| Sword | 193 |
-| Thorn | 53 |
-| Thunder | 26 |
-| Thrusting | 91 |
-| Upgrade | 33 |
-| Vertical | 228 |
-| Vortex | 105 |
+| Spin | 79 |
+| Summon | 279 |
+| Sword | 194 |
+| Thorn | 61 |
+| Thunder | 27 |
+| Thrusting | 103 |
+| Upgrade | 35 |
+| Vertical | 238 |
+| Vortex | 106 |
 | Wave | 102 |
-| Wind | 61 |
+| Wind | 62 |
 
 ## How to continue
 
 1. `npx vite preview --port 4173` (needed only for rendering).
 2. Render what is missing (resumable, skips done folders):
-   `python tools/fx_batch_render.py --root "C:/Users/imglo/Downloads/4000+ FX/4000+ FX" --workers 3`
+   All packs now live in `C:/Users/imglo/Downloads/VFXs` (the folder to open in the app).
+   `python tools/fx_batch_render.py --root "C:/Users/imglo/Downloads/VFXs/4000+ FX/4000+ FX" --workers 3`
+   `python tools/fx_batch_render.py --root "C:/Users/imglo/Downloads/VFXs/260+ VFX/260+ VFX" --name vfx260 --workers 2 --batch 8`
+   `python tools/fx_batch_render.py --root "C:/Users/imglo/Downloads/VFXs" --name vfxs --workers 3 --batch 10 --exclude "4000+ FX" "260+ VFX"`
+   (until 4000+ FX is moved into VFXs, its old root is `C:/Users/imglo/Downloads/4000+ FX/4000+ FX`).
+   Exact duplicates were moved to `C:/Users/imglo/Downloads/_TRUNG_LAP_co_the_xoa` (not deleted).
 3. Loop: `python tools/fx_sheets.py next` -> look at the sheet PNG (3 frames per FX + atlas name hints) ->
    `python tools/fx_sheets.py decide <sheet> "1:Sword,Horizontal" "2:-" ...` (`-` = unclear, skipped).
 4. `python tools/fx_apply_tags.py` writes the decisions into library.json (backup in fx_sort/backups/).
@@ -72,3 +78,7 @@ user's tags. FX that cannot be identified are skipped (no tag). Tags are written
   Upgrade: level up, rising glow. Vertical: pillar / column / vertical strike. Vortex: swirl, black hole.
   Wave: shockwave, ripple. Wind: wind, tornado, air slash.
 - An FX can get several tags (e.g. Sword + Horizontal). Unclear ones: `-` (skipped).
+
+## Render errors
+
+- `1000+ FX Buff,UI...-20261212T020339Z-1-001/1000+ FX Buff,UI___/1000+ FX Buff,UI/1000+ FX Buff,UI.._/SPINE/BUFF/buff_my_tiejia`: no thumbnails

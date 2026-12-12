@@ -10,7 +10,11 @@ OUT = os.path.join(os.path.dirname(HERE), 'fx_sort')
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--root', action='append', help='library root (repeatable)')
     a = ap.parse_args()
-    roots = a.root or ['C:/Users/imglo/Downloads/4000+ FX/4000+ FX', 'C:/Users/imglo/Downloads/260+ VFX/260+ VFX']
+    D = 'C:/Users/imglo/Downloads'
+    # Old locations first; after the move everything lives under Downloads/VFXs. Missing roots are skipped.
+    roots = a.root or [D + '/4000+ FX/4000+ FX', D + '/260+ VFX/260+ VFX',
+                       D + '/VFXs', D + '/VFXs/4000+ FX/4000+ FX', D + '/VFXs/260+ VFX/260+ VFX']
+    roots = [r for r in roots if os.path.isdir(r)]
     dec = json.load(open(os.path.join(OUT, 'decisions.json')))
     # Every library the user may open: the root and any pack folder that has its own _library (spine ids are UUIDs,
     # so the same assignments work in each; ids a library does not contain are simply unused there).
