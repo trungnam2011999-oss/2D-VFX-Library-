@@ -3367,9 +3367,9 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
         >
           {!isSeqItem(menuItem) && (
             <>
-              <button type="button" style={menuRow(true)} onClick={() => void openSplit(menuItem)}>
-                <LayoutGrid className="w-4 h-4" color="var(--c-fb923c)" />
-                <span style={{ flex: 1 }}>Split images</span>
+              <button type="button" style={menuRow(true)} onClick={() => { setMenu(null); void openVfxEdit(menuItem); }}>
+                <Wand2 className="w-4 h-4" color="var(--d-blue)" />
+                <span style={{ flex: 1 }}>Edit VFX</span>
               </button>
               <button type="button" style={menuRow()} onClick={() => { setMenu(null); void importToSpine(menuItem); }}>
                 <Download className="w-4 h-4" color="var(--c-94a3b8)" />
@@ -3500,6 +3500,11 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
           home={home ? { name: home.name, path: homeAbs } : null}
           onChooseHome={() => void chooseHome()}
           onAddPack={home && native?.addPack && homeAbs ? () => setAddPackOpen(true) : undefined}
+          renderCount={allItems.filter((it) => staleIds.has(it.id)).length}
+          onRenderAll={() => {
+            setPacksOpen(false);
+            void rerenderMany(allItems.filter((it) => staleIds.has(it.id)));
+          }}
           onClose={() => setPacksOpen(false)}
           onImport={() => void importPacks()}
           onDrop={(e) => void dropPacks(e)}
