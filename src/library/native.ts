@@ -20,6 +20,9 @@ export interface SpinestageNative {
   nextPackName?(): Promise<string | null>;
   pickPackSource?(): Promise<PackSource | null>;
   addPack?(o: { source: string; name?: string; move?: boolean }): Promise<AddPackResult>;
+  /** A folder dropped on Add pack: its absolute path, then its summary (newer preload builds only). */
+  pathForFile?(f: File): string;
+  inspectPackSource?(p: string): Promise<PackSource | null>;
   onAddPackProgress?(cb: (p: { done: number; total: number }) => void): () => void;
   /** Import to Spine (desktop app with Python 3 and Spine installed). */
   spineEnv?(spineExe?: string): Promise<SpineEnv>;
@@ -152,6 +155,8 @@ export interface PackSource {
   missing: number;
   files: number;
   bytes: number;
+  /** Skeleton folders without thumbnails, relative to the picked folder ('/' separated). */
+  missingDirs?: string[];
 }
 
 export interface AddPackResult {

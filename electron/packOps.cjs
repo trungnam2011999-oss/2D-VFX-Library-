@@ -21,6 +21,8 @@ function countSkeletons(dir) {
   let missing = 0;
   let files = 0;
   let bytes = 0;
+  /** Folders (relative to dir, '/' separated) of the skeletons without thumbnails: for "Render missing thumbnails". */
+  const missingDirs = [];
   const walk = (d) => {
     let list;
     try {
@@ -48,11 +50,14 @@ function countSkeletons(dir) {
     }
     if (atlas && data) {
       skeletons++;
-      if (!thumbs) missing++;
+      if (!thumbs) {
+        missing++;
+        if (missingDirs.length < 5000) missingDirs.push(path.relative(dir, d).split(path.sep).join('/'));
+      }
     }
   };
   walk(dir);
-  return { skeletons, missing, files, bytes };
+  return { skeletons, missing, files, bytes, missingDirs };
 }
 
 const sameDrive = (a, b) => path.parse(path.resolve(a)).root.toLowerCase() === path.parse(path.resolve(b)).root.toLowerCase();

@@ -56,6 +56,11 @@ ipcMain.handle('library:pick-source', async (e) => {
   const p = r.filePaths[0];
   return { path: p, name: path.basename(p), ...packOps.countSkeletons(p) };
 });
+// A folder dropped on the Add pack dialog: same summary as the picker gives.
+ipcMain.handle('library:inspect-source', (_e, p) => {
+  if (!isAbs(p) || !fs.existsSync(p) || !fs.statSync(p).isDirectory()) return null;
+  return { path: p, name: path.basename(p), ...packOps.countSkeletons(p) };
+});
 ipcMain.handle('library:add-pack', async (e, o) => {
   const home = homeNow();
   if (!home) return { ok: false, error: 'Choose the Library folder first.' };

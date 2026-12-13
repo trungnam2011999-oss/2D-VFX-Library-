@@ -133,9 +133,11 @@ interface Props {
   /** Changes when the boot screen asks for a new Library workspace (setup screen). */
   setupRequest?: number;
   onOpenJsonPreview?: () => void;
+  /** Queue and render the thumbnails of these skeleton folders (relative to the pack folder) in JSON Preview. */
+  onRenderMissing?: (pack: FileSystemDirectoryHandle, dirs: string[]) => void;
 }
 
-export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, onCount, onOpenJsonPreview, setupRequest }: Props) {
+export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, onCount, onOpenJsonPreview, onRenderMissing, setupRequest }: Props) {
   // Boot screen "New workspace": show the setup screen even when a library is open.
   const [forceSetup, setForceSetup] = useState(false);
   useEffect(() => {
@@ -3555,6 +3557,28 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
           homePath={homeAbs}
           onClose={() => setAddPackOpen(false)}
           onAdded={() => void rescanLibrary()}
+          onUseInPlace={(h, dirs) => {
+            setPacksOpen(false);
+            if (!h) return void importPacks();
+            void (async () => {
+              const p = await (h as unknown as { requestPermission?(o: { mode: 'readwrite' }): Promise<string> }).requestPermission?.({ mode: 'readwrite' });
+              if (p && p !== 'granted') return showToast(`Write permission for ${h.name} was not granted.`);
+              await addPacks([h]);
+              if (dirs?.length && onRenderMissing) onRenderMissing(h, dirs);
+            })();
+          }}
+          onRenderMissing={
+            onRenderMissing
+              ? (name, dirs) => {
+                  setPacksOpen(false);
+                  void (async () => {
+                    const h = homeRef.current ? await homeRef.current.getDirectoryHandle(name).catch(() => null) : null;
+                    if (h) onRenderMissing(h, dirs);
+                    else showToast(`Could not open ${name} to render its thumbnails.`);
+                  })();
+                }
+              : undefined
+          }
           onOpenJsonPreview={
             onOpenJsonPreview
               ? () => {

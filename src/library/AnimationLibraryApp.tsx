@@ -16,6 +16,7 @@ export default function AnimationLibraryApp({
   isActive,
   headerSlot,
   onOpenJsonPreview,
+  onRenderMissing,
   setupRequest,
   onSummary,
 }: {
@@ -27,6 +28,7 @@ export default function AnimationLibraryApp({
   /** Packs + Rescan of the visible library go into the app header. */
   headerSlot?: HTMLElement | null;
   onOpenJsonPreview?: () => void;
+  onRenderMissing?: (pack: FileSystemDirectoryHandle, dirs: string[]) => void;
 }) {
   const [kind, setKind] = useState<LibraryKind>('vfx');
   const [counts, setCounts] = useState<Record<LibraryKind, number>>({ vfx: 0, animation: 0 });
@@ -44,6 +46,7 @@ export default function AnimationLibraryApp({
             onSwitchKind={setKind}
             onCount={(n) => setCounts((c) => (c[t.kind] === n ? c : { ...c, [t.kind]: n }))}
             onOpenJsonPreview={onOpenJsonPreview}
+            onRenderMissing={onRenderMissing}
             setupRequest={kind === t.kind ? setupRequest : undefined}
           />
         </div>

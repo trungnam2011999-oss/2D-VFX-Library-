@@ -3,6 +3,7 @@
  * several packs (import them all at once).
  */
 import { useEffect, useState } from 'react';
+import type { PackSource, SpinestageNative } from './native';
 
 export interface PackRow {
   handle: FileSystemDirectoryHandle;
@@ -288,23 +289,27 @@ export function PackPickDialog(props: { from: string; list: PackCandidate[]; onC
   );
 }
 
-/** Add pack: a folder of VFX is copied (or moved) into the Library folder as Pack_NN with its meta. */
+/** Add pack: a folder of VFX is moved or copied into the Library folder as Pack_NN, or used where it is. */
 export function AddPackDialog(props: {
-  native: {
-    nextPackName?(): Promise<string | null>;
-    pickPackSource?(): Promise<{ path: string; name: string; skeletons: number; missing: number; files: number; bytes: number } | null>;
-    addPack?(o: { source: string; name?: string; move?: boolean }): Promise<{ ok: boolean; error?: string; name?: string; path?: string; skeletons?: number; missingThumbs?: number }>;
-    onAddPackProgress?(cb: (p: { done: number; total: number }) => void): () => void;
-  };
+  native: Pick<SpinestageNative, 'nextPackName' | 'pickPackSource' | 'addPack' | 'onAddPackProgress' | 'pathForFile' | 'inspectPackSource'>;
   homePath: string;
   onClose(): void;
   onAdded(name: string): void;
   onOpenJsonPreview?: () => void;
+  /** "Use it where it is": import the folder as a pack (a dropped folder's handle, or null to pick it). */
+  onUseInPlace?(handle: FileSystemDirectoryHandle | null, renderDirs: string[] | null): void;
+  /** "Render missing thumbnails after adding": called with the new pack and its skeleton folders without thumbnails. */
+  onRenderMissing?(packName: string, dirs: string[]): void;
 }) {
   const { native } = props;
-  const [src, setSrc] = useState<{ path: string; name: string; skeletons: number; missing: number; files: number; bytes: number } | null>(null);
+  const [src, setSrc] = useState<PackSource | null>(null);
+  const [dropHandle, setDropHandle] = useState<FileSystemDirectoryHandle | null>(null);
   const [name, setName] = useState('');
-  const [move, setMove] = useState(false);
+  const [mode, setMode] = useState<'move' | 'copy' | 'here'>('copy');
+  const [renderAfter, setRenderAfter] = useState(true);
+  const [dragOver, setDragOver] = useState(false);
+  const [dropNote, setDropNote] = useState('');
+  const move = mode === 'move';
   const [phase, setPhase] = useState<'form' | 'busy' | 'done' | 'error'>('form');
   const [prog, setProg] = useState({ done: 0, total: 0 });
   const [res, setRes] = useState<{ error?: string; name?: string; skeletons?: number; missingThumbs?: number }>({});
@@ -317,16 +322,46 @@ export function AddPackDialog(props: {
   }, [native, phase]);
   const pick = async () => {
     const r = await native.pickPackSource?.();
-    if (r) setSrc(r);
+    if (r) {
+      setSrc(r);
+      setDropHandle(null);
+      setDropNote('');
+    }
   };
+  const onDrop = async (e: React.DragEvent) => {
+    e.preventDefault();
+    setDragOver(false);
+    const item = [...e.dataTransfer.items].find((i) => i.kind === 'file');
+    const file = e.dataTransfer.files[0];
+    type WithHandle = DataTransferItem & { getAsFileSystemHandle?: () => Promise<FileSystemHandle | null> };
+    const h = item ? await (item as WithHandle).getAsFileSystemHandle?.().catch(() => null) : null;
+    const abs = file ? native.pathForFile?.(file) || '' : '';
+    const info = abs ? await native.inspectPackSource?.(abs) : null;
+    if (!info) return setDropNote('Drop one folder (not a file).');
+    setSrc(info);
+    setDropHandle(h && h.kind === 'directory' ? (h as FileSystemDirectoryHandle) : null);
+    setDropNote('');
+  };
+  const missing = src?.missing ?? 0;
   const run = async () => {
+    if (mode === 'here') {
+      props.onUseInPlace?.(dropHandle, renderAfter && missing && dropHandle ? src?.missingDirs ?? [] : null);
+      props.onClose();
+      return;
+    }
     if (!src || !native.addPack) return;
     setPhase('busy');
     setProg({ done: 0, total: src.files });
     const r = await native.addPack({ source: src.path, name: name.trim() || undefined, move });
     setRes(r);
     setPhase(r.ok ? 'done' : 'error');
-    if (r.ok && r.name) props.onAdded(r.name);
+    if (r.ok && r.name) {
+      props.onAdded(r.name);
+      if (renderAfter && r.missingThumbs && props.onRenderMissing && src.missingDirs?.length) {
+        props.onRenderMissing(r.name, src.missingDirs);
+        props.onClose();
+      }
+    }
   };
   const mb = (b: number) => (b > 1e9 ? `${(b / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(b / 1e6))} MB`);
   const pct = prog.total ? Math.round((prog.done / prog.total) * 100) : 0;
@@ -338,54 +373,108 @@ export function AddPackDialog(props: {
           <Icon />
           <div style={{ minWidth: 0 }}>
             <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 18 }}>Add pack</div>
-            <div style={{ fontSize: 12, color: 'var(--d-ink2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={props.homePath}>
-              Into <span style={{ fontFamily: mono }}>{props.homePath}</span>
-            </div>
+            <div style={{ fontSize: 12, color: 'var(--d-ink2)' }}>Pick the folder of VFX to add.</div>
           </div>
+          {!busy && (
+            <button type="button" className="fx2-btn icon" aria-label="Close" style={{ marginLeft: 'auto', border: 0 }} onClick={props.onClose}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          )}
         </div>
         {phase === 'form' && (
           <>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, background: 'var(--d-bg)', border: '1px solid var(--d-line)' }}>
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={src?.path}>
-                  {src ? src.path : 'No folder chosen'}
+            <div
+              onDragOver={(e) => {
+                if (e.dataTransfer.types.includes('Files')) {
+                  e.preventDefault();
+                  setDragOver(true);
+                }
+              }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={(e) => void onDrop(e)}
+              style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '18px 20px', borderRadius: 10, border: `1px dashed ${dragOver ? 'var(--d-blue)' : 'var(--d-line2, var(--d-line))'}`, background: dragOver ? 'var(--d-blue50)' : 'var(--d-bg)' }}
+            >
+              <FolderGlyph size={38} />
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontWeight: 600 }}>Drop a folder here</div>
+                <div style={{ fontSize: 12, color: 'var(--d-ink2)' }}>
+                  or{' '}
+                  <button type="button" onClick={() => void pick()} style={{ padding: 0, border: 0, background: 'none', color: 'var(--d-blue)', font: 'inherit', fontWeight: 600, cursor: 'pointer' }}>
+                    Choose…
+                  </button>{' '}
+                  · every skeleton and PNG sequence inside is found
                 </div>
-                <div style={{ fontSize: 12, color: 'var(--d-ink2)', fontFamily: src ? mono : undefined }}>
-                  {src
-                    ? `${src.skeletons} spine skeletons (${src.missing} without thumbnails) · ${src.files} files · ${mb(src.bytes)}`
-                    : 'Pick the folder of VFX to add.'}
-                </div>
+                {dropNote && <div style={{ fontSize: 12, color: 'var(--d-red)', marginTop: 2 }}>{dropNote}</div>}
               </div>
-              <button type="button" className="lib-btn" style={btn()} onClick={() => void pick()}>
-                {src ? 'Change…' : 'Choose…'}
-              </button>
             </div>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ width: 90, color: 'var(--d-ink)' }}>Pack name</span>
-              <input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                style={{ flex: 1, padding: '7px 10px', background: 'var(--d-bg)', border: '1px solid var(--d-line)', borderRadius: 8, color: 'var(--d-ink)', fontSize: 13, outline: 'none' }}
-              />
-            </label>
-            <div style={{ display: 'flex', gap: 10 }}>
-              {([
-                [false, 'Copy', 'The folder stays where it is.'],
-                [true, 'Move', 'The folder is moved into the Library (on another drive: copied, checked, then the old one goes to the Recycle Bin).'],
-              ] as const).map(([v, t, d]) => (
-                <button
-                  key={t}
-                  type="button"
-                  className="lib-choice"
-                  aria-pressed={move === v}
-                  onClick={() => setMove(v)}
-                  style={{ flex: 1, textAlign: 'left', padding: 10, borderRadius: 10, background: move === v ? 'var(--d-blue50)' : 'var(--d-bg)', border: `1px solid ${move === v ? 'var(--d-blue)' : 'var(--d-line)'}`, color: 'var(--d-ink)' }}
-                >
-                  <div style={{ fontWeight: 700 }}>{t}</div>
-                  <div style={{ fontSize: 12, color: 'var(--d-ink2)', lineHeight: 1.4 }}>{d}</div>
+            {src && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', borderRadius: 10, border: '1px solid var(--d-line)' }}>
+                <FolderGlyph size={22} />
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ fontFamily: mono, fontSize: 12.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={src.path}>
+                    {src.path}
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--d-ink2)' }}>
+                    {src.skeletons} skeletons · {src.files.toLocaleString()} files · {mb(src.bytes)} · {src.missing} without thumbnails
+                  </div>
+                </div>
+                <button type="button" onClick={() => void pick()} style={{ padding: 0, border: 0, background: 'none', color: 'var(--d-blue)', font: 'inherit', fontWeight: 600, cursor: 'pointer' }}>
+                  Change…
                 </button>
-              ))}
+              </div>
+            )}
+            {mode !== 'here' && (
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <span style={{ fontSize: 12, color: 'var(--d-ink2)' }}>Pack name</span>
+                <input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  style={{ height: 34, padding: '0 10px', background: 'var(--d-surface)', border: '1px solid var(--d-line)', borderRadius: 6, color: 'var(--d-ink)', fontSize: 13, outline: 'none' }}
+                />
+              </label>
+            )}
+            <div role="radiogroup" aria-label="How to add the folder" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {([
+                ['move', 'Move into Library', `The folder moves into ${props.homePath || 'the Library folder'}. Tags come with it.`],
+                ['copy', 'Copy into Library', 'The original folder stays as it is.'],
+                ...(props.onUseInPlace ? ([['here', 'Use it where it is', 'The folder stays where it is.']] as const) : []),
+              ] as const).map(([v, t, d]) => {
+                const on = mode === v;
+                return (
+                  <button
+                    key={v}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    className="lib-choice"
+                    onClick={() => setMode(v)}
+                    style={{ display: 'flex', alignItems: 'flex-start', gap: 12, textAlign: 'left', padding: '11px 14px', borderRadius: 8, background: on ? 'var(--d-blue50)' : 'var(--d-surface)', border: `1px solid ${on ? 'var(--d-blue)' : 'var(--d-line)'}`, color: 'var(--d-ink)', font: 'inherit', cursor: 'pointer' }}
+                  >
+                    <span style={{ width: 16, height: 16, flex: 'none', marginTop: 1, boxSizing: 'border-box', borderRadius: '50%', border: on ? '5px solid var(--d-blue)' : '1.5px solid var(--d-ink3)', background: 'var(--d-surface)' }} />
+                    <span>
+                      <span style={{ display: 'block', fontWeight: 600 }}>{t}</span>
+                      <span style={{ display: 'block', fontSize: 12, color: 'var(--d-ink2)', lineHeight: 1.4 }}>{d}</span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
+            {(mode !== 'here' || dropHandle) && props.onRenderMissing && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ flex: 1 }}>
+                  <div>Render missing thumbnails after adding</div>
+                  <div style={{ fontSize: 12, color: 'var(--d-ink2)' }}>
+                    {!src ? 'Skeletons without thumbnails are queued in JSON Preview and rendered.' : missing ? `${missing} skeleton${missing === 1 ? '' : 's'}, queued in JSON Preview` : 'Every skeleton already has thumbnails.'}
+                  </div>
+                </div>
+                <button type="button" className={`fx2-switch${renderAfter ? ' on' : ''}`} role="switch" aria-checked={renderAfter} aria-label="Render missing thumbnails after adding" onClick={() => setRenderAfter((v) => !v)}>
+                  <i />
+                </button>
+              </div>
+            )}
+            {mode === 'here' && !dropHandle && (
+              <div style={{ fontSize: 12, color: 'var(--d-ink2)' }}>Add pack asks for the folder once more so the app can read it where it is.</div>
+            )}
           </>
         )}
         {busy && (
@@ -433,12 +522,22 @@ export function AddPackDialog(props: {
             </button>
           )}
           {phase === 'form' && (
-            <button type="button" className="lib-btn" style={{ ...btn(true), opacity: src ? 1 : 0.45 }} disabled={!src} onClick={() => void run()}>
-              {move ? 'Move into Library' : 'Copy into Library'}
+            <button type="button" className="lib-btn" style={{ ...btn(true), opacity: src || mode === 'here' ? 1 : 0.45 }} disabled={!src && mode !== 'here'} onClick={() => void run()}>
+              Add pack
             </button>
           )}
         </div>
       </div>
     </div>
+  );
+}
+
+/** Yellow folder used in Add pack (prototype). */
+function FolderGlyph({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size * 0.8} viewBox="0 0 40 32" aria-hidden="true" style={{ flex: 'none' }}>
+      <path d="M2 5a3 3 0 0 1 3-3h10l3 3.5h17a3 3 0 0 1 3 3V27a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#F5B82E" />
+      <path d="M2 11h36v16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#FFCC4D" />
+    </svg>
   );
 }

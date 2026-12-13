@@ -1383,11 +1383,11 @@ export default function App() {
   renderMarksRef.current = renderMarks;
   const bulkDurations = useRef(new Map<string, number>());
   const queueAllAnimations = useCallback(
-    async (bundleIds: string[], label: string) => {
+    async (bundleIds: string[], label: string): Promise<string[]> => {
       const targets = bundleIds
         .map((id) => bundles.find((b) => b.id === id))
         .filter((b): b is SpineBundleFiles => Boolean(b));
-      if (targets.length === 0) return;
+      if (targets.length === 0) return [];
       const added: RenderMark[] = [];
       const failed: string[] = [];
       let lastStatus = 0;
@@ -1437,6 +1437,7 @@ export default function App() {
           (failed.length ? ` · could not read ${failed.join(', ')}` : '')
       );
       window.setTimeout(() => setBulkStatus(null), 6000);
+      return added.map((m) => m.key);
     },
     [bundles, versionPref, activeBundle, effectiveSkin]
   );
@@ -1453,6 +1454,37 @@ export default function App() {
   const [seqJobs, setSeqJobs] = useState<Array<SeqJob & SeqJobSpec>>([]);
   const [panelTabReq, setPanelTabReq] = useState<{ tab: RenderTab; n: number } | null>(null);
   const [thumbAutoStart, setThumbAutoStart] = useState<{ keys: string[]; n: number } | null>(null);
+
+  // Add pack -> "Render missing thumbnails after adding": open the pack in JSON Preview, queue every animation of
+  // the skeletons that have no thumbnails yet, and start the Render queue.
+  const missingRenderRef = useRef<{ root: string; dirs: Set<string> } | null>(null);
+  const renderMissingThumbs = useCallback(
+    async (handle: FileSystemDirectoryHandle, dirs: string[]) => {
+      setMainApp('spine');
+      try {
+        await openDirectoryHandleAndLoad(handle);
+      } catch {
+        return;
+      }
+      missingRenderRef.current = { root: handle.name, dirs: new Set(dirs) };
+      setMissingTick((n) => n + 1);
+    },
+    [openDirectoryHandleAndLoad]
+  );
+  const [missingTick, setMissingTick] = useState(0);
+  useEffect(() => {
+    const want = missingRenderRef.current;
+    if (!want || bundles.length === 0) return;
+    const rel = (fp: string) => (fp === want.root ? '' : fp.startsWith(want.root + '/') ? fp.slice(want.root.length + 1) : fp);
+    const ids = bundles.filter((b) => want.dirs.has(rel(b.folderPath ?? ''))).map((b) => b.id);
+    if (ids.length === 0) return;
+    missingRenderRef.current = null;
+    void queueAllAnimations(ids, 'Missing thumbnails').then((keys) => {
+      if (!keys.length) return;
+      setPanelTabReq((r) => ({ tab: 'thumb', n: (r?.n ?? 0) + 1 }));
+      setThumbAutoStart((r) => ({ keys, n: (r?.n ?? 0) + 1 }));
+    });
+  }, [bundles, missingTick, queueAllAnimations]);
   const seqAbortRef = useRef<{ id: string; ctrl: AbortController } | null>(null);
   const seqRunning = seqJobs.some((j) => j.status === 'running');
   const seqWasBusy = useRef(false);
@@ -3024,6 +3056,7 @@ export default function App() {
           isActive={mainApp === 'library' && !boot}
           headerSlot={headerSlot}
           onOpenJsonPreview={() => setMainApp('spine')}
+          onRenderMissing={(h, dirs) => void renderMissingThumbs(h, dirs)}
           setupRequest={librarySetupReq}
           onSummary={setLibraryCount}
         />

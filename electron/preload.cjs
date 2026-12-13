@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 // Narrow, explicit bridge: the renderer never gets Node access.
 contextBridge.exposeInMainWorld('spinestageNative', {
@@ -27,6 +27,15 @@ contextBridge.exposeInMainWorld('spinestageNative', {
   nextPackName: () => ipcRenderer.invoke('library:next-pack-name'),
   pickPackSource: () => ipcRenderer.invoke('library:pick-source'),
   addPack: (o) => ipcRenderer.invoke('library:add-pack', o),
+  /** A dropped folder: its absolute path, then the same summary as pickPackSource. */
+  pathForFile: (f) => {
+    try {
+      return webUtils.getPathForFile(f) || '';
+    } catch {
+      return '';
+    }
+  },
+  inspectPackSource: (p) => ipcRenderer.invoke('library:inspect-source', p),
   onAddPackProgress: (cb) => {
     const h = (_e, p) => cb(p);
     ipcRenderer.on('library:add-progress', h);
