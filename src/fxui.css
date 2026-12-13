@@ -319,3 +319,14 @@
 .fx2-utabs > button:hover { color: var(--d-ink); box-shadow: none !important; filter: none !important; }
 .fx2-utabs > button[aria-selected=true] { color: var(--d-blue); border-bottom-color: var(--d-blue); }
 .fx2-edited { padding: 2px 8px; border-radius: 5px; background: color-mix(in srgb, var(--d-yellow) 26%, transparent); color: var(--d-ink); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+
+/* Settings: theme preview cards (prototype) */
+.fx2-themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fx2-themes > button { display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 7px; border: 1px solid var(--d-line); border-radius: 8px; background: var(--d-surface); color: var(--d-ink); font: 400 12.5px Outfit, system-ui, sans-serif; cursor: pointer; }
+.fx2-themes > button:hover { border-color: var(--d-ink3); }
+.fx2-themes > button[aria-pressed=true] { border-color: var(--d-blue); box-shadow: 0 0 0 2px var(--d-blue50); }
+.fx2-themes small { color: var(--d-ink3); font-size: 10.5px; }
+.fx2-theme-sw { display: block; height: 40px; border-radius: 5px; border: 1px solid var(--d-line); }
+.fx2-theme-sw.light { background: linear-gradient(90deg, #fff 0 30%, #F2F5F9 30%); }
+.fx2-theme-sw.dark { background: linear-gradient(90deg, #161C26 0 30%, #0F141C 30%); border-color: #0F141C; }
+.fx2-theme-sw.system { background: linear-gradient(135deg, #F2F5F9 0 50%, #0F141C 50%); }

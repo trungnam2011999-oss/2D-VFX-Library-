@@ -58,15 +58,20 @@ export function SettingsButton({ children }: { children?: React.ReactNode }) {
         <SlidersHorizontal />
       </button>
       {open && (
-        <div className="fx2-pop fx2" role="dialog" aria-label="Settings" style={{ right: 0, top: 'calc(100% + 8px)', width: 330 }}>
+        <div className="fx2-pop fx2" role="dialog" aria-label="Settings" style={{ right: 0, top: 'calc(100% + 8px)', width: 400 }}>
           <h5>Appearance</h5>
-          <div className="fx2-seg">
+          <div className="fx2-themes">
             {(['light', 'dark', 'system'] as const).map((p) => (
               <button key={p} type="button" aria-pressed={pref === p} onClick={() => setPref(p)}>
-                {p === 'light' ? 'Light' : p === 'dark' ? 'Dark' : 'System'}
+                <i className={`fx2-theme-sw ${p}`} />
+                <span>
+                  {p === 'light' ? 'Light' : p === 'dark' ? 'Dark' : 'System'}
+                  {p === 'system' && <small> (Windows)</small>}
+                </span>
               </button>
             ))}
           </div>
+          <div className="hint">System follows Windows. The moon button in the top bar switches light / dark quickly; the app remembers it.</div>
           <h5 style={{ marginTop: 16 }}>Performance</h5>
           <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 6 }}>Thumbnail previews</div>
           <div className="fx2-seg">
