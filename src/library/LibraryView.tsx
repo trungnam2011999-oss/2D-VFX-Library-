@@ -2003,77 +2003,68 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
   }, [leftCollapsed, leftW, maxLeft, rightCollapsed, activeSeq, editOpen, rightW, seqW, maxRight]);
 
   if (access !== 'ready' || forceSetup) {
-    const monoFont = "'JetBrains Mono', monospace";
-    const steps = [
-      { n: 1, title: 'Mark in JSON Preview', body: 'Open a Spine file and tick the box next to each animation that needs a thumbnail.' },
-      { n: 2, title: 'Render Queue', body: `Click Render all. WebM thumbnails loop forever and keep the ${kindLabel} aspect ratio.` },
-      { n: 3, title: 'Rescan library', body: 'Come back to this tab: thumbnails appear and can be tagged and searched.' },
-    ];
     const reconnectName = home ? home.name : isMultiRoot(root) ? `${packs.length} packs` : absRoot || root?.name || '';
     return (
       <div
-        className="lib-root"
+        className="lib-root fx2-empty"
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes('Files')) e.preventDefault();
         }}
         onDrop={(e) => void dropPacks(e)}
-        style={{ flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--d-bg)', color: 'var(--d-ink)', fontFamily: 'Outfit, system-ui, sans-serif', fontSize: 13, lineHeight: 'normal', overflow: 'auto', padding: 24 }}>
-        <div style={{ width: 700, maxWidth: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, textAlign: 'center' }}>
-          <div style={{ width: 64, height: 64, boxSizing: 'border-box', borderRadius: 16, background: 'var(--d-blue50)', border: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--d-blue)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+        style={{ minHeight: 0, overflow: 'auto' }}
+      >
+        <div className="fx2-empty-card">
+          <div className="fx2-empty-ic" style={{ width: 120, height: 120, borderRadius: '50%', background: 'var(--d-hover)' }}>
+            {/* folder with documents and a plus, as in the prototype */}
+            <svg viewBox="0 0 64 64" style={{ width: 64, height: 64 }} aria-hidden="true">
+              <rect x="18" y="8" width="16" height="20" rx="2" fill="#fff" stroke="#1B2230" strokeWidth="2" transform="rotate(-8 26 18)" />
+              <rect x="24" y="10" width="16" height="20" rx="2" fill="#fff" stroke="#1B2230" strokeWidth="2" />
+              <path d="M28 16h8M28 20h6" stroke="#1B2230" strokeWidth="2" strokeLinecap="round" />
+              <path d="M8 22a3 3 0 0 1 3-3h12l3 3h27a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#FFD866" stroke="#1B2230" strokeWidth="2" />
+              <path d="M8 28h48" stroke="#1B2230" strokeWidth="2" />
+              <circle cx="46" cy="43" r="7" fill="var(--d-blue)" />
+              <path d="M46 39v8M42 43h8" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+            </svg>
           </div>
           {access === 'checking' ? (
-            <p style={{ margin: 0, color: 'var(--d-ink2)', fontSize: 14 }}>Checking the saved folder…</p>
+            <p>Checking the saved folder…</p>
           ) : (
             <>
-              <div>
-                <h2 style={{ margin: '0 0 8px', fontWeight: 600, fontSize: 24 }}>Set up your {kindLabel} library</h2>
-                <p style={{ margin: 0, color: 'var(--d-ink2)', fontSize: 14, lineHeight: 1.55 }}>
-                  {access === 'needs-permission' ? (
-                    <>The saved folder needs read/write permission again after restarting the app. </>
-                  ) : null}
-                  Choose your <b style={{ color: 'var(--d-ink)' }}>Library folder</b> (for example D:\SPINE\Library): every folder in it is a pack, and new packs are added there.
-                  Packs stored somewhere else can be imported as they are.{' '}
-                  Thumbnails are saved next to the source files in <span style={{ fontFamily: monoFont, color: 'var(--d-ink)' }}>_thumbs</span>, tags are saved in{' '}
-                  <span style={{ fontFamily: monoFont, color: 'var(--d-ink)' }}>{savedWhere}</span>
-                  {savedWhere === '_library/library.json' ? '. Nothing is stored outside this folder.' : ' (one library for every folder) and in _library/vfx-meta.json of each pack.'}
-                </p>
-              </div>
+              <h2>Set up your {kindLabel} library</h2>
+              <p>
+                {access === 'needs-permission' ? <>The saved folder needs read/write permission again after restarting the app. </> : null}
+                Choose the Library folder, or drag pack folders here.
+                <br />
+                Every folder inside becomes a pack.
+              </p>
               {canPickDirectory() ? (
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-                  <button type="button" className="fx2-btn primary" style={{ height: 40, padding: '0 18px' }} onClick={() => void chooseHome().then(() => setForceSetup(false))}>
+                  <button type="button" className="fx2-btn primary" style={{ height: 36, padding: '0 16px' }} onClick={() => void chooseHome().then(() => setForceSetup(false))}>
                     Choose Library folder…
                   </button>
-                  <button type="button" className="fx2-btn" style={{ height: 40, padding: '0 18px' }} onClick={() => void chooseFolder().then(() => setForceSetup(false))}>
+                  <button type="button" className="fx2-btn" style={{ height: 36, padding: '0 16px' }} onClick={() => void chooseFolder().then(() => setForceSetup(false))}>
                     Import packs…
                   </button>
                   {forceSetup && access === 'ready' && (
-                    <button type="button" className="fx2-btn" style={{ height: 40, padding: '0 18px' }} onClick={() => setForceSetup(false)}>
+                    <button type="button" className="fx2-btn" style={{ height: 36, padding: '0 16px' }} onClick={() => setForceSetup(false)}>
                       Back to current library
                     </button>
                   )}
                   {access === 'needs-permission' && root && (
-                    <button type="button" className="fx2-btn" style={{ height: 40, padding: '0 18px' }} onClick={() => void reconnect()}>
+                    <button type="button" className="fx2-btn" style={{ height: 36, padding: '0 16px' }} onClick={() => void reconnect()}>
                       Reconnect {reconnectName}
                     </button>
                   )}
                 </div>
               ) : (
-                <p style={{ margin: 0, fontSize: 14, color: 'var(--c-fcd34d)' }}>This browser can't pick a writable folder. Use the desktop app or Chrome/Edge.</p>
+                <p style={{ color: 'var(--d-red)' }}>This browser can't pick a writable folder. Use the desktop app or Chrome/Edge.</p>
               )}
-              <div style={{ width: '100%', display: 'flex', gap: 12, marginTop: 6 }}>
-                {steps.map((st) => (
-                  <div key={st.n} style={{ flex: 1, boxSizing: 'border-box', padding: 14, borderRadius: 12, background: 'var(--d-surface)', border: '1px solid var(--d-line)', textAlign: 'left' }}>
-                    <div style={{ width: 24, height: 24, boxSizing: 'border-box', borderRadius: '50%', background: 'var(--c-171b24)', border: '1px solid rgba(var(--acc),.5)', color: 'var(--c-fdba74)', fontFamily: monoFont, fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>{st.n}</div>
-                    <div style={{ fontWeight: 700, marginBottom: 4 }}>{st.title}</div>
-                    <div style={{ fontSize: 12, color: 'var(--d-ink2)', lineHeight: 1.5 }}>{st.body}</div>
-                  </div>
-                ))}
-              </div>
-              <div style={{ fontSize: 12, color: 'var(--d-ink2)' }}>Write access to the folder is required: the browser asks once on the first Render.</div>
+              <small>
+                Thumbnails go to <span className="mono">_thumbs</span> next to the source files, tags to <span className="mono">{savedWhere}</span>.
+              </small>
             </>
           )}
-          {error && <p style={{ margin: 0, fontSize: 13, color: 'var(--c-fca5a5)' }}>{error}</p>}
+          {error && <p style={{ margin: '14px 0 0', color: 'var(--d-red)' }}>{error}</p>}
         </div>
       </div>
     );
