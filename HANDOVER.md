@@ -103,7 +103,7 @@ Remaining gaps (polish, in order):
    no Add-pack progress group in the Library grid.
 2. VFX "Save as new": card + NEW badge DONE (badge only for the session, not saved).
 3. Thumbnail formats, "One ZIP for all", output folder: DONE (folder picker untested headless).
-4. Old-style leftovers: Tags tab, folder column "Open Root Folder" button, PreviewPanel inner controls,
+4. Packs dialog + card menu DONE. Old-style leftovers: Tags tab, folder column "Open Root Folder" button, PreviewPanel inner controls,
    Packs dialog, context menus.
 5. Electron runtime check of everything above.
 
