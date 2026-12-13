@@ -118,3 +118,6 @@ Library preview 360px default, thumbnail queue rows, VFX edit Color tab layout a
 Library setup card now follow the prototype. Kept on purpose: the boot screen follows the
 spec text (3 steps + workspace cards), not the prototype's single bar; untagged PNG
 sequences stay hidden in the grouped grid (old behaviour, there is a toggle).
+Also matched afterwards: underlined Color / Optimize / Size / Export tabs and the yellow
+"Edited" chip in both edit panels, icons on Overwrite / Save as New, Spine version
+("3.8") on library card sublines.
