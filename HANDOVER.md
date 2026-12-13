@@ -129,3 +129,7 @@ Also matched afterwards: underlined Color / Optimize / Size / Export tabs and th
   and auto-starts the thumbnail queue). New IPC: library:inspect-source, preload pathForFile.
   Verified in the browser with a mocked bridge; the real copy/move and drop path need Electron.
 - Delete folder, Settings (theme cards), rename error: restyled. Logic unchanged.
+- Library "No FX match" card; PNG seq Size tab (Canvas width/height, Scale slider, 25-200%
+  buttons); Optimize "Result vs original" bars. Resample stays Smooth / Nearest (no Bilinear
+  in the renderer). Optimize keeps its own controls (Auto-Trim, Clean frames scan) rather than
+  the prototype's per-switch rows.
