@@ -1,5 +1,7 @@
-import { Moon, Sun } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Moon, SlidersHorizontal, Sun } from 'lucide-react';
 import { useTheme } from '../theme';
+import { THUMB_MODES, THUMB_MODE_LABEL, useThumbPreviewMode } from '../settings';
 
 /** FXStack logo mark: three stacked frames, a sparkle and an orange spark. */
 export function FxStackMark({ size = 28 }: { size?: number }) {
@@ -21,7 +23,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="fx-iconbtn"
+      className="fx2-btn icon"
       title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       onClick={() => {
@@ -33,5 +35,56 @@ export function ThemeToggle() {
     >
       {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
     </button>
+  );
+}
+
+/** Settings button in the top bar: Appearance, Performance (thumbnail previews), and extra items. */
+export function SettingsButton({ children }: { children?: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const { pref, setPref } = useTheme();
+  const [thumbs, setThumbs] = useThumbPreviewMode();
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('mousedown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('mousedown', onDown); window.removeEventListener('keydown', onKey); };
+  }, [open]);
+  return (
+    <div ref={ref} style={{ position: 'relative' }}>
+      <button type="button" className="fx2-btn icon" title="Settings" aria-label="Settings" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <SlidersHorizontal />
+      </button>
+      {open && (
+        <div className="fx2-pop fx2" role="dialog" aria-label="Settings" style={{ right: 0, top: 'calc(100% + 8px)', width: 330 }}>
+          <h5>Appearance</h5>
+          <div className="fx2-seg">
+            {(['light', 'dark', 'system'] as const).map((p) => (
+              <button key={p} type="button" aria-pressed={pref === p} onClick={() => setPref(p)}>
+                {p === 'light' ? 'Light' : p === 'dark' ? 'Dark' : 'System'}
+              </button>
+            ))}
+          </div>
+          <h5 style={{ marginTop: 16 }}>Performance</h5>
+          <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 6 }}>Thumbnail previews</div>
+          <div className="fx2-seg">
+            {THUMB_MODES.map((m) => (
+              <button key={m} type="button" aria-pressed={thumbs === m} onClick={() => setThumbs(m)}>
+                {THUMB_MODE_LABEL[m]}
+              </button>
+            ))}
+          </div>
+          <div className="hint">For a slow PC pick On hover or Off. Off: no video plays in the grid; the large preview still plays.</div>
+          {children && (
+            <>
+              <div className="fx2-sep" style={{ margin: '14px 0 8px' }} />
+              <div onClick={() => setOpen(false)}>{children}</div>
+            </>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

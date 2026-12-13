@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import type { VfxSequence } from '../vfxStudio/types/vfx';
 import { CardCheck } from './CardCheck';
 import { CardTitle } from './CardTitle';
+import type { ThumbPreviewMode } from '../settings';
 
 interface Props {
   id: string;
@@ -22,6 +23,8 @@ interface Props {
   onStartRename?: (id: string) => void;
   onCommitRename?: (id: string, name: string) => string | null;
   onCancelRename?: () => void;
+  /** Thumbnail previews: play when visible, only under the mouse, or never (still card). */
+  previewMode?: ThumbPreviewMode;
 }
 
 const MAX_PLAY_FRAMES = 18;
@@ -62,8 +65,10 @@ async function limited<T>(job: () => Promise<T>): Promise<T> {
 /** Image-sequence card: frames are loaded lazily when visible and auto-played in a loop. */
 function SeqCardImpl({
   id, seq, label, selected, tabActive, compact, width = 168, editing = false,
-  checked = false, onCheck, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename,
+  checked = false, onCheck, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename, previewMode = 'live',
 }: Props) {
+  const [hover, setHover] = useState(false);
+  const playing = previewMode === 'live' || (previewMode === 'hover' && hover);
   const boxRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const [visible, setVisible] = useState(false);
@@ -84,7 +89,7 @@ function SeqCardImpl({
   }, []);
 
   useEffect(() => {
-    if (!visible || urls.length > 0 || failed) return;
+    if (!visible || urls.length > 0 || failed || previewMode === 'off') return;
     let cancelled = false;
     const created: string[] = [];
     (async () => {
@@ -120,12 +125,12 @@ function SeqCardImpl({
 
   // Frame swap is done on the <img> directly: no React re-render per frame.
   useEffect(() => {
-    if (urls.length < 2 || !visible || !tabActive) return;
+    if (urls.length < 2 || !visible || !tabActive || !playing) return;
     return subscribe(() => {
       idx.current = (idx.current + 1) % urls.length;
       if (imgRef.current) imgRef.current.src = urls[idx.current];
     });
-  }, [urls, visible, tabActive]);
+  }, [urls, visible, tabActive, playing]);
 
   const mono = "'JetBrains Mono', monospace";
   const w = compact ? 132 : width;
@@ -133,15 +138,17 @@ function SeqCardImpl({
   const name = label ?? seq.name;
   return (
     <div
-      className="lib-card"
+      className={compact ? 'lib-card' : 'lib-card fx2-card'}
       data-selected={selected}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
       data-checked={checked}
       draggable={!!onDragStart && !editing}
       onDragStart={(e) => onDragStart?.(e, id)}
       onContextMenu={(e) => onContextMenu?.(e, id)}
       onClick={(e) => onSelect(id, e)}
       title={`${name}\n${isSingle ? 'Single image' : `${seq.frames.length} frames`}`}
-      style={{
+      style={compact ? {
         flex: `0 0 ${w}px`,
         width: w,
         boxSizing: 'border-box',
@@ -153,12 +160,12 @@ function SeqCardImpl({
         boxShadow: selected && !compact ? '0 0 0 1px rgba(var(--acc),.6), 0 8px 24px rgba(var(--acc),.18)' : 'none',
         alignSelf: compact ? 'flex-start' : undefined,
         position: 'relative',
-      }}
+      } : { flex: `0 0 ${w}px`, width: w, position: 'relative' }}
     >
       <div
         ref={boxRef}
-        className={urls.length === 0 && !failed ? 'lib-shimmer' : undefined}
-        style={{
+        className={compact ? (urls.length === 0 && !failed && previewMode !== 'off' ? 'lib-shimmer' : undefined) : `fx2-tile${urls.length === 0 && !failed && previewMode !== 'off' ? ' lib-shimmer' : ''}`}
+        style={compact ? {
           position: 'relative',
           height: compact ? 84 : Math.round((w * 104) / 168),
           backgroundColor: 'var(--stage)',
@@ -168,19 +175,23 @@ function SeqCardImpl({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-        }}
+        } : undefined}
       >
-        {urls.length > 0 ? (
+        {previewMode === 'off' ? (
+          <span className="fx2-thumb-off">Preview off</span>
+        ) : urls.length > 0 ? (
           <img ref={imgRef} src={urls[0]} alt="" draggable={false} onLoad={(e) => !dim && setDim({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} style={compact ? { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' } : { width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
         ) : failed ? (
           <span style={{ fontSize: 11, color: 'var(--c-475569)' }}>Cannot read file</span>
         ) : null}
         {onCheck && <CardCheck id={id} checked={checked} onCheck={onCheck} />}
-        {!isSingle && (
-          <span style={{ position: 'absolute', ...(compact ? { left: 6 } : { right: 6 }), top: 6, padding: '2px 6px', borderRadius: 5, background: compact ? 'rgba(var(--acc),.9)' : 'rgba(var(--acc),.92)', color: 'var(--c-0b0d11)', fontFamily: mono, fontSize: 11, fontWeight: 600 }}>
+        {!isSingle && (compact ? (
+          <span style={{ position: 'absolute', left: 6, top: 6, padding: '2px 6px', borderRadius: 5, background: 'var(--d-green)', color: '#fff', fontFamily: mono, fontSize: 10, fontWeight: 700 }}>
             SEQ {seq.frames.length}f
           </span>
-        )}
+        ) : (
+          <span className="fx2-badge seq">SEQ {seq.frames.length}f</span>
+        ))}
         {!isSingle && compact && (
           <span style={{ position: 'absolute', right: 6, bottom: 6, display: 'flex', alignItems: 'center', gap: 4, padding: '1px 6px', borderRadius: 4, background: 'rgba(0,0,0,.65)', color: '#CBD5E1', fontSize: 11 }}>
             <svg width="8" height="8" viewBox="0 0 24 24" fill="var(--c-4ade80)" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg>
@@ -188,7 +199,7 @@ function SeqCardImpl({
           </span>
         )}
         {!isSingle && !compact && (
-          <span style={{ position: 'absolute', right: 6, bottom: 6, padding: '1px 6px', borderRadius: 4, background: 'rgba(0,0,0,.6)', color: '#CBD5E1', fontFamily: mono, fontSize: 11 }}>
+          <span className="fx2-dur" style={{ fontFamily: mono }}>
             {dur}s
           </span>
         )}
@@ -203,7 +214,8 @@ function SeqCardImpl({
           </div>
         </div>
       ) : (
-      <div style={{ padding: '8px 10px 9px' }}>
+      <>
+      <div className="fx2-nm">
         {onStartRename && onCommitRename && onCancelRename ? (
           <CardTitle
             value={name}
@@ -215,10 +227,9 @@ function SeqCardImpl({
         ) : (
           <div style={{ fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{name}</div>
         )}
-        <div style={{ marginTop: 2, fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          {isSingle ? 'image' : `PNG seq · ${seq.frames.length} frame`}
-        </div>
       </div>
+      <div className="fx2-mt">{isSingle ? `Image${dim ? ` · ${dim.w}×${dim.h}` : ''}` : `PNG seq · ${seq.frames.length} frames`}</div>
+      </>
       )}
     </div>
   );

@@ -5,12 +5,15 @@
   contain-intrinsic-size: 168px 150px;
 }
 .lib-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(var(--ov),0.28) !important;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
+  border-color: var(--d-blue100) !important;
+  box-shadow: var(--d-shadow);
 }
+.lib-card[data-selected='true'],
 .lib-card[data-selected='true']:hover {
-  border-color: var(--c-f97316) !important;
+  border-color: var(--d-blue) !important;
+  box-shadow: 0 0 0 3px var(--d-blue100);
+  transform: none;
 }
 .lib-card:active {
   transform: translateY(-1px) scale(0.99);
@@ -130,8 +133,8 @@
   opacity: 1;
 }
 .lib-folder-row[data-active='false'][data-menu='false']:hover {
-  background: rgba(var(--ov),0.05) !important;
-  color: var(--c-ffffff) !important;
+  background: var(--d-hover) !important;
+  color: var(--d-ink) !important;
 }
 
 /* JSON Preview render queue: the per-row Render button shows on hover only. */
@@ -186,8 +189,8 @@
   transform: scale(1.08);
 }
 .lib-card[data-checked='true'] {
-  border-color: var(--c-f97316) !important;
-  box-shadow: 0 0 0 2px rgba(var(--acc),0.55) !important;
+  border-color: var(--d-blue) !important;
+  box-shadow: 0 0 0 3px var(--d-blue100) !important;
 }
 
 /* Tag folders in the Tag column: the "+ new tag" button shows on hover. */

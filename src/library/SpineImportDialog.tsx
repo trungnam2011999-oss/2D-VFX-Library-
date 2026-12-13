@@ -369,8 +369,8 @@ export function SpineImportDialog(props: {
                   <div role="tablist" aria-label="Import into" style={{ display: 'flex', padding: 3, gap: 2, borderRadius: 9, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.08)' }}>
                     {(
                       [
-                        ['open', 'Open in Spine'],
-                        ['file', 'Choose a file'],
+                        ['open', 'Current Project'],
+                        ['file', 'Choose Another Project'],
                       ] as const
                     ).map(([w, t]) => (
                       <button
@@ -418,7 +418,7 @@ export function SpineImportDialog(props: {
                   )}
                   {open && (open.supported === false || (open.running && open.name && !open.path)) && (
                     <button type="button" className="lib-btn" style={btn()} onClick={() => chooseWhere('file')}>
-                      Choose a file
+                      Choose Another Project
                     </button>
                   )}
                 </div>

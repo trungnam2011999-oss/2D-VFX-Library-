@@ -32,7 +32,7 @@ import {
 } from './components/FolderExplorerSidebar';
 import { BatchExportModal } from './components/BatchExportModal';
 import { SpineStageCanvas, type SpineStageHandle } from './components/SpineStageCanvas';
-import { FxStackMark, ThemeToggle } from './components/Brand';
+import { FxStackMark, SettingsButton, ThemeToggle } from './components/Brand';
 import AnimationLibraryApp from './library/AnimationLibraryApp';
 import { RenderQueuePanel } from './library/RenderQueuePanel';
 import { getSourceModified, readAssetThumbs, resolveFolderHandle } from './library/thumbFs';
@@ -168,7 +168,7 @@ export default function App() {
   /** Bumped after a thumbnail render so the animation status dots re-read `_thumbs`. */
   const [thumbRefresh, setThumbRefresh] = useState(0);
   const [zoomPct, setZoomPct] = useState(100);
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null);
   const [renderMarks, setRenderMarks] = useState<RenderMark[]>(() => {
     try {
       const raw = localStorage.getItem(RENDER_MARKS_STORAGE_KEY);
@@ -1375,74 +1375,49 @@ export default function App() {
   return (
     <div className="h-screen w-screen flex flex-col bg-[var(--c-0b0d11)] text-[var(--c-f1f5f9)] overflow-hidden select-none">
       {/* Top Bar (3-zone contract: Wordmark — 2 App Switching Tabs — Primary Action) */}
-      <header className="fx-header flex items-center justify-between gap-8 px-5 shrink-0" style={{ height: 56, boxSizing: 'content-box', lineHeight: 'normal' }}>
+      <header className="fx2-hd fx2">
         <a
           href="#top"
           onClick={(e) => {
             e.preventDefault();
             setMainApp('spine');
           }}
-          className="fx-word whitespace-nowrap shrink-0"
+          className="fx-word whitespace-nowrap"
+          style={{ justifySelf: 'start' }}
           aria-label="FXStack"
         >
           <FxStackMark size={30} />
           <span>FX<em>Stack</em></span>
         </a>
 
-        <nav className="fx-seg" aria-label="Screens">
+        <nav className="fx2-seg" aria-label="Screens">
           <button type="button" aria-pressed={mainApp === 'spine'} onClick={() => setMainApp('spine')}>
             JSON Preview
           </button>
           <button type="button" aria-pressed={mainApp === 'library'} onClick={() => setMainApp('library')}>
-            Animation Library
+            Library
           </button>
         </nav>
 
-        <div className="flex items-center justify-end gap-2 shrink-0 min-w-[110px]">
+        <div className="right">
+          {/* Packs and Rescan come from the library (portal) */}
+          <div ref={setHeaderSlot} style={{ display: 'contents' }} />
           <ThemeToggle />
-          <a
-            href={(() => {
-              const url = new URL(window.location.href);
-              url.searchParams.set('tab', mainApp);
-              return url.toString();
-            })()}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Open a second window to drag & drop folders or files between windows"
-            className="lib-btn"
-            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 12px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
-          >
-            <ExternalLink className="w-3.5 h-3.5 text-[var(--c-fb923c)]" />
-            New Window
-          </a>
-          {mainApp === 'spine' && (
-            <button
-              type="button"
-              disabled={!activeBundle || animations.length === 0}
-              onClick={() => {
-                setBatchInitialSelected(undefined);
-                setBatchModalOpen(true);
-              }}
-              className="disabled:opacity-40"
-              style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 12px', background: 'var(--c-f97316)', border: 0, borderRadius: 8, color: '#FFFFFF', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap', flex: 'none' }}
+          <SettingsButton>
+            <a
+              href={(() => {
+                const url = new URL(window.location.href);
+                url.searchParams.set('tab', mainApp);
+                return url.toString();
+              })()}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open a second window to drag & drop folders or files between windows"
+              className="fx2-menuitem"
             >
-              <Film className="w-3.5 h-3.5" />
-              Export All
-            </button>
-          )}
-          <div className={`relative shrink-0 ${mainApp === 'library' ? 'hidden' : ''}`}>
-            <button
-              type="button"
-              onClick={() => setMoreOpen((o) => !o)}
-              aria-label="More"
-              title={isRunningInElectron ? 'More' : 'Download Windows App (.zip)'}
-              className="lib-btn"
-              style={{ display: 'flex', padding: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-e2e8f0)' }}
-            >
-              <MoreHorizontal className="w-3.5 h-3.5" />
-            </button>
-            {moreOpen && (
-              <div className="absolute right-0 top-full mt-2 z-50 w-64 p-2 rounded-lg border border-[rgba(var(--ov),0.1)] bg-[var(--c-171b24)] shadow-xl flex flex-col gap-1.5" onClick={() => setMoreOpen(false)}>
+              <ExternalLink />
+              New Window
+            </a>
           {!isRunningInElectron && (
             <div className="flex flex-col gap-1.5">
               {readyZipUrl ? (
@@ -1485,10 +1460,7 @@ export default function App() {
               )}
             </div>
           )}
-          {isRunningInElectron && <p className="px-2 py-1.5 text-xs text-[var(--c-94a3b8)]">Nothing else here in the desktop app.</p>}
-              </div>
-            )}
-          </div>
+          </SettingsButton>
         </div>
       </header>
 
@@ -1786,6 +1758,19 @@ export default function App() {
               Inspector
             </button>
           )}
+          <button
+            type="button"
+            className="fx2-btn primary"
+            disabled={!activeBundle || animations.length === 0}
+            onClick={() => {
+              setBatchInitialSelected(undefined);
+              setBatchModalOpen(true);
+            }}
+            title="Render the animations of this skeleton"
+          >
+            <Film />
+            Render…
+          </button>
         </div>
 
         {/* Hidden file inputs */}
@@ -2770,7 +2755,7 @@ export default function App() {
             : 'hidden'
         }
       >
-        <AnimationLibraryApp isActive={mainApp === 'library'} onOpenJsonPreview={() => setMainApp('spine')} />
+        <AnimationLibraryApp isActive={mainApp === 'library'} headerSlot={headerSlot} onOpenJsonPreview={() => setMainApp('spine')} />
       </div>
 
       {/* Global Drag & Drop Overlay (SpineStage Tab) */}

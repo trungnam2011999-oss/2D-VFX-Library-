@@ -18,7 +18,15 @@ import {
   Search,
   Trash2,
   X,
+  Eye,
+  EyeOff,
+  ArrowUpDown,
+  Home,
+  Layers,
+  Film,
+  Wand2,
 } from 'lucide-react';
+import { THUMB_MODES, THUMB_MODE_LABEL, useThumbPreviewMode } from '../settings';
 import { LibraryPreview } from './LibraryPreview';
 import { SeqCard } from './SeqCard';
 import { SeqEditor } from './SeqEditor';
@@ -115,13 +123,39 @@ interface Props {
   kind: LibraryKind;
   /** True only while this sub-tab and the Animation Library tab are visible. */
   isActive: boolean;
-  /** Element in the sub-tab bar where the connection status / Rescan / Change folder are rendered. */
-  statusSlot?: HTMLElement | null;
+  /** Element in the app header where Packs and Rescan are rendered (only for the visible library). */
+  headerSlot?: HTMLElement | null;
+  /** The libraries the breadcrumb menu can switch between (VFX / Animation). */
+  kinds?: Array<{ kind: LibraryKind; label: string; count: number }>;
+  onSwitchKind?: (k: LibraryKind) => void;
   onCount?: (n: number) => void;
   onOpenJsonPreview?: () => void;
 }
 
-export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPreview }: Props) {
+export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, onCount, onOpenJsonPreview }: Props) {
+  const [thumbMode, setThumbMode] = useThumbPreviewMode();
+  /** Sidebar "PNG sequences" row: the grid shows only PNG sequences (every one, tagged or not). */
+  const [seqOnly, setSeqOnly] = useState(false);
+  const [sortMode, setSortModeState] = useState<'date' | 'name'>(() => (localStorage.getItem(`spinestage_lib_sort_${kind}`) === 'name' ? 'name' : 'date'));
+  const setSortMode = (m: 'date' | 'name') => {
+    setSortModeState(m);
+    localStorage.setItem(`spinestage_lib_sort_${kind}`, m);
+  };
+  const [libMenuOpen, setLibMenuOpen] = useState(false);
+  const [gridMenuOpen, setGridMenuOpen] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!isActive) return;
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        searchRef.current?.focus();
+        searchRef.current?.select();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isActive]);
   const kindLabel = kind === 'vfx' ? 'VFX' : 'Animation';
 
   const [access, setAccess] = useState<Access>('checking');
@@ -1260,8 +1294,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   const visibleItems = useMemo(() => {
     const q = dSearch.trim().toLowerCase();
-    return shownItems.filter((it) => {
-      if (folder) {
+    const tagName = new Map(data.tags.map((t) => [t.id, `${t.name} ${t.group ? (data.tagGroups ?? []).find((g) => g.id === t.group)?.name ?? '' : ''}`.toLowerCase()]));
+    const list = (seqOnly ? seqItems : shownItems).filter((it) => {
+      if (folder && !seqOnly) {
         const p = (isSeqItem(it) ? it.relPath : it.asset.relPath).join('/');
         if (p !== folder && !p.startsWith(`${folder}/`)) return false;
       }
@@ -1272,6 +1307,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       }
       if (!q) return true;
       const lb = (data.labels?.[it.id] ?? it.label).toLowerCase();
+      if ((data.items[it.id] ?? []).some((t) => tagName.get(t)?.includes(q))) return true;
       if (isSeqItem(it)) return lb.includes(q);
       return (
         lb.includes(q) ||
@@ -1279,7 +1315,12 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         it.entry.skin.toLowerCase().includes(q)
       );
     });
-  }, [shownItems, folder, dSearch, tagView, tagFilter, data.items, data.labels]);
+    const nameOf = (it: AnyItem) => (data.labels?.[it.id] ?? it.label).toLowerCase();
+    const dateOf = (it: AnyItem) => (isSeqItem(it) ? 0 : it.entry.renderedAt || 0);
+    return sortMode === 'name'
+      ? [...list].sort((a, b) => nameOf(a).localeCompare(nameOf(b)))
+      : [...list].sort((a, b) => dateOf(b) - dateOf(a));
+  }, [shownItems, seqItems, seqOnly, sortMode, folder, dSearch, tagView, tagFilter, data.items, data.labels, data.tags, data.tagGroups]);
 
   /** Tags in display order: folder by folder (folder order), then the tags outside any folder. */
   const tagGroups = useMemo(() => data.tagGroups ?? [], [data.tagGroups]);
@@ -1715,6 +1756,12 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       ? shownItems.filter((it) => !data.items[it.id]?.length).length
       : shownItems.filter((it) => data.items[it.id]?.includes(id)).length;
 
+  const importRef = useRef<(it: LibraryItem) => Promise<void>>(async () => undefined);
+  importRef.current = (item: LibraryItem) => importToSpine(item);
+  const onCardImport = useCallback((id: string) => {
+    const it = everyRef.current.find((x) => x.id === id);
+    if (it && !isSeqItem(it)) void importRef.current(it);
+  }, []);
   const renderCard = (item: AnyItem, tagId?: string) => {
     const label = labelsRef.current[item.id] ?? item.label;
     return isSeqItem(item) ? (
@@ -1735,6 +1782,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         onStartRename={startRenameItem}
         onCommitRename={commitRenameItem}
         onCancelRename={cancelRenameItem}
+        previewMode={thumbMode}
       />
     ) : (
       <ThumbCard
@@ -1754,6 +1802,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         onStartRename={startRenameItem}
         onCommitRename={commitRenameItem}
         onCancelRename={cancelRenameItem}
+        previewMode={thumbMode}
+        onImport={onCardImport}
       />
     );
   };
@@ -1802,8 +1852,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   /** Card order on screen (for Shift-click ranges and Ctrl+A). */
   const orderedIds = useMemo(
-    () => (groupMode === 'grid' ? visibleItems.map((it) => it.id) : [...new Set(sections.flatMap((sec) => sec.items.map((it) => it.id)))]),
-    [groupMode, visibleItems, sections]
+    () => (groupMode === 'grid' || seqOnly ? visibleItems.map((it) => it.id) : [...new Set(sections.flatMap((sec) => sec.items.map((it) => it.id)))]),
+    [groupMode, seqOnly, visibleItems, sections]
   );
   orderedIdsRef.current = orderedIds;
 
@@ -1975,7 +2025,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     const isCollapsed = collapsed.has(node.path) && !folderQuery;
     const hasChildren = node.children.length > 0 || newFolder?.parent === node.path;
     const isRenaming = renamingFolder?.path === node.path && depth > 0;
-    const active = folder === node.path;
+    const active = folder === node.path && !seqOnly;
     const menuOpen = folderMenu?.path === node.path;
     return (
       <div key={node.path || '__root'}>
@@ -1996,17 +2046,22 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 6,
-              height: 32,
+              gap: 8,
+              height: 34,
+              flex: 'none',
               boxSizing: 'border-box',
-              padding: `0 8px 0 ${8 + depth * 16}px`,
-              borderRadius: 6,
+              padding: `0 8px 0 ${4 + depth * 18}px`,
+              borderRadius: 5,
               cursor: 'pointer',
-              background: active ? 'rgba(var(--acc),.15)' : menuOpen ? 'rgba(var(--ov),.08)' : 'transparent',
-              color: active || menuOpen ? 'var(--c-ffffff)' : 'var(--c-cbd5e1)',
-              fontWeight: active ? 700 : 500,
+              fontSize: 14,
+              background: active || menuOpen ? 'var(--d-hover)' : 'transparent',
+              color: active || menuOpen ? 'var(--d-ink)' : 'var(--d-ink2)',
+              fontWeight: active ? 500 : 400,
             }}
-            onClick={() => setFolder(node.path)}
+            onClick={() => {
+              setFolder(node.path);
+              setSeqOnly(false);
+            }}
             onDoubleClick={() => depth > 0 && setRenamingFolder({ path: node.path, draft: node.name })}
             onContextMenu={(e) => {
               e.preventDefault();
@@ -2017,7 +2072,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             <span
               role={hasChildren ? 'button' : undefined}
               aria-label={hasChildren ? (isCollapsed ? 'Expand' : 'Collapse') : undefined}
-              style={{ width: 14, flex: 'none', display: 'flex', color: 'var(--c-94a3b8)' }}
+              style={{ width: 14, flex: 'none', display: 'flex', color: 'var(--d-ink3)' }}
               onClick={(e) => {
                 if (!hasChildren) return;
                 e.stopPropagation();
@@ -2031,11 +2086,14 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             >
               {hasChildren && (isCollapsed ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />)}
             </span>
-            {folderIcon(active ? '#FB923C' : '#94A3B8')}
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style={{ flex: 'none' }}>
+              <path d="M3 7.5a2 2 0 0 1 2-2h4.2l2 2.2H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#FFC22E" />
+              <path d="M3 9.5h18V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#FFB020" />
+            </svg>
             <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={node.path || node.name}>
               {depth === 0 ? node.name || rootName || 'All' : node.name}
             </span>
-            <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-94a3b8)', fontWeight: 400 }}>{node.count}</span>
+            <span className="fx2-cnt">{node.count.toLocaleString('en-US')}</span>
           </div>
         )}
         {!isCollapsed && newFolder?.parent === node.path &&
@@ -2075,52 +2133,18 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   const menuItem = menu ? everyItem.find((it) => it.id === menu.itemId) : null;
   const statusBar =
-    statusSlot &&
-    isActive &&
+    headerSlot &&
     createPortal(
-      <div className="lib-root" style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12, color: 'var(--c-94a3b8)' }}>
-        <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: 'var(--c-4ade80)' }} />
-        <span>Connected</span>
-        <span style={{ fontFamily: mono, color: 'var(--c-cbd5e1)', padding: '5px 10px', background: 'var(--c-171b24)', border, borderRadius: 6 }}>
-          {home ? `${homeAbs || home.name} · ${packs.length} packs` : isMultiRoot(root) ? rootName : absRoot || rootName || 'Library root'}
-        </span>
-        <button
-          type="button"
-          onClick={() => void rescanLibrary()}
-          disabled={scanning}
-          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 6, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600 }}
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${scanning ? 'animate-spin' : ''}`} />
-          Rescan
+      <>
+        <button type="button" className="fx2-btn" onClick={() => setPacksOpen(true)} title="Imported packs: import more, show one, or remove">
+          <Layers />
+          Packs <span className="n">{packs.length}</span>
         </button>
-        <button
-          type="button"
-          onClick={() => setPacksOpen(true)}
-          title="Imported packs: import more, show one, or remove"
-          style={{ padding: '6px 10px', background: 'transparent', border: '1px solid rgba(var(--ov),.1)', borderRadius: 6, color: 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600 }}
-        >
-          Packs ({packs.length})
+        <button type="button" className="fx2-btn icon" onClick={() => void rescanLibrary()} disabled={scanning} title="Rescan" aria-label="Rescan">
+          <RefreshCw className={scanning ? 'animate-spin' : ''} />
         </button>
-        {native && !isMultiRoot(root) && (
-          <button
-            type="button"
-            onClick={() => void linkExplorerPath()}
-            title="Link the real path of this folder so Explorer actions work"
-            style={{ padding: '6px 10px', background: 'transparent', border: '1px solid rgba(var(--ov),.1)', borderRadius: 6, color: absRoot ? 'var(--c-4ade80)' : 'var(--c-fcd34d)', fontSize: 12, fontWeight: 600 }}
-          >
-            {absRoot ? 'Explorer linked' : 'Link Explorer path'}
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={() => void forgetFolder()}
-          title="Remove every pack from the library (files are kept)"
-          style={{ padding: 6, background: 'transparent', border: 0, color: 'var(--c-64748b)' }}
-        >
-          <X className="w-3.5 h-3.5" />
-        </button>
-      </div>,
-      statusSlot
+      </>,
+      headerSlot
     );
 
   const selBtn = (): React.CSSProperties => ({
@@ -2171,52 +2195,54 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   const tagsBlock = (withImport: boolean) => (
     <>
-            {selectedItem && (
-              <div style={withImport ? { padding: '12px 18px', display: 'flex', flexDirection: 'column', gap: 8 } : { padding: '10px 18px', display: 'flex', flexDirection: 'column', gap: 7 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: 'var(--c-94a3b8)' }}>{selectedItem && isSeqItem(selectedItem) ? "THIS PNG SEQ'S TAGS" : "THIS THUMBNAIL'S TAGS"}</div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                  {currentItemTags.map((tid) => {
-                    const t = tagOf(tid);
-                    if (!t) return null;
-                    return (
-                      <span key={tid} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: withImport ? '4px 6px 4px 9px' : '3px 6px 3px 9px', borderRadius: 14, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', fontSize: 12, fontWeight: 600 }}>
-                        <span style={{ width: 8, height: 8, borderRadius: 2, background: t.color ?? 'var(--c-94a3b8)' }} />
-                        {t.name}
-                        <button type="button" onClick={() => setItemTag(selectedItem.id, tid, false)} style={{ color: 'var(--c-94a3b8)' }} aria-label={`Remove ${t.name}`}>
-                          ×
-                        </button>
-                      </span>
-                    );
-                  })}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      setMenuSub(true);
-                      setMenu({ x: e.clientX, y: e.clientY, itemId: selectedItem.id });
-                      e.stopPropagation();
-                    }}
-                    style={{ padding: withImport ? '4px 10px' : '3px 10px', borderRadius: 14, background: 'transparent', border: '1px dashed rgba(var(--ov),.25)', color: 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600 }}
-                  >
-                    + Add tag
+      {selectedItem && (
+        <div className="fx2" style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: 'none', ...(withImport ? {} : { padding: '10px 18px' }) }}>
+          <div className="fx2-label">{isSeqItem(selectedItem) ? "THIS PNG SEQ'S TAGS" : "THIS THUMBNAIL'S TAGS"}</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            {currentItemTags.map((tid) => {
+              const t = tagOf(tid);
+              if (!t) return null;
+              return (
+                <span key={tid} className="fx2-tchip">
+                  <span className="fx2-dot" style={{ background: t.color ?? 'var(--d-ink3)' }} />
+                  {t.name}
+                  <button type="button" onClick={() => setItemTag(selectedItem.id, tid, false)} aria-label={`Remove ${t.name}`}>
+                    ×
                   </button>
-                </div>
-                {withImport && (
-                  <>
-                <button
-                  type="button"
-                  onClick={() => { if (!isSeqItem(selectedItem)) void importToSpine(selectedItem); }}
-                  style={{ marginTop: 8, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'var(--c-f97316)', border: 0, borderRadius: 8, color: '#FFFFFF', fontSize: 13, fontWeight: 700 }}
-                >
-                  <Download className="w-4 h-4" />
+                </span>
+              );
+            })}
+            <button
+              type="button"
+              className="fx2-tchip add"
+              onClick={(e) => {
+                setMenuSub(true);
+                setMenu({ x: e.clientX, y: e.clientY, itemId: selectedItem.id });
+                e.stopPropagation();
+              }}
+            >
+              + Add tag
+            </button>
+          </div>
+          {withImport && !isSeqItem(selectedItem) && (
+            <>
+              <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 8, marginTop: 8 }}>
+                <button type="button" className="fx2-btn" style={{ height: 40, padding: '0 16px' }} onClick={() => void openSplit(selectedItem)} title="Edit this VFX">
+                  <Wand2 />
+                  Edit VFX
+                </button>
+                <button type="button" className="fx2-btn primary" style={{ height: 40 }} onClick={() => void importToSpine(selectedItem)}>
+                  <Download />
                   Import to Spine
                 </button>
-                <div style={{ fontSize: 11, color: 'var(--c-94a3b8)', lineHeight: 1.45 }}>
-                  Copies the path and reveals the skeleton file so you can drop it into the Spine Editor window.
-                </div>
-                  </>
-                )}
               </div>
-            )}
+              <div style={{ fontSize: 11.5, color: 'var(--d-ink3)', lineHeight: 1.45, textAlign: 'center' }}>
+                Copies the path and reveals the skeleton file so you can drop it into the Spine Editor
+              </div>
+            </>
+          )}
+        </div>
+      )}
     </>
   );
 
@@ -2251,73 +2277,70 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             ))}
           </aside>
         ) : (
-        <aside className="lib-pane" style={{ width: plainEdges ? leftW - 1 : leftW, flex: 'none', boxSizing: 'border-box', background: 'var(--c-11141b)', display: 'flex', flexDirection: 'column', padding: '12px 10px', gap: 10, minHeight: 0 }}>
-          <div style={{ display: 'flex', padding: 3, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 10 }}>
+        <aside className="lib-pane fx2-side fx2" style={{ width: plainEdges ? leftW - 1 : leftW, flex: 'none', boxSizing: 'border-box' }}>
+          <div className="fx2-seg" style={{ marginBottom: 10 }}>
             {(['folders', 'tags'] as const).map((m) => (
               <button
                 key={m}
                 type="button"
+                aria-pressed={leftMode === m}
                 onClick={() => setLeftMode(m)}
                 onDragOver={(e) => {
                   if (m === 'tags' && e.dataTransfer.types.includes(DRAG_MIME) && leftMode !== 'tags') setLeftMode('tags');
                 }}
                 title={m === 'tags' ? 'Tags (drag a thumbnail here to open the list, then drop it on a tag)' : undefined}
-                style={{ flex: 1, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, border: 0, borderRadius: 8, fontSize: 13, background: leftMode === m ? 'rgba(var(--acc),.18)' : 'transparent', color: leftMode === m ? 'var(--c-fed7aa)' : 'var(--c-94a3b8)', fontWeight: leftMode === m ? 700 : 600 }}
               >
-                {m === 'folders' ? <FolderIcon className="w-3.5 h-3.5" /> : <TagIcon className="w-3.5 h-3.5" />}
-                {m === 'folders' ? 'Folders' : 'Tag'}
-                {leftMode === m && (
-                  <span style={{ fontFamily: mono, fontSize: 11, fontWeight: 500 }}>{m === 'tags' ? data.tags.length : folderCount}</span>
-                )}
+                {m === 'folders' ? 'Folders' : 'Tags'}
               </button>
             ))}
           </div>
 
           {leftMode === 'folders' ? (
             <>
-              <div style={{ display: 'flex', gap: 6 }}>
-                <div style={{ position: 'relative', flex: 1 }}>
-                  <Search className="w-[13px] h-[13px]" style={{ position: 'absolute', left: 10, top: 9.5, color: 'var(--c-94a3b8)' }} />
-                  <input
-                    value={folderSearch}
-                    onChange={(e) => setFolderSearch(e.target.value)}
-                    placeholder="Search folders…"
-                    aria-label="Search folders"
-                    style={{ width: '100%', boxSizing: 'border-box', height: 32, padding: '0 10px 0 30px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 12 }}
-                  />
-                </div>
-                <button
-                  type="button"
-                  aria-label="New folder"
-                  title={`New folder inside ${folder ? folder.split('/').pop() : rootName || 'the library root'}`}
-                  className="lib-btn"
-                  onClick={() => doNewSubfolder(folder)}
-                  style={{ height: 32, padding: '0 10px', display: 'flex', alignItems: 'center', gap: 5, background: 'var(--c-171b24)', border: '1px dashed rgba(var(--ov),.25)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600 }}
-                >
-                  <Plus className="w-3 h-3" />
-                  New
-                </button>
-              </div>
-              <button
-                type="button"
-                title="Folders are scanned when opened and when you press Rescan. Click to rescan now."
-                onClick={() => {
-                  if (!root) return;
-                  syncSnapshot.current = new Set(everyIdsRef.current);
-                  void scan(root);
-                }}
-                style={{ display: 'flex', alignItems: 'center', gap: 8, height: 30, boxSizing: 'border-box', padding: '0 10px', borderRadius: 8, background: 'rgba(74,222,128,.08)', border: '1px solid rgba(74,222,128,.3)', fontSize: 12, color: 'var(--c-bbf7d0)', cursor: 'pointer', textAlign: 'left' }}
-              >
-                <span style={{ width: 8, height: 8, borderRadius: '50%', background: scanning ? 'var(--c-fcd34d)' : 'var(--c-4ade80)' }} />
-                <span style={{ flex: 1 }}>Explorer sync</span>
-                <span style={{ color: 'var(--c-86efac)' }}>{scanning ? 'scanning…' : syncNew > 0 ? `${syncNew} new` : 'up to date'}</span>
-              </button>
-              <div tabIndex={0} onKeyDown={onTreeKey} style={{ flex: 1, minHeight: 0, overflowY: 'auto', outline: 'none' }}>
+              <div tabIndex={0} onKeyDown={onTreeKey} style={{ flex: 1, minHeight: 0, overflowY: 'auto', outline: 'none', display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {renderTree(tree, 0)}
+                {seqItems.length > 0 && (
+                  <div
+                    className={`fx2-row${seqOnly ? ' on' : ''}`}
+                    role="button"
+                    aria-pressed={seqOnly}
+                    title="Show only PNG sequences in the grid (works with the search). Click a folder to go back."
+                    onClick={() => setSeqOnly((v) => !v)}
+                  >
+                    <Film className="w-4 h-4" style={{ flex: 'none' }} />
+                    <span>PNG sequences</span>
+                    <span className="n">{seqItems.length}</span>
+                  </div>
+                )}
               </div>
-              <div style={{ fontSize: 11, lineHeight: 1.5, color: 'var(--c-94a3b8)' }}>
-                Rename, delete and create apply directly to the real folders on disk. Changes made in Explorer show up after Rescan.
-              </div>
+              {(() => {
+                const total = allItems.length;
+                const stale = allItems.filter((it) => staleIds.has(it.id));
+                const pct = total ? Math.round(((total - stale.length) / total) * 100) : 100;
+                return (
+                  <div className="fx2-foot">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 500, fontSize: 14 }}>
+                      <span>Thumbnails</span>
+                      <span className="mono" style={{ fontSize: 12, color: 'var(--d-ink2)' }}>{pct}%</span>
+                    </div>
+                    <div className="fx2-meter"><i style={{ width: `${pct}%` }} /></div>
+                    <p style={{ fontSize: 11, color: 'var(--d-ink3)', margin: '6px 0 0' }}>
+                      {scanning ? (
+                        scanMsg || 'Scanning…'
+                      ) : stale.length > 0 ? (
+                        <>
+                          {stale.length} FX need re-render ·{' '}
+                          <button type="button" className="fx2-link" disabled={!!rerendering} onClick={() => void rerenderMany(stale)}>
+                            Render
+                          </button>
+                        </>
+                      ) : (
+                        `${total} thumbnails, all up to date`
+                      )}
+                    </p>
+                  </div>
+                );
+              })()}
             </>
           ) : (
             <>
@@ -2696,96 +2719,116 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
         {/* Pane 2: library */}
         <section style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', background: 'var(--c-0e1117)' }}>
-          <div style={{ minHeight: 56, boxSizing: 'content-box', flex: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 12, rowGap: 8, padding: '0 20px', borderBottom: border, ...(gridW > 0 && gridW < 520 ? { padding: '10px 20px', minHeight: 36 } : {}) }}>
-            <div style={{ position: 'relative', flex: '1 1 160px', minWidth: 120, maxWidth: 250 }}>
-              <Search className="w-3.5 h-3.5" style={{ position: 'absolute', left: 11, top: 9, color: 'var(--c-94a3b8)' }} />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search name, animation, skin…"
-                style={{ width: '100%', boxSizing: 'border-box', height: 32, padding: '0 10px 0 32px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 12 }}
-              />
-            </div>
-            <div style={{ display: 'flex', padding: 3, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8 }}>
+          <div className="fx2-crumbs fx2" style={{ position: 'relative' }}>
+            <Home className="w-[15px] h-[15px]" style={{ flex: 'none' }} />
+            <span>/</span>
+            <button type="button" className="crumb" aria-expanded={libMenuOpen} onClick={() => { setLibMenuOpen((o) => !o); setGridMenuOpen(false); }} title="Library: switch library, folder path, Explorer link">
+              {kind === 'vfx' ? 'Library' : 'Animation library'}
+              <ChevronDown className="w-3 h-3" />
+            </button>
+            <span>/</span>
+            <b style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 220 }}>{seqOnly ? 'PNG sequences' : folder ? folder.split('/').pop() : rootName || 'All'}</b>
+            <span className="sp" />
+            <div className="fx2-seg sm">
               {(['tag', 'grid'] as const).map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  onClick={() => setGroupMode(g)}
-                  style={{ padding: '5px 12px', borderRadius: 6, border: 0, background: groupMode === g ? 'rgba(var(--ov),.1)' : 'transparent', color: groupMode === g ? 'var(--ink-hi)' : 'var(--c-94a3b8)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
-                >
+                <button key={g} type="button" aria-pressed={groupMode === g} onClick={() => setGroupMode(g)}>
                   {g === 'tag' ? 'Group by tag' : 'Grid'}
                 </button>
               ))}
             </div>
-            {seqItems.length > 0 && (
-              <button
-                type="button"
-                className="lib-btn"
-                aria-pressed={showAllSeq}
-                onClick={() => setShowAllSeq((v) => !v)}
-                title={
-                  showAllSeq
-                    ? 'Showing every PNG sequence and single image of the folders. Click to show only the tagged ones.'
-                    : `Only tagged sequences/images are shown with the thumbnails (${hiddenSeqCount} hidden). Click to show all.`
-                }
-                style={{ display: 'flex', alignItems: 'center', gap: 7, height: 32, padding: '0 11px', borderRadius: 8, background: showAllSeq ? 'rgba(var(--acc),.14)' : 'var(--c-171b24)', border: `1px solid ${showAllSeq ? 'rgba(var(--acc),.55)' : 'rgba(var(--ov),.1)'}`, color: showAllSeq ? 'var(--c-fdba74)' : 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' }}
-              >
-                <span aria-hidden style={{ width: 14, height: 14, borderRadius: 4, display: 'grid', placeItems: 'center', background: showAllSeq ? 'var(--c-f97316)' : 'transparent', border: showAllSeq ? 0 : '1.5px solid var(--c-64748b)', color: '#fff', fontSize: 10, lineHeight: 1 }}>
-                  {showAllSeq ? '✓' : ''}
-                </span>
-                Show all seq
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: showAllSeq ? 'var(--c-fdba74)' : 'var(--c-64748b)' }}>{seqItems.length}</span>
-              </button>
-            )}
-            <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', rowGap: 8 }}>
-            {gridW > 0 && gridW < 860 ? (
-              <label title="Number of columns (Auto fits as many as the card size allows, up to 5)" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'var(--c-cbd5e1)', whiteSpace: 'nowrap', cursor: 'pointer' }}>
-                Cols {cols === 0 ? `Auto (${colCount})` : cols} ▾
-                <select aria-label="Columns" value={cols} onChange={(e) => setCols(Number(e.target.value))} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
-                  {[0, 1, 2, 3, 4, 5].map((n) => (
-                    <option key={n} value={n}>{n === 0 ? 'Auto' : `${n} column${n > 1 ? 's' : ''}`}</option>
-                  ))}
-                </select>
-              </label>
-            ) : (
-            <div role="group" aria-label="Columns" title="Number of columns (Auto fits as many as the card size allows, up to 5)" style={{ display: 'flex', alignItems: 'center', padding: 3, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8 }}>
-              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: 'var(--c-64748b)', padding: '0 6px 0 5px' }}>COLS</span>
-              {[0, 1, 2, 3, 4, 5].map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  aria-pressed={cols === n}
-                  onClick={() => setCols(n)}
-                  title={n === 0 ? `Auto (${colCount} now)` : `${n} column${n > 1 ? 's' : ''}`}
-                  style={{ minWidth: 24, padding: '5px 7px', borderRadius: 6, border: 0, background: cols === n ? 'rgba(var(--ov),.1)' : 'transparent', color: cols === n ? 'var(--ink-hi)' : 'var(--c-94a3b8)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' }}
-                >
-                  {n === 0 ? 'Auto' : n}
+            <button
+              type="button"
+              className="fx2-btn"
+              title={`Thumbnail previews: ${THUMB_MODES.map((m) => THUMB_MODE_LABEL[m]).join(' → ')}`}
+              onClick={() => setThumbMode(THUMB_MODES[(THUMB_MODES.indexOf(thumbMode) + 1) % THUMB_MODES.length])}
+            >
+              {thumbMode === 'off' ? <EyeOff /> : <Eye />}
+              <span>{THUMB_MODE_LABEL[thumbMode]}</span>
+            </button>
+            <button type="button" className="fx2-btn" title="Sort: Date added ↔ Name" onClick={() => setSortMode(sortMode === 'date' ? 'name' : 'date')}>
+              {sortMode === 'date' ? 'Date added' : 'Name'}
+              <ArrowUpDown />
+            </button>
+            <button type="button" className="fx2-btn icon" aria-label="Grid options" aria-expanded={gridMenuOpen} title="Columns, card size, sequences" onClick={() => { setGridMenuOpen((o) => !o); setLibMenuOpen(false); }}>
+              <LayoutGrid />
+            </button>
+            {libMenuOpen && (
+              <div className="fx2-pop" style={{ left: 40, top: 'calc(100% + 6px)', width: 340 }} onMouseLeave={() => setLibMenuOpen(false)}>
+                {kinds && kinds.length > 1 && (
+                  <>
+                    <h5>Library</h5>
+                    {kinds.map((k) => (
+                      <button key={k.kind} type="button" className="fx2-menuitem" onClick={() => { setLibMenuOpen(false); onSwitchKind?.(k.kind); }}>
+                        <span style={{ width: 15, flex: 'none' }}>{k.kind === kind ? <Check className="w-[15px] h-[15px]" /> : null}</span>
+                        {k.label === 'VFX' ? 'VFX library' : 'Animation library'}
+                        <span className="fx2-cnt">{k.count}</span>
+                      </button>
+                    ))}
+                    <div className="fx2-sep" style={{ margin: '8px 0' }} />
+                  </>
+                )}
+                <h5>Folder</h5>
+                <div className="mono" style={{ fontSize: 12, color: 'var(--d-ink2)', wordBreak: 'break-all', padding: '0 2px 8px', display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--d-green)', flex: 'none' }} title="Connected" />
+                  {home ? `${homeAbs || home.name} · ${packs.length} packs` : isMultiRoot(root) ? rootName : absRoot || rootName || 'Library root'}
+                </div>
+                {native && !isMultiRoot(root) && (
+                  <button type="button" className="fx2-menuitem" onClick={() => { setLibMenuOpen(false); void linkExplorerPath(); }} title="Link the real path of this folder so Explorer actions work">
+                    <FolderOpen />
+                    {absRoot ? 'Explorer linked (change…)' : 'Link Explorer path'}
+                  </button>
+                )}
+                <button type="button" className="fx2-menuitem" onClick={() => { setLibMenuOpen(false); setPacksOpen(true); }}>
+                  <Layers />
+                  Packs…
                 </button>
-              ))}
-            </div>
+                <button type="button" className="fx2-menuitem" style={{ color: 'var(--d-red)' }} onClick={() => { setLibMenuOpen(false); void forgetFolder(); }} title="Remove every pack from the library (files are kept)">
+                  <X />
+                  Remove every pack from the library
+                </button>
+              </div>
             )}
-            {!editOpen && cols === 0 && !(gridW > 0 && gridW < 420) && (
-              <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ fontSize: 12, whiteSpace: 'nowrap', color: 'var(--c-94a3b8)' }}>Card size</span>
-                <input
-                  type="range"
-                  min={120}
-                  max={240}
-                  value={cardSize}
-                  onChange={(e) => setCardSize(Number(e.target.value))}
-                  className="board-range"
-                  style={{ width: 90, flex: 'none', ['--pct' as string]: `${((cardSize - 120) / 120) * 100}%` } as React.CSSProperties}
-                  aria-label="Card size"
-                />
-              </span>
+            {gridMenuOpen && (
+              <div className="fx2-pop" style={{ right: 16, top: 'calc(100% + 6px)', width: 300 }} onMouseLeave={() => setGridMenuOpen(false)}>
+                <h5>Columns</h5>
+                <div className="fx2-seg">
+                  {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+                    <button key={n} type="button" aria-pressed={cols === n} onClick={() => setCols(n)} title={n === 0 ? `Auto (${colCount} now)` : `${n} column${n > 1 ? 's' : ''}`}>
+                      {n === 0 ? 'Auto' : n}
+                    </button>
+                  ))}
+                </div>
+                {cols === 0 && (
+                  <>
+                    <h5 style={{ marginTop: 14 }}>Card size</h5>
+                    <input
+                      type="range"
+                      min={120}
+                      max={240}
+                      value={cardSize}
+                      onChange={(e) => setCardSize(Number(e.target.value))}
+                      className="board-range"
+                      style={{ width: '100%', ['--pct' as string]: `${((cardSize - 120) / 120) * 100}%` } as React.CSSProperties}
+                      aria-label="Card size"
+                    />
+                  </>
+                )}
+                {seqItems.length > 0 && (
+                  <>
+                    <h5 style={{ marginTop: 14 }}>PNG sequences</h5>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, cursor: 'pointer' }}>
+                      <input type="checkbox" checked={showAllSeq} onChange={() => setShowAllSeq((v) => !v)} />
+                      Show untagged sequences too ({hiddenSeqCount} hidden)
+                    </label>
+                  </>
+                )}
+              </div>
             )}
-            </div>
           </div>
 
           {/* Tag bar: shows only the tags picked in the Tag list on the left (kept in sync), so many tags take no room. */}
-          <div style={{ minHeight: 48, boxSizing: 'content-box', flex: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '0 16px', whiteSpace: 'nowrap', borderBottom: border, background: 'var(--c-11141b)' }}>
+          {tagFilter.size > 0 && (
+          <div style={{ minHeight: 48, boxSizing: 'content-box', flex: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '0 16px', whiteSpace: 'nowrap', borderBottom: '1px solid var(--d-line)', background: 'var(--d-surface)' }}>
             <span style={{ flex: 'none', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: 'var(--c-94a3b8)', marginRight: 2 }}>TAG</span>
             <div data-tag-bar style={{ flex: '1 1 160px', minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '8px 0' }}>
             {tagFilter.size === 0 ? (
@@ -2863,6 +2906,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
               </button>
             </div>
           </div>
+          )}
 
 
           {checked.size > 0 && (() => {
@@ -2982,7 +3026,17 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             </div>
           )}
 
-          <div ref={gridBoxRef} className={checked.size > 0 ? 'lib-selecting' : undefined} style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', scrollbarGutter: 'stable', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div ref={gridBoxRef} className={`fx2-content${checked.size > 0 ? ' lib-selecting' : ''}`} style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', scrollbarGutter: 'stable', padding: '20px 22px 80px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <label className="fx2-lsearch fx2">
+              <Search className="w-4 h-4" style={{ flex: 'none' }} />
+              <input ref={searchRef} type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search FX, animation or tag" aria-label="Search thumbnails" />
+              <span className="fx2-kbd">Ctrl + F</span>
+            </label>
+            {dSearch.trim() && visibleItems.length === 0 && (
+              <div className="fx2-lnone fx2">
+                No FX match “<b style={{ fontWeight: 500, color: 'var(--d-ink)' }}>{dSearch.trim()}</b>”
+              </div>
+            )}
             {shownItems.length === 0 && scanning && (
               <div className="lib-fade-in" role="status" aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'var(--c-cbd5e1)', fontSize: 13 }}>
@@ -3013,10 +3067,10 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
               </div>
             )}
 
-            {groupMode === 'grid' ? (
+            {groupMode === 'grid' || seqOnly ? (
               <div style={{ display: 'grid', gridTemplateColumns: `repeat(${colCount}, ${cardW}px)`, gap: GRID_GAP }}>{visibleItems.map((it) => renderCard(it))}</div>
             ) : (
-              sections.map((sec) => (
+              sections.filter((sec) => sec.items.length > 0 || (!dSearch.trim() && tagFilter.has(sec.id))).map((sec) => (
                 <Section
                   key={sec.id}
                   id={sec.id}
@@ -3167,23 +3221,6 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         );
       })()}
 
-      <footer style={{ height: 28, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', background: 'var(--c-0e1117)', borderTop: border, fontSize: 12, color: 'var(--c-94a3b8)' }}>
-        <span>
-          {allItems.length} thumbnails · {shownSeqItems.length} images{hiddenSeqCount > 0 ? ` (${hiddenSeqCount} hidden)` : ''} · {folderCount} folders
-          {staleIds.size > 0 && (
-            <>
-              {' · '}
-              <span style={{ color: 'var(--c-fcd34d)' }}>{staleIds.size} need re-render</span>
-            </>
-          )}
-          {scanning || scanMsg ? ` · ${scanMsg || 'scanning…'}` : ''}
-        </span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <Check className="w-3.5 h-3.5" color="var(--c-4ade80)" />
-          {lastSaved ? `Tags saved at ${lastSaved} · ` : 'Tags stored in '}
-          <span style={{ fontFamily: mono }} title={savedWhere}>{savedWhere.split(/[\\/]/).slice(-2).join('/')}</span>
-        </span>
-      </footer>
 
       {/* Tag colour popover */}
       {colorPop && (() => {
@@ -3759,11 +3796,12 @@ function Section({ title, group, color, items, real, expanded, onToggleExpanded,
           onDropItem(id);
         }
       }}
-      style={{ borderRadius: 12, outline: dragOver ? '2px dashed var(--c-f97316)' : 'none', outlineOffset: 4 }}
+      className="fx2-section"
+      style={{ borderRadius: 12, outline: dragOver ? '2px dashed var(--d-blue)' : 'none', outlineOffset: 4 }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 30, marginBottom: 8 }}>
-        <span style={{ width: 10, height: 10, borderRadius: 3, background: color }} />
-        {group && <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500, color: 'var(--c-64748b)', whiteSpace: 'nowrap' }}>{group} /</span>}
+      <div className="fx2-sec" style={{ height: 30, marginBottom: 10, gap: 8 }}>
+        <span className="fx2-dot" style={{ background: color }} />
+        {group && <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 15, fontWeight: 400, color: 'var(--d-ink2)', whiteSpace: 'nowrap' }}>{group} /</span>}
         {real ? (
           <CardTitle
             value={title}
@@ -3776,25 +3814,26 @@ function Section({ title, group, color, items, real, expanded, onToggleExpanded,
             }}
             onCancel={() => setEditing(false)}
             fontFamily="'Outfit', sans-serif"
-            fontSize={16}
+            fontSize={15}
+            fontWeight={500}
             height={26}
             width={editing ? 160 : undefined}
             floatingError
             as="h3"
           />
         ) : (
-          <h3 style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 16 }}>{title}</h3>
+          <h3 style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontWeight: 500, fontSize: 15 }}>{title}</h3>
         )}
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: 'var(--c-94a3b8)', padding: '2px 7px', background: 'var(--c-171b24)', borderRadius: 10 }}>{items.length}</span>
+        <small>{items.length}</small>
         {real && !editing && !confirming && (
-          <>
+          <span className="fx2-sec-tools" style={{ display: 'flex' }}>
             <button type="button" aria-label="Rename tag" style={iconBtn} onClick={() => setEditing(true)}>
               <Pencil className="w-3.5 h-3.5" />
             </button>
             <button type="button" aria-label="Delete tag" style={iconBtn} onClick={() => setConfirming(true)}>
               <Trash2 className="w-3.5 h-3.5" />
             </button>
-          </>
+          </span>
         )}
         {confirming && (
           <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--c-cbd5e1)' }}>
@@ -3804,7 +3843,7 @@ function Section({ title, group, color, items, real, expanded, onToggleExpanded,
           </span>
         )}
         {items.length > cols && (
-          <button type="button" onClick={onToggleExpanded} style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', background: 'transparent', border: 0, borderRadius: 6, color: 'var(--c-fb923c)', fontSize: 12, fontWeight: 600 }}>
+          <button type="button" onClick={onToggleExpanded} style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', background: 'transparent', border: 0, borderRadius: 6, color: 'var(--d-blue)', fontSize: 12.5, fontWeight: 500 }}>
             {expanded ? 'Collapse' : `View all (${items.length})`}
             <ChevronRight className="w-3.5 h-3.5" />
           </button>

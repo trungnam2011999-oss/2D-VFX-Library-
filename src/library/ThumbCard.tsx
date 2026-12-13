@@ -3,6 +3,8 @@ import { CardCheck } from './CardCheck';
 import { CardTitle } from './CardTitle';
 import { getThumbFile } from './thumbFs';
 import type { LibraryItem } from './types';
+import type { ThumbPreviewMode } from '../settings';
+import { Download, MoreHorizontal, Play } from 'lucide-react';
 
 interface Props {
   item: LibraryItem;
@@ -23,13 +25,18 @@ interface Props {
   onStartRename: (id: string) => void;
   onCommitRename: (id: string, name: string) => string | null;
   onCancelRename: () => void;
+  /** Thumbnail previews: play when visible, only under the mouse, or never (still card). */
+  previewMode?: ThumbPreviewMode;
+  /** Hover button "Import to Spine". */
+  onImport?: (id: string) => void;
 }
 
 /**
  * Fixed-size card. The WebM keeps its own aspect ratio (object-contain, never stretched).
  * The video is loaded lazily and only plays while it is on screen.
  */
-function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing, stale = false, checked = false, onCheck, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename }: Props) {
+function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing, stale = false, checked = false, onCheck, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename, previewMode = 'live', onImport }: Props) {
+  const [hover, setHover] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
@@ -59,7 +66,7 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
 
   // Create the blob URL the first time the card is seen.
   useEffect(() => {
-    if (!visible || url || failed) return;
+    if (!visible || url || failed || previewMode === 'off') return;
     let cancelled = false;
     getThumbFile(item.asset, item.entry)
       .then((file) => {
@@ -83,68 +90,67 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !url) return;
-    if (visible && tabActive) {
+    if (visible && tabActive && (previewMode === 'live' || (previewMode === 'hover' && hover))) {
       void video.play().catch(() => undefined);
     } else {
       video.pause();
     }
-  }, [visible, tabActive, url]);
+  }, [visible, tabActive, url, previewMode, hover]);
 
   const skinLabel = item.entry.skin !== 'default' ? ` · ${item.entry.skin}` : '';
 
   const mono = "'JetBrains Mono', monospace";
+  const playing = previewMode === 'live' || (previewMode === 'hover' && hover);
+  const stop = (e: React.MouseEvent) => e.stopPropagation();
   return (
     <div
       draggable
-      className="lib-card"
+      className="lib-card fx2-card"
       data-selected={selected}
       data-checked={checked}
       onDragStart={(e) => onDragStart(e, item.id)}
       onContextMenu={(e) => onContextMenu(e, item.id)}
       onClick={(e) => onSelect(item.id, e)}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
       title={`${label}${skinLabel}\n${item.entry.width}×${item.entry.height}px · ${item.entry.durationSec.toFixed(2)}s`}
-      style={{
-        flex: `0 0 ${width}px`,
-        width,
-        boxSizing: 'border-box',
-        borderRadius: 12,
-        overflow: 'hidden',
-        background: 'var(--c-11141b)',
-        cursor: 'pointer',
-        border: `1px solid ${selected ? 'var(--c-f97316)' : 'rgba(var(--ov),.08)'}`,
-        boxShadow: selected ? '0 0 0 1px rgba(var(--acc),.6), 0 8px 24px rgba(var(--acc),.18)' : 'none',
-      }}
+      style={{ flex: `0 0 ${width}px`, width }}
     >
-      <div ref={boxRef} style={{ position: 'relative', height: Math.round((width * 104) / 168), background: 'var(--stage)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        {url ? (
+      <div ref={boxRef} className="fx2-tile">
+        {previewMode === 'off' ? (
+          <span className="fx2-thumb-off">Preview off</span>
+        ) : url ? (
           <video
             ref={videoRef}
             src={url}
             loop
             muted
             playsInline
-            autoPlay
+            autoPlay={playing}
             draggable={false}
             style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
           />
         ) : (
-          <span style={{ fontSize: 11, color: 'var(--c-475569)' }}>{failed ? 'Cannot read file' : '…'}</span>
+          <span style={{ fontSize: 11, color: 'rgba(255,255,255,.35)' }}>{failed ? 'Cannot read file' : '…'}</span>
         )}
         {onCheck && <CardCheck id={item.id} checked={checked} onCheck={onCheck} />}
         {stale && (
-          <span title="The spine file changed after this thumbnail was rendered (right-click › Re-render thumbnail)" style={{ position: 'absolute', left: onCheck ? 36 : 6, top: 6, padding: '2px 7px', borderRadius: 5, background: 'rgba(245,158,11,.2)', border: '1px solid rgba(245,158,11,.45)', color: 'var(--c-fcd34d)', fontSize: 11, fontWeight: 600 }}>
+          <span title="The spine file changed after this thumbnail was rendered (right-click › Re-render thumbnail)" className="fx2-badge warn" style={{ left: onCheck ? 34 : 6 }}>
             Needs re-render
           </span>
         )}
-        <span style={{ position: 'absolute', right: 6, bottom: 6, padding: '1px 6px', borderRadius: 4, background: 'rgba(0,0,0,.6)', color: '#CBD5E1', fontFamily: mono, fontSize: 11 }}>
-          {item.entry.durationSec.toFixed(2)}s
-        </span>
-      </div>
-      <div style={{ padding: '8px 10px 9px' }}>
-        <CardTitle value={label} editing={editing} onStart={() => onStartRename(item.id)} onCommit={(n) => onCommitRename(item.id, n)} onCancel={onCancelRename} />
-        <div style={{ marginTop: 2, fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          {item.entry.animation} · {item.entry.skin}
+        <span className="fx2-dur" style={{ fontFamily: mono }}>{item.entry.durationSec.toFixed(2)}s</span>
+        <div className="fx2-over" onClick={stop}>
+          <button type="button" title="Preview" aria-label="Preview" onClick={(e) => { stop(e); onSelect(item.id); }}><Play /></button>
+          {onImport && <button type="button" title="Import to Spine" aria-label="Import to Spine" onClick={(e) => { stop(e); onImport(item.id); }}><Download /></button>}
+          <button type="button" title="More" aria-label="More" onClick={(e) => { stop(e); onContextMenu(e, item.id); }}><MoreHorizontal /></button>
         </div>
+      </div>
+      <div className="fx2-nm">
+        <CardTitle value={label} editing={editing} onStart={() => onStartRename(item.id)} onCommit={(n) => onCommitRename(item.id, n)} onCancel={onCancelRename} />
+      </div>
+      <div className="fx2-mt">
+        {item.entry.animation} · {item.entry.durationSec.toFixed(1)} s{item.entry.skin !== 'default' ? ` · ${item.entry.skin}` : ''}
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Play, Repeat, RotateCcw } from 'lucide-react';
+import { Play, Repeat, RotateCcw } from 'lucide-react';
+import { BgBar, BG_DEFAULT, bgClearHex, bgStyle, type BgValue } from '../components/BgBar';
 import { createSpineInstance, type LoadedSpineInstance } from '../engine/spineRuntime';
 import { hexToRgbaTuple, measureAnimationBounds } from '../engine/batchRenderer';
 import type { SpineAnimationInfo } from '../types/spine';
@@ -60,13 +61,13 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
   const [playing, setPlaying] = useState(true);
   const [loop, setLoop] = useState(true);
   const [speed, setSpeed] = useState(1);
-  const [bgId, setBgId] = useState<(typeof BACKGROUNDS)[number]['id'] | 'transparent' | 'custom'>('dark');
-  const [customBg, setCustomBg] = useState('#3b82f6');
-  const [customAlpha, setCustomAlpha] = useState(1);
+  const [bg, setBg] = useState<BgValue>(BG_DEFAULT);
+  /** Opacity of a colour background (Split screen stage only). */
+  const [bgAlpha, setBgAlpha] = useState(1);
 
   // Values read by the animation frame loop without re-creating it.
-  const live = useRef({ playing, speed, bgId, isActive, customBg, customAlpha });
-  live.current = { playing, speed, bgId, isActive, customBg, customAlpha };
+  const live = useRef({ playing, speed, bg, bgAlpha, isActive });
+  live.current = { playing, speed, bg, bgAlpha, isActive };
   const view = useRef({
     bounds: { minX: -150, minY: -20, maxX: 150, maxY: 280 },
     panX: 0,
@@ -103,11 +104,10 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
   }, [sSpeed]);
   useEffect(() => {
     if (!sBg) return;
-    if (sBg === 'transparent') setBgId('transparent');
+    if (sBg === 'transparent') setBg({ kind: 'transparent' });
     else {
-      setCustomBg(sBg.slice(0, 7));
-      setCustomAlpha(sBg.length === 9 ? parseInt(sBg.slice(7), 16) / 255 : 1);
-      setBgId('custom');
+      setBg({ kind: 'color', color: sBg.slice(0, 7) });
+      setBgAlpha(sBg.length === 9 ? parseInt(sBg.slice(7), 16) / 255 : 1);
     }
   }, [sBg]);
   useEffect(() => {
@@ -256,16 +256,13 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
       cam.update();
 
       const cur = live.current;
-      if (cur.bgId === 'transparent') {
+      const hex = bgClearHex(cur.bg);
+      if (!hex) {
         inst.draw(hexToRgbaTuple('#000000', 0));
-      } else if (cur.bgId === 'custom') {
-        {
-          const [cr, cg, cb] = hexToRgbaTuple(cur.customBg, 1);
-          inst.draw([cr * cur.customAlpha, cg * cur.customAlpha, cb * cur.customAlpha, cur.customAlpha]);
-        }
       } else {
-        const bg = BACKGROUNDS.find((b) => b.id === cur.bgId) ?? BACKGROUNDS[0];
-        inst.draw(hexToRgbaTuple(bg.color, 1));
+        const [cr, cg, cb] = hexToRgbaTuple(hex, 1);
+        const al = cur.bgAlpha;
+        inst.draw([cr * al, cg * al, cb * al, al]);
       }
     };
     raf = requestAnimationFrame(tick);
@@ -304,7 +301,6 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
     'bg-[var(--c-171b24)] border border-[rgba(var(--ov),0.1)] rounded-md px-2 py-1 text-xs text-[var(--c-e2e8f0)] focus:outline-none focus:border-[var(--c-f97316)]/60 max-w-[10rem]';
 
   const fmtKb = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
-  const isCheckerBg = bgId === 'transparent' || bgId === 'custom';
   const mono = "'JetBrains Mono', monospace";
   const swatchBtn = (active: boolean, bg: string, title: string, onClick: () => void, extra?: React.CSSProperties) => (
     <button
@@ -362,42 +358,17 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
     );
   }
 
+  const speeds = [0.5, 1, 1.5, 2];
   return (
-    <aside style={{ width: '100%', flex: 'none', boxSizing: 'border-box', background: 'var(--c-11141b)', borderLeft: border, display: 'flex', flexDirection: 'column', minHeight: 0, overflowY: 'auto' }}>
-      <div style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: border, flex: 'none' }}>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 16 }} className="truncate">
-            {item ? item.label : 'Preview'}
-          </div>
-          {item && (
-            <div style={{ fontSize: 12, color: 'var(--c-94a3b8)', fontFamily: mono }} className="truncate">
-              {[...item.asset.relPath, item.asset.skeletonFile].join(' / ')}
-            </div>
-          )}
-        </div>
-        {item && onOpenJsonPreview && (
-          <button
-            type="button"
-            onClick={onOpenJsonPreview}
-            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-            Open JSON Preview
-          </button>
-        )}
+    <aside className="fx2-prev fx2" style={{ width: '100%', flex: 'none', boxSizing: 'border-box' }}>
+      <div style={{ flex: 'none', minWidth: 0 }}>
+        <h3>{item ? item.label : 'Preview'}</h3>
+        {item && <div className="fx2-ppath" title={[...item.asset.relPath, item.asset.skeletonFile].join(' / ')}>{[...item.asset.relPath, item.asset.skeletonFile].join(' / ')}</div>}
       </div>
 
       <div
         ref={wrapRef}
-        style={{
-          position: 'relative',
-          height: previewH,
-          flex: 'none',
-          backgroundColor: 'var(--stage)',
-          ...(isCheckerBg
-            ? { backgroundImage: 'conic-gradient(#2a2f3a 25%, #3a4050 0 50%, #2a2f3a 0 75%, #3a4050 0)', backgroundSize: '16px 16px' }
-            : { backgroundImage: 'linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)', backgroundSize: '24px 24px' }),
-        }}
+        style={{ position: 'relative', flex: '1 1 auto', minHeight: Math.min(previewH, 240), borderRadius: 8, overflow: 'hidden', ...(item ? bgStyle(bg) : { background: 'radial-gradient(70% 70% at 50% 45%, var(--d-stage2), var(--d-stage))' }) }}
       >
         {item && (
           <canvas
@@ -413,120 +384,76 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
           />
         )}
         {!item && (
-          <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--c-64748b)] px-6 text-center">
+          <div className="absolute inset-0 flex items-center justify-center px-6 text-center" style={{ fontSize: 13, color: 'rgba(255,255,255,.45)' }}>
             Select a thumbnail to view the original animation at full resolution.
           </div>
         )}
         {item && status === 'loading' && (
-          <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--c-94a3b8)] pointer-events-none">Loading spine file…</div>
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ fontSize: 13, color: 'rgba(255,255,255,.6)' }}>Loading spine file…</div>
         )}
         {item && status === 'error' && (
-          <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-[var(--c-fca5a5)]">{error}</div>
+          <div className="absolute inset-0 flex items-center justify-center px-6 text-center" style={{ fontSize: 13, color: 'var(--d-red)' }}>{error}</div>
         )}
         {item && (
           <>
-            <span style={{ position: 'absolute', left: 12, top: 12, padding: '3px 8px', borderRadius: 5, background: 'rgba(0,0,0,.6)', color: '#CBD5E1', fontSize: 11, fontWeight: 600 }}>
-              Playing original · full res
-            </span>
-            <span style={{ position: 'absolute', right: 12, bottom: 12, padding: '3px 8px', borderRadius: 5, background: 'rgba(0,0,0,.6)', color: '#CBD5E1', fontFamily: mono, fontSize: 11 }}>
-              {Math.round(view.current.zoomMul * 100)}%
-            </span>
+            <span className="fx2-chip" style={{ left: 12, top: 12 }}>Playing original · full res</span>
+            <span className="fx2-chip mono" style={{ right: 12, bottom: 12 }}>{Math.round(view.current.zoomMul * 100)}%</span>
           </>
         )}
       </div>
-      <PreviewResizer height={previewH} onResize={setPreviewH} />
 
       {item && (
         <>
-          <div style={{ padding: '12px 18px', borderBottom: border, display: 'flex', flexDirection: 'column', gap: 10, flex: 'none' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <button type="button" aria-label={playing ? 'Pause' : 'Play'} disabled={status !== 'ready'} onClick={() => setPlaying((p) => !p)} style={ctl}>
-                {playing ? (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
-                ) : (
-                  <Play className="w-3.5 h-3.5" />
-                )}
-              </button>
-              <button type="button" aria-label="Restart" disabled={status !== 'ready'} onClick={applySelection} style={ctl}>
-                <RotateCcw className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setLoop((l) => !l)}
-                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', borderRadius: 8, fontSize: 12, fontWeight: 600, background: loop ? 'rgba(var(--acc),.15)' : 'var(--c-171b24)', border: loop ? '1px solid rgba(var(--acc),.5)' : '1px solid rgba(var(--ov),.1)', color: loop ? 'var(--c-fed7aa)' : 'var(--c-cbd5e1)' }}
-              >
-                <Repeat className="w-3.5 h-3.5" />
-                Loop
-              </button>
-              <label title="Playback speed" className="lib-btn" style={{ position: 'relative', padding: '6px 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', fontSize: 12, fontWeight: 600, color: 'var(--c-cbd5e1)', cursor: 'pointer', whiteSpace: 'nowrap' }}>
-                {speed}x ▾
-                <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Speed" style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
-                  {SPEEDS.map((sp) => (
-                    <option key={sp} value={sp}>{sp}x</option>
-                  ))}
-                </select>
-              </label>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 8px', borderRadius: 10, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(var(--ov),.12)' }}>
-              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: 'var(--c-94a3b8)', marginRight: 2 }}>BG</span>
-              {BACKGROUNDS.map((b) => swatchBtn(bgId === b.id, b.color, b.label, () => setBgId(b.id)))}
-              <span style={{ width: 1, height: 16, background: 'rgba(var(--ov),.14)', margin: '0 2px' }} />
-              {swatchBtn(bgId === 'transparent', '#1B1F28', 'Transparent', () => setBgId('transparent'), { backgroundImage: 'conic-gradient(#3A4150 25%,#1B1F28 0 50%,#3A4150 0 75%,#1B1F28 0)', backgroundSize: '8px 8px' })}
-              <label
-                title="Custom colour"
-                style={{ flex: 'none', width: 22, height: 22, borderRadius: 6, overflow: 'hidden', cursor: 'pointer', background: 'conic-gradient(var(--c-ef4444),var(--c-eab308),var(--c-22c55e),var(--c-38bdf8),var(--c-8b5cf6),var(--c-ef4444))', border: bgId === 'custom' ? '2px solid var(--c-f97316)' : '1px solid rgba(var(--ov),.3)' }}
-              >
-                <input
-                  type="color"
-                  value={customBg}
-                  onChange={(e) => {
-                    setCustomBg(e.target.value);
-                    setBgId('custom');
-                  }}
-                  style={{ opacity: 0, width: '100%', height: '100%', cursor: 'pointer' }}
-                />
-              </label>
-              <span style={{ padding: '3px 7px', background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.14)', borderRadius: 6, fontFamily: mono, fontSize: 11, color: 'var(--c-e2e8f0)' }}>
-                {bgId === 'transparent' ? 'Transparent' : bgId === 'custom' ? customBg.toUpperCase() : (BACKGROUNDS.find((b) => b.id === bgId)?.color ?? '').toUpperCase()}
-              </span>
-              {bgId === 'custom' && (
-                <input type="range" min={0} max={1} step={0.05} value={customAlpha} onChange={(e) => setCustomAlpha(Number(e.target.value))} title={`Opacity ${Math.round(customAlpha * 100)}%`} className="w-14 accent-orange-500" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>
+            <button type="button" className="fx2-btn icon" aria-label={playing ? 'Pause' : 'Play'} title={playing ? 'Pause' : 'Play'} disabled={status !== 'ready'} onClick={() => setPlaying((p) => !p)}>
+              {playing ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" /></svg>
+              ) : (
+                <Play />
               )}
-            </div>
-
-            <div style={{ display: 'flex', gap: 8 }}>
-              <div style={{ flex: 1, padding: '7px 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)' }}>
-                <div style={label}>Animation</div>
-                <label style={{ position: 'relative', display: 'block', color: 'var(--c-f1f5f9)', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {animName || '—'} ▾
-                  <select value={animName} aria-label="Animation" onChange={(e) => setAnimName(e.target.value)} disabled={status !== 'ready'} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
-                    {animations.map((a) => (
-                      <option key={a.name} value={a.name} style={{ background: 'var(--c-171b24)' }}>{a.name}</option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <div style={{ flex: 1, padding: '7px 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)' }}>
-                <div style={label}>Skin</div>
-                <label style={{ position: 'relative', display: 'block', color: 'var(--c-f1f5f9)', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {skinName} ▾
-                  <select value={skinName} aria-label="Skin" onChange={(e) => setSkinName(e.target.value)} disabled={skins.length === 0} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
-                    {(skins.length ? skins : ['default']).map((sk) => (
-                      <option key={sk} value={sk} style={{ background: 'var(--c-171b24)' }}>{sk}</option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-            </div>
+            </button>
+            <button type="button" className="fx2-btn icon" aria-label="Restart" title="Restart" disabled={status !== 'ready'} onClick={applySelection}>
+              <RotateCcw />
+            </button>
+            <button type="button" className="fx2-btn" aria-pressed={loop} onClick={() => setLoop((l) => !l)}>
+              <Repeat />
+              Loop
+            </button>
+            <button type="button" className="fx2-btn" title="Playback speed (click to change)" onClick={() => setSpeed(speeds[(speeds.indexOf(speed) + 1) % speeds.length] ?? 1)}>
+              {speed}×
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+            </button>
           </div>
 
-          <div style={{ padding: '12px 18px', display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: '12px 14px', borderBottom: border, flex: 'none' }}>
-            <div><div style={label}>Spine</div><div style={monoVal}>{version || '—'}</div></div>
-            <div><div style={label}>Thumbnail</div><div style={monoVal}>{item.entry.width}×{item.entry.height} px</div></div>
-            <div><div style={label}>Duration</div><div style={monoVal}>{item.entry.durationSec.toFixed(2)} s · {item.entry.fps} fps</div></div>
-            <div><div style={label}>File size</div><div style={monoVal}>{fmtKb(item.entry.bytes)}</div></div>
+          <BgBar value={bg} onChange={(v) => { setBg(v); setBgAlpha(1); }} iconOnly />
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, flex: 'none' }}>
+            <label className="fx2-select">
+              <span>Animation</span>
+              <select value={animName} aria-label="Animation" onChange={(e) => setAnimName(e.target.value)} disabled={status !== 'ready'}>
+                {animations.map((a) => (
+                  <option key={a.name} value={a.name}>{a.name}</option>
+                ))}
+              </select>
+            </label>
+            <label className="fx2-select">
+              <span>Skin</span>
+              <select value={skinName} aria-label="Skin" onChange={(e) => setSkinName(e.target.value)} disabled={skins.length === 0}>
+                {(skins.length ? skins : ['default']).map((sk) => (
+                  <option key={sk} value={sk}>{sk}</option>
+                ))}
+              </select>
+            </label>
           </div>
+
+          <div className="fx2-sep" />
+          <div className="fx2-kv" style={{ flex: 'none' }}>
+            <div><span>Spine</span><b>{version || '—'}</b></div>
+            <div><span>Thumbnail</span><b>{item.entry.width}×{item.entry.height} px</b></div>
+            <div><span>Duration</span><b>{item.entry.durationSec.toFixed(2)} s · {item.entry.fps} fps</b></div>
+            <div><span>File size</span><b>{fmtKb(item.entry.bytes)}</b></div>
+          </div>
+          <div className="fx2-sep" />
         </>
       )}
 
