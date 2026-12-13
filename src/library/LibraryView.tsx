@@ -3617,55 +3617,72 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
           if (node) countDesc(node);
           const recycle = !!(native && absOf(rel));
           const stat = (label: string, value: string) => (
-            <div style={{ padding: '8px 10px', borderRadius: 8, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.08)' }}>
-              <div style={{ fontSize: 11, color: 'var(--c-94a3b8)' }}>{label}</div>
+            <div style={{ padding: '8px 10px', borderRadius: 8, background: 'var(--d-bg)', border: '1px solid var(--d-line)' }}>
+              <div style={{ fontSize: 11, color: 'var(--d-ink2)' }}>{label}</div>
               <div style={{ fontFamily: mono, fontSize: 13 }}>{value}</div>
             </div>
           );
           return (
-            <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: 'rgba(7,8,11,.72)' }} onClick={() => setDeletingFolder(null)}>
+            <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: 'rgba(10,14,21,.45)' }} onClick={() => setDeletingFolder(null)}>
               <div
                 role="dialog"
                 aria-label={`Delete folder ${name}`}
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => e.key === 'Escape' && setDeletingFolder(null)}
-                style={{ width: 520, boxSizing: 'border-box', padding: 22, borderRadius: 16, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.16)', boxShadow: '0 24px 64px rgba(0,0,0,.6)', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 13, color: 'var(--c-f1f5f9)' }}
+                style={{ width: 540, maxWidth: 'calc(100vw - 48px)', boxSizing: 'border-box', borderRadius: 12, overflow: 'hidden', background: 'var(--d-surface)', border: '1px solid var(--d-line)', boxShadow: 'var(--d-shadow)', display: 'flex', flexDirection: 'column', fontFamily: "'Outfit', system-ui, sans-serif", fontSize: 13, color: 'var(--d-ink)', animation: 'fx2-in .22s ease-out' }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <span style={{ flex: 'none', width: 40, height: 40, boxSizing: 'border-box', borderRadius: 10, background: 'rgba(239,68,68,.15)', border: '1px solid rgba(239,68,68,.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--c-fca5a5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-10 0 1 14h10l1-14" /></svg>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '20px 22px', borderBottom: '1px solid var(--d-line)' }}>
+                  <span style={{ flex: 'none', width: 40, height: 40, borderRadius: 10, background: 'color-mix(in srgb, var(--d-red) 14%, transparent)', color: 'var(--d-red)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-10 0 1 14h10l1-14" /></svg>
                   </span>
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 18 }}>Delete folder "{name}"?</div>
-                    <div style={{ fontFamily: mono, fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {absOf(rel) ?? [rootName, ...rel].join('/')}
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div style={{ fontWeight: 600, fontSize: 18, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Delete folder “{name}”?</div>
+                    <div style={{ fontSize: 12, color: 'var(--d-ink2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={absOf(rel) ?? [rootName, ...rel].join('/')}>
+                      {spineItems.length.toLocaleString()} FX · <span style={{ fontFamily: mono }}>{absOf(rel) ?? [rootName, ...rel].join('/')}</span>
                     </div>
                   </div>
+                  <button type="button" className="fx2-btn icon" aria-label="Close" style={{ border: 0 }} onClick={() => setDeletingFolder(null)}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                  </button>
                 </div>
-                <div style={{ fontSize: 13, lineHeight: 1.55, color: 'var(--c-cbd5e1)' }}>
-                  {recycle ? (
-                    <>The folder is moved to the <b>Windows Recycle Bin</b>, and you can restore it from Explorer.</>
-                  ) : (
-                    <>The folder and everything inside it is <b>deleted permanently</b>. Link the Explorer path in the desktop app to use the Recycle Bin instead.</>
+                <div style={{ padding: '18px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  <div style={{ lineHeight: 1.55, color: 'var(--d-ink2)' }}>
+                    {recycle ? (
+                      <>
+                        The folder and its files go to the <b style={{ color: 'var(--d-ink)' }}>Recycle Bin</b>, so you can bring them back from there.
+                        {deleteRemoveTags ? ' Their tags are removed from the library.' : ' Their tags stay in the library file and come back with them.'}
+                      </>
+                    ) : (
+                      <>
+                        The folder and everything inside it is <b style={{ color: 'var(--d-ink)' }}>deleted permanently</b>.
+                      </>
+                    )}
+                  </div>
+                  {!recycle && (
+                    <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: '10px 12px', borderRadius: 8, background: 'color-mix(in srgb, var(--d-yellow) 16%, transparent)', fontSize: 12, lineHeight: 1.45 }}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--d-orange)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flex: 'none', marginTop: 1 }} aria-hidden="true"><path d="M12 3 2 21h20zM12 10v5M12 18v.5" /></svg>
+                      <span>This folder has no Explorer path, so it cannot go to the Recycle Bin. Open the library in the desktop app to delete it safely.</span>
+                    </div>
                   )}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
+                    {stat('Thumbnail', String(spineItems.length))}
+                    {stat('Spine files / PNG seq', `${spineFiles} / ${seqCount}`)}
+                    {stat('Subfolders', String(subfolders))}
+                  </div>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--d-ink2)', cursor: 'pointer' }}>
+                    <input type="checkbox" checked={deleteRemoveTags} onChange={(e) => setDeleteRemoveTags(e.target.checked)} style={{ position: 'absolute', opacity: 0, width: 0, height: 0 }} />
+                    <span style={{ flex: 'none', width: 16, height: 16, boxSizing: 'border-box', borderRadius: 4, background: deleteRemoveTags ? 'var(--d-blue)' : 'transparent', border: deleteRemoveTags ? 0 : '1.5px solid var(--d-ink3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      {deleteRemoveTags && <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>}
+                    </span>
+                    {items.length === 1 ? 'Remove tags assigned to this item from the library' : `Remove tags assigned to these ${items.length} items from the library`}
+                  </label>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8 }}>
-                  {stat('Thumbnail', String(spineItems.length))}
-                  {stat('Spine files / PNG seq', `${spineFiles} / ${seqCount}`)}
-                  {stat('Subfolders', String(subfolders))}
-                </div>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--c-cbd5e1)', cursor: 'pointer' }}>
-                  <input type="checkbox" checked={deleteRemoveTags} onChange={(e) => setDeleteRemoveTags(e.target.checked)} style={{ position: 'absolute', opacity: 0, width: 0, height: 0 }} />
-                  <span style={{ flex: 'none', width: 16, height: 16, boxSizing: 'border-box', borderRadius: 4, background: deleteRemoveTags ? 'var(--c-f97316)' : 'transparent', border: deleteRemoveTags ? 0 : '1.5px solid var(--c-64748b)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    {deleteRemoveTags && <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--c-0b0d11)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>}
-                  </span>
-                  {items.length === 1 ? 'Remove tags assigned to this item from the library' : `Remove tags assigned to these ${items.length} items from the library`}
-                </label>
-                <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 4 }}>
-                  <button type="button" className="lib-btn" onClick={() => setDeletingFolder(null)} style={{ height: 36, padding: '0 18px', background: 'transparent', border: '1px solid rgba(var(--ov),.2)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 13, fontWeight: 600 }}>
+                <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', padding: '14px 22px', background: 'var(--d-bg)', borderTop: '1px solid var(--d-line)' }}>
+                  <button type="button" className="fx2-btn" style={{ height: 36, padding: '0 16px' }} onClick={() => setDeletingFolder(null)}>
                     Cancel
                   </button>
-                  <button type="button" autoFocus onClick={() => void doDeleteFolder(deletingFolder)} style={{ height: 36, padding: '0 18px', background: 'var(--c-dc2626)', border: 0, borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700 }}>
+                  <button type="button" className="fx2-btn" autoFocus onClick={() => void doDeleteFolder(deletingFolder)} style={{ height: 36, padding: '0 16px', background: 'var(--d-red)', borderColor: 'var(--d-red)', color: '#fff', gap: 7 }}>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-10 0 1 14h10l1-14" /></svg>
                     {recycle ? 'Move to Recycle Bin' : 'Delete permanently'}
                   </button>
                 </div>
