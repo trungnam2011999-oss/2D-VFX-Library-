@@ -108,7 +108,8 @@ function yieldTick(): Promise<void> {
 
 export async function scanDirectoryHandleToFiles(
   rootHandle: FileSystemDirectoryHandle,
-  onProgress?: (scannedFiles: number) => void
+  onProgress?: (scannedFiles: number) => void,
+  shouldStop?: () => boolean
 ): Promise<File[]> {
   const collected: File[] = [];
   const fileHandles: Array<{ handle: FileSystemFileHandle; path: string }> = [];
@@ -118,6 +119,7 @@ export async function scanDirectoryHandleToFiles(
 
   // Phase 1: Walk directory tree concurrently (bounded queue of 8 dirs at a time)
   while (dirQueue.length > 0) {
+    if (shouldStop?.()) break;
     const batch = dirQueue.splice(0, 8);
     await Promise.all(
       batch.map(async ({ handle, prefix }) => {
@@ -153,6 +155,7 @@ export async function scanDirectoryHandleToFiles(
   // Phase 2: Resolve File objects concurrently in chunks of 24
   const CHUNK_SIZE = 24;
   for (let i = 0; i < fileHandles.length; i += CHUNK_SIZE) {
+    if (shouldStop?.()) break;
     const slice = fileHandles.slice(i, i + CHUNK_SIZE);
     const resolved = await Promise.all(
       slice.map(async (item) => {

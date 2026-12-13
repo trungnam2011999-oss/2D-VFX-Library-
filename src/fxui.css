@@ -291,3 +291,5 @@
 @keyframes fx2-indet { from { left: -35%; } to { left: 100%; } }
 .fx2-imp-cur { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--d-ink3); font-size: 12px; }
 .fx2-importbar .mono { font-size: 12px; }
+.fx2-imp-bar.det i { left: 0; animation: none; transition: width .15s linear; }
+.fx2-imp-ic.warn { background: var(--d-yellow); color: #1B2230; font: 700 12px Outfit, sans-serif; }

@@ -345,7 +345,14 @@ interface IndexedImageEntry {
   file: RawVirtualFile;
 }
 
-export async function parseSpineFilesInput(inputFiles: File[]): Promise<{
+export interface ParseProgressOptions {
+  /** Skeleton files checked so far / to check, and the one being read. */
+  onProgress?: (done: number, total: number, current: string) => void;
+  /** Return true to stop reading more skeletons; what was read so far is kept. */
+  shouldStop?: () => boolean;
+}
+
+export async function parseSpineFilesInput(inputFiles: File[], opts: ParseProgressOptions = {}): Promise<{
   bundles: SpineBundleFiles[];
   tree: WorkspaceFolderNode;
   warnings: string[];
@@ -375,7 +382,9 @@ export async function parseSpineFilesInput(inputFiles: File[]): Promise<{
   const validJsonPathSet = new Set<string>();
   const JSON_BATCH = 20;
   for (let i = 0; i < jsonFiles.length; i += JSON_BATCH) {
+    if (opts.shouldStop?.()) break;
     const slice = jsonFiles.slice(i, i + JSON_BATCH);
+    opts.onProgress?.(i, jsonFiles.length, slice[0].path);
     const results = await Promise.all(
       slice.map(async (jf) => {
         try {
@@ -398,6 +407,7 @@ export async function parseSpineFilesInput(inputFiles: File[]): Promise<{
     }
     if (jsonFiles.length > JSON_BATCH) await yieldToMain();
   }
+  opts.onProgress?.(jsonFiles.length, jsonFiles.length, '');
 
   // O(1) image indexes WITHOUT eagerly allocating Blob URLs for thousands of unrelated PNGs
   const imageByNormPath = new Map<string, IndexedImageEntry>();

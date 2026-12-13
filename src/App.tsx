@@ -134,6 +134,11 @@ export default function App() {
     return !q.has('tab') && !q.has('testRoot') && !q.has('noboot');
   });
   const [startupDone, setStartupDone] = useState(false);
+  // Importing bar: progress of the skeleton read, Cancel, one import at a time.
+  const [importProgress, setImportProgress] = useState<{ done: number; total: number; current: string } | null>(null);
+  const [importNotice, setImportNotice] = useState<string | null>(null);
+  const importCancelRef = useRef(false);
+  const importRunningRef = useRef(false);
   const [libraryCount, setLibraryCount] = useState(0);
   const [librarySetupReq, setLibrarySetupReq] = useState(0);
   const [bundles, setBundles] = useState<SpineBundleFiles[]>([]);
@@ -517,11 +522,27 @@ export default function App() {
     if (files.length === 0) return { skeletonCount: 0, totalFileCount: 0 };
     setLoadError(null);
     setUploadWarnings([]);
+    // Started on its own (file input / drop): this call owns the import flag.
+    const own = !importRunningRef.current;
+    if (own) {
+      importRunningRef.current = true;
+      importCancelRef.current = false;
+      setImportProgress(null);
+    }
     setFolderScanStatus(`Indexing ${files.length.toLocaleString()} files...`);
     await new Promise((r) => setTimeout(r, 0));
 
     try {
-      const { bundles: parsed, tree, warnings } = await parseSpineFilesInput(files);
+      let lastUi = 0;
+      const { bundles: parsed, tree, warnings } = await parseSpineFilesInput(files, {
+        shouldStop: () => importCancelRef.current,
+        onProgress: (done, total, current) => {
+          const now = performance.now();
+          if (done < total && now - lastUi < 120) return;
+          lastUi = now;
+          setImportProgress({ done, total, current });
+        },
+      });
       if (warnings.length > 0) {
         setUploadWarnings(warnings);
       }
@@ -539,9 +560,17 @@ export default function App() {
         setActiveAnimation('');
         setIsPlaying(true);
       }
+      if (own && importCancelRef.current) {
+        setImportNotice(`Import cancelled · ${parsed.length.toLocaleString()} skeletons of ${files.length.toLocaleString()} files were added`);
+      }
       return { skeletonCount: parsed.length, totalFileCount: tree.totalFileCount };
     } finally {
       setFolderScanStatus(null);
+      if (own) {
+        importRunningRef.current = false;
+        importCancelRef.current = false;
+        setImportProgress(null);
+      }
     }
   }, []);
 
@@ -550,10 +579,23 @@ export default function App() {
       handle: FileSystemDirectoryHandle,
       options: { markAsDefault?: boolean } = {}
     ) => {
+      if (importRunningRef.current) {
+        setImportNotice('An import is already running');
+        throw new Error('An import is already running');
+      }
+      importRunningRef.current = true;
+      importCancelRef.current = false;
+      setImportProgress(null);
+      setImportNotice(null);
+      try {
       setFolderScanStatus(`Scanning "${handle.name}"...`);
-      const files = await scanDirectoryHandleToFiles(handle, (count) => {
-        setFolderScanStatus(`Scanning "${handle.name}" (${count.toLocaleString()} files)...`);
-      });
+      const files = await scanDirectoryHandleToFiles(
+        handle,
+        (count) => {
+          setFolderScanStatus(`Scanning "${handle.name}" (${count.toLocaleString()} files)...`);
+        },
+        () => importCancelRef.current
+      );
       const stats = await handleIncomingFiles(files);
       setCurrentRootHandle(handle);
       setCurrentRootName(handle.name);
@@ -576,7 +618,15 @@ export default function App() {
           });
         }, 60);
       }
+      if (importCancelRef.current) {
+        setImportNotice(`Import cancelled · ${stats.skeletonCount.toLocaleString()} skeletons of ${files.length.toLocaleString()} files were added`);
+      }
       return { files, stats };
+      } finally {
+        importRunningRef.current = false;
+        importCancelRef.current = false;
+        setImportProgress(null);
+      }
     },
     [handleIncomingFiles]
   );
@@ -1458,7 +1508,16 @@ export default function App() {
   return (
     <div className="h-screen w-screen flex flex-col bg-[var(--c-0b0d11)] text-[var(--c-f1f5f9)] overflow-hidden select-none">
       {/* Top Bar (3-zone contract: Wordmark — 2 App Switching Tabs — Primary Action) */}
-      {mainApp === 'spine' && !boot && <ImportBar status={folderScanStatus} name={currentRootName} />}
+      {mainApp === 'spine' && !boot && (
+        <ImportBar
+          status={folderScanStatus}
+          name={currentRootName}
+          progress={importProgress}
+          notice={importNotice}
+          onNoticeShown={() => setImportNotice(null)}
+          onCancel={importRunningRef.current ? () => { importCancelRef.current = true; } : undefined}
+        />
+      )}
       {boot && (
         <BootScreen
           dataReady={startupDone}
