@@ -262,8 +262,27 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
   const [vfxEdit, setVfxEdit] = useState<{ item: LibraryItem; images: VfxSequence[] } | null>(null);
   /** After a VFX export with "Open in Library": `relPath/skeletonFile` to select once the rescan lists it. */
   const [pendingSelect, setPendingSelect] = useState<string | null>(null);
-  /** Skeletons saved as new from VFX edit this session ("relPath/skeletonFile"): their cards get a NEW badge. */
-  const [newSkeletons, setNewSkeletons] = useState<Set<string>>(() => new Set());
+  /**
+   * Skeletons saved as new from VFX edit ("relPath/skeletonFile"): their cards get a NEW badge until the card is
+   * clicked once. Kept in localStorage so the badge survives a restart.
+   */
+  const newKey = `fxstack_new_${kind}`;
+  const [newSkeletons, setNewSkeletons] = useState<Set<string>>(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem(newKey) ?? '[]');
+      return new Set(Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
+    } catch {
+      return new Set();
+    }
+  });
+  useEffect(() => {
+    try {
+      if (newSkeletons.size) localStorage.setItem(newKey, JSON.stringify([...newSkeletons]));
+      else localStorage.removeItem(newKey);
+    } catch {
+      /* no storage */
+    }
+  }, [newSkeletons, newKey]);
   const [renamingItem, setRenamingItem] = useState<string | null>(null);
   const [renamingTag, setRenamingTag] = useState<string | null>(null);
   /** Multi-select: ticked cards (independent of the single card open in the preview). */
@@ -1442,6 +1461,15 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
     if (!item) return;
     setSelectedId(id);
     setRenamingItem(null);
+    if (!isSeqItem(item)) {
+      const nk = [...item.asset.relPath, item.asset.skeletonFile].join('/');
+      setNewSkeletons((cur) => {
+        if (!cur.has(nk)) return cur;
+        const next = new Set(cur);
+        next.delete(nk);
+        return next;
+      });
+    }
     if (isSeqItem(item)) setActiveSeq(item.seq);
     else {
       setActiveSeq(null);

@@ -124,7 +124,11 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
         {previewMode === 'off' ? (
           <span className="fx2-thumb-off">Preview off</span>
         ) : url && isImageThumb(item.entry.file) ? (
-          <img src={url} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+          playing && visible && tabActive ? (
+            <img src={url} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
+          ) : (
+            <StillFrame url={url} />
+          )
         ) : url ? (
           <video
             ref={videoRef}
@@ -166,3 +170,27 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
 }
 
 export const ThumbCard = memo(ThumbCardImpl);
+
+/** First frame of an image thumbnail (an animated WebP cannot be paused, so it is drawn once on a canvas). */
+function StillFrame({ url }: { url: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    let off = false;
+    void fetch(url)
+      .then((r) => r.blob())
+      .then((b) => createImageBitmap(b))
+      .then((bmp) => {
+        const c = ref.current;
+        if (off || !c) return bmp.close();
+        c.width = bmp.width;
+        c.height = bmp.height;
+        c.getContext('2d')?.drawImage(bmp, 0, 0);
+        bmp.close();
+      })
+      .catch(() => undefined);
+    return () => {
+      off = true;
+    };
+  }, [url]);
+  return <canvas ref={ref} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />;
+}
