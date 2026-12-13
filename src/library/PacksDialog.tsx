@@ -2,7 +2,7 @@
  * Packs panel: the imported pack folders of the library, and the checklist shown when a picked folder holds
  * several packs (import them all at once).
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export interface PackRow {
   handle: FileSystemDirectoryHandle;
@@ -12,6 +12,8 @@ export interface PackRow {
   items: number;
   tagged: number;
   missing: boolean;
+  /** a folder of the Library folder (it leaves the library only when the folder is moved out) */
+  inLibrary?: boolean;
 }
 
 export interface PackCandidate {
@@ -70,6 +72,11 @@ const Icon = () => (
 export function PacksDialog(props: {
   rows: PackRow[];
   canExplore: boolean;
+  /** the Library folder (name and path on disk) or null */
+  home: { name: string; path: string } | null;
+  onChooseHome(): void;
+  /** Add pack (desktop app with a Library folder) */
+  onAddPack?: () => void;
   onClose(): void;
   onImport(): void;
   onDrop(e: React.DragEvent): void;
@@ -110,6 +117,17 @@ export function PacksDialog(props: {
             </div>
           </div>
         </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', borderRadius: 10, background: 'rgba(249,115,22,.07)', border: '1px solid rgba(249,115,22,.25)' }}>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#FDBA74' }}>Library folder</div>
+            <div title={props.home?.path} style={{ fontFamily: mono, fontSize: 12, color: props.home ? '#E2E8F0' : '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {props.home ? props.home.path || props.home.name : 'Not set: every folder in it becomes a pack, and the tags are kept in it.'}
+            </div>
+          </div>
+          <button type="button" className="lib-btn" style={small} onClick={props.onChooseHome}>
+            {props.home ? 'Change…' : 'Choose…'}
+          </button>
+        </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, overflow: 'auto', minHeight: 0 }}>
           {rows.length === 0 && <div style={{ padding: 16, color: '#94A3B8', textAlign: 'center' }}>No packs yet.</div>}
           {rows.map((r) => (
@@ -120,6 +138,11 @@ export function PacksDialog(props: {
               <div style={{ minWidth: 0, flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
                   <span style={{ fontWeight: 700 }}>{r.name || r.handle.name}</span>
+                  {r.inLibrary ? (
+                    <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 5, background: 'rgba(249,115,22,.14)', color: '#FDBA74' }}>LIBRARY</span>
+                  ) : (
+                    <span style={{ fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 5, background: 'rgba(148,163,184,.14)', color: '#CBD5E1' }}>IMPORTED</span>
+                  )}
                   {r.missing ? (
                     <span style={{ fontSize: 11, color: '#FCA5A5' }}>folder not found</span>
                   ) : (
@@ -142,7 +165,7 @@ export function PacksDialog(props: {
                   Explorer
                 </button>
               )}
-              {confirm === r ? (
+              {r.inLibrary ? null : confirm === r ? (
                 <>
                   <button type="button" className="lib-btn" style={{ ...small, color: '#FCA5A5', borderColor: 'rgba(239,68,68,.45)' }} onClick={() => props.onRemove(r)}>
                     Remove
@@ -166,13 +189,18 @@ export function PacksDialog(props: {
           </div>
         )}
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ flex: 1, fontSize: 12, color: '#64748B' }}>Tip: drop folders from Explorer here to import several at once.</span>
+          <span style={{ flex: 1, fontSize: 12, color: '#64748B' }}>Drop folders here to import them where they are.</span>
           <button type="button" className="lib-btn" style={btn()} onClick={props.onClose}>
             Close
           </button>
-          <button type="button" className="lib-btn" style={btn(true)} onClick={props.onImport}>
+          <button type="button" className="lib-btn" style={btn()} onClick={props.onImport} title="Use packs where they are (outside the Library folder)">
             Import packs…
           </button>
+          {props.onAddPack && (
+            <button type="button" className="lib-btn" style={btn(true)} onClick={props.onAddPack} title="Copy or move a folder of VFX into the Library folder as a new pack">
+              Add pack…
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -240,6 +268,161 @@ export function PackPickDialog(props: { from: string; list: PackCandidate[]; onC
           >
             Import {picked.size} pack{picked.size === 1 ? '' : 's'}
           </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Add pack: a folder of VFX is copied (or moved) into the Library folder as Pack_NN with its meta. */
+export function AddPackDialog(props: {
+  native: {
+    nextPackName?(): Promise<string | null>;
+    pickPackSource?(): Promise<{ path: string; name: string; skeletons: number; missing: number; files: number; bytes: number } | null>;
+    addPack?(o: { source: string; name?: string; move?: boolean }): Promise<{ ok: boolean; error?: string; name?: string; path?: string; skeletons?: number; missingThumbs?: number }>;
+    onAddPackProgress?(cb: (p: { done: number; total: number }) => void): () => void;
+  };
+  homePath: string;
+  onClose(): void;
+  onAdded(name: string): void;
+  onOpenJsonPreview?: () => void;
+}) {
+  const { native } = props;
+  const [src, setSrc] = useState<{ path: string; name: string; skeletons: number; missing: number; files: number; bytes: number } | null>(null);
+  const [name, setName] = useState('');
+  const [move, setMove] = useState(false);
+  const [phase, setPhase] = useState<'form' | 'busy' | 'done' | 'error'>('form');
+  const [prog, setProg] = useState({ done: 0, total: 0 });
+  const [res, setRes] = useState<{ error?: string; name?: string; skeletons?: number; missingThumbs?: number }>({});
+  useEffect(() => {
+    void native.nextPackName?.().then((n) => n && setName((cur) => cur || n));
+  }, [native]);
+  useEffect(() => {
+    if (phase !== 'busy') return;
+    return native.onAddPackProgress?.(setProg);
+  }, [native, phase]);
+  const pick = async () => {
+    const r = await native.pickPackSource?.();
+    if (r) setSrc(r);
+  };
+  const run = async () => {
+    if (!src || !native.addPack) return;
+    setPhase('busy');
+    setProg({ done: 0, total: src.files });
+    const r = await native.addPack({ source: src.path, name: name.trim() || undefined, move });
+    setRes(r);
+    setPhase(r.ok ? 'done' : 'error');
+    if (r.ok && r.name) props.onAdded(r.name);
+  };
+  const mb = (b: number) => (b > 1e9 ? `${(b / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(b / 1e6))} MB`);
+  const pct = prog.total ? Math.round((prog.done / prog.total) * 100) : 0;
+  const busy = phase === 'busy';
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center" style={overlay} onClick={() => !busy && props.onClose()}>
+      <div role="dialog" aria-label="Add pack" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.key === 'Escape' && !busy && props.onClose()} style={{ ...card, width: 560 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <Icon />
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 18 }}>Add pack</div>
+            <div style={{ fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={props.homePath}>
+              Into <span style={{ fontFamily: mono }}>{props.homePath}</span>
+            </div>
+          </div>
+        </div>
+        {phase === 'form' && (
+          <>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, background: '#0B0D11', border: '1px solid rgba(255,255,255,.08)' }}>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={src?.path}>
+                  {src ? src.path : 'No folder chosen'}
+                </div>
+                <div style={{ fontSize: 12, color: '#94A3B8', fontFamily: src ? mono : undefined }}>
+                  {src
+                    ? `${src.skeletons} spine skeletons (${src.missing} without thumbnails) · ${src.files} files · ${mb(src.bytes)}`
+                    : 'Pick the folder of VFX to add.'}
+                </div>
+              </div>
+              <button type="button" className="lib-btn" style={btn()} onClick={() => void pick()}>
+                {src ? 'Change…' : 'Choose…'}
+              </button>
+            </div>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ width: 90, color: '#CBD5E1' }}>Pack name</span>
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                style={{ flex: 1, padding: '7px 10px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#F1F5F9', fontSize: 13, outline: 'none' }}
+              />
+            </label>
+            <div style={{ display: 'flex', gap: 10 }}>
+              {([
+                [false, 'Copy', 'The folder stays where it is.'],
+                [true, 'Move', 'The folder is moved into the Library (on another drive: copied, checked, then the old one goes to the Recycle Bin).'],
+              ] as const).map(([v, t, d]) => (
+                <button
+                  key={t}
+                  type="button"
+                  className="lib-choice"
+                  aria-pressed={move === v}
+                  onClick={() => setMove(v)}
+                  style={{ flex: 1, textAlign: 'left', padding: 10, borderRadius: 10, background: move === v ? 'rgba(249,115,22,.10)' : '#0B0D11', border: `1px solid ${move === v ? 'rgba(249,115,22,.6)' : 'rgba(255,255,255,.08)'}`, color: '#F1F5F9' }}
+                >
+                  <div style={{ fontWeight: 700 }}>{t}</div>
+                  <div style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.4 }}>{d}</div>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {busy && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ fontSize: 12, color: '#94A3B8' }}>
+              {move ? 'Moving' : 'Copying'} {prog.done}/{prog.total} files…
+            </div>
+            <div style={{ height: 8, borderRadius: 4, background: '#0B0D11', overflow: 'hidden' }}>
+              <div style={{ width: `${pct}%`, height: '100%', background: '#F97316', transition: 'width .2s ease' }} />
+            </div>
+          </div>
+        )}
+        {phase === 'done' && (
+          <div style={{ padding: '10px 12px', borderRadius: 10, background: '#0B0D11', border: '1px solid rgba(74,222,128,.35)', display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <span style={{ color: '#86EFAC', fontWeight: 700 }}>
+              {res.name} added: {res.skeletons} spine skeletons.
+            </span>
+            {res.missingThumbs ? (
+              <span style={{ fontSize: 12, color: '#CBD5E1', lineHeight: 1.5 }}>
+                {res.missingThumbs} of them have no thumbnails yet, so they do not show in the library. Open them in JSON Preview, right-click the folder →{' '}
+                <b>Queue all animations</b>, then <b>Render all</b>. PNG sequences show right away.
+              </span>
+            ) : (
+              <span style={{ fontSize: 12, color: '#CBD5E1' }}>Every skeleton already has thumbnails.</span>
+            )}
+          </div>
+        )}
+        {phase === 'error' && (
+          <div style={{ padding: '10px 12px', borderRadius: 10, background: '#0B0D11', border: '1px solid rgba(239,68,68,.4)', color: '#FCA5A5', fontSize: 12, whiteSpace: 'pre-wrap' }}>{res.error}</div>
+        )}
+        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+          {phase === 'done' && !!res.missingThumbs && props.onOpenJsonPreview && (
+            <button type="button" className="lib-btn" style={btn()} onClick={props.onOpenJsonPreview}>
+              Open JSON Preview
+            </button>
+          )}
+          {phase === 'error' && (
+            <button type="button" className="lib-btn" style={btn()} onClick={() => setPhase('form')}>
+              Back
+            </button>
+          )}
+          {!busy && (
+            <button type="button" className="lib-btn" style={btn(phase === 'done')} onClick={props.onClose}>
+              {phase === 'form' ? 'Cancel' : 'Close'}
+            </button>
+          )}
+          {phase === 'form' && (
+            <button type="button" className="lib-btn" style={{ ...btn(true), opacity: src ? 1 : 0.45 }} disabled={!src} onClick={() => void run()}>
+              {move ? 'Move into Library' : 'Copy into Library'}
+            </button>
+          )}
         </div>
       </div>
     </div>

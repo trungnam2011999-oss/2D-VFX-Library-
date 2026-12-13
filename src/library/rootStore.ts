@@ -11,8 +11,47 @@ interface RootRecord {
   kind: LibraryKind;
   /** the one folder saved by older builds (kept as the first pack) */
   handle?: FileSystemDirectoryHandle;
-  /** imported pack folders, in the order they were added */
+  /** imported pack folders outside the Library folder, in the order they were added */
   packs?: FileSystemDirectoryHandle[];
+  /** the Library folder: every folder in it is a pack */
+  home?: FileSystemDirectoryHandle;
+}
+
+async function getRecord(kind: LibraryKind): Promise<RootRecord | undefined> {
+  try {
+    const db = await openDb();
+    return await new Promise((resolve) => {
+      const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(kind);
+      req.onsuccess = () => resolve(req.result as RootRecord | undefined);
+      req.onerror = () => resolve(undefined);
+    });
+  } catch {
+    return undefined;
+  }
+}
+
+async function putRecord(r: RootRecord): Promise<void> {
+  try {
+    const db = await openDb();
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      if (r.home || r.packs?.length || r.handle) tx.objectStore(STORE).put(r);
+      else tx.objectStore(STORE).delete(r.kind);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch {
+    // best effort
+  }
+}
+
+export async function loadLibraryHome(kind: LibraryKind): Promise<FileSystemDirectoryHandle | null> {
+  return (await getRecord(kind))?.home ?? null;
+}
+
+export async function saveLibraryHome(kind: LibraryKind, home: FileSystemDirectoryHandle | null): Promise<void> {
+  const r = (await getRecord(kind)) ?? { kind };
+  await putRecord({ kind, packs: r.packs ?? (r.handle ? [r.handle] : []), home: home ?? undefined });
 }
 
 function openDb(): Promise<IDBDatabase> {
@@ -66,18 +105,8 @@ export async function loadLibraryPacks(kind: LibraryKind): Promise<FileSystemDir
 }
 
 export async function saveLibraryPacks(kind: LibraryKind, packs: FileSystemDirectoryHandle[]): Promise<void> {
-  try {
-    const db = await openDb();
-    await new Promise<void>((resolve) => {
-      const tx = db.transaction(STORE, 'readwrite');
-      if (packs.length) tx.objectStore(STORE).put({ kind, packs } satisfies RootRecord);
-      else tx.objectStore(STORE).delete(kind);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => resolve();
-    });
-  } catch {
-    // best effort
-  }
+  const r = await getRecord(kind);
+  await putRecord({ kind, packs, home: r?.home });
 }
 
 export async function saveLibraryRoot(

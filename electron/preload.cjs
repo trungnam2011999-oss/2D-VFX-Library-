@@ -20,6 +20,18 @@ contextBridge.exposeInMainWorld('spinestageNative', {
   libraryRead: (kind) => ipcRenderer.invoke('library:read', kind),
   libraryWrite: (kind, text) => ipcRenderer.invoke('library:write', kind, text),
   libraryPath: () => ipcRenderer.invoke('library:path'),
+  /** The Library folder ('' until chosen) and choosing it (the shared file moves into it). */
+  libraryHome: () => ipcRenderer.invoke('library:home'),
+  setLibraryHome: (p) => ipcRenderer.invoke('library:set-home', p),
+  /** Add pack: next free Pack_NN name, pick the source folder, copy/move it into the Library folder. */
+  nextPackName: () => ipcRenderer.invoke('library:next-pack-name'),
+  pickPackSource: () => ipcRenderer.invoke('library:pick-source'),
+  addPack: (o) => ipcRenderer.invoke('library:add-pack', o),
+  onAddPackProgress: (cb) => {
+    const h = (_e, p) => cb(p);
+    ipcRenderer.on('library:add-progress', h);
+    return () => ipcRenderer.removeListener('library:add-progress', h);
+  },
   /** Import to Spine: tool check, file info (version, skeletons), import job, its log lines and cancel. */
   spineEnv: (spineExe) => ipcRenderer.invoke('spine:env', spineExe),
   spineInfo: (file, spineExe) => ipcRenderer.invoke('spine:info', file, spineExe),

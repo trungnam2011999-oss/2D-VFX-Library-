@@ -8,8 +8,8 @@ import {defineConfig, type Connect} from 'vite';
 
 // Browser preview (npm run dev) reads and writes the same shared library file as the desktop app.
 function attachSharedLibrary(middlewares: Connect.Server): void {
-  const {findDataDir, createStore} = createRequire(import.meta.url)('./electron/libraryStore.cjs');
-  const store = createStore(findDataDir([__dirname]));
+  const {resolveLibraryFile, createStore} = createRequire(import.meta.url)('./electron/libraryStore.cjs');
+  const store = createStore(resolveLibraryFile([__dirname]).file);
   middlewares.use('/api/library', (req, res) => {
     const kind = new URL(req.url || '/', 'http://localhost').searchParams.get('kind') || '';
     res.setHeader('Cache-Control', 'no-store');

@@ -33,10 +33,11 @@ import { loadFolderSequences, scanImageSequences } from './seqScan';
 import type { VfxSequence } from '../vfxStudio/types/vfx';
 import { thumbnailCache } from '../vfxStudio/utils/lruMediaCache';
 import { ThumbCard } from './ThumbCard';
-import { canPickDirectory, loadLibraryPacks, pickLibraryRoot, saveLibraryPacks } from './rootStore';
-import { isMultiRoot, isReachable, nameMembers, relationTo, rootOf } from './packSet';
+import { canPickDirectory, loadLibraryHome, loadLibraryPacks, pickLibraryRoot, saveLibraryHome, saveLibraryPacks } from './rootStore';
+import { MultiRoot, isMultiRoot, isReachable, nameMembers, relationTo, rootOf } from './packSet';
+import { resetBackend } from './sharedLibrary';
 import { SpineImportDialog } from './SpineImportDialog';
-import { PackPickDialog, PacksDialog, type PackCandidate, type PackRow } from './PacksDialog';
+import { AddPackDialog, PackPickDialog, PacksDialog, type PackCandidate, type PackRow } from './PacksDialog';
 import {
   ensurePermission,
   getSourceModified,
@@ -128,6 +129,19 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   /** Imported pack folders; the library root is the pack itself when there is one, a MultiRoot otherwise. */
   const [packs, setPacks] = useState<FileSystemDirectoryHandle[]>([]);
   const packsRef = useRef<FileSystemDirectoryHandle[]>([]);
+  /** The Library folder (every folder in it is a pack) and the packs imported from elsewhere. */
+  const [home, setHome] = useState<FileSystemDirectoryHandle | null>(null);
+  const homeRef = useRef<FileSystemDirectoryHandle | null>(null);
+  const extrasRef = useRef<FileSystemDirectoryHandle[]>([]);
+  const homeKidsRef = useRef<Set<FileSystemDirectoryHandle>>(new Set());
+  const [addPackOpen, setAddPackOpen] = useState(false);
+  /** The Library folder's path on disk (desktop app). */
+  const [homeAbs, setHomeAbs] = useState('');
+  useEffect(() => {
+    const n = getNative();
+    if (!home || !n?.libraryHome) return setHomeAbs('');
+    void n.libraryHome().then((p) => setHomeAbs(p || ''));
+  }, [home, root]);
   const [packsOpen, setPacksOpen] = useState(false);
   const [packCandidates, setPackCandidates] = useState<{ from: string; list: PackCandidate[] } | null>(null);
   const [missingPacks, setMissingPacks] = useState<Set<FileSystemDirectoryHandle>>(new Set());
@@ -347,18 +361,45 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     }
   }, [kind, loadData]);
 
-  /** Opens the library on this list of packs (saved for next time) and scans it. */
-  const openPacks = useCallback(
-    async (list: FileSystemDirectoryHandle[], rescan = true) => {
-      packsRef.current = list;
-      setPacks(list);
-      await saveLibraryPacks(kind, list);
-      const r = rootOf(list);
+  /** Folders in the Library folder (each is a pack), by name. */
+  const listHome = async (h: FileSystemDirectoryHandle): Promise<FileSystemDirectoryHandle[]> => {
+    const out: FileSystemDirectoryHandle[] = [];
+    for await (const e of (h as unknown as { values(): AsyncIterable<FileSystemHandle> }).values()) {
+      if (e.kind === 'directory' && !e.name.startsWith('_') && !e.name.startsWith('.')) out.push(e as FileSystemDirectoryHandle);
+    }
+    return out.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  };
+
+  /**
+   * Opens the library: every folder of the Library folder plus the packs imported from elsewhere (saved for next
+   * time), then scans it. keepView keeps the open folder and selection (Rescan).
+   */
+  const openLibrary = useCallback(
+    async (h: FileSystemDirectoryHandle | null, extras: FileSystemDirectoryHandle[], rescan = true, keepView = false) => {
+      const kids = h ? await listHome(h).catch(() => []) : [];
+      const ex: FileSystemDirectoryHandle[] = [];
+      for (const e of extras) {
+        // a pack that is inside the Library folder is listed with it already
+        if (h && (await relationTo(e, [h]))?.kind) continue;
+        ex.push(e);
+      }
+      homeRef.current = h;
+      extrasRef.current = ex;
+      homeKidsRef.current = new Set(kids);
+      setHome(h);
+      const all = [...kids, ...ex];
+      packsRef.current = all;
+      setPacks(all);
+      await saveLibraryPacks(kind, ex);
+      await saveLibraryHome(kind, h);
+      const r = h ? (new MultiRoot('Library', nameMembers(all)) as unknown as FileSystemDirectoryHandle) : rootOf(ex);
       scanToken.current++;
       setRoot(r);
-      setFolder('');
-      setSelectedId(null);
-      setAssets([]);
+      if (!keepView) {
+        setFolder('');
+        setSelectedId(null);
+        setAssets([]);
+      }
       if (!r) {
         setData(EMPTY_DATA);
         setAccess('none');
@@ -369,33 +410,89 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     },
     [kind, scan]
   );
+  const openPacks = useCallback((list: FileSystemDirectoryHandle[], rescan = true) => openLibrary(homeRef.current, list, rescan), [openLibrary]);
+  /** Rescan: with a Library folder its folder list is read again (packs added in Explorer show up). */
+  const rescanLibrary = useCallback(() => {
+    if (homeRef.current) return openLibrary(homeRef.current, extrasRef.current, true, true);
+    if (root) return scan(root);
+  }, [openLibrary, root, scan]);
+
+  /** The Library folder's path on disk (Electron), found from its handle: tags are kept in <Library>/_library. */
+  const linkHomeOnDisk = async (h: FileSystemDirectoryHandle, ask: boolean): Promise<boolean> => {
+    const n = getNative();
+    if (!n?.setLibraryHome) return true;
+    let abs: string | null = null;
+    if (n.locateFolder) {
+      const sample: string[] = [];
+      try {
+        for await (const name of (h as unknown as { keys(): AsyncIterable<string> }).keys()) {
+          sample.push(name);
+          if (sample.length >= 12) break;
+        }
+      } catch {
+        /* no access */
+      }
+      abs = await n.locateFolder(h.name, sample, [getAbsRoot(kind), ...absHistory()].filter(Boolean)).catch(() => null);
+    }
+    if (!abs && !ask) return false;
+    const res = await n.setLibraryHome(abs ?? undefined);
+    if (!res) return false;
+    resetBackend();
+    rememberAbs(res.home);
+    if (res.copiedFrom) {
+      const msg = `Tags copied into ${res.file} (the old file is kept).`;
+      setToast(msg);
+      window.setTimeout(() => setToast((t) => (t === msg ? null : t)), 7000);
+    }
+    return true;
+  };
+
+  /** Choose the Library folder: every folder in it becomes a pack. */
+  const chooseHome = useCallback(async () => {
+    try {
+      const h = await pickLibraryRoot();
+      if (!(await linkHomeOnDisk(h, true))) return;
+      await openLibrary(h, extrasRef.current);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      setError(errorText(err));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openLibrary]);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const saved = await loadLibraryPacks(kind);
+      const [h, saved] = await Promise.all([loadLibraryHome(kind), loadLibraryPacks(kind)]);
       if (cancelled) return;
-      const r = rootOf(saved);
-      if (!r) {
+      if (!h && saved.length === 0) {
         setAccess('none');
         return;
       }
+      homeRef.current = h;
+      extrasRef.current = saved;
+      setHome(h);
+      const probe = h ?? rootOf(saved)!;
+      setRoot(h ? null : probe);
       packsRef.current = saved;
       setPacks(saved);
-      setRoot(r);
-      const perm = await queryPermission(r, 'readwrite');
+      const perm = await queryPermission(probe, 'readwrite');
       if (cancelled) return;
       if (perm === 'granted') {
-        setAccess('ready');
-        void scan(r);
+        // the app keeps the Library folder's path for the shared file: set it again if it is missing
+        const n = getNative();
+        if (h && n?.libraryHome && !(await n.libraryHome())) await linkHomeOnDisk(h, false);
+        await openLibrary(h, saved);
       } else {
+        if (h) setRoot(h);
         setAccess('needs-permission');
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [kind, scan]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kind, openLibrary]);
 
   // Packs whose folder was moved or deleted outside the app.
   useEffect(() => {
@@ -431,10 +528,19 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   /** Adds folders as packs; folders already in the library (or inside a pack) are skipped and reported. */
   const addPacks = useCallback(
     async (dirs: FileSystemDirectoryHandle[]) => {
-      const list = [...packsRef.current];
+      const list = [...extrasRef.current];
       const added: string[] = [];
       const skipped: string[] = [];
       for (const d of dirs) {
+        const inHome = homeRef.current ? await relationTo(d, [homeRef.current]) : null;
+        if (inHome?.kind === 'same' || inHome?.kind === 'inside') {
+          skipped.push(`${d.name} (already in the Library folder)`);
+          continue;
+        }
+        if (inHome?.kind === 'contains') {
+          skipped.push(`${d.name} (holds the Library folder)`);
+          continue;
+        }
         const rel = await relationTo(d, list);
         if (rel?.kind === 'same') skipped.push(`${d.name} (already imported)`);
         else if (rel?.kind === 'inside') skipped.push(`${d.name} (inside ${rel.pack.name})`);
@@ -481,7 +587,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   const removePack = useCallback(
     async (h: FileSystemDirectoryHandle) => {
-      await openPacks(packsRef.current.filter((x) => x !== h));
+      await openPacks(extrasRef.current.filter((x) => x !== h));
     },
     [openPacks]
   );
@@ -505,18 +611,17 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const chooseFolder = importPacks;
 
   const reconnect = useCallback(async () => {
-    if (!root) return;
-    if (await ensurePermission(root, 'readwrite')) {
-      setAccess('ready');
-      await scan(root);
-    } else {
-      setError('Read/write permission to the folder was not granted.');
+    const targets = [...(homeRef.current ? [homeRef.current] : []), ...extrasRef.current];
+    if (targets.length === 0) return;
+    for (const t of targets) {
+      if (!(await ensurePermission(t, 'readwrite'))) return setError(`Read/write permission to ${t.name} was not granted.`);
     }
-  }, [root, scan]);
+    await openLibrary(homeRef.current, extrasRef.current);
+  }, [openLibrary]);
 
   const forgetFolder = useCallback(async () => {
-    await openPacks([]);
-  }, [openPacks]);
+    await openLibrary(null, []);
+  }, [openLibrary]);
 
   // ---------- Tags (saved to <root>/_library/library.json) ----------
   const commitData = useCallback(
@@ -820,7 +925,12 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       const job = (async () => {
         if (isMultiRoot(handle)) {
           const map: Record<string, string> = {};
+          const homeAbs = homeRef.current ? ((await n.libraryHome?.().catch(() => '')) ?? '') : '';
           for (const m of handle.members) {
+            if (homeAbs && homeKidsRef.current.has(m.handle)) {
+              map[m.name] = joinAbs(homeAbs, [m.handle.name]);
+              continue;
+            }
             const hints = [absPacksRef.current[m.name] ?? '', ...Object.values(map), ...absHistory()].filter(Boolean);
             const found = await n.locateFolder!(m.handle.name, await sampleOf(m.handle), hints).catch(() => null);
             if (found) {
@@ -1079,6 +1189,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       items: count.get(m.name)?.items ?? 0,
       tagged: count.get(m.name)?.tagged ?? 0,
       missing: missingPacks.has(m.handle),
+      inLibrary: homeKidsRef.current.has(m.handle),
     }));
   }, [root, packs, everyItem, data.items, absPacks, absRoot, missingPacks]);
   /** What the grid shows: spine thumbnails + sequences/images (all with Show all, else only tagged ones). */
@@ -1727,7 +1838,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       { n: 2, title: 'Render Queue', body: `Click Render all. WebM thumbnails loop forever and keep the ${kindLabel} aspect ratio.` },
       { n: 3, title: 'Rescan library', body: 'Come back to this tab: thumbnails appear and can be tagged and searched.' },
     ];
-    const reconnectName = isMultiRoot(root) ? `${packs.length} packs` : absRoot || root?.name || '';
+    const reconnectName = home ? home.name : isMultiRoot(root) ? `${packs.length} packs` : absRoot || root?.name || '';
     return (
       <div
         onDragOver={(e) => {
@@ -1744,12 +1855,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           ) : (
             <>
               <div>
-                <h2 style={{ margin: '0 0 8px', fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 26 }}>Import your {kindLabel} packs</h2>
+                <h2 style={{ margin: '0 0 8px', fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 26 }}>Set up your {kindLabel} library</h2>
                 <p style={{ margin: 0, color: '#94A3B8', fontSize: 14, lineHeight: 1.55 }}>
                   {access === 'needs-permission' ? (
                     <>The saved folder needs read/write permission again after restarting the app. </>
                   ) : null}
-                  Pick a pack folder, or a folder that holds several packs to import them all at once (you can also drop folders here).
+                  Choose your <b style={{ color: '#E2E8F0' }}>Library folder</b> (for example D:\SPINE\Library): every folder in it is a pack, and new packs are added there.
+                  Packs stored somewhere else can be imported as they are.{' '}
                   Thumbnails are saved next to the source files in <span style={{ fontFamily: monoFont, color: '#CBD5E1' }}>_thumbs</span>, tags are saved in{' '}
                   <span style={{ fontFamily: monoFont, color: '#CBD5E1' }}>{savedWhere}</span>
                   {savedWhere === '_library/library.json' ? '. Nothing is stored outside this folder.' : ' (one library for every folder) and in _library/vfx-meta.json of each pack.'}
@@ -1757,7 +1869,10 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
               </div>
               {canPickDirectory() ? (
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-                  <button type="button" className="lib-btn" onClick={() => void chooseFolder()} style={{ padding: '11px 20px', background: '#F97316', border: 0, borderRadius: 10, color: '#0B0D11', fontSize: 14, fontWeight: 700 }}>
+                  <button type="button" className="lib-btn" onClick={() => void chooseHome()} style={{ padding: '11px 20px', background: '#F97316', border: 0, borderRadius: 10, color: '#0B0D11', fontSize: 14, fontWeight: 700 }}>
+                    Choose Library folder…
+                  </button>
+                  <button type="button" className="lib-btn" onClick={() => void chooseFolder()} style={{ padding: '11px 20px', background: '#171B24', border: '1px solid rgba(255,255,255,.14)', borderRadius: 10, color: '#E2E8F0', fontSize: 14, fontWeight: 600 }}>
                     Import packs…
                   </button>
                   {access === 'needs-permission' && root && (
@@ -1966,11 +2081,11 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#4ADE80' }} />
         <span>Connected</span>
         <span style={{ fontFamily: mono, color: '#CBD5E1', padding: '5px 10px', background: '#171B24', border, borderRadius: 6 }}>
-          {isMultiRoot(root) ? rootName : absRoot || rootName || 'Library root'}
+          {home ? `${homeAbs || home.name} · ${packs.length} packs` : isMultiRoot(root) ? rootName : absRoot || rootName || 'Library root'}
         </span>
         <button
           type="button"
-          onClick={() => root && void scan(root)}
+          onClick={() => void rescanLibrary()}
           disabled={scanning}
           style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 6, color: '#E2E8F0', fontSize: 12, fontWeight: 600 }}
         >
@@ -3240,6 +3355,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         <PacksDialog
           rows={packRows}
           canExplore={!!native}
+          home={home ? { name: home.name, path: homeAbs } : null}
+          onChooseHome={() => void chooseHome()}
+          onAddPack={home && native?.addPack && homeAbs ? () => setAddPackOpen(true) : undefined}
           onClose={() => setPacksOpen(false)}
           onImport={() => void importPacks()}
           onDrop={(e) => void dropPacks(e)}
@@ -3249,6 +3367,23 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           }}
           onExplore={(r) => void revealInExplorer(r.name ? [r.name] : [])}
           onRemove={(r) => void removePack(r.handle)}
+        />
+      )}
+      {addPackOpen && native && (
+        <AddPackDialog
+          native={native}
+          homePath={homeAbs}
+          onClose={() => setAddPackOpen(false)}
+          onAdded={() => void rescanLibrary()}
+          onOpenJsonPreview={
+            onOpenJsonPreview
+              ? () => {
+                  setAddPackOpen(false);
+                  setPacksOpen(false);
+                  onOpenJsonPreview();
+                }
+              : undefined
+          }
         />
       )}
       {packCandidates && (

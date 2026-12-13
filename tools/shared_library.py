@@ -1,6 +1,8 @@
 """The shared library used by the app (see src/library/sharedLibrary.ts).
 
-  library-data/library.json            {version, libraries: {vfx: LibraryData, animation: LibraryData}}
+  <Library>/_library/spinestage-library.json   {version, libraries: {vfx: LibraryData, animation: LibraryData}}
+      (the Library folder is set in the app, kept in %APPDATA%/SpineStage Studio/spinestage-settings.json;
+       until then the older library-data/library.json of this project is used: same rules as electron/libraryStore.cjs)
   <pack>/_library/vfx-meta.json        {version, packId, name, items: {id in pack: ["Folder/Tag"]}, labels}
 
 Spine item ids (asset UUID from _thumbs/meta.json) are the same everywhere. PNG sequence ids hold a folder path, so
@@ -14,8 +16,24 @@ import json, os, shutil, sys, time, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-DATA_DIR = os.path.join(REPO, 'library-data')
-CENTRAL = os.path.join(DATA_DIR, 'library.json')
+
+
+def _central_file():
+    if os.environ.get('SPINESTAGE_LIBRARY_DIR'):
+        return os.path.join(os.path.abspath(os.environ['SPINESTAGE_LIBRARY_DIR']), 'library.json')
+    appdata = os.environ.get('APPDATA') or os.path.join(os.path.expanduser('~'), 'AppData', 'Roaming')
+    try:
+        with open(os.path.join(appdata, 'SpineStage Studio', 'spinestage-settings.json'), encoding='utf-8') as f:
+            home = json.load(f).get('libraryHome') or ''
+    except (OSError, ValueError):
+        home = ''
+    if home and os.path.isabs(home) and os.path.isdir(home):
+        return os.path.join(home, '_library', 'spinestage-library.json')
+    return os.path.join(REPO, 'library-data', 'library.json')
+
+
+CENTRAL = _central_file()
+DATA_DIR = os.path.dirname(CENTRAL)
 VFXS_ROOT = 'C:/Users/imglo/Downloads/VFXs'
 # other folders that hold packs (sorted packs moved out of VFXs)
 EXTRA_ROOTS = ['D:/SPINE/Library']

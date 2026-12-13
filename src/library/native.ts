@@ -14,6 +14,13 @@ export interface SpinestageNative {
   libraryRead?(kind: string): Promise<string | null>;
   libraryWrite?(kind: string, text: string): Promise<boolean>;
   libraryPath?(): Promise<string>;
+  /** The Library folder ('' until chosen) and choosing it: the shared file moves into it. */
+  libraryHome?(): Promise<string>;
+  setLibraryHome?(p?: string): Promise<{ file: string; home: string; copiedFrom: string | null } | null>;
+  nextPackName?(): Promise<string | null>;
+  pickPackSource?(): Promise<PackSource | null>;
+  addPack?(o: { source: string; name?: string; move?: boolean }): Promise<AddPackResult>;
+  onAddPackProgress?(cb: (p: { done: number; total: number }) => void): () => void;
   /** Import to Spine (desktop app with Python 3 and Spine installed). */
   spineEnv?(spineExe?: string): Promise<SpineEnv>;
   spineInfo?(file: string, spineExe?: string): Promise<SpineResult>;
@@ -101,4 +108,23 @@ export function rememberAbs(p: string): void {
 export function joinAbs(root: string, rel: string[]): string {
   const sep = root.includes('\\') ? '\\' : '/';
   return [root.replace(/[\\/]+$/, ''), ...rel].join(sep);
+}
+
+export interface PackSource {
+  path: string;
+  name: string;
+  skeletons: number;
+  missing: number;
+  files: number;
+  bytes: number;
+}
+
+export interface AddPackResult {
+  ok: boolean;
+  error?: string;
+  name?: string;
+  path?: string;
+  skeletons?: number;
+  missingThumbs?: number;
+  files?: number;
 }

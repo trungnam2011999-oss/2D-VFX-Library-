@@ -1,21 +1,78 @@
 const { app, BrowserWindow, Menu, dialog, ipcMain, shell, nativeImage } = require('electron');
 const fs = require('fs');
 const path = require('path');
-const { findDataDir, createStore } = require('./libraryStore.cjs');
+const { findDataDir, createStore, resolveLibraryFile, setLibraryHome } = require('./libraryStore.cjs');
 const { locateFolder } = require('./locateFolder.cjs');
 const spineTools = require('./spineTools.cjs');
 
-// The shared library: library-data/library.json in the project folder that holds this app (see libraryStore.cjs).
+// Same app data folder for every build (packaged builds already use the product name).
+app.setPath('userData', path.join(app.getPath('appData'), 'SpineStage Studio'));
+
+// The shared library: <Library>/_library/spinestage-library.json (see libraryStore.cjs).
+const starts = () => [path.dirname(process.execPath), app.getAppPath()];
 let store = null;
-const getStore = () =>
-  store || (store = createStore(findDataDir([path.dirname(process.execPath), app.getAppPath()])));
+let storeWhere = null;
+const getStore = () => {
+  if (!store) {
+    storeWhere = resolveLibraryFile(starts());
+    store = createStore(storeWhere.file);
+  }
+  return store;
+};
 ipcMain.handle('library:path', () => getStore().file);
+ipcMain.handle('library:home', () => {
+  getStore();
+  return storeWhere.home;
+});
+/** Pick (or pass) the Library folder; the shared file moves there (copied once). */
+ipcMain.handle('library:set-home', async (e, given) => {
+  let home = typeof given === 'string' && path.isAbsolute(given) ? given : null;
+  if (!home) {
+    const win = BrowserWindow.fromWebContents(e.sender);
+    const r = await dialog.showOpenDialog(win, { title: 'Choose the Library folder (it holds the packs)', properties: ['openDirectory', 'createDirectory'] });
+    if (r.canceled || !r.filePaths[0]) return null;
+    home = r.filePaths[0];
+  }
+  const res = setLibraryHome(home, starts());
+  store = null;
+  getStore();
+  return res;
+});
 ipcMain.handle('library:read', (_e, kind) => getStore().read(kind));
 ipcMain.handle('library:write', (_e, kind, text) => getStore().write(kind, text));
 
+// ---------- Add pack (into the Library folder) ----------
+const packOps = require('./packOps.cjs');
+const homeNow = () => {
+  getStore();
+  return storeWhere.home;
+};
+ipcMain.handle('library:next-pack-name', () => (homeNow() ? packOps.nextPackName(homeNow()) : null));
+ipcMain.handle('library:pick-source', async (e) => {
+  const win = BrowserWindow.fromWebContents(e.sender);
+  const r = await dialog.showOpenDialog(win, { title: 'Folder of VFX to add as a pack', properties: ['openDirectory'] });
+  if (r.canceled || !r.filePaths[0]) return null;
+  const p = r.filePaths[0];
+  return { path: p, name: path.basename(p), ...packOps.countSkeletons(p) };
+});
+ipcMain.handle('library:add-pack', async (e, o) => {
+  const home = homeNow();
+  if (!home) return { ok: false, error: 'Choose the Library folder first.' };
+  if (!o || !isAbs(o.source) || !fs.existsSync(o.source)) return { ok: false, error: 'Pick the folder to add.' };
+  try {
+    const r = await packOps.addPack(home, o, (p) => {
+      if (!e.sender.isDestroyed()) e.sender.send('library:add-progress', p);
+    });
+    if (r.movedAcrossDrives) await shell.trashItem(path.resolve(o.source));
+    return { ok: true, ...r };
+  } catch (err) {
+    return { ok: false, error: String(err && err.message ? err.message : err) };
+  }
+});
+
 // ---------- Import to Spine (tools/spine_merge.py + Spine CLI) ----------
-// library-data/library.json -> the project folder that holds tools/
-const projectDir = () => path.dirname(path.dirname(getStore().file));
+// The project folder (with tools/) when the app runs from inside it; the packaged copy is used otherwise.
+const projectDir = () => path.dirname(findDataDir(starts()));
 const isAbs = (p) => typeof p === 'string' && path.isAbsolute(p);
 ipcMain.handle('spine:env', (_e, spineExe) => spineTools.env(projectDir(), spineExe));
 ipcMain.handle('spine:info', (e, file, spineExe) => {

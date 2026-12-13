@@ -50,6 +50,11 @@ const EMPTY = (): LibraryData => ({ version: 1, tags: [], items: {}, labels: {} 
 
 let backendPromise: Promise<Backend | null> | null = null;
 
+/** Forget the cached backend (the shared file moved: Library folder changed). */
+export function resetBackend(): void {
+  backendPromise = null;
+}
+
 /** The shared store, or null (plain static page / tests): then each root keeps its own _library/library.json. */
 export function getBackend(): Promise<Backend | null> {
   if (backendPromise) return backendPromise;
