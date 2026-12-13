@@ -217,45 +217,29 @@ export function SeqEditor({ seq, root, isActive, existingNames, onChanged, onClo
           </div>
         </>
       ) : (
-      <div style={{ height: 60, flex: 'none', boxSizing: 'border-box', padding: '0 18px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: '1px solid rgba(var(--ov),.08)' }}>
-        <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 16 }}>Edit</span>
-        <span title={seq.relativePath} style={{ flex: 1, minWidth: 0, fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+      <div className="fx2" style={{ height: 56, flex: 'none', boxSizing: 'border-box', padding: '0 16px', display: 'flex', alignItems: 'center', gap: 8, borderBottom: '1px solid var(--d-line)' }}>
+        <b style={{ fontWeight: 600, fontSize: 16 }}>Edit</b>
+        <span title={seq.relativePath} style={{ flex: 1, minWidth: 0, color: 'var(--d-ink2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {seq.name}
         </span>
         {edited && (
-          <span title="This sequence has unsaved edits" style={{ padding: '2px 8px', borderRadius: 6, background: 'rgba(245,158,11,.18)', border: '1px solid rgba(245,158,11,.45)', color: 'var(--c-fcd34d)', fontSize: 11, fontWeight: 700 }}>
+          <span title="This sequence has unsaved edits" style={{ padding: '2px 8px', borderRadius: 999, background: 'color-mix(in srgb, var(--d-orange) 16%, transparent)', color: 'var(--d-orange)', fontSize: 11.5, fontWeight: 500 }}>
             Edited
           </span>
         )}
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close Edit"
-          title="Close Edit (preview goes back to full width)"
-          className="lib-btn"
-          style={{ display: 'flex', padding: 6, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', borderRadius: 8, color: 'var(--c-e2e8f0)' }}
-        >
-          <X style={{ width: 14, height: 14 }} />
+        <button type="button" className="fx2-btn icon" onClick={onClose} aria-label="Close Edit" title="Close Edit (preview goes back to full width)">
+          <X />
         </button>
       </div>
       )}
-      <div role="tablist" style={{ flex: 'none', display: 'flex', alignItems: 'center', padding: '0 10px', marginTop: split ? 10 : 0, borderBottom: '1px solid rgba(var(--ov),.08)' }}>
-        {TABS.map((t) => {
-          const on = tab === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={on}
-              onClick={() => setTab(t.id)}
-              className="lib-tab"
-              style={{ flex: 1, textAlign: 'center', padding: split ? '11px 0' : '10px 0', fontSize: 13, fontWeight: on ? 700 : 600, color: on ? 'var(--ink-hi)' : 'var(--c-94a3b8)', background: 'transparent', border: 0, borderBottom: `2px solid ${on ? 'var(--c-f97316)' : 'transparent'}` }}
-            >
+      <div role="tablist" className="fx2" style={{ flex: 'none', padding: '10px 16px 4px' }}>
+        <div className="fx2-seg" style={{ display: 'flex' }}>
+          {TABS.map((t) => (
+            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} aria-pressed={tab === t.id} style={{ flex: 1 }} onClick={() => setTab(t.id)}>
               {t.label}
             </button>
-          );
-        })}
+          ))}
+        </div>
       </div>
       {error && (
         <div className="px-3 py-1.5 text-xs text-[var(--c-fca5a5)] bg-[var(--c-ef4444)]/10 flex gap-2">

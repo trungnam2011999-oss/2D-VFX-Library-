@@ -147,6 +147,8 @@ export interface ExternalPlayback {
   loop: boolean;
   bg: string;
   seek?: { frame: number; nonce: number };
+  /** Compare (spec 10): split position in % (left = original, right = edited); null/undefined = off. */
+  compare?: number | null;
 }
 
 // Board (SeqEdit) styles for the Edit panel tools.
@@ -200,6 +202,16 @@ const DEFAULT_SPINE = (): SpineTransformOptions => ({
   trimIn: 0,
   trimOut: -1,
 });
+
+/** On/off switch at the head of an effect section (spec 9). */
+function FxSwitch({ on, onToggle, label }: { on: boolean; onToggle: () => void; label: string }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} aria-label={`${label} on or off`} className={`fx2-switch${on ? ' on' : ''}`} onClick={onToggle}>
+      <i />
+    </button>
+  );
+}
+type FxSection = 'color' | 'gradient' | 'clean' | 'alpha' | 'size' | 'resample';
 
 const TINT_SWATCHES = ['#EF4444', '#F97316', '#EAB308', '#4ADE80', '#38BDF8', '#8B5CF6', '#EC4899'];
 
@@ -339,6 +351,46 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
     useCustomCanvas: false,
   });
   const [frameOps, setFrameOps] = useState<FrameEditOp[]>([]);
+  // Effect switches: turning a section off stashes its values and puts it back to neutral,
+  // so it is neither applied, exported nor saved in a preset; turning it on restores them.
+  const [fxStash, setFxStash] = useState<Partial<Record<FxSection, unknown>>>({});
+  const fxOn = (k: FxSection) => !(k in fxStash);
+  const toggleFx = (k: FxSection) => {
+    if (k in fxStash) {
+      const v = fxStash[k] as never;
+      if (k === 'color') setColor((c) => ({ ...c, ...(v as Partial<ColorAdjustments>) }));
+      else if (k === 'gradient') setColor((c) => ({ ...c, gradientMap: v }));
+      else if (k === 'alpha') setSpine((sp) => ({ ...sp, alphaCleanup: v }));
+      else if (k === 'size' || k === 'resample') setSize((sz) => ({ ...sz, ...(v as Partial<SizeAdjustments>) }));
+      else if (k === 'clean') setFrameOps(v);
+      setFxStash(({ [k]: _drop, ...rest }) => rest);
+      return;
+    }
+    let stash: unknown;
+    if (k === 'color') {
+      const { gradientMap: _g, ...rest } = color;
+      stash = rest;
+      const { gradientMap: _n, ...neutral } = DEFAULT_COLOR();
+      setColor((c) => ({ ...c, ...neutral }));
+    } else if (k === 'gradient') {
+      stash = color.gradientMap;
+      setColor((c) => ({ ...c, gradientMap: { ...c.gradientMap, enabled: false } }));
+    } else if (k === 'alpha') {
+      stash = spine.alphaCleanup;
+      setSpine((sp) => ({ ...sp, alphaCleanup: 'none' }));
+    } else if (k === 'size') {
+      stash = { width: size.width, height: size.height, scalePercent: size.scalePercent, useCustomCanvas: size.useCustomCanvas, canvasWidth: size.canvasWidth, canvasHeight: size.canvasHeight };
+      setSize((sz) => ({ ...sz, width: spine.trimBounds?.width || naturalSize.width || sz.width, height: spine.trimBounds?.height || naturalSize.height || sz.height, scalePercent: 100, useCustomCanvas: false }));
+    } else if (k === 'resample') {
+      stash = { resampleFilter: size.resampleFilter, pixelated: size.pixelated };
+      setSize((sz) => ({ ...sz, resampleFilter: 'lanczos', pixelated: false }));
+    } else {
+      stash = frameOps;
+      setFrameOps(makeDefaultFrameOps(sequence?.frames.length ?? 0));
+    }
+    setFxStash((m) => ({ ...m, [k]: stash }));
+  };
+  const offCls = (k: FxSection) => (fxOn(k) ? undefined : 'fx2-fxoff');
 
   const [history, setHistory] = useState<EditorSnapshot[]>([]);
   const [historyIdx, setHistoryIdx] = useState(-1);
@@ -798,6 +850,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
   // Main live Canvas render loop
   const bgOverride = toolsOnly && externalPlayback?.bg.startsWith('#') ? externalPlayback.bg : null;
+  const cmpPos = toolsOnly ? externalPlayback?.compare ?? null : null;
+  const cmpCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [stageTick, setStageTick] = useState(0);
   useEffect(() => {
     const el = stageContainerRef.current;
@@ -930,7 +984,30 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
     ctx.save();
     if (blendMode === 'additive') ctx.globalCompositeOperation = 'lighter';
     else if (blendMode === 'screen') ctx.globalCompositeOperation = 'screen';
-    ctx.drawImage(processed, drawX, drawY, drawW, drawH);
+    if (cmpPos != null && !showBeforeOriginal) {
+      // Keep the edited frame before the shared offscreen canvas is reused for the original.
+      const copy = cmpCanvasRef.current ?? (cmpCanvasRef.current = document.createElement('canvas'));
+      copy.width = processed.width;
+      copy.height = processed.height;
+      copy.getContext('2d')!.drawImage(processed, 0, 0);
+      const { canvas: orig } = renderEntryToOffscreen(decodedEntry, null, 0, 0, true);
+      const os = Math.min((cssW - pad * 2) / Math.max(1, orig.width), (cssH - pad * 2) / Math.max(1, orig.height)) * zoom;
+      const ow = orig.width * os;
+      const oh = orig.height * os;
+      const cut = (cssW * cmpPos) / 100;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, cut, cssH);
+      ctx.clip();
+      ctx.drawImage(orig, (cssW - ow) / 2 + pan.x, (cssH - oh) / 2 + pan.y, ow, oh);
+      ctx.restore();
+      ctx.beginPath();
+      ctx.rect(cut, 0, cssW - cut, cssH);
+      ctx.clip();
+      ctx.drawImage(copy, drawX, drawY, drawW, drawH);
+    } else {
+      ctx.drawImage(processed, drawX, drawY, drawW, drawH);
+    }
     ctx.restore();
 
     // 4. Pixel Grid when zoomed >= 4x or toggled
@@ -1057,6 +1134,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
     bgOverride,
     stageTick,
     stageHost,
+    cmpPos,
   ]);
 
   // Canvas interactions: Wheel Zoom, Space/Middle Pan, Eyedropper sample
@@ -2294,7 +2372,10 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
               {/* Change Color */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={bTitle}>Change Color</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <FxSwitch on={fxOn('color')} onToggle={() => toggleFx('color')} label="Change Color" />
+                  <span style={bTitle}>Change Color</span>
+                </span>
                 <div style={bSegWrap}>
                   {(['tint', 'multiply', 'screen'] as TintBlendMode[]).map((m) => (
                     <button key={m} type="button" onClick={() => setColor((c) => ({ ...c, tintBlendMode: m }))} style={bSeg(color.tintBlendMode === m)}>
@@ -2304,6 +2385,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 </div>
               </div>
 
+              <div className={offCls('color')} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {/* Swatches + Hex */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <button
@@ -2455,7 +2537,14 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 )}
               </div>
 
+              </div>
+
               {/* Channel-Aware Gradient Remap + Eyedropper */}
+              <span style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}>
+                <FxSwitch on={fxOn('gradient')} onToggle={() => toggleFx('gradient')} label="Gradient Remap" />
+                <span style={bTitle}>Gradient Remap</span>
+              </span>
+              <div className={offCls('gradient')}>
               <GradientRemapControl
                 value={color.gradientMap}
                 onChange={(nextGm) => setColor((c) => ({ ...c, gradientMap: nextGm }))}
@@ -2463,6 +2552,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 onToggleEyedropper={() => setEyedropperActive((v) => !v)}
                 pickedHexFromCanvas={pickedHex}
               />
+              </div>
             </>
           )}
 
@@ -2550,7 +2640,11 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
               {/* Alpha Halo / PMA Cleanup */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                <span style={bLabel}>Alpha Edge</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <FxSwitch on={fxOn('alpha')} onToggle={() => toggleFx('alpha')} label="Alpha Edge" />
+                  <span style={bTitle}>Alpha Edge</span>
+                </span>
+                <span className={offCls('alpha')}>
                 <label
                   title={ALPHA_LABELS[spine.alphaCleanup][1]}
                   className="lib-btn"
@@ -2572,23 +2666,27 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     ))}
                   </select>
                 </label>
+                </span>
               </div>
 
               {/* Clean frames: duplicate / empty frame scan */}
               <div style={bSection}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={bTitle}>Clean frames</span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <FxSwitch on={fxOn('clean')} onToggle={() => toggleFx('clean')} label="Clean frames" />
+                    <span style={bTitle}>Clean frames</span>
+                  </span>
                   <button
                     type="button"
                     onClick={() => void handleScanFrames()}
-                    disabled={frameScan === 'scanning'}
+                    disabled={frameScan === 'scanning' || !fxOn('clean')}
                     className="lib-btn"
                     style={{ height: 28, padding: '0 10px', borderRadius: 7, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.14)', color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600 }}
                   >
                     {frameScan === 'scanning' ? 'Scanning…' : 'Scan dupes / empty'}
                   </button>
                 </div>
-                {frameScan && frameScan !== 'scanning' && (
+                {fxOn('clean') && frameScan && frameScan !== 'scanning' && (
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                     {frameScan.dupes.length === 0 && frameScan.empty.length === 0 && (
                       <span style={{ fontSize: 12, color: 'var(--c-86efac)' }}>No duplicate or empty frames.</span>
@@ -2647,7 +2745,10 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
           {showTab('size') && (
             <div style={toolsOnly ? { display: 'flex', flexDirection: 'column', gap: 10 } : bSection}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                <span style={bTitle}>Change Size</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <FxSwitch on={fxOn('size')} onToggle={() => toggleFx('size')} label="Change Size" />
+                  <span style={bTitle}>Change Size</span>
+                </span>
                 <div style={bSegWrap}>
                   {[50, 75, 100, 150].map((pct) => (
                     <button
@@ -2670,6 +2771,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 </div>
               </div>
 
+              <div className={offCls('size')} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <label style={{ ...bField, flex: 1, minWidth: 0 }}>
                   <span style={{ color: 'var(--c-94a3b8)' }}>W</span>
@@ -2725,9 +2827,13 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 </label>
               </div>
 
+              </div>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                <span style={bLabel}>Resample</span>
-                <div style={bSegWrap}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <FxSwitch on={fxOn('resample')} onToggle={() => toggleFx('resample')} label="Resample" />
+                  <span style={bTitle}>Resample</span>
+                </span>
+                <div style={bSegWrap} className={offCls('resample')}>
                   {(['lanczos', 'nearest'] as ResampleFilter[]).map((rf) => (
                     <button
                       key={rf}
@@ -2742,6 +2848,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 </div>
               </div>
 
+              <div className={offCls('size')} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ ...bLabel, marginRight: 'auto' }}>Snap for GPU</span>
                 <button
@@ -2828,6 +2935,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     {finalOutW}×{finalOutH}
                   </span>
                 </div>
+              </div>
               </div>
             </div>
           )}
