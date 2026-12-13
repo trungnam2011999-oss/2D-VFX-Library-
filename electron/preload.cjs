@@ -37,6 +37,7 @@ contextBridge.exposeInMainWorld('spinestageNative', {
   spineInfo: (file, spineExe) => ipcRenderer.invoke('spine:info', file, spineExe),
   spineImport: (opts, spineExe) => ipcRenderer.invoke('spine:import', opts, spineExe),
   spineCancel: () => ipcRenderer.invoke('spine:cancel'),
+  spinePrepare: (opts, spineExe) => ipcRenderer.invoke('spine:prepare', opts, spineExe),
   spineOpenProject: () => ipcRenderer.invoke('spine:open-project'),
   openInSpine: (file, spineExe) => ipcRenderer.invoke('spine:open-in-spine', file, spineExe),
   pickSpineFile: (kind) => ipcRenderer.invoke('spine:pick-file', kind),

@@ -26,6 +26,8 @@ export interface SpinestageNative {
   spineInfo?(file: string, spineExe?: string): Promise<SpineResult>;
   spineImport?(opts: SpineImportOptions, spineExe?: string): Promise<SpineResult>;
   spineCancel?(): Promise<boolean>;
+  /** Converts the FX and exports the project ahead of time (cached); pass the manifest to spineImport. */
+  spinePrepare?(opts: { source: string; target: string; version: string; targetSkeletons?: string[] }, spineExe?: string): Promise<SpineResult>;
   /** The project open in the Spine editor (read from its window title and recent list). */
   spineOpenProject?(): Promise<SpineOpenProject>;
   /** Opens a project in Spine (handed to the running Spine window when there is one). */
@@ -53,6 +55,9 @@ export interface SpineResult {
   backup?: string;
   /** Spine was asked to open the project again */
   reloaded?: boolean;
+  /** spinePrepare: the prepared data, and whether it came from the cache */
+  manifest?: string;
+  cached?: boolean;
 }
 
 export interface SpineOpenProject {
@@ -81,6 +86,12 @@ export interface SpineImportOptions {
   wrapBone?: string;
   mergeAnims?: boolean;
   skeletonName?: string;
+  /** merge: put the FX into targetSkeleton itself (the project is rebuilt) instead of adding <skeleton>_<fx> */
+  replace?: boolean;
+  /** from spinePrepare */
+  prepared?: string;
+  /** the project's skeletons (already read by the dialog) */
+  targetSkeletons?: string[];
 }
 
 export function getNative(): SpinestageNative | null {

@@ -81,6 +81,13 @@ ipcMain.handle('spine:info', (e, file, spineExe) => {
   return spineTools.runScript(projectDir(), spineExe, ['--info', file], () => undefined, false);
 });
 ipcMain.handle('spine:open-project', () => spineOpen.openProject());
+// Gets the FX and the project ready in the background while the dialog is open (cached): Import then starts Spine once.
+ipcMain.handle('spine:prepare', (_e, o, spineExe) => {
+  if (!o || !isAbs(o.source) || !isAbs(o.target) || !o.version) return { ok: false, error: 'Missing file paths.' };
+  const args = ['--prepare', '--source', o.source, '--target', o.target, '--spine-version', String(o.version)];
+  if (Array.isArray(o.targetSkeletons)) args.push('--target-skeletons-json', JSON.stringify(o.targetSkeletons));
+  return spineTools.runScript(projectDir(), spineExe, args, () => undefined, false);
+});
 ipcMain.handle('spine:open-in-spine', (_e, file, spineExe) => {
   if (!isAbs(file) || !fs.existsSync(file)) return false;
   return spineOpen.openInSpine(spineTools.findSpine(spineExe), file);
@@ -144,8 +151,10 @@ ipcMain.handle('spine:import', (e, o, spineExe) => {
   if (!o || !isAbs(o.source) || !isAbs(o.target) || (!o.inPlace && !isAbs(o.output))) return { ok: false, error: 'Missing file paths.' };
   const args = ['--source', o.source, '--target', o.target, '--output', o.inPlace ? o.target : o.output, '--auto-output', '--mode', o.mode === 'skeleton' ? 'skeleton' : 'merge'];
   if (o.version) args.push('--spine-version', String(o.version));
+  if (o.prepared && isAbs(o.prepared)) args.push('--prepared', o.prepared);
+  if (o.version && Array.isArray(o.targetSkeletons)) args.push('--target-skeletons-json', JSON.stringify(o.targetSkeletons));
   if (o.mode !== 'skeleton') {
-    args.push('--keep-target');
+    args.push(o.replace ? '--replace' : '--keep-target');
     if (o.targetSkeleton) args.push('--target-skeleton', String(o.targetSkeleton));
     if (o.wrapBone) args.push('--wrap-bone', String(o.wrapBone));
     if (o.mergeAnims) args.push('--merge-anims');

@@ -12,6 +12,7 @@ slots, animations and events.
 import copy
 import importlib.util
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -145,12 +146,12 @@ class MergeUnitTests(unittest.TestCase):
         self.assertEqual(problems(m), [])
         self.assertEqual(len(m['bones']), 4 + 3)          # source root maps onto target root
         self.assertEqual(len(m['slots']), 6)
-        self.assertIn('fx_2', m['animations'])
+        self.assertIn('fx1', m['animations'])
         self.assertIn('hit_2', m['events'])
 
     def test_source_animation_points_at_renamed_things(self):
         m = self.merge(skel(), skel())
-        a = m['animations']['fx_2']
+        a = m['animations']['fx1']
         self.assertEqual(set(a['bones']), {'arm_2'})
         self.assertEqual(set(a['slots']), {'glow_2'})
         self.assertEqual(set(a['ik']), {'aim_2'})
@@ -670,6 +671,74 @@ class SpineCliTests(unittest.TestCase):
             self.assertEqual(code, 0, out[-2000:])
             skel = self.result_of(out)['skeleton']
             self.assertEqual(self.images_ok(out_spine, skel, work), art.resolve())
+
+
+    # ------------------------------------------------ prepare (cache) and merge straight into the chosen skeleton
+
+    def test_prepare_then_import_uses_one_spine_start(self):
+        """--prepare caches the FX at the project's version and the project's JSON; the import then starts Spine once."""
+        work = self.tmp / 'prep'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        target = self.two_skeleton_project(work)
+        src = find('4000+ FX/4000+ FX/1/lrsc45/lrsc45.json') or find(SAMPLES['weighted'])
+        cache = work / 'cache'
+        code, out = self.run_script('--prepare', '--source', src, '--target', target, '--spine-version', '4.1.24',
+                                    '--cache-dir', cache, '--result-json')
+        self.assertEqual(code, 0, out[-2000:])
+        r = self.result_of(out)
+        self.assertTrue(r['ok']); self.assertFalse(r['cached'])
+        code, out = self.run_script('--prepare', '--source', src, '--target', target, '--spine-version', '4.1.24',
+                                    '--cache-dir', cache, '--result-json')
+        self.assertTrue(self.result_of(out)['cached'])
+        self.assertNotIn('[Spine CLI]', out, 'the second prepare must reuse the cache')
+        out_spine = work / 'prep_out.spine'
+        code, out = self.run_script('--source', src, '--target', target, '--output', out_spine, '--mode', 'skeleton',
+                                    '--spine-version', '4.1.24', '--target-skeletons-json', '["events","second"]',
+                                    '--prepared', r['manifest'], '--result-json')
+        self.assertEqual(code, 0, out[-2000:])
+        self.assertEqual(out.count('[Spine CLI]'), 1, out[-2000:])
+        skel = self.result_of(out)['skeleton']
+        self.assertEqual(sm.project_info(SPINE, out_spine)['skeletons'], ['events', 'second', skel])
+        self.images_ok(out_spine, skel, work)
+
+    def test_merge_replace_puts_the_fx_into_the_chosen_skeleton(self):
+        """B with --replace: no new skeleton; 'second' holds its own animations plus the FX ones; 'events' unchanged."""
+        work = self.tmp / 'replace'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        target = self.two_skeleton_project(work)
+        before = work / 'before'
+        code, log = cli('-u', '4.1.24', '-i', str(target), '-o', str(before), '-e', 'json')
+        self.assertEqual(code, 0, log[-800:])
+        src = find('4000+ FX/4000+ FX/1/lrsc45/lrsc45.json') or find(SAMPLES['weighted'])
+        out_spine = work / 'replaced.spine'
+        code, out = self.run_script('--source', src, '--target', target, '--output', out_spine, '--mode', 'merge',
+                                    '--target-skeleton', 'second', '--replace', '--spine-version', '4.1.24',
+                                    '--wrap-bone', 'FX', '--result-json')
+        self.assertEqual(code, 0, out[-2000:])
+        self.assertEqual(self.result_of(out)['skeleton'], 'second')
+        self.assertEqual(sm.project_info(SPINE, out_spine)['skeletons'], ['events', 'second'])
+        d = work / 'after'
+        code, log = cli('-u', '4.1.24', '-i', str(out_spine), '-o', str(d), '-e', 'json')
+        second = json.loads((d / 'second.json').read_text(encoding='utf-8'))
+        events = json.loads((d / 'events.json').read_text(encoding='utf-8'))
+        fx = json.loads(sm.export_to_json(SPINE, src, '4.1.24', work / 'fxjson', 'fx').read_text(encoding='utf-8'))
+        old_second = json.loads((before / 'second.json').read_text(encoding='utf-8'))
+        for name in old_second['animations']:
+            self.assertIn(name, second['animations'])
+        names = set(second['animations'])
+        for name in fx['animations']:
+            self.assertTrue(name in names or f'{name}1' in names, name)
+        self.assertIn('FX', [b['name'] for b in second['bones']])
+        self.assertEqual(problems(second), [])
+        self.assertEqual(len(events['animations']), len(json.loads((before / 'events.json').read_text(encoding='utf-8'))['animations']))
+        # every FX image is in the folder 'second' uses (its own images were missing before: made from a sample JSON)
+        rel = second['skeleton'].get('images')
+        self.assertTrue(rel)
+        folder = (Path(rel) if Path(rel).is_absolute() else out_spine.parent / rel).resolve()
+        prefix = re.sub(r'[^A-Za-z0-9_-]+', '_', src.stem)
+        missing = [r for r, seq in sm.attachment_images(fx)
+                   if not (sm._find_image(folder, sm._sequence_names(r, seq)[0]) or sm._find_image(folder, f'{prefix}/' + sm._sequence_names(r, seq)[0]))]
+        self.assertEqual(missing, [], f'FX images missing in {folder}')
 
 
 if __name__ == '__main__':

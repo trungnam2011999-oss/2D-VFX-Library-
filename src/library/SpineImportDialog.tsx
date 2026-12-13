@@ -14,6 +14,7 @@ const LS_TARGET = 'spinestage_spine_target';
 const LS_MODE = 'spinestage_spine_mode';
 const LS_EXE = 'spinestage_spine_exe';
 const LS_WHERE = 'spinestage_spine_where';
+const LS_REPLACE = 'spinestage_spine_replace';
 
 const ls = {
   get: (k: string) => {
@@ -117,6 +118,11 @@ export function SpineImportDialog(props: {
   const [wrap, setWrap] = useState(true);
   const [wrapName, setWrapName] = useState(() => `FX_${safe(fxName)}`);
   const [mergeAnims, setMergeAnims] = useState(false);
+  /** B: put the FX into the chosen skeleton itself (the project is rebuilt) instead of adding <skeleton>_<fx> */
+  const [replace, setReplace] = useState(() => ls.get(LS_REPLACE) === '1');
+  // Prepared in the background (FX at the project's version, project exported): Import then starts Spine once
+  const [prep, setPrep] = useState<{ key: string; state: 'running' | 'ready' | 'failed'; cached?: boolean }>({ key: '', state: 'failed' });
+  const prepRef = useRef<{ key: string; promise: Promise<string | undefined> } | null>(null);
   const [phase, setPhase] = useState<'form' | 'running' | 'done' | 'failed'>('form');
   const [log, setLog] = useState<string[]>([]);
   const [result, setResult] = useState<{ output?: string; skeleton?: string; version?: string; images?: number; error?: string; inPlace?: boolean; backup?: string; reloaded?: boolean }>({});
@@ -226,11 +232,33 @@ export function SpineImportDialog(props: {
     }
   };
 
+  const prepKey = src.state === 'ok' && tgt.state === 'ok' && versionNote?.ok && !missing && target ? `${source}|${targetKey}|${tgt.version}` : '';
+  useEffect(() => {
+    if (!prepKey || !native.spinePrepare || phase !== 'form' || prepRef.current?.key === prepKey) return;
+    const key = prepKey;
+    setPrep({ key, state: 'running' });
+    const promise = native
+      .spinePrepare({ source, target, version: tgt.version!, targetSkeletons: tgt.skeletons }, spineExe || undefined)
+      .then((r) => {
+        if (prepRef.current?.key === key) setPrep({ key, state: r.ok && r.manifest ? 'ready' : 'failed', cached: r.cached });
+        return r.ok ? r.manifest : undefined;
+      })
+      .catch(() => {
+        if (prepRef.current?.key === key) setPrep({ key, state: 'failed' });
+        return undefined;
+      });
+    prepRef.current = { key, promise };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prepKey, phase]);
+
   const run = async () => {
     if (!canRun || !native.spineImport) return;
     ls.set(LS_MODE, mode);
+    ls.set(LS_REPLACE, replace ? '1' : '');
     setLog([]);
     setPhase('running');
+    // wait for the background preparation when it is still running (it is the slow part)
+    const prepared = prepRef.current && prepRef.current.key === prepKey ? await prepRef.current.promise : undefined;
     const r = await native.spineImport(
       {
         source,
@@ -243,6 +271,9 @@ export function SpineImportDialog(props: {
         wrapBone: mode === 'merge' && wrap ? wrapName.trim() || undefined : undefined,
         mergeAnims: mode === 'merge' ? mergeAnims : undefined,
         skeletonName: mode === 'skeleton' ? safe(fxName) : undefined,
+        replace: mode === 'merge' ? replace : undefined,
+        prepared,
+        targetSkeletons: tgt.skeletons,
       },
       spineExe || undefined
     );
@@ -423,7 +454,7 @@ export function SpineImportDialog(props: {
               <span style={label}>How</span>
               <div style={{ display: 'flex', gap: 10 }}>
                 {modeCard('skeleton', 'Add as a new skeleton', 'The FX keeps its own skeleton in the project. Copy its keys onto your character in Spine.', 'A')}
-                {modeCard('merge', 'Merge into a skeleton', 'Bones, slots and animations of the FX go into one of the project skeletons (names that clash get _2).', 'B')}
+                {modeCard('merge', 'Merge into a skeleton', 'Bones, slots and animations of the FX go into one of the project skeletons (an animation with the same name gets 1, 2…).', 'B')}
               </div>
             </div>
 
@@ -439,6 +470,26 @@ export function SpineImportDialog(props: {
                     ))}
                   </select>
                 </label>
+                <div role="radiogroup" aria-label="Where the merged skeleton goes" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  {(
+                    [
+                      [false, `Add as a new skeleton ${targetSkel || 'skeleton'}_${stem(source)} (${targetSkel || 'the skeleton'} stays as it is)`],
+                      [true, `Into ${targetSkel || 'the skeleton'} itself (no new skeleton)`],
+                    ] as const
+                  ).map(([v, t]) => (
+                    <label key={String(v)} style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#CBD5E1' }}>
+                      <input type="radio" name="spine-replace" checked={replace === v} onChange={() => setReplace(v)} />
+                      {t}
+                    </label>
+                  ))}
+                  {replace && (
+                    <span style={{ fontSize: 12, color: '#FCD34D', lineHeight: 1.5, paddingLeft: 24 }}>
+                      Spine cannot change a skeleton from outside, so the project is rebuilt from the data of its skeletons. Keys,
+                      bones, slots, skins and images are kept; Spine-only settings (hidden slots or bones, views, pack settings) are
+                      not. The current file is kept as a backup.
+                    </span>
+                  )}
+                </div>
                 <label style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <span style={{ width: 120, color: '#CBD5E1', display: 'flex', alignItems: 'center', gap: 6 }}>
                     <input type="checkbox" checked={wrap} onChange={(e) => setWrap(e.target.checked)} /> Parent bone
@@ -447,7 +498,7 @@ export function SpineImportDialog(props: {
                 </label>
                 <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#CBD5E1' }}>
                   <input type="checkbox" checked={mergeAnims} onChange={(e) => setMergeAnims(e.target.checked)} />
-                  Animations with the same name: merge their keys (otherwise the FX one is renamed)
+                  Animations with the same name: merge their keys (otherwise the FX one is renamed: action1, action2…)
                 </label>
               </div>
             )}
@@ -458,12 +509,25 @@ export function SpineImportDialog(props: {
                 {versionNote.text}
               </div>
             )}
+            {prepKey && prep.key === prepKey && prep.state !== 'failed' && (
+              <div role="status" style={{ fontSize: 12, color: prep.state === 'ready' ? '#86EFAC' : '#94A3B8', display: 'flex', alignItems: 'center', gap: 6 }}>
+                {prep.state === 'running' ? (
+                  <>
+                    <Spinner /> Getting the FX ready in the background…
+                  </>
+                ) : (
+                  <>✓ Ready{prep.cached ? ' (prepared before)' : ''}: the import takes a few seconds.</>
+                )}
+              </div>
+            )}
             {src.state === 'error' && <div style={{ fontSize: 12, color: '#FCA5A5', whiteSpace: 'pre-wrap' }}>{src.error}</div>}
             {target && where === 'open' && (
               <div style={{ fontSize: 12, color: '#94A3B8' }}>
                 {mode === 'skeleton'
                   ? `Adds the skeleton ${safe(fxName)} to ${baseName(target)}. The FX images are copied into the images folder the project uses.`
-                  : `Adds ${targetSkel || 'the skeleton'}_${stem(source)} (the merged skeleton) to ${baseName(target)}; ${targetSkel || 'the skeleton'} itself is not changed: Spine cannot replace a skeleton from outside. The FX images are copied into the images folder the project uses.`}
+                  : replace
+                    ? `Puts the FX into ${targetSkel || 'the skeleton'} in ${baseName(target)}. The FX images are copied into the images folder the project uses.`
+                    : `Adds ${targetSkel || 'the skeleton'}_${stem(source)} (the merged skeleton) to ${baseName(target)}; ${targetSkel || 'the skeleton'} itself is not changed. The FX images are copied into the images folder the project uses.`}
               </div>
             )}
             {target && where === 'file' && (
