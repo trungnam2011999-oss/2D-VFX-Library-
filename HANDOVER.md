@@ -99,7 +99,7 @@ cũng đang rất tốt thế nên bạn đừng làm lỗi nó."
 ## Next step
 Phases 1-4 DONE (phase 4: `src/components/BootScreen.tsx`, `src/components/ImportBar.tsx`, empty states).
 Remaining gaps (polish, in order):
-1. Importing: progress + Cancel DONE; files still do not appear one by one (tree built at the end),
+1. Importing: progress + Cancel + preview tree (folders/images before skeletons) DONE; JSON rows still appear at the end,
    no Add-pack progress group in the Library grid.
 2. VFX "Save as new": card + NEW badge DONE (kept in localStorage until the card is clicked).
 3. Thumbnail formats, "One ZIP for all", output folder: DONE (folder picker untested headless).
