@@ -101,7 +101,7 @@ Phases 1-4 DONE (phase 4: `src/components/BootScreen.tsx`, `src/components/Impor
 Remaining gaps (polish, in order):
 1. Importing: progress + Cancel DONE; files still do not appear one by one (tree built at the end),
    no Add-pack progress group in the Library grid.
-2. VFX "Save as new": no card until its thumbnail is rendered, no NEW badge.
+2. VFX "Save as new": card + NEW badge DONE (badge only for the session, not saved).
 3. Thumbnail formats WebP / PNG still, "One ZIP for all", output folder choice in Render settings.
 4. Old-style leftovers: Tags tab, folder column "Open Root Folder" button, PreviewPanel inner controls,
    Packs dialog, context menus.
