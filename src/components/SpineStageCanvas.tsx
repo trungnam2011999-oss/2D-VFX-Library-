@@ -669,7 +669,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
         <div
           className={
             boardChrome
-              ? 'absolute right-[14px] top-[52px] z-40 max-w-[calc(100%-28px)] px-2.5 py-2 rounded-[10px] bg-[rgba(17,20,27,0.97)] border border-[rgba(var(--ov),0.12)] shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-wrap items-center justify-end gap-2'
+              ? 'absolute right-[14px] top-[52px] z-40 max-w-[calc(100%-28px)] px-2.5 py-2 rounded-[10px] bg-[var(--d-surface)] border border-[rgba(var(--ov),0.12)] shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-wrap items-center justify-end gap-2'
               : 'shrink-0 px-3 py-1.5 bg-[var(--c-0e1117)] border-b border-[rgba(var(--ov),0.08)] flex flex-wrap items-center justify-between gap-2'
           }
         >
@@ -1137,7 +1137,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
           {boardChrome && breadcrumb && (
             <div
               className="absolute z-30 flex items-center"
-              style={{ left: 14, top: 14, gap: 6, padding: '5px 10px', borderRadius: 8, background: 'rgba(17,20,27,.92)', border: '1px solid rgba(var(--ov),.1)', fontSize: 12, lineHeight: 'normal', maxWidth: 'calc(100% - 420px)', overflow: 'hidden', whiteSpace: 'nowrap' }}
+              style={{ left: 14, top: 14, gap: 6, padding: '5px 10px', borderRadius: 8, background: 'var(--d-surface)', boxShadow: 'var(--d-shadow-s)', border: '1px solid rgba(var(--ov),.1)', fontSize: 12, lineHeight: 'normal', maxWidth: 'calc(100% - 420px)', overflow: 'hidden', whiteSpace: 'nowrap' }}
             >
               {breadcrumb}
             </div>
@@ -1146,7 +1146,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
           {boardChrome && (
             <div
               className="absolute z-30 flex items-center"
-              style={{ right: 14, top: 14, gap: 6, padding: '5px 8px', borderRadius: 10, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(var(--ov),.12)', lineHeight: 'normal' }}
+              style={{ right: 14, top: 14, gap: 6, padding: '5px 8px', borderRadius: 10, background: 'var(--d-surface)', boxShadow: 'var(--d-shadow-s)', border: '1px solid rgba(var(--ov),.12)', lineHeight: 'normal' }}
             >
               <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: 'var(--c-94a3b8)', marginRight: 2 }}>BG</span>
               {(

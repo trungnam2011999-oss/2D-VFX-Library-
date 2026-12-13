@@ -2240,7 +2240,7 @@ export default function App() {
                   <div
                     role="status"
                     className="absolute z-40"
-                    style={{ left: '50%', top: 56, transform: 'translateX(-50%)', maxWidth: 'calc(100% - 28px)', padding: '8px 14px', borderRadius: 10, background: 'rgba(17,20,27,.96)', border: '1px solid rgba(var(--acc),.5)', color: 'var(--c-fed7aa)', fontSize: 12, fontWeight: 600, lineHeight: 'normal', boxShadow: '0 8px 24px rgba(0,0,0,.4)' }}
+                    style={{ left: '50%', top: 56, transform: 'translateX(-50%)', maxWidth: 'calc(100% - 28px)', padding: '8px 14px', borderRadius: 10, background: 'var(--d-surface)', border: '1px solid rgba(var(--acc),.5)', color: 'var(--c-fed7aa)', fontSize: 12, fontWeight: 600, lineHeight: 'normal', boxShadow: '0 8px 24px rgba(0,0,0,.4)' }}
                   >
                     {bulkStatus}
                   </div>
@@ -2249,7 +2249,7 @@ export default function App() {
                 <div
                   onDragStart={(e) => e.preventDefault()}
                   className="absolute z-30 select-none"
-                  style={{ left: '50%', bottom: 14, transform: 'translateX(-50%)', width: 'min(560px, calc(100% - 28px))', boxSizing: 'border-box', padding: '10px 12px', borderRadius: 12, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(var(--ov),.12)', display: 'flex', flexDirection: 'column', gap: 8, lineHeight: 'normal' }}
+                  style={{ left: '50%', bottom: 14, transform: 'translateX(-50%)', width: 'min(560px, calc(100% - 28px))', boxSizing: 'border-box', padding: '10px 12px', borderRadius: 12, background: 'var(--d-surface)', boxShadow: 'var(--d-shadow-s)', border: '1px solid rgba(var(--ov),.12)', display: 'flex', flexDirection: 'column', gap: 8, lineHeight: 'normal' }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <div style={{ flex: 1, height: 14, position: 'relative', display: 'flex', alignItems: 'center' }}>
