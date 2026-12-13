@@ -2732,6 +2732,31 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               {/* Result vs original */}
               <div style={bSection}>
                 <span style={bTitle}>Result vs original</span>
+                {(() => {
+                  const useFile = totalBytes > 0;
+                  const o = useFile ? totalBytes : origVram;
+                  const r = useFile ? estBytes : newVram;
+                  if (!o) return null;
+                  const pct = Math.round(((r - o) / o) * 100);
+                  const bar = (label: string, v: number, res: boolean) => (
+                    <div style={{ display: 'grid', gridTemplateColumns: '64px 1fr 72px', alignItems: 'center', gap: 10 }}>
+                      <span style={bLabel}>{label}</span>
+                      <span style={{ height: 6, borderRadius: 3, background: 'var(--d-hover)', overflow: 'hidden' }}>
+                        <span style={{ display: 'block', height: '100%', width: `${Math.min(100, Math.max(2, (v / Math.max(o, r)) * 100))}%`, borderRadius: 3, background: res ? (r <= o ? 'var(--d-green)' : 'var(--d-orange)') : 'var(--d-ink3)' }} />
+                      </span>
+                      <span style={{ fontFamily: B_MONO, fontSize: 12, textAlign: 'right', color: res && r < o ? 'var(--d-green)' : 'var(--d-ink2)' }}>{useFile && res ? '≈' : ''}{formatBytesCompact(v)}</span>
+                    </div>
+                  );
+                  return (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      {bar('Original', o, false)}
+                      {bar('Result', r, true)}
+                      <span style={{ fontSize: 12, color: 'var(--d-ink2)' }}>
+                        {sequence.frames.length} → {playbackOps.length} frames · {useFile ? 'file size' : 'VRAM'} {pct > 0 ? '+' : pct < 0 ? '−' : '±'}{Math.abs(pct)}%
+                      </span>
+                    </div>
+                  );
+                })()}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                   {(
                     [
