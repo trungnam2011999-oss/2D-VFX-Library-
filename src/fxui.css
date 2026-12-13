@@ -298,3 +298,17 @@
 .fx2-rendering { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(8,12,20,.62); color: #fff; font: 500 12px Outfit, sans-serif; }
 .fx2-rendering i { width: 70%; height: 4px; border-radius: 2px; background: rgba(255,255,255,.2); overflow: hidden; }
 .fx2-rendering b { display: block; height: 4px; background: var(--d-blue); transition: width .15s linear; }
+
+/* VFX edit colour controls, prototype layout */
+.fx2-sliderv { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; min-width: 0; }
+.fx2-sliderv > span { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; color: var(--d-ink2); }
+.fx2-sliderv i { font-style: normal; font-size: 11px; padding: 1px 6px; border: 1px solid var(--d-line); border-radius: 4px; color: var(--d-ink); }
+.fx2-sliderv input { width: 100%; accent-color: var(--d-blue); margin: 0; }
+.fx2-swatches { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.fx2-swatches > button { width: 22px; height: 22px; flex: none; border-radius: 6px; border: 1px solid var(--d-line); padding: 0; cursor: pointer; }
+.fx2-swatches > button[aria-pressed=true] { outline: 2px solid var(--d-blue); outline-offset: 2px; }
+.fx2-hex { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; padding: 2px 8px 2px 3px; border: 1px solid var(--d-line); border-radius: 5px; cursor: pointer; }
+.fx2-hex input { width: 18px; height: 18px; padding: 0; border: 0; background: none; cursor: pointer; }
+.fx2-details { margin-top: 6px; border: 1px solid var(--d-line); border-radius: 6px; padding: 0 10px; }
+.fx2-details summary { cursor: pointer; padding: 8px 0; font-size: 12.5px; color: var(--d-ink2); }
+.fx2-details[open] { padding-bottom: 6px; }

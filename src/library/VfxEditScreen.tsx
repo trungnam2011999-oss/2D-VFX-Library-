@@ -50,16 +50,32 @@ function Switch({ on, onChange, label, disabled }: { on: boolean; onChange: (v: 
   );
 }
 
-function Section({ title, on, onToggle, children, note, disabled }: { title: string; on: boolean; onToggle?: (v: boolean) => void; children?: React.ReactNode; note?: string; disabled?: boolean }) {
+function Section({ title, on, onToggle, children, note, disabled, extra }: { title: string; on: boolean; onToggle?: (v: boolean) => void; children?: React.ReactNode; note?: string; disabled?: boolean; extra?: React.ReactNode }) {
   return (
     <section className="fx2-fxsec">
       <header>
         {onToggle && <Switch on={on} onChange={onToggle} label={`${title} on or off`} disabled={disabled} />}
         <b>{title}</b>
+        {extra && <span style={{ marginLeft: 'auto' }} className={on && !disabled ? '' : 'fx2-fxoff'}>{extra}</span>}
       </header>
       {note && <p className="fx2-fxnote">{note}</p>}
       {children && <div className={on && !disabled ? '' : 'fx2-fxoff'} aria-disabled={!on || disabled}>{children}</div>}
     </section>
+  );
+}
+
+const TINT_SWATCHES = ['#FFFFFF', '#EF4444', '#F97316', '#EAB308', '#4ADE80', '#38BDF8', '#8B5CF6', '#EC4899'];
+
+/** Label and value on one line, the range under it (prototype layout). */
+function SliderV({ label, value, min, max, unit = '', onChange, neutral }: { label: string; value: number; min: number; max: number; unit?: string; onChange: (v: number) => void; neutral: number }) {
+  return (
+    <label className="fx2-sliderv" onDoubleClick={() => onChange(neutral)} title="Double-click to reset">
+      <span>
+        {label}
+        <i className="mono">{value}{unit}</i>
+      </span>
+      <input type="range" min={min} max={max} value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </label>
   );
 }
 
@@ -396,25 +412,40 @@ export function VfxEditScreen({ item, folderAssets, kindLabel, isActive, images,
           <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '6px 16px 16px' }}>
             {tab === 'color' && (
               <>
-                <Section title="Change Color" on={fx.colorOn} onToggle={(v) => setFx((f) => ({ ...f, colorOn: v }))}>
-                  <Slider label="Hue" value={c.hue} min={-180} max={180} unit="°" neutral={0} onChange={(v) => setColor({ hue: v })} />
-                  <Slider label="Saturation" value={c.saturation} min={0} max={200} unit="%" neutral={100} onChange={(v) => setColor({ saturation: v })} />
-                  <Slider label="Brightness" value={c.brightness} min={0} max={200} unit="%" neutral={100} onChange={(v) => setColor({ brightness: v })} />
-                  <Slider label="Contrast" value={c.contrast} min={0} max={200} unit="%" neutral={100} onChange={(v) => setColor({ contrast: v })} />
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '8px 0' }}>
-                    <span style={{ width: 84, color: 'var(--d-ink2)' }}>Tint</span>
-                    <input type="color" value={c.tintColor} onChange={(e) => setColor({ tintColor: e.target.value.toUpperCase() })} aria-label="Tint colour" style={{ width: 30, height: 26, padding: 0, border: '1px solid var(--d-line)', borderRadius: 5, background: 'none' }} />
+                <Section
+                  title="Change Color"
+                  on={fx.colorOn}
+                  onToggle={(v) => setFx((f) => ({ ...f, colorOn: v }))}
+                  extra={
                     <div className="fx2-seg sm">
                       {(['tint', 'multiply', 'screen'] as TintBlendMode[]).map((m) => (
                         <button key={m} type="button" aria-pressed={c.tintBlendMode === m} onClick={() => setColor({ tintBlendMode: m })}>{m[0].toUpperCase() + m.slice(1)}</button>
                       ))}
                     </div>
+                  }
+                >
+                  <div className="fx2-swatches">
+                    {TINT_SWATCHES.map((hex) => (
+                      <button key={hex} type="button" aria-label={`Tint ${hex}`} aria-pressed={c.tintColor.toUpperCase() === hex} style={{ background: hex }} onClick={() => setColor({ tintColor: hex, tintOpacity: c.tintOpacity || 60 })} />
+                    ))}
+                    <label className="fx2-hex mono" title="Pick any colour">
+                      <input type="color" value={c.tintColor} onChange={(e) => setColor({ tintColor: e.target.value.toUpperCase() })} aria-label="Tint colour" />
+                      {c.tintColor.toUpperCase()}
+                    </label>
                   </div>
-                  <Slider label="Tint amount" value={c.tintOpacity} min={0} max={100} unit="%" neutral={0} onChange={(v) => setColor({ tintOpacity: v })} />
-                  <div className="fx2-label" style={{ marginTop: 10 }}>Tone curves</div>
-                  <Slider label="Shadows" value={c.curves.shadows} min={-50} max={50} neutral={0} onChange={(v) => setColor({ curves: { ...c.curves, shadows: v } })} />
-                  <Slider label="Midtones" value={c.curves.midtones} min={-50} max={50} neutral={0} onChange={(v) => setColor({ curves: { ...c.curves, midtones: v } })} />
-                  <Slider label="Highlights" value={c.curves.highlights} min={-50} max={50} neutral={0} onChange={(v) => setColor({ curves: { ...c.curves, highlights: v } })} />
+                  <SliderV label="Tint Intensity" value={c.tintOpacity} min={0} max={100} unit="%" neutral={0} onChange={(v) => setColor({ tintOpacity: v })} />
+                  <SliderV label="Hue Shift" value={c.hue} min={-180} max={180} unit="°" neutral={0} onChange={(v) => setColor({ hue: v })} />
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
+                    <SliderV label="Sat" value={c.saturation} min={0} max={200} unit="%" neutral={100} onChange={(v) => setColor({ saturation: v })} />
+                    <SliderV label="Bright" value={c.brightness} min={0} max={200} unit="%" neutral={100} onChange={(v) => setColor({ brightness: v })} />
+                    <SliderV label="Contrast" value={c.contrast} min={0} max={200} unit="%" neutral={100} onChange={(v) => setColor({ contrast: v })} />
+                  </div>
+                  <details className="fx2-details">
+                    <summary>Tone curves · Shadows, Midtones, Highlights</summary>
+                    <Slider label="Shadows" value={c.curves.shadows} min={-50} max={50} neutral={0} onChange={(v) => setColor({ curves: { ...c.curves, shadows: v } })} />
+                    <Slider label="Midtones" value={c.curves.midtones} min={-50} max={50} neutral={0} onChange={(v) => setColor({ curves: { ...c.curves, midtones: v } })} />
+                    <Slider label="Highlights" value={c.curves.highlights} min={-50} max={50} neutral={0} onChange={(v) => setColor({ curves: { ...c.curves, highlights: v } })} />
+                  </details>
                   <button type="button" className="fx2-link" style={{ marginTop: 6 }} onClick={() => setFx((f) => ({ ...f, color: { ...defaultColor(), gradientMap: f.color.gradientMap } }))}>Reset colour</button>
                 </Section>
                 <Section title="Gradient Remap" on={fx.gradientOn} onToggle={(v) => setFx((f) => ({ ...f, gradientOn: v }))}>
