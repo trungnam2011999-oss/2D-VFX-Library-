@@ -312,3 +312,10 @@
 .fx2-details { margin-top: 6px; border: 1px solid var(--d-line); border-radius: 6px; padding: 0 10px; }
 .fx2-details summary { cursor: pointer; padding: 8px 0; font-size: 12.5px; color: var(--d-ink2); }
 .fx2-details[open] { padding-bottom: 6px; }
+
+/* edit panels: underlined tabs and the Edited chip (prototype) */
+.fx2-utabs { display: flex; border-bottom: 1px solid var(--d-line); }
+.fx2-utabs > button { flex: 1; height: 42px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--d-ink2); font: 500 13.5px Outfit, system-ui, sans-serif; cursor: pointer; }
+.fx2-utabs > button:hover { color: var(--d-ink); box-shadow: none !important; filter: none !important; }
+.fx2-utabs > button[aria-selected=true] { color: var(--d-blue); border-bottom-color: var(--d-blue); }
+.fx2-edited { padding: 2px 8px; border-radius: 5px; background: color-mix(in srgb, var(--d-yellow) 26%, transparent); color: var(--d-ink); font-size: 11.5px; font-weight: 500; white-space: nowrap; }

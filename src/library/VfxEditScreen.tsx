@@ -313,7 +313,7 @@ export function VfxEditScreen({ item, folderAssets, kindLabel, isActive, images,
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '14px 16px 10px' }}>
             <b style={{ fontWeight: 600, fontSize: 16 }}>VFX edit</b>
             <span style={{ color: 'var(--d-ink2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>{fileName}</span>
-            {edited && <span style={{ padding: '2px 8px', borderRadius: 999, background: 'color-mix(in srgb, var(--d-orange) 16%, transparent)', color: 'var(--d-orange)', fontSize: 11.5, fontWeight: 500 }}>Edited</span>}
+            {edited && <span className="fx2-edited">Edited</span>}
             <span style={{ flex: 1 }} />
             <button type="button" className="fx2-btn icon" aria-label="Close" onClick={onBack}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
@@ -400,10 +400,10 @@ export function VfxEditScreen({ item, folderAssets, kindLabel, isActive, images,
             <span className="mono">{folderName} · {folderAssets.length}</span>
           </button>
 
-          <div style={{ padding: '0 16px' }}>
-            <div className="fx2-seg" style={{ display: 'flex' }}>
+          <div>
+            <div className="fx2-utabs" role="tablist">
               {(['color', 'optimize', 'size', 'export'] as const).map((t) => (
-                <button key={t} type="button" style={{ flex: 1 }} aria-pressed={tab === t} onClick={() => setTab(t)}>
+                <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>
                   {t[0].toUpperCase() + t.slice(1)}
                 </button>
               ))}

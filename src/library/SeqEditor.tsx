@@ -223,7 +223,7 @@ export function SeqEditor({ seq, root, isActive, existingNames, onChanged, onClo
           {seq.name}
         </span>
         {edited && (
-          <span title="This sequence has unsaved edits" style={{ padding: '2px 8px', borderRadius: 999, background: 'color-mix(in srgb, var(--d-orange) 16%, transparent)', color: 'var(--d-orange)', fontSize: 11.5, fontWeight: 500 }}>
+          <span title="This sequence has unsaved edits" className="fx2-edited">
             Edited
           </span>
         )}
@@ -232,10 +232,10 @@ export function SeqEditor({ seq, root, isActive, existingNames, onChanged, onClo
         </button>
       </div>
       )}
-      <div role="tablist" className="fx2" style={{ flex: 'none', padding: '10px 16px 4px' }}>
-        <div className="fx2-seg" style={{ display: 'flex' }}>
+      <div className="fx2" style={{ flex: 'none' }}>
+        <div className="fx2-utabs" role="tablist">
           {TABS.map((t) => (
-            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} aria-pressed={tab === t.id} style={{ flex: 1 }} onClick={() => setTab(t.id)}>
+            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>
               {t.label}
             </button>
           ))}
