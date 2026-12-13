@@ -3130,7 +3130,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
             className="lib-btn lib-btn-primary"
             style={{ height: splitLayout ? 36 : 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: 'var(--c-f97316)', border: 0, borderRadius: 8, color: '#FFFFFF', fontSize: 13, fontWeight: 700 }}
           >
-            {splitLayout && <Save className="w-3.5 h-3.5" />}
+            <Save className="w-4 h-4" />
             Overwrite
           </button>
           <button
@@ -3144,7 +3144,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
             className="lib-btn"
             style={{ height: splitLayout ? 36 : 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.16)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 13, fontWeight: 700 }}
           >
-            {splitLayout && <Plus className="w-3.5 h-3.5" />}
+            <Plus className="w-4 h-4" />
             Save as New
           </button>
         </div>
