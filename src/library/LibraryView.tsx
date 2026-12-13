@@ -262,6 +262,8 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
   const [vfxEdit, setVfxEdit] = useState<{ item: LibraryItem; images: VfxSequence[] } | null>(null);
   /** After a VFX export with "Open in Library": `relPath/skeletonFile` to select once the rescan lists it. */
   const [pendingSelect, setPendingSelect] = useState<string | null>(null);
+  /** Skeletons saved as new from VFX edit this session ("relPath/skeletonFile"): their cards get a NEW badge. */
+  const [newSkeletons, setNewSkeletons] = useState<Set<string>>(() => new Set());
   const [renamingItem, setRenamingItem] = useState<string | null>(null);
   const [renamingTag, setRenamingTag] = useState<string | null>(null);
   /** Multi-select: ticked cards (independent of the single card open in the preview). */
@@ -1546,6 +1548,39 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
     clearChecked();
   };
 
+  /**
+   * A VFX saved as new from VFX edit has no thumbnails yet, so no card. Render the same
+   * skin/animations the source has, next to it, and mark it NEW for this session.
+   */
+  const renderNewSkeleton = async (src: LibraryAsset, file: string) => {
+    const key = [...src.relPath, file].join('/');
+    setNewSkeletons((cur) => new Set(cur).add(key));
+    const fake: LibraryAsset = { ...src, skeletonFile: file, thumbs: [] };
+    try {
+      const bundle = await loadBundleForAsset(fake);
+      if (!bundle || bundle.skeletonFileName !== file) throw new Error('The new spine file was not found.');
+      const jobs = src.thumbs.length ? src.thumbs.map((t) => ({ animation: t.animation, skin: t.skin })) : [];
+      for (let i = 0; i < jobs.length; i++) {
+        setMoving(`Rendering thumbnails of ${file} ${i + 1}/${jobs.length}: ${jobs[i].animation}`);
+        const r = await renderThumbnailWebM(bundle, jobs[i]);
+        await saveThumbnail(src.dir, {
+          skeletonFile: file,
+          animation: jobs[i].animation,
+          skin: jobs[i].skin,
+          blob: r.blob,
+          width: r.width,
+          height: r.height,
+          fps: r.fps,
+          durationSec: r.durationSec,
+        });
+      }
+    } catch (err) {
+      setError(`Thumbnails of ${file} could not be rendered: ${errorText(err)}`);
+    } finally {
+      setMoving(null);
+    }
+  };
+
   /** Re-renders the thumbnails of several spine items one after the other (one rescan at the end). */
   const rerenderMany = async (items: LibraryItem[]) => {
     if (!root || rerendering || items.length === 0) return;
@@ -1832,6 +1867,7 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
         key={`${tagId ?? ''}${item.id}`}
         item={item}
         stale={staleIds.has(item.id)}
+        isNew={newSkeletons.has([...item.asset.relPath, item.asset.skeletonFile].join('/'))}
         label={label}
         selected={item.id === selectedId}
         tabActive={isActive}
@@ -3820,7 +3856,10 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
           onChanged={(msg, select) => {
             showToast(msg);
             if (select?.openLibrary) setVfxEdit(null);
-            void scan(root).then(() => {
+            const src = vfxEdit.item.asset;
+            const isNewFile = !!select && select.skeletonFile !== src.skeletonFile;
+            const work = isNewFile ? renderNewSkeleton(src, select!.skeletonFile) : Promise.resolve();
+            void work.then(() => scan(root)).then(() => {
               if (!select?.openLibrary) return;
               const want = [...select.asset.relPath, select.skeletonFile].join('/');
               setPendingSelect(want);

@@ -16,6 +16,8 @@ interface Props {
   editing: boolean;
   /** The skeleton file changed after this thumbnail was rendered. */
   stale?: boolean;
+  /** Saved as new from VFX edit in this session. */
+  isNew?: boolean;
   onSelect: (id: string, e?: React.MouseEvent) => void;
   /** Multi-select tick (absent: no tick box). */
   checked?: boolean;
@@ -35,7 +37,7 @@ interface Props {
  * Fixed-size card. The WebM keeps its own aspect ratio (object-contain, never stretched).
  * The video is loaded lazily and only plays while it is on screen.
  */
-function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing, stale = false, checked = false, onCheck, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename, previewMode = 'live', onImport }: Props) {
+function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing, stale = false, isNew = false, checked = false, onCheck, onSelect, onContextMenu, onDragStart, onStartRename, onCommitRename, onCancelRename, previewMode = 'live', onImport }: Props) {
   const [hover, setHover] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -139,6 +141,9 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
           <span title="The spine file changed after this thumbnail was rendered (right-click › Re-render thumbnail)" className="fx2-badge warn" style={{ left: onCheck ? 34 : 6 }}>
             Needs re-render
           </span>
+        )}
+        {isNew && !stale && (
+          <span title="Saved as new from VFX edit" className="fx2-badge new" style={{ left: onCheck ? 34 : 6 }}>NEW</span>
         )}
         <span className="fx2-dur" style={{ fontFamily: mono }}>{item.entry.durationSec.toFixed(2)}s</span>
         <div className="fx2-over" onClick={stop}>
