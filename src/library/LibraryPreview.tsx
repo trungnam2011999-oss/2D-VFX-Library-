@@ -3,7 +3,7 @@ import { Play, Repeat, RotateCcw } from 'lucide-react';
 import { BgBar, BG_DEFAULT, bgClearHex, bgStyle, type BgValue } from '../components/BgBar';
 import { createSpineInstance, type LoadedSpineInstance } from '../engine/spineRuntime';
 import { hexToRgbaTuple, measureAnimationBounds } from '../engine/batchRenderer';
-import type { SpineAnimationInfo } from '../types/spine';
+import type { SpineAnimationInfo, SpineBundleFiles } from '../types/spine';
 import { loadBundleForAsset } from './bundleLoader';
 import { PreviewResizer, usePreviewHeight } from './PreviewResizer';
 import type { LibraryItem } from './types';
@@ -38,6 +38,12 @@ export interface SpineStageControl {
   onMeta: (animations: SpineAnimationInfo[], skins: string[]) => void;
   /** 0..1 position in the current animation, about 10 times a second. */
   onProgress?: (p: number) => void;
+  /** Changes the loaded files before the renderer is made (VFX edit: baked textures). */
+  transformBundle?: (bundle: SpineBundleFiles) => Promise<SpineBundleFiles>;
+  /** Reloads the renderer (with transformBundle) when it changes. */
+  reloadKey?: string;
+  /** Restarts the current animation from 0 when it changes (keeps two stages in step). */
+  restartKey?: number;
 }
 
 /**
@@ -76,7 +82,7 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
     unitsPerPx: 1,
   });
 
-  const assetKey = item ? `${item.asset.assetId}::${item.asset.skeletonFile}` : '';
+  const assetKey = item ? `${item.asset.assetId}::${item.asset.skeletonFile}::${stage?.reloadKey ?? ''}` : '';
 
   // Stage mode: the Split screen owns the controls.
   const stageRef = useRef(stage);
@@ -127,9 +133,12 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
 
     (async () => {
       try {
-        const bundle = await loadBundleForAsset(item.asset);
+        const loaded = await loadBundleForAsset(item.asset);
         if (cancelled) return;
-        if (!bundle) throw new Error('Original spine file not found in the folder.');
+        if (!loaded) throw new Error('Original spine file not found in the folder.');
+        const tf = stageRef.current?.transformBundle;
+        const bundle = tf ? await tf(loaded) : loaded;
+        if (cancelled) return;
         // Wait one frame so the freshly keyed canvas is mounted.
         await new Promise((r) => requestAnimationFrame(r));
         const canvas = canvasRef.current;
@@ -200,6 +209,13 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
   useEffect(() => {
     if (status === 'ready') applySelection();
   }, [status, applySelection]);
+  const restartKey = stage?.restartKey;
+  useEffect(() => {
+    const inst = instRef.current;
+    if (restartKey === undefined || status !== 'ready' || !inst || !animName) return;
+    inst.setAnimation(animName, loopRef.current, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restartKey]);
 
   // Toggling Loop restarts the animation but keeps the current zoom / pan.
   useEffect(() => {

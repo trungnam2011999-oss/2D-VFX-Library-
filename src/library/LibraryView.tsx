@@ -38,6 +38,7 @@ import type { ExternalPlayback } from '../vfxStudio/components/PreviewPanel';
 import { SeqPreviewPane } from './SeqPreviewPane';
 import { Splitter } from './Splitter';
 import { loadFolderSequences, scanImageSequences } from './seqScan';
+import { VfxEditScreen } from './VfxEditScreen';
 import type { VfxSequence } from '../vfxStudio/types/vfx';
 import { thumbnailCache } from '../vfxStudio/utils/lruMediaCache';
 import { ThumbCard } from './ThumbCard';
@@ -250,6 +251,10 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
   const [seqItems, setSeqItems] = useState<SeqItem[]>([]);
   const [activeSeq, setActiveSeq] = useState<VfxSequence | null>(null);
   const [editOpen, setEditOpen] = useState(false);
+  /** VFX edit screen (replaces Split for a Spine VFX). */
+  const [vfxEdit, setVfxEdit] = useState<{ item: LibraryItem; images: VfxSequence[] } | null>(null);
+  /** After a VFX export with "Open in Library": `relPath/skeletonFile` to select once the rescan lists it. */
+  const [pendingSelect, setPendingSelect] = useState<string | null>(null);
   const [renamingItem, setRenamingItem] = useState<string | null>(null);
   const [renamingTag, setRenamingTag] = useState<string | null>(null);
   /** Multi-select: ticked cards (independent of the single card open in the preview). */
@@ -1129,6 +1134,26 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
     }
   };
 
+  const openVfxEdit = async (item: LibraryItem) => {
+    if (!root) return;
+    setMenu(null);
+    let images: VfxSequence[] = [];
+    try {
+      images = await loadFolderSequences(root, [...item.asset.relPath, 'images']);
+    } catch {
+      images = [];
+    }
+    if (images.length === 0) {
+      try {
+        images = await loadFolderSequences(root, item.asset.relPath);
+      } catch {
+        images = [];
+      }
+    }
+    setSelectedId(item.id);
+    setVfxEdit({ item, images });
+  };
+
   const openSplit = async (item: AnyItem, silent = false) => {
     if (!root) return;
     setMenu(null);
@@ -1201,6 +1226,17 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
     }
     return out;
   }, [assets, rootName]);
+
+  useEffect(() => {
+    if (!pendingSelect) return;
+    const hit = allItems.find((it) => [...it.asset.relPath, it.asset.skeletonFile].join('/') === pendingSelect);
+    if (!hit) return;
+    setPendingSelect(null);
+    setSelectedId(hit.id);
+    requestAnimationFrame(() =>
+      document.querySelector(`[data-card-id="${CSS.escape(hit.id)}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    );
+  }, [pendingSelect, allItems]);
 
   const everyItem = useMemo<AnyItem[]>(() => [...allItems, ...seqItems], [allItems, seqItems]);
 
@@ -2227,7 +2263,7 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
           {withImport && !isSeqItem(selectedItem) && (
             <>
               <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 8, marginTop: 8 }}>
-                <button type="button" className="fx2-btn" style={{ height: 40, padding: '0 16px' }} onClick={() => void openSplit(selectedItem)} title="Edit this VFX">
+                <button type="button" className="fx2-btn" style={{ height: 40, padding: '0 16px' }} onClick={() => void (isSeqItem(selectedItem) ? openSplit(selectedItem) : openVfxEdit(selectedItem))} title="Edit this VFX">
                   <Wand2 />
                   Edit VFX
                 </button>
@@ -3745,6 +3781,40 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
           <RefreshCw className="w-3.5 h-3.5 animate-spin" color="var(--c-fb923c)" />
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{moving}</span>
         </div>
+      )}
+
+      {vfxEdit && root && (
+        <VfxEditScreen
+          key={vfxEdit.item.asset.assetId + vfxEdit.item.asset.skeletonFile}
+          item={vfxEdit.item}
+          images={vfxEdit.images}
+          kindLabel={rootName || kindLabel}
+          isActive={isActive}
+          folderAssets={(() => {
+            const parent = vfxEdit.item.asset.relPath.slice(0, -1).join('/');
+            const n = vfxEdit.item.asset.relPath.length;
+            return assets.filter((a) => a.relPath.length === n && a.relPath.slice(0, -1).join('/') === parent);
+          })()}
+          onBack={() => setVfxEdit(null)}
+          onReveal={(rel, file) => void revealInExplorer(rel, file)}
+          onEditImage={(seq) => {
+            const it = vfxEdit.item;
+            setVfxEdit(null);
+            void openSplit(it).then(() => {
+              setActiveSeq(seq);
+              setEditOpen(true);
+            });
+          }}
+          onChanged={(msg, select) => {
+            showToast(msg);
+            if (select?.openLibrary) setVfxEdit(null);
+            void scan(root).then(() => {
+              if (!select?.openLibrary) return;
+              const want = [...select.asset.relPath, select.skeletonFile].join('/');
+              setPendingSelect(want);
+            });
+          }}
+        />
       )}
 
       {toast && (

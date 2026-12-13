@@ -105,6 +105,7 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
   return (
     <div
       draggable
+      data-card-id={item.id}
       className="lib-card fx2-card"
       data-selected={selected}
       data-checked={checked}
