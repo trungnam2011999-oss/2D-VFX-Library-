@@ -78,7 +78,7 @@ cũng đang rất tốt thế nên bạn đừng làm lỗi nó."
   Left for polish: Tags tab still old styling (works); PNG seq preview pane (SeqPreviewPane) not restyled
   (phase 3); "Edit VFX" opens the old Split screen until phase 3; "Thumbnails" meter counts stale
   thumbnails (the app has no count of skeletons without thumbnails).
-- [ ] Phase 2 — started. Done: JSON toolbar has "Render…" (opens the existing batch export modal);
+- [x] Phase 2 — started. Done: JSON toolbar has "Render…" (opens the existing batch export modal);
   floating breadcrumb / BG bar / playback bar use `var(--d-surface)` so they are white in light mode.
   To do (in this order):
   1. DONE (3d1d051) folder column toolbar + Show popover + List/Tree + 48px rail when hidden.
@@ -87,19 +87,20 @@ cũng đang rất tốt thế nên bạn đừng làm lỗi nó."
   3. DONE toolbar restyle + "Default: <pack>" pill + Skeleton picker (App.tsx).
   4. DONE (17a68d1) bottom Render panel: Thumbnail render | Seq render tabs, Start/Stop, Clear done,
      Render settings (opens the old BatchExportModal for now). Shown whenever a skeleton is open.
-  5. "Render settings" dialog, 1120px, 2 tabs, multi-JSON animation picker (spec §7); Seq render can reuse
-     `src/components/BatchExportModal.tsx` export code; "Render…" should open this dialog instead.
+  5. DONE Render settings dialog (`src/components/RenderSettingsDialog.tsx`) + Seq jobs run in App.tsx
+     (`seqJobs`, one at a time, `runBatchAnimationExport`, ZIP downloaded). Not done: thumbnail formats
+     WebP / PNG still, "One ZIP for all", choosing an output folder, the "Render" link in the Library
+     sidebar footer and "Render all" in Packs still use their old flows.
   Note: in the headless test the lrsc45 skeleton canvas stayed blank in JSON Preview (also before the
   redesign); check in the real app.
 - [ ] Phase 3
 - [ ] Phase 4
 
 ## Next step
-Phase 2 step 5: "Render settings" dialog (spec §7, prototype-v2.html `#json` → Render settings):
-1120px, tabs Thumbnail render / Seq render, multi-JSON animation picker. Build it as a new component
-wrapping the export code of `src/components/BatchExportModal.tsx` (do not break that export logic);
-then point "Render…" (App.tsx JSON toolbar) and RenderQueuePanel `onOpenSettings` to it.
-Then phase 3 (VFX edit replaces Split).
+Phase 3: VFX edit replaces Split (`src/library/SplitScreen.tsx`), spec §9 and prototype-v2.html `#split`:
+effect on/off switches, Compare slider, Saved presets / Save preset / Apply to folder, VFX export settings
+dialog. Keep the existing Split processing code; only change the layer around it. Then PNG seq edit
+restyle (`SeqPreviewPane.tsx`, `SeqEditor.tsx`).
 
 ## Earlier commits on this branch (already done, keep working)
 - 1275ea2 light/dark theme + FXStack branding (colour vars in `src/theme.css`, `src/brand.css`, `src/theme.ts`).
