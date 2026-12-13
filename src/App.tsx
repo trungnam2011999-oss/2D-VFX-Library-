@@ -119,6 +119,25 @@ function transportBtn(active: boolean): React.CSSProperties {
   };
 }
 
+/** Saves a render result to the chosen folder, or to Downloads through the browser. */
+async function saveSeqOutput(blob: Blob, fileName: string, dir: FileSystemDirectoryHandle | null): Promise<void> {
+  if (dir) {
+    const h = dir as FileSystemDirectoryHandle & { requestPermission?: (o: { mode: string }) => Promise<string> };
+    if (h.requestPermission && (await h.requestPermission({ mode: 'readwrite' })) !== 'granted') throw new Error('Write permission was not granted');
+    const fh = await dir.getFileHandle(fileName, { create: true });
+    const w = await fh.createWritable();
+    await w.write(blob);
+    await w.close();
+    return;
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  a.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
 export default function App() {
   const [mainApp, setMainApp] = useState<MainAppTab>(() => {
     if (typeof window !== 'undefined') {
@@ -1419,6 +1438,42 @@ export default function App() {
   const [thumbAutoStart, setThumbAutoStart] = useState<{ keys: string[]; n: number } | null>(null);
   const seqAbortRef = useRef<{ id: string; ctrl: AbortController } | null>(null);
   const seqRunning = seqJobs.some((j) => j.status === 'running');
+  const seqBatchBlobs = useRef(new Map<string, { name: string; fileName: string; blob: Blob }>());
+  const seqBatchDone = useRef(new Set<string>());
+  // "One ZIP for all": when no job of a batch is pending or running, merge its ZIPs into one.
+  useEffect(() => {
+    const batches = new Set(seqJobs.filter((j) => j.output === 'all').map((j) => j.batchId));
+    for (const id of batches) {
+      if (seqBatchDone.current.has(id)) continue;
+      const jobs = seqJobs.filter((j) => j.batchId === id);
+      if (jobs.some((j) => j.status === 'pending' || j.status === 'running')) continue;
+      const parts = jobs.map((j) => seqBatchBlobs.current.get(j.id)).filter((x): x is { name: string; fileName: string; blob: Blob } => !!x);
+      seqBatchDone.current.add(id);
+      if (parts.length === 0) continue;
+      void (async () => {
+        const { default: JSZip } = await import('jszip');
+        const all = new JSZip();
+        for (const p of parts) {
+          const inner = await JSZip.loadAsync(p.blob);
+          const folder = p.fileName.replace(/\.zip$/i, '');
+          for (const [path, entry] of Object.entries(inner.files)) {
+            if (!entry.dir) all.file(`${folder}/${path}`, await entry.async('uint8array'));
+          }
+        }
+        const d = new Date();
+        const pad = (n: number) => String(n).padStart(2, '0');
+        const name = `FXStack_seq_${parts.length}files_${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.zip`;
+        const blob = await all.generateAsync({ type: 'blob', compression: 'STORE' });
+        const first = jobs[0];
+        await saveSeqOutput(blob, name, first.outDir);
+        for (const j of jobs) seqBatchBlobs.current.delete(j.id);
+        const where = first.outDir ? `folder ${first.outDirName}` : 'Downloads';
+        setSeqJobs((list) => list.map((j) => (j.batchId === id && j.status === 'done' ? { ...j, message: `in ${name} · saved to ${where}` } : j)));
+      })().catch((err) => {
+        setSeqJobs((list) => list.map((j) => (j.batchId === id && j.status === 'done' ? { ...j, status: 'error', message: `Batch ZIP failed: ${err instanceof Error ? err.message : String(err)}` } : j)));
+      });
+    }
+  }, [seqJobs]);
   useEffect(() => {
     if (seqRunning) return;
     const job = seqJobs.find((j) => j.status === 'pending');
@@ -1455,12 +1510,20 @@ export default function App() {
       },
       signal: ctrl.signal,
     }).then(
-      (item) => {
-        patch({ status: 'done', progress: 1, message: `${item.fileName} · saved to Downloads`, fileName: item.fileName });
-        const a = document.createElement('a');
-        a.href = item.downloadUrl;
-        a.download = item.fileName;
-        a.click();
+      async (item) => {
+        const where = job.outDir ? `folder ${job.outDirName}` : 'Downloads';
+        try {
+          if (job.output === 'all') {
+            // Kept until the batch ends, then merged into one ZIP (see finishSeqBatch).
+            seqBatchBlobs.current.set(job.id, { name: job.bundleName, fileName: item.fileName, blob: await (await fetch(item.downloadUrl)).blob() });
+            patch({ status: 'done', progress: 1, message: `${item.fileName} · waiting for the batch ZIP`, fileName: item.fileName });
+          } else {
+            await saveSeqOutput(await (await fetch(item.downloadUrl)).blob(), item.fileName, job.outDir);
+            patch({ status: 'done', progress: 1, message: `${item.fileName} · saved to ${where}`, fileName: item.fileName });
+          }
+        } catch (err) {
+          patch({ status: 'error', message: `Could not save ${item.fileName}: ${err instanceof Error ? err.message : String(err)}` });
+        }
       },
       (err) => {
         const cancelled = ctrl.signal.aborted;

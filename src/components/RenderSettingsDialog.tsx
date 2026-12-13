@@ -20,6 +20,13 @@ export interface SeqJobSpec {
   transparentBg: boolean;
   /** Frames to render, for the ETA. */
   frames: number;
+  /** 'all': the ZIPs of this batch are merged into one ZIP when the last job ends. */
+  output: 'per-file' | 'all';
+  /** Jobs added together share a batch id. */
+  batchId: string;
+  /** Folder the ZIP is written to; none: the browser's Downloads folder. */
+  outDir: FileSystemDirectoryHandle | null;
+  outDirName: string;
 }
 
 interface Props {
@@ -87,6 +94,17 @@ export function RenderSettingsDialog({
   const [framing, setFraming] = useState<FramingMode>('uniform');
   const [padding, setPadding] = useState(12);
   const [transparent, setTransparent] = useState(true);
+  const [outMode, setOutMode] = useState<'per-file' | 'all'>('per-file');
+  const [outDir, setOutDir] = useState<FileSystemDirectoryHandle | null>(null);
+  const pickOutDir = async () => {
+    const picker = (window as unknown as { showDirectoryPicker?: (o: { mode: string }) => Promise<FileSystemDirectoryHandle> }).showDirectoryPicker;
+    if (!picker) return;
+    try {
+      setOutDir(await picker({ mode: 'readwrite' }));
+    } catch {
+      /* closed */
+    }
+  };
 
   // Opening: start from the open skeleton (expanded), keep files added earlier in this session.
   useEffect(() => {
@@ -249,6 +267,7 @@ export function RenderSettingsDialog({
       setSelThumb(new Set());
     } else {
       const jobs: SeqJobSpec[] = [];
+      const batchId = `b${Date.now()}`;
       for (const b of files) {
         const anims = animsOf(b.id).filter((a) => selSeq.has(selKey(b.id, a.name)));
         if (anims.length === 0) continue;
@@ -265,6 +284,10 @@ export function RenderSettingsDialog({
           framingMode: framing,
           transparentBg: format === 'webm-zip' ? false : transparent,
           frames: anims.reduce((n, a) => n + Math.max(1, Math.ceil((a.duration || 1) * fps)), 0),
+          output: outMode,
+          batchId,
+          outDir,
+          outDirName: outDir?.name ?? '',
         });
       }
       onAddSeqJobs(jobs);
@@ -497,10 +520,20 @@ export function RenderSettingsDialog({
                 </label>
                 <div className="fx2-label" style={{ marginTop: 14 }}>Output</div>
                 <div className="fx2-seg sm">
-                  <button type="button" aria-pressed>One ZIP per file</button>
-                  <button type="button" disabled title="Not available yet">One ZIP for all</button>
+                  <button type="button" aria-pressed={outMode === 'per-file'} onClick={() => setOutMode('per-file')}>One ZIP per file</button>
+                  <button type="button" aria-pressed={outMode === 'all'} onClick={() => setOutMode('all')}>One ZIP for all</button>
                 </div>
-                <p style={{ fontSize: 12, color: 'var(--d-ink2)', marginTop: 8 }}>Each ZIP is saved to your Downloads folder when its job finishes.</p>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 }}>
+                  <span className="mono" style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: 12, padding: '6px 10px', border: '1px solid var(--d-line)', borderRadius: 6, color: outDir ? 'var(--d-ink)' : 'var(--d-ink3)' }} title={outDir?.name}>
+                    {outDir ? outDir.name : 'Downloads (default)'}
+                  </span>
+                  {outDir && <button type="button" className="fx2-btn" onClick={() => setOutDir(null)}>Reset</button>}
+                  <button type="button" className="fx2-btn" onClick={() => void pickOutDir()}>Choose folder…</button>
+                </div>
+                <p style={{ fontSize: 12, color: 'var(--d-ink2)', marginTop: 8 }}>
+                  {outMode === 'all' ? 'All files of this batch go into one ZIP, saved when the last job finishes.' : 'Each ZIP is saved when its job finishes.'}{' '}
+                  {outDir ? `Saved to the folder ${outDir.name}.` : 'Saved to your Downloads folder.'}
+                </p>
               </>
             )}
           </div>
