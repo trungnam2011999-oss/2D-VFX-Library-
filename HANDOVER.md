@@ -99,7 +99,7 @@ cũng đang rất tốt thế nên bạn đừng làm lỗi nó."
 ## Next step
 Phases 1-4 DONE (phase 4: `src/components/BootScreen.tsx`, `src/components/ImportBar.tsx`, empty states).
 Remaining gaps (polish, in order):
-1. Importing: files do not appear one by one (parseSpineFilesInput parses everything at once), no Cancel,
+1. Importing: progress + Cancel DONE; files still do not appear one by one (tree built at the end),
    no Add-pack progress group in the Library grid.
 2. VFX "Save as new": no card until its thumbnail is rendered, no NEW badge.
 3. Thumbnail formats WebP / PNG still, "One ZIP for all", output folder choice in Render settings.
