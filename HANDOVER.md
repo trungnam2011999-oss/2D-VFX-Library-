@@ -111,3 +111,10 @@ Remaining gaps (polish, in order):
 - 1275ea2 light/dark theme + FXStack branding (colour vars in `src/theme.css`, `src/brand.css`, `src/theme.ts`).
 - 7b48c60 Import to Spine: note after B (delete old skeleton, rename copy).
 - c701d99 Import to Spine: Import with unsaved Spine changes shakes the dialog, save line turns red.
+
+## Prototype comparison (done 2026-12-13)
+Compared with `design/spec/prototype-v2.html` (#library, #json, #split, #empty, #boot):
+Library preview 360px default, thumbnail queue rows, VFX edit Color tab layout and the
+Library setup card now follow the prototype. Kept on purpose: the boot screen follows the
+spec text (3 steps + workspace cards), not the prototype's single bar; untagged PNG
+sequences stay hidden in the grouped grid (old behaviour, there is a toggle).
