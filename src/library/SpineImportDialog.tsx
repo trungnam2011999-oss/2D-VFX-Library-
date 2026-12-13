@@ -124,6 +124,8 @@ export function SpineImportDialog(props: {
   const [prep, setPrep] = useState<{ key: string; state: 'running' | 'ready' | 'failed'; cached?: boolean }>({ key: '', state: 'failed' });
   const prepRef = useRef<{ key: string; promise: Promise<string | undefined> } | null>(null);
   const [phase, setPhase] = useState<'form' | 'running' | 'done' | 'failed'>('form');
+  // B (merge) without "into itself": the skeleton the FX was merged from, for the "finish in Spine" note
+  const [copiedFrom, setCopiedFrom] = useState('');
   const [log, setLog] = useState<string[]>([]);
   const [result, setResult] = useState<{ output?: string; skeleton?: string; version?: string; images?: number; error?: string; inPlace?: boolean; backup?: string; reloaded?: boolean }>({});
   const logRef = useRef<HTMLDivElement>(null);
@@ -277,6 +279,7 @@ export function SpineImportDialog(props: {
       },
       spineExe || undefined
     );
+    setCopiedFrom(mode === 'merge' && !replace ? targetSkel : '');
     setResult(r);
     setPhase(r.ok ? 'done' : 'failed');
   };
@@ -561,6 +564,20 @@ export function SpineImportDialog(props: {
               {result.inPlace ? ` → ${baseName(result.output ?? '')}` : ''}.
             </span>
             <span style={{ fontFamily: mono, fontSize: 12, color: 'var(--c-cbd5e1)', wordBreak: 'break-all' }}>{result.output}</span>
+            {copiedFrom && result.skeleton && result.skeleton !== copiedFrom && (
+              <div style={{ margin: '6px 0 2px', padding: '10px 12px', borderRadius: 8, background: 'rgba(var(--acc),.1)', border: '1px solid rgba(var(--acc),.35)', fontSize: 12, lineHeight: 1.55, color: 'var(--c-e2e8f0)' }}>
+                <b style={{ color: 'var(--ink-hi)' }}>
+                  New skeleton {result.skeleton}: a copy of {copiedFrom} with the FX inside.
+                </b>{' '}
+                All animations, bones, slots, skins and images of {copiedFrom} are in it. {copiedFrom} itself was not changed.
+                <div style={{ marginTop: 6, fontWeight: 600, color: 'var(--ink-hi)' }}>To finish, in Spine:</div>
+                <ol style={{ margin: '2px 0 0', paddingLeft: 20, listStyle: 'decimal' }}>
+                  <li>Delete the old skeleton {copiedFrom}.</li>
+                  <li>Rename {result.skeleton} to {copiedFrom} (double-click its name).</li>
+                  <li>Save the project (Ctrl+S).</li>
+                </ol>
+              </div>
+            )}
             {result.inPlace && (
               <span style={{ fontSize: 12, color: 'var(--c-cbd5e1)', lineHeight: 1.5 }}>
                 {result.reloaded
