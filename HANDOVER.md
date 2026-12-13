@@ -26,7 +26,7 @@ cũng đang rất tốt thế nên bạn đừng làm lỗi nó."
 - Only stop processes you started. A vite preview on port 4173 (PID 24268) and a dev server on 3001
   belong to someone else: leave them. Use `npx vite preview --port 4180 --strictPort --bypass-lock`.
 - Progress page: https://claude.ai/artifact/51tcbCoR1Ce5YnXsjCwHaQ (slug 20845cd7-572c-4311-a8f0-878c3ab168b1,
-  source `progress-board/index.html`, last version 1797159389-51ec). Add a row per finished phase.
+  source `progress-board/index.html`, last version 1797164962-512c). Add a row per finished phase.
 - Never repeat the Spine licence name/email that appears in Spine CLI output.
 
 ## How to check a screen
