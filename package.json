@@ -10,14 +10,16 @@
     "preview": "vite preview",
     "pack:win-folder": "npm run build && npx --yes electron-builder --win dir zip --x64",
     "clean": "rm -rf dist release server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "dist:win": "npm run build && electron-builder --win nsis zip --x64"
   },
   "build": {
     "appId": "com.spinestage.studio",
     "productName": "SpineStage Studio",
     "electronVersion": "35.0.0",
     "directories": {
-      "output": "release"
+      "output": "release",
+      "buildResources": "resources"
     },
     "files": [
       "dist/**/*",
@@ -25,10 +27,11 @@
       "!node_modules/**/*"
     ],
     "win": {
-      "signAndEditExecutable": false,
+      "icon": "resources/icon.ico",
+      "signAndEditExecutable": true,
       "target": [
         {
-          "target": "dir",
+          "target": "nsis",
           "arch": [
             "x64"
           ]
@@ -46,7 +49,23 @@
         "from": "tools/spine_merge.py",
         "to": "tools/spine_merge.py"
       }
-    ]
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SpineStage Studio",
+      "uninstallDisplayName": "SpineStage Studio",
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico",
+      "installerHeaderIcon": "resources/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "artifactName": "SpineStage-Studio-Setup-${version}.exe"
+    }
   },
   "dependencies": {
     "@esotericsoftware/spine-webgl": "^4.3.13",
@@ -78,5 +97,7 @@
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2"
-  }
+  },
+  "description": "SpineStage Studio: Spine 2D VFX library, preview and Import to Spine",
+  "author": "SpineStage"
 }

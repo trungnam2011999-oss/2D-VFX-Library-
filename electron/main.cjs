@@ -6,7 +6,7 @@ const { locateFolder } = require('./locateFolder.cjs');
 const spineTools = require('./spineTools.cjs');
 
 // Same app data folder for every build (packaged builds already use the product name).
-app.setPath('userData', path.join(app.getPath('appData'), 'SpineStage Studio'));
+app.setPath('userData', process.env.SPINESTAGE_USER_DATA || path.join(app.getPath('appData'), 'SpineStage Studio')); // env: tests only
 
 // The shared library: <Library>/_library/spinestage-library.json (see libraryStore.cjs).
 const starts = () => [path.dirname(process.execPath), app.getAppPath()];
@@ -111,6 +111,7 @@ function createWindow(targetUrl) {
     minHeight: 680,
     backgroundColor: '#0B0D11',
     title: 'SpineStage Studio',
+    icon: path.join(__dirname, 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: {
       contextIsolation: true,
