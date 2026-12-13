@@ -115,4 +115,4 @@ function cancel() {
   return true;
 }
 
-module.exports = { env, runScript, cancel, findScript };
+module.exports = { env, runScript, cancel, findScript, findSpine };

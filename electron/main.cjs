@@ -4,6 +4,7 @@ const path = require('path');
 const { findDataDir, createStore, resolveLibraryFile, setLibraryHome } = require('./libraryStore.cjs');
 const { locateFolder } = require('./locateFolder.cjs');
 const spineTools = require('./spineTools.cjs');
+const spineOpen = require('./spineOpen.cjs');
 
 // Same app data folder for every build (packaged builds already use the product name).
 app.setPath('userData', process.env.SPINESTAGE_USER_DATA || path.join(app.getPath('appData'), 'SpineStage Studio')); // env: tests only
@@ -79,9 +80,69 @@ ipcMain.handle('spine:info', (e, file, spineExe) => {
   if (!isAbs(file) || !fs.existsSync(file)) return { ok: false, error: 'File not found.' };
   return spineTools.runScript(projectDir(), spineExe, ['--info', file], () => undefined, false);
 });
+ipcMain.handle('spine:open-project', () => spineOpen.openProject());
+ipcMain.handle('spine:open-in-spine', (_e, file, spineExe) => {
+  if (!isAbs(file) || !fs.existsSync(file)) return false;
+  return spineOpen.openInSpine(spineTools.findSpine(spineExe), file);
+});
+
+// In place: the result is written to a temporary file next to the project, then replaces the project once the
+// project file is unchanged since the start (the user did not save in between). The old file is kept in
+// %APPDATA%/SpineStage Studio/spine-backups. Spine is then asked to open the project again.
+const stamp = () => {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+};
+async function importInPlace(e, o, spineExe, args) {
+  const target = o.target;
+  const before = fs.statSync(target);
+  const tmp = path.join(path.dirname(target), `~${path.basename(target, '.spine')}.spinestage-import.spine`);
+  try {
+    fs.rmSync(tmp, { force: true });
+  } catch {
+    /* ignore */
+  }
+  const i = args.indexOf('--output');
+  args.splice(i, 2, '--output', tmp);
+  const j = args.indexOf('--auto-output');
+  if (j >= 0) args.splice(j, 1);
+  const r = await spineTools.runScript(projectDir(), spineExe, args, (line) => {
+    if (!e.sender.isDestroyed()) e.sender.send('spine:log', line);
+  });
+  const drop = () => {
+    try {
+      fs.rmSync(tmp, { force: true });
+    } catch {
+      /* ignore */
+    }
+  };
+  if (!r || !r.ok) return drop(), r;
+  const now = fs.statSync(target);
+  if (now.mtimeMs !== before.mtimeMs || now.size !== before.size) {
+    drop();
+    return { ok: false, error: `${path.basename(target)} was saved in Spine during the import. Nothing was changed: import again.` };
+  }
+  const backups = path.join(app.getPath('userData'), 'spine-backups');
+  fs.mkdirSync(backups, { recursive: true });
+  const backup = path.join(backups, `${path.basename(target, '.spine')}-${stamp()}.spine`);
+  fs.copyFileSync(target, backup);
+  try {
+    fs.renameSync(tmp, target);
+  } catch (x) {
+    drop();
+    return { ok: false, error: `Could not write ${path.basename(target)}: ${x.message}. The project is unchanged.` };
+  }
+  // Reload in Spine only when Spine shows this project with nothing unsaved
+  const open = await spineOpen.openProject();
+  const same = open.running && open.path && path.resolve(open.path).toLowerCase() === path.resolve(target).toLowerCase();
+  const reloaded = !!(same && !open.dirty && spineOpen.openInSpine(spineTools.findSpine(spineExe), target));
+  return { ...r, output: target, backup, inPlace: true, reloaded };
+}
+
 ipcMain.handle('spine:import', (e, o, spineExe) => {
-  if (!o || !isAbs(o.source) || !isAbs(o.target) || !isAbs(o.output)) return { ok: false, error: 'Missing file paths.' };
-  const args = ['--source', o.source, '--target', o.target, '--output', o.output, '--auto-output', '--mode', o.mode === 'skeleton' ? 'skeleton' : 'merge'];
+  if (!o || !isAbs(o.source) || !isAbs(o.target) || (!o.inPlace && !isAbs(o.output))) return { ok: false, error: 'Missing file paths.' };
+  const args = ['--source', o.source, '--target', o.target, '--output', o.inPlace ? o.target : o.output, '--auto-output', '--mode', o.mode === 'skeleton' ? 'skeleton' : 'merge'];
   if (o.version) args.push('--spine-version', String(o.version));
   if (o.mode !== 'skeleton') {
     args.push('--keep-target');
@@ -91,6 +152,7 @@ ipcMain.handle('spine:import', (e, o, spineExe) => {
   } else if (o.skeletonName) {
     args.push('--skeleton-name', String(o.skeletonName));
   }
+  if (o.inPlace) return importInPlace(e, o, spineExe, args);
   return spineTools.runScript(projectDir(), spineExe, args, (line) => {
     if (!e.sender.isDestroyed()) e.sender.send('spine:log', line);
   });

@@ -26,6 +26,10 @@ export interface SpinestageNative {
   spineInfo?(file: string, spineExe?: string): Promise<SpineResult>;
   spineImport?(opts: SpineImportOptions, spineExe?: string): Promise<SpineResult>;
   spineCancel?(): Promise<boolean>;
+  /** The project open in the Spine editor (read from its window title and recent list). */
+  spineOpenProject?(): Promise<SpineOpenProject>;
+  /** Opens a project in Spine (handed to the running Spine window when there is one). */
+  openInSpine?(file: string, spineExe?: string): Promise<boolean>;
   pickSpineFile?(kind: 'project' | 'exe'): Promise<string | null>;
   onSpineLog?(cb: (line: string) => void): () => void;
 }
@@ -44,12 +48,32 @@ export interface SpineResult {
   output?: string;
   skeleton?: string;
   images?: number;
+  /** in place: the project file was rewritten; the previous one is kept here */
+  inPlace?: boolean;
+  backup?: string;
+  /** Spine was asked to open the project again */
+  reloaded?: boolean;
+}
+
+export interface SpineOpenProject {
+  supported?: boolean;
+  running: boolean;
+  /** project name from the window title; null when Spine shows no project */
+  name?: string | null;
+  /** unsaved changes in Spine */
+  dirty?: boolean;
+  /** full path (null when it is not in Spine's recent list) */
+  path?: string | null;
+  mtime?: number;
+  title?: string;
 }
 
 export interface SpineImportOptions {
   source: string;
   target: string;
   output: string;
+  /** write into target itself (the project open in Spine); output is ignored */
+  inPlace?: boolean;
   /** skeleton: the FX becomes a new skeleton (A). merge: merged into targetSkeleton (B). */
   mode: 'skeleton' | 'merge';
   version?: string;

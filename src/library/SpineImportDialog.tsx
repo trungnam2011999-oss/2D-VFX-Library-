@@ -1,15 +1,19 @@
 /**
  * Import to Spine: puts the selected FX into a Spine project, as a new skeleton (A) or merged into one of the
  * project's skeletons (B). The work is done by tools/spine_merge.py with the Spine CLI (desktop app only).
- * The project is never changed: the result is a new .spine file next to it.
+ * Two targets:
+ *  - "Open in Spine": the project open in the Spine editor (found from the Spine window). It must be saved first; the
+ *    file is rewritten (the old one is kept as a backup) and Spine is asked to open it again.
+ *  - "Choose a file": any .spine project; it is not changed, the result is a new .spine file next to it.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { SpineEnv, SpinestageNative as SpineNative } from './native';
+import type { SpineEnv, SpineOpenProject, SpinestageNative as SpineNative } from './native';
 
 const mono = "'JetBrains Mono', monospace";
 const LS_TARGET = 'spinestage_spine_target';
 const LS_MODE = 'spinestage_spine_mode';
 const LS_EXE = 'spinestage_spine_exe';
+const LS_WHERE = 'spinestage_spine_where';
 
 const ls = {
   get: (k: string) => {
@@ -98,7 +102,14 @@ export function SpineImportDialog(props: {
   const { native, source, fxName } = props;
   const [spineExe, setSpineExe] = useState(() => ls.get(LS_EXE));
   const [env, setEnv] = useState<SpineEnv | null>(null);
-  const [target, setTarget] = useState(() => ls.get(LS_TARGET));
+  const [fileTarget, setFileTarget] = useState(() => ls.get(LS_TARGET));
+  const canWatch = !!native.spineOpenProject;
+  const [where, setWhere] = useState<'open' | 'file'>(() => (canWatch && ls.get(LS_WHERE) !== 'file' ? 'open' : 'file'));
+  const [open, setOpen] = useState<SpineOpenProject | null>(null);
+  const openReady = where === 'open' && !!open?.running && !!open.path;
+  const target = where === 'open' ? (openReady ? open!.path! : '') : fileTarget;
+  // re-read the project after each save in Spine (its skeletons may have changed)
+  const targetKey = where === 'open' ? `${target}|${open?.mtime ?? 0}` : target;
   const [mode, setMode] = useState<'skeleton' | 'merge'>(() => (ls.get(LS_MODE) === 'merge' ? 'merge' : 'skeleton'));
   const [src, setSrc] = useState<Info>({ state: 'idle' });
   const [tgt, setTgt] = useState<Info>({ state: 'idle' });
@@ -108,7 +119,7 @@ export function SpineImportDialog(props: {
   const [mergeAnims, setMergeAnims] = useState(false);
   const [phase, setPhase] = useState<'form' | 'running' | 'done' | 'failed'>('form');
   const [log, setLog] = useState<string[]>([]);
-  const [result, setResult] = useState<{ output?: string; skeleton?: string; version?: string; images?: number; error?: string }>({});
+  const [result, setResult] = useState<{ output?: string; skeleton?: string; version?: string; images?: number; error?: string; inPlace?: boolean; backup?: string; reloaded?: boolean }>({});
   const logRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -128,6 +139,24 @@ export function SpineImportDialog(props: {
     };
   }, [native, source, spineExe]);
 
+  // The project open in Spine: checked every 2 s while the form is shown (window title: cheap, Spine is not touched)
+  useEffect(() => {
+    if (where !== 'open' || phase !== 'form' || !native.spineOpenProject) return;
+    let off = false;
+    let timer = 0;
+    const tick = async () => {
+      const r = await native.spineOpenProject!().catch(() => ({ running: false }) as SpineOpenProject);
+      if (off) return;
+      setOpen((cur) => (cur && JSON.stringify(cur) === JSON.stringify(r) ? cur : r));
+      timer = window.setTimeout(() => void tick(), 2000);
+    };
+    void tick();
+    return () => {
+      off = true;
+      window.clearTimeout(timer);
+    };
+  }, [native, where, phase]);
+
   // Target project: version and skeletons (starts the Spine CLI: a few seconds)
   useEffect(() => {
     if (!target) return setTgt({ state: 'idle' });
@@ -142,7 +171,8 @@ export function SpineImportDialog(props: {
     return () => {
       off = true;
     };
-  }, [native, target, spineExe]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [native, targetKey, spineExe]);
 
   useEffect(() => {
     if (phase !== 'running') return;
@@ -169,14 +199,24 @@ export function SpineImportDialog(props: {
     src.state === 'ok' &&
     !!versionNote?.ok &&
     !missing &&
+    (where === 'file' || (openReady && !open?.dirty)) &&
     (mode === 'skeleton' || !!targetSkel);
 
   const pickTarget = async () => {
     const p = await native.pickSpineFile?.('project');
     if (p) {
-      setTarget(p);
+      setFileTarget(p);
       ls.set(LS_TARGET, p);
     }
+  };
+  const chooseWhere = (w: 'open' | 'file') => {
+    setWhere(w);
+    ls.set(LS_WHERE, w);
+  };
+  /** Spine is not open: pick a project and open it in Spine; the dialog then finds it. */
+  const openProjectInSpine = async () => {
+    const p = await native.pickSpineFile?.('project');
+    if (p) await native.openInSpine?.(p, spineExe || undefined);
   };
   const pickExe = async () => {
     const p = await native.pickSpineFile?.('exe');
@@ -196,6 +236,7 @@ export function SpineImportDialog(props: {
         source,
         target,
         output,
+        inPlace: where === 'open',
         mode,
         version: tgt.version,
         targetSkeleton: mode === 'merge' ? targetSkel : undefined,
@@ -265,31 +306,117 @@ export function SpineImportDialog(props: {
         {phase === 'form' && (
           <>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <span style={label}>Spine project</span>
-              <div style={{ ...box, display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{ minWidth: 0, flex: 1 }}>
-                  <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={target}>
-                    {target ? baseName(target) : 'No project chosen'}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span style={{ ...label, flex: 1 }}>Spine project</span>
+                {canWatch && (
+                  <div role="tablist" aria-label="Import into" style={{ display: 'flex', padding: 3, gap: 2, borderRadius: 9, background: '#0B0D11', border: '1px solid rgba(255,255,255,.08)' }}>
+                    {(
+                      [
+                        ['open', 'Open in Spine'],
+                        ['file', 'Choose a file'],
+                      ] as const
+                    ).map(([w, t]) => (
+                      <button
+                        key={w}
+                        type="button"
+                        role="tab"
+                        aria-selected={where === w}
+                        className="lib-choice"
+                        onClick={() => chooseWhere(w)}
+                        style={{ padding: '4px 10px', borderRadius: 7, border: 0, fontSize: 12, fontWeight: 600, background: where === w ? '#F97316' : 'transparent', color: where === w ? '#0B0D11' : '#CBD5E1' }}
+                      >
+                        {t}
+                      </button>
+                    ))}
                   </div>
-                  <div style={{ fontSize: 12, color: tgt.state === 'error' ? '#FCA5A5' : '#94A3B8', display: 'flex', alignItems: 'center', gap: 6 }}>
-                    {tgt.state === 'loading' && (
+                )}
+              </div>
+              {where === 'open' && !openReady ? (
+                <div key="wait" style={{ ...box, borderColor: 'rgba(252,211,77,.35)', display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div style={{ flex: 1, minWidth: 0, fontSize: 12, color: '#FCD34D', lineHeight: 1.5 }}>
+                    {!open ? (
+                      <span style={{ color: '#94A3B8', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                        <Spinner /> Looking for Spine…
+                      </span>
+                    ) : open.supported === false ? (
+                      'Finding the project open in Spine works on Windows only. Choose the .spine file instead.'
+                    ) : !open.running ? (
                       <>
-                        <Spinner /> Reading the project with Spine…
+                        <b>Spine is not open.</b> Open your project in Spine: this dialog finds it by itself.
+                      </>
+                    ) : !open.name ? (
+                      <>
+                        <b>No project is open in Spine.</b> Open your project there (File › Open): this dialog finds it by itself.
+                      </>
+                    ) : (
+                      <>
+                        <b>{open.name}.spine</b> is open in Spine, but its folder is not known. Save it once in Spine (Ctrl+S), or choose the file.
                       </>
                     )}
-                    {tgt.state === 'ok' && (
-                      <span style={{ fontFamily: mono }}>
-                        Spine {tgt.version} · {tgt.skeletons?.length ?? 0} skeleton{tgt.skeletons?.length === 1 ? '' : 's'}
-                      </span>
-                    )}
-                    {tgt.state === 'error' && <span style={{ whiteSpace: 'pre-wrap' }}>{tgt.error}</span>}
-                    {tgt.state === 'idle' && 'Pick the .spine project to import into.'}
                   </div>
+                  {open && open.supported !== false && !open.running && native.openInSpine && (
+                    <button type="button" className="lib-btn" style={btn()} onClick={() => void openProjectInSpine()}>
+                      Open a project in Spine…
+                    </button>
+                  )}
+                  {open && (open.supported === false || (open.running && open.name && !open.path)) && (
+                    <button type="button" className="lib-btn" style={btn()} onClick={() => chooseWhere('file')}>
+                      Choose a file
+                    </button>
+                  )}
                 </div>
-                <button type="button" className="lib-btn" style={btn()} onClick={() => void pickTarget()}>
-                  {target ? 'Change…' : 'Choose…'}
-                </button>
-              </div>
+              ) : (
+                <div key="project" style={{ ...box, borderColor: 'rgba(255,255,255,.08)', display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', display: 'flex', alignItems: 'center', gap: 8 }} title={target}>
+                      {where === 'open' && <span style={{ width: 8, height: 8, borderRadius: '50%', flex: 'none', background: open?.dirty ? '#FCD34D' : '#4ADE80' }} />}
+                      {target ? baseName(target) : 'No project chosen'}
+                    </div>
+                    <div style={{ fontSize: 12, color: tgt.state === 'error' ? '#FCA5A5' : '#94A3B8', display: 'flex', alignItems: 'center', gap: 6 }}>
+                      {tgt.state === 'loading' && (
+                        <>
+                          <Spinner /> Reading the project with Spine…
+                        </>
+                      )}
+                      {tgt.state === 'ok' && (
+                        <span style={{ fontFamily: mono }}>
+                          Spine {tgt.version} · {tgt.skeletons?.length ?? 0} skeleton{tgt.skeletons?.length === 1 ? '' : 's'}
+                          {where === 'open' ? ' · open in Spine' : ''}
+                        </span>
+                      )}
+                      {tgt.state === 'error' && <span style={{ whiteSpace: 'pre-wrap' }}>{tgt.error}</span>}
+                      {tgt.state === 'idle' && 'Pick the .spine project to import into.'}
+                    </div>
+                  </div>
+                  {where === 'file' && (
+                    <button type="button" className="lib-btn" style={btn()} onClick={() => void pickTarget()}>
+                      {target ? 'Change…' : 'Choose…'}
+                    </button>
+                  )}
+                </div>
+              )}
+              {where === 'open' && openReady && (
+                <div
+                  role="status"
+                  style={{
+                    ...box,
+                    fontSize: 12,
+                    lineHeight: 1.5,
+                    borderColor: open?.dirty ? 'rgba(252,211,77,.45)' : 'rgba(74,222,128,.3)',
+                    color: open?.dirty ? '#FCD34D' : '#86EFAC',
+                    background: open?.dirty ? 'rgba(252,211,77,.06)' : '#0B0D11',
+                  }}
+                >
+                  {open?.dirty ? (
+                    <>
+                      <b>Save your project in Spine first (Ctrl+S).</b> It has unsaved changes: the import writes into the saved file, then Spine
+                      opens it again, so anything not saved would be lost. Import unlocks as soon as it is saved.
+                    </>
+                  ) : (
+                    <>✓ Saved in Spine. The import writes into this project and Spine opens it again; the current file is kept as a backup.</>
+                  )}
+                </div>
+              )}
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -332,7 +459,14 @@ export function SpineImportDialog(props: {
               </div>
             )}
             {src.state === 'error' && <div style={{ fontSize: 12, color: '#FCA5A5', whiteSpace: 'pre-wrap' }}>{src.error}</div>}
-            {target && (
+            {target && where === 'open' && (
+              <div style={{ fontSize: 12, color: '#94A3B8' }}>
+                {mode === 'skeleton'
+                  ? `Adds the skeleton ${safe(fxName)} to ${baseName(target)}, FX images in images/${safe(fxName)}/.`
+                  : `Adds ${targetSkel || 'the skeleton'}_${stem(source)} (the merged skeleton) to ${baseName(target)}; ${targetSkel || 'the skeleton'} itself is not changed: Spine cannot replace a skeleton from outside.`}
+              </div>
+            )}
+            {target && where === 'file' && (
               <div style={{ fontSize: 12, color: '#94A3B8' }}>
                 Saved as <span style={{ fontFamily: mono, color: '#CBD5E1' }}>{baseName(output)}</span> next to the project
                 {mode === 'skeleton' ? ', FX images in images/' + safe(fxName) + '/' : ''}. Your project file is not changed.
@@ -359,9 +493,23 @@ export function SpineImportDialog(props: {
         {phase === 'done' && (
           <div style={{ ...box, borderColor: 'rgba(74,222,128,.35)', display: 'flex', flexDirection: 'column', gap: 4 }}>
             <span style={{ color: '#86EFAC', fontWeight: 700 }}>
-              Done: skeleton {result.skeleton} (Spine {result.version}){result.images ? `, ${result.images} images copied` : ''}.
+              Done: skeleton {result.skeleton} (Spine {result.version}){result.images ? `, ${result.images} images copied` : ''}
+              {result.inPlace ? ` → ${baseName(result.output ?? '')}` : ''}.
             </span>
             <span style={{ fontFamily: mono, fontSize: 12, color: '#CBD5E1', wordBreak: 'break-all' }}>{result.output}</span>
+            {result.inPlace && (
+              <span style={{ fontSize: 12, color: '#CBD5E1', lineHeight: 1.5 }}>
+                {result.reloaded
+                  ? 'Spine is opening the project again. If it still shows the old version, use File › Open Recent and pick this project (do not save the old one).'
+                  : 'Open the project again in Spine to see the FX (File › Open Recent). Do not save the old one over it.'}
+                {result.backup && (
+                  <>
+                    {' '}
+                    Previous file: <span style={{ fontFamily: mono, wordBreak: 'break-all' }}>{result.backup}</span>
+                  </>
+                )}
+              </span>
+            )}
           </div>
         )}
         {phase === 'failed' && <div style={{ ...box, borderColor: 'rgba(239,68,68,.4)', color: '#FCA5A5', whiteSpace: 'pre-wrap', fontSize: 12 }}>{result.error}</div>}
@@ -384,8 +532,13 @@ export function SpineImportDialog(props: {
               <button type="button" className="lib-btn" style={btn()} onClick={props.onClose}>
                 Close
               </button>
-              <button type="button" className="lib-btn" style={btn(true)} onClick={() => props.onOpenFile(result.output!)}>
-                Open in Spine
+              <button
+                type="button"
+                className="lib-btn"
+                style={btn(true)}
+                onClick={() => (native.openInSpine ? void native.openInSpine(result.output!, spineExe || undefined) : props.onOpenFile(result.output!))}
+              >
+                {result.inPlace ? 'Reopen in Spine' : 'Open in Spine'}
               </button>
             </>
           ) : (
