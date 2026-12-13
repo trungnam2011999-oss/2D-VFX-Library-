@@ -209,6 +209,24 @@ export function SpineImportDialog(props: {
     !missing &&
     (where === 'file' || (openReady && !open?.dirty)) &&
     (mode === 'skeleton' || !!targetSkel);
+  // the open Spine project has unsaved changes: Import stays clickable, shakes the dialog and turns the save line red
+  const saveBlocked =
+    !canRun &&
+    phase === 'form' &&
+    where === 'open' &&
+    openReady &&
+    !!open?.dirty &&
+    !missing;
+  const [nudged, setNudged] = useState(false);
+  const [shake, setShake] = useState(false);
+  useEffect(() => {
+    if (!open?.dirty) setNudged(false);
+  }, [open?.dirty]);
+  const nudge = () => {
+    setNudged(true);
+    setShake(false);
+    requestAnimationFrame(() => setShake(true));
+  };
 
   const pickTarget = async () => {
     const p = await native.pickSpineFile?.('project');
@@ -321,7 +339,12 @@ export function SpineImportDialog(props: {
   const busy = phase === 'running';
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: 'rgba(7,8,11,.72)' }} onClick={() => !busy && props.onClose()}>
-      <div role="dialog" aria-label="Import to Spine" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.key === 'Escape' && !busy && props.onClose()} style={card}>
+      <div
+        role="dialog"
+        aria-label="Import to Spine"
+        className={shake ? 'lib-shake' : undefined}
+        onAnimationEnd={() => setShake(false)}
+        onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.key === 'Escape' && !busy && props.onClose()} style={card}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span style={{ flex: 'none', width: 40, height: 40, boxSizing: 'border-box', borderRadius: 10, background: 'rgba(var(--acc),.14)', border: '1px solid rgba(var(--acc),.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--c-fb923c)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -436,9 +459,10 @@ export function SpineImportDialog(props: {
                     ...box,
                     fontSize: 12,
                     lineHeight: 1.5,
-                    borderColor: open?.dirty ? 'rgba(252,211,77,.45)' : 'rgba(74,222,128,.3)',
-                    color: open?.dirty ? 'var(--c-fcd34d)' : 'var(--c-86efac)',
-                    background: open?.dirty ? 'rgba(252,211,77,.06)' : 'var(--c-0b0d11)',
+                    borderColor: open?.dirty ? (nudged ? 'rgba(239,68,68,.7)' : 'rgba(252,211,77,.45)') : 'rgba(74,222,128,.3)',
+                    color: open?.dirty ? (nudged ? 'var(--c-f87171)' : 'var(--c-fcd34d)') : 'var(--c-86efac)',
+                    background: open?.dirty ? (nudged ? 'rgba(239,68,68,.1)' : 'rgba(252,211,77,.06)') : 'var(--c-0b0d11)',
+                    transition: 'color .2s, border-color .2s, background .2s',
                   }}
                 >
                   {open?.dirty ? (
@@ -633,7 +657,14 @@ export function SpineImportDialog(props: {
                 {phase === 'failed' ? 'Close' : 'Cancel'}
               </button>
               {phase === 'form' && (
-                <button type="button" className="lib-btn" style={btn(true, !canRun)} disabled={!canRun} onClick={() => void run()}>
+                <button
+                  type="button"
+                  className="lib-btn"
+                  style={btn(true, !canRun)}
+                  disabled={!canRun && !saveBlocked}
+                  title={saveBlocked ? 'Save the project in Spine first (Ctrl+S)' : undefined}
+                  onClick={() => (saveBlocked ? nudge() : void run())}
+                >
                   Import
                 </button>
               )}
