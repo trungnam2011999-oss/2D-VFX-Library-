@@ -355,6 +355,14 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
   // so it is neither applied, exported nor saved in a preset; turning it on restores them.
   const [fxStash, setFxStash] = useState<Partial<Record<FxSection, unknown>>>({});
   const fxOn = (k: FxSection) => !(k in fxStash);
+  /** Size tab: scale the trimmed (or natural) size by a percentage, as the preset buttons always did. */
+  const applyScalePct = (pct: number, snapshot: boolean) => {
+    const baseW = spine.trimBounds?.width || naturalSize.width || 256;
+    const baseH = spine.trimBounds?.height || naturalSize.height || 256;
+    const next = { ...size, width: Math.max(8, Math.round((baseW * pct) / 100)), height: Math.max(8, Math.round((baseH * pct) / 100)), scalePercent: pct };
+    setSize(next);
+    if (snapshot) pushSnapshot(`Scale ${pct}%`, color, next, spine, frameOps);
+  };
   const toggleFx = (k: FxSection) => {
     if (k in fxStash) {
       const v = fxStash[k] as never;
@@ -2750,32 +2758,13 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                   <FxSwitch on={fxOn('size')} onToggle={() => toggleFx('size')} label="Change Size" />
                   <span style={bTitle}>Change Size</span>
                 </span>
-                <div style={bSegWrap}>
-                  {[50, 75, 100, 150].map((pct) => (
-                    <button
-                      key={pct}
-                      type="button"
-                      onClick={() => {
-                        const baseW = spine.trimBounds?.width || naturalSize.width || 256;
-                        const baseH = spine.trimBounds?.height || naturalSize.height || 256;
-                        const nw = Math.max(8, Math.round((baseW * pct) / 100));
-                        const nh = Math.max(8, Math.round((baseH * pct) / 100));
-                        const next = { ...size, width: nw, height: nh, scalePercent: pct };
-                        setSize(next);
-                        pushSnapshot(`Scale ${pct}%`, color, next, spine, frameOps);
-                      }}
-                      style={{ ...bSeg(size.scalePercent === pct), fontFamily: B_MONO }}
-                    >
-                      {pct}%
-                    </button>
-                  ))}
-                </div>
               </div>
 
               <div className={offCls('size')} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <label style={{ ...bField, flex: 1, minWidth: 0 }}>
-                  <span style={{ color: 'var(--c-94a3b8)' }}>W</span>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: 5, flex: 1, minWidth: 0 }}>
+                  <span style={bLabel}>Canvas width</span>
+                  <span style={{ ...bField, height: 34, boxSizing: 'border-box', minWidth: 0 }}>
                   <input
                     type="number"
                     min={8}
@@ -2794,6 +2783,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     }}
                     style={{ width: '100%', minWidth: 0, background: 'transparent', border: 0, outline: 'none', color: 'var(--c-f1f5f9)', fontFamily: B_MONO, fontSize: 12 }}
                   />
+                  <span style={{ color: 'var(--c-64748b)', fontFamily: B_MONO, fontSize: 11 }}>px</span>
+                  </span>
                 </label>
                 <button
                   type="button"
@@ -2801,12 +2792,13 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                   title="Lock aspect ratio"
                   aria-label="Lock aspect ratio"
                   className="lib-btn"
-                  style={{ ...bBtn(size.lockAspect), width: 32, padding: 0, flex: 'none' }}
+                  style={{ ...bBtn(size.lockAspect), width: 34, height: 34, padding: 0, flex: 'none', alignSelf: 'flex-end' }}
                 >
                   {size.lockAspect ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
                 </button>
-                <label style={{ ...bField, flex: 1, minWidth: 0 }}>
-                  <span style={{ color: 'var(--c-94a3b8)' }}>H</span>
+                <label style={{ display: 'flex', flexDirection: 'column', gap: 5, flex: 1, minWidth: 0 }}>
+                  <span style={bLabel}>Canvas height</span>
+                  <span style={{ ...bField, height: 34, boxSizing: 'border-box', minWidth: 0 }}>
                   <input
                     type="number"
                     min={8}
@@ -2825,7 +2817,31 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     }}
                     style={{ width: '100%', minWidth: 0, background: 'transparent', border: 0, outline: 'none', color: 'var(--c-f1f5f9)', fontFamily: B_MONO, fontSize: 12 }}
                   />
+                  <span style={{ color: 'var(--c-64748b)', fontFamily: B_MONO, fontSize: 11 }}>px</span>
+                  </span>
                 </label>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span style={bLabel}>Scale</span>
+                <span style={{ fontFamily: B_MONO, fontSize: 11, padding: '1px 6px', borderRadius: 4, background: 'var(--d-hover)', color: 'var(--d-ink)' }}>{size.scalePercent ?? 100}%</span>
+              </div>
+              <input
+                type="range"
+                min={10}
+                max={200}
+                step={5}
+                value={size.scalePercent ?? 100}
+                aria-label="Scale"
+                onChange={(e) => applyScalePct(Number(e.target.value), false)}
+                onPointerUp={() => pushSnapshot(`Scale ${size.scalePercent ?? 100}%`, color, size, spine, frameOps)}
+                style={{ width: '100%' }}
+              />
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {[25, 50, 75, 100, 200].map((pct) => (
+                  <button key={pct} type="button" className="lib-btn" onClick={() => applyScalePct(pct, true)} style={{ ...bBtn(size.scalePercent === pct), fontFamily: B_MONO, padding: '0 10px' }}>
+                    {pct}%
+                  </button>
+                ))}
               </div>
 
               </div>
