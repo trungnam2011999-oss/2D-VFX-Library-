@@ -1851,7 +1851,11 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
       const cur = dataRef.current;
       const labels = cur.labels ?? {};
       const dup = everyRef.current.some((it) => it.id !== id && (labels[it.id] ?? it.label).toLowerCase() === n.toLowerCase() && sameFolder(it, id));
-      if (dup) return 'Name already exists';
+      if (dup) {
+        const me = everyRef.current.find((it) => it.id === id);
+        const rel = me ? (isSeqItem(me) ? me.relPath : me.asset.relPath) : [];
+        return `This name is already used in ${rel[0] || rootName || 'this folder'}.`;
+      }
       const base = everyRef.current.find((it) => it.id === id)?.label;
       const next = { ...labels };
       if (n === base) delete next[id];
@@ -1860,7 +1864,7 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
       setRenamingItem(null);
       return null;
     },
-    [commitData]
+    [commitData, rootName]
   );
   const sameFolder = (it: AnyItem, id: string) => {
     const other = everyRef.current.find((x) => x.id === id);
