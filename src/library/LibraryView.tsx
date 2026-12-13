@@ -1327,6 +1327,15 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
   }, [assets]);
 
   const [rerendering, setRerendering] = useState<string | null>(null);
+  /** Progress (0..1) of the thumbnail being re-rendered, shown as a bar on its card (spec 5.4). */
+  const [renderPct, setRenderPct] = useState(0);
+  const lastPct = useRef(0);
+  const onRenderProgress = (f: number) => {
+    // a few updates per render are enough for the bar
+    if (f < 1 && f - lastPct.current < 0.05) return;
+    lastPct.current = f;
+    setRenderPct(f);
+  };
   const rerenderThumbnail = async (item: LibraryItem) => {
     if (!root || rerendering) return;
     setMenu(null);
@@ -1336,7 +1345,9 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
       showToast(`Re-rendering ${item.label} · ${item.entry.animation}…`);
       const bundle = await loadBundleForAsset(item.asset);
       if (!bundle) throw new Error('Original spine file not found in the folder.');
-      const result = await renderThumbnailWebM(bundle, { animation: item.entry.animation, skin: item.entry.skin });
+      lastPct.current = 0;
+      setRenderPct(0);
+      const result = await renderThumbnailWebM(bundle, { animation: item.entry.animation, skin: item.entry.skin, onProgress: onRenderProgress });
       await saveThumbnail(item.asset.dir, {
         skeletonFile: item.asset.skeletonFile,
         animation: item.entry.animation,
@@ -1624,7 +1635,9 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
         if (!bundles.has(item.asset.assetId)) bundles.set(item.asset.assetId, await loadBundleForAsset(item.asset));
         const bundle = bundles.get(item.asset.assetId);
         if (!bundle) throw new Error('Original spine file not found in the folder.');
-        const result = await renderThumbnailWebM(bundle, { animation: item.entry.animation, skin: item.entry.skin });
+        lastPct.current = 0;
+        setRenderPct(0);
+        const result = await renderThumbnailWebM(bundle, { animation: item.entry.animation, skin: item.entry.skin, onProgress: onRenderProgress });
         await saveThumbnail(item.asset.dir, {
           skeletonFile: item.asset.skeletonFile,
           animation: item.entry.animation,
@@ -1896,6 +1909,7 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
         item={item}
         stale={staleIds.has(item.id)}
         isNew={newSkeletons.has([...item.asset.relPath, item.asset.skeletonFile].join('/'))}
+        renderPct={rerendering === item.id ? renderPct : undefined}
         label={label}
         selected={item.id === selectedId}
         tabActive={isActive}

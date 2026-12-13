@@ -293,3 +293,8 @@
 .fx2-importbar .mono { font-size: 12px; }
 .fx2-imp-bar.det i { left: 0; animation: none; transition: width .15s linear; }
 .fx2-imp-ic.warn { background: var(--d-yellow); color: #1B2230; font: 700 12px Outfit, sans-serif; }
+
+/* card being re-rendered (spec 5.4) */
+.fx2-rendering { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(8,12,20,.62); color: #fff; font: 500 12px Outfit, sans-serif; }
+.fx2-rendering i { width: 70%; height: 4px; border-radius: 2px; background: rgba(255,255,255,.2); overflow: hidden; }
+.fx2-rendering b { display: block; height: 4px; background: var(--d-blue); transition: width .15s linear; }
