@@ -81,9 +81,9 @@ cũng đang rất tốt thế nên bạn đừng làm lỗi nó."
 - [ ] Phase 2 — started. Done: JSON toolbar has "Render…" (opens the existing batch export modal);
   floating breadcrumb / BG bar / playback bar use `var(--d-surface)` so they are white in light mode.
   To do (in this order):
-  1. Folder column header toolbar: Show (file types JSON/IMG/SEQ popover), List/Tree, Import folder,
-     Collapse/Expand all, Hide panel — `src/components/FolderExplorerSidebar.tsx`.
-  2. Tree lists every file (JSON / IMG / SEQ badges, counts per folder, hide empty folders), "Recent" at the bottom.
+  1. DONE (3d1d051) folder column toolbar + Show popover + List/Tree + 48px rail when hidden.
+  2. DONE (3d1d051) tree lists JSON/IMG/SEQ rows with badges (`folderRows`/`filterByTypes` in
+     FolderExplorerSidebar.tsx); atlas/other files are no longer listed.
   3. Toolbar: replace "Set Default Folder" with the chip "Default: <pack> ×"; Skeleton dropdown.
   4. Bottom "Render" panel with tabs Thumbnail render | Seq render (`src/library/RenderQueuePanel.tsx`).
   5. "Render settings" dialog, 1120px, 2 tabs, multi-JSON animation picker (spec §7); Seq render can reuse
