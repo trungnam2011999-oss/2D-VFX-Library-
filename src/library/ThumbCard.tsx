@@ -103,6 +103,7 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
   }, [visible, tabActive, url, previewMode, hover]);
 
   const skinLabel = item.entry.skin !== 'default' ? ` · ${item.entry.skin}` : '';
+  const spineVer = useSpineVersion(item.asset, visible);
 
   const mono = "'JetBrains Mono', monospace";
   const playing = previewMode === 'live' || (previewMode === 'hover' && hover);
@@ -172,6 +173,7 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
       </div>
       <div className="fx2-mt">
         {item.entry.animation} · {item.entry.durationSec.toFixed(1)} s{item.entry.skin !== 'default' ? ` · ${item.entry.skin}` : ''}
+        {spineVer ? ` · ${spineVer}` : ''}
       </div>
     </div>
   );
@@ -201,4 +203,33 @@ function StillFrame({ url }: { url: string }) {
     };
   }, [url]);
   return <canvas ref={ref} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />;
+}
+
+/** Spine version of a skeleton file, as "3.8": read from the first bytes of the JSON, once per file. */
+const spineVersionCache = new Map<string, Promise<string>>();
+function useSpineVersion(asset: { dir: FileSystemDirectoryHandle; skeletonFile: string; assetId: string }, visible: boolean): string {
+  const key = `${asset.assetId}|${asset.skeletonFile}`;
+  const [ver, setVer] = useState('');
+  useEffect(() => {
+    if (!visible || !/\.json$/i.test(asset.skeletonFile)) return;
+    let p = spineVersionCache.get(key);
+    if (!p) {
+      p = asset.dir
+        .getFileHandle(asset.skeletonFile)
+        .then((h) => h.getFile())
+        .then((f) => f.slice(0, 2048).text())
+        .then((t) => {
+          const m = /"spine"\s*:\s*"(\d+)\.(\d+)/.exec(t);
+          return m ? `${m[1]}.${m[2]}` : '';
+        })
+        .catch(() => '');
+      spineVersionCache.set(key, p);
+    }
+    let off = false;
+    void p.then((v) => !off && setVer(v));
+    return () => {
+      off = true;
+    };
+  }, [key, visible, asset]);
+  return ver;
 }
