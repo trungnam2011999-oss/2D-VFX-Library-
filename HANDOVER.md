@@ -68,15 +68,26 @@ cũng đang rất tốt thế nên bạn đừng làm lỗi nó."
 4. **Boot + workspace + Importing bar** (§2–§4), Settings → Performance → Thumbnail previews.
 
 ## Status
-- [ ] Phase 1 — started 2026-12-13: read LibraryView.tsx lines 2070–2850 (status portal, sidebar, toolbar,
-  tag bar). Nothing edited yet.
-- [ ] Phase 2
+- [x] Phase 1 (commit 2b6cbe1, 2026-12-13): header, Settings popover (`SettingsButton` in
+  `src/components/Brand.tsx`, prefs in `src/settings.ts`: thumbnail preview mode Live/On hover/Off),
+  Library sidebar/path bar/search/cards/preview pane, shared `src/components/BgBar.tsx` (BG bar with
+  image upload), new styles in `src/fxui.css` (class prefix `fx2-`, tokens `--d-*` light/dark).
+  Library sub-bar removed (`AnimationLibraryApp.tsx`); Packs/Rescan portalled into the header via `headerSlot`.
+  Checked: tsc + build clean; screenshots light + dark of library, PNG sequences filter, search
+  no-match, Settings, Tags tab, preview mode Off. NOT checked: Electron.
+  Left for polish: Tags tab still old styling (works); PNG seq preview pane (SeqPreviewPane) not restyled
+  (phase 3); "Edit VFX" opens the old Split screen until phase 3; "Thumbnails" meter counts stale
+  thumbnails (the app has no count of skeletons without thumbnails).
+- [ ] Phase 2 (JSON Preview: folder toolbar, file tree with JSON/IMG/SEQ, Render panel, Render settings)
 - [ ] Phase 3
 - [ ] Phase 4
 
 ## Next step
-Phase 1: edit App.tsx header + AnimationLibraryApp + LibraryView toolbar/sidebar/preview as planned above,
-build, screenshot, compare with `prototype-v2.html#library`, commit.
+Phase 2. Start with `src/App.tsx` JSON toolbar (Open Folder/Open Files/Recent/Default chip/Skeleton
+dropdown/stats/Inspector/Render…), then `src/components/FolderExplorerSidebar.tsx` (folder column),
+the animation list column, and the bottom queue (`src/library/RenderQueuePanel.tsx`), then the
+Render settings dialog (reuse `src/components/BatchExportModal.tsx` logic for Seq render).
+Compare with `design/spec/prototype-v2.html#json`.
 
 ## Earlier commits on this branch (already done, keep working)
 - 1275ea2 light/dark theme + FXStack branding (colour vars in `src/theme.css`, `src/brand.css`, `src/theme.ts`).
