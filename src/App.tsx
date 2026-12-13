@@ -14,6 +14,7 @@ import {
   Pause,
   Pencil,
   Pin,
+  Layers,
   Play,
   RefreshCw,
   Search,
@@ -1468,26 +1469,24 @@ export default function App() {
       {mainApp === 'spine' && (
       <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
       {/* Workspace File Toolbar */}
-      <div style={{ height: 48, boxSizing: 'content-box', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '0 24px', background: 'var(--c-0e1117)', borderBottom: '1px solid rgba(var(--ov),.08)', lineHeight: 'normal', minWidth: 0 }}>
+      <div className="fx2" style={{ height: 50, boxSizing: 'content-box', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '0 18px', background: 'var(--d-surface)', borderBottom: '1px solid var(--d-line)', lineHeight: 'normal', minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, overflow: 'hidden' }}>
           <button
             type="button"
             onClick={() => void handleOpenRootFolder()}
             title="Open a root folder of Spine projects"
-            className="lib-btn"
-            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
+            className="fx2-btn"
           >
-            <FolderOpen className="w-3.5 h-3.5 text-[var(--c-fb923c)]" />
+            <FolderOpen />
             Open Folder
           </button>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
             title="Open Spine files (.json / .skel / .atlas / images) or a .zip"
-            className="lib-btn"
-            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
+            className="fx2-btn"
           >
-            <FileIcon className="w-3.5 h-3.5 text-[var(--c-fb923c)]" />
+            <Download />
             Open Files
           </button>
 
@@ -1643,7 +1642,7 @@ export default function App() {
           )}
 
           {defaultFolder ? (
-            <div className="flex items-center overflow-hidden shrink-0" style={{ borderRadius: 8, background: 'rgba(245,158,11,.1)', border: '1px solid rgba(245,158,11,.35)' }}>
+            <div className="flex items-center overflow-hidden shrink-0" style={{ borderRadius: 999, background: 'var(--d-blue50)', border: '1px solid var(--d-blue)', height: 32 }}>
               <button
                 type="button"
                 onClick={() => void handleReloadDefaultFolder()}
@@ -1653,9 +1652,9 @@ export default function App() {
                     : `Load default folder "${defaultFolder.folderName}"`
                 }
                 className="flex items-center gap-1.5 hover:bg-[var(--c-f59e0b)]/15 transition-colors whitespace-nowrap"
-                style={{ padding: '5px 6px 5px 10px', color: 'var(--c-fcd34d)', fontSize: 12, fontWeight: 600 }}
+                style={{ padding: '5px 6px 5px 12px', color: 'var(--d-blue)', fontSize: 13, fontWeight: 500, fontFamily: 'Outfit, system-ui, sans-serif' }}
               >
-                <Pin className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--c-fcd34d)' }} />
+                <Layers className="w-3.5 h-3.5 shrink-0" />
                 <span className="max-w-[180px] truncate">
                   Default: {defaultFolder.folderName}
                 </span>
@@ -1667,7 +1666,7 @@ export default function App() {
                 type="button"
                 onClick={() => void handleChooseDefaultFolder()}
                 title="Change default folder path"
-                className="px-1.5 py-1.5 text-[var(--c-fcd34d)]/80 hover:text-[var(--ink-hi)] hover:bg-[var(--c-f59e0b)]/15 border-l border-[var(--c-f59e0b)]/20 transition-colors"
+                className="px-1.5 py-1.5 transition-colors" style={{ color: 'var(--d-blue)' }}
               >
                 <Pencil className="w-3 h-3" />
               </button>
@@ -1675,7 +1674,7 @@ export default function App() {
                 type="button"
                 onClick={() => void handleClearDefaultFolder()}
                 title="Clear default folder"
-                className="px-1.5 py-1.5 text-[var(--c-fcd34d)]/70 hover:text-[var(--c-fda4af)] hover:bg-[var(--c-f59e0b)]/15 border-l border-[var(--c-f59e0b)]/20 transition-colors"
+                className="pl-1 pr-2.5 py-1.5 transition-colors" style={{ color: 'var(--d-blue)' }}
               >
                 <X className="w-3 h-3" />
               </button>
@@ -1685,17 +1684,17 @@ export default function App() {
               type="button"
               onClick={() => void handleChooseDefaultFolder()}
               title="Choose a default folder path to auto-load whenever you open the app"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[var(--c-171b24)] hover:bg-[var(--c-f59e0b)]/15 text-[var(--c-fde68a)] border border-[var(--c-f59e0b)]/30 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="fx2-btn"
             >
-              <Pin className="w-3.5 h-3.5 text-[var(--c-fbbf24)]" />
+              <Pin />
               Set Default Folder
             </button>
           )}
 
           {activeBundle && (
-            <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 8, fontSize: 12, color: 'var(--c-94a3b8)', flex: 'none' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 8, marginLeft: 8, fontSize: 13, color: 'var(--d-ink2)', flex: 'none' }}>
               Skeleton
-              <label title={activeBundle.sourcePath || activeBundle.name} style={{ position: 'relative', height: 30, boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', color: 'var(--c-f1f5f9)', cursor: bundles.length > 1 ? 'pointer' : 'default', whiteSpace: 'nowrap', maxWidth: 220 }}>
+              <label title={activeBundle.sourcePath || activeBundle.name} style={{ position: 'relative', height: 32, boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 10px', borderRadius: 6, background: 'var(--d-surface)', border: '1px solid var(--d-line)', color: 'var(--d-ink)', fontSize: 13, cursor: bundles.length > 1 ? 'pointer' : 'default', whiteSpace: 'nowrap', maxWidth: 220 }}>
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeBundle.skeletonFileName}</span>
                 {bundles.length > 1 && <span style={{ marginLeft: 4 }}>▾</span>}
                 {bundles.length > 1 && (
