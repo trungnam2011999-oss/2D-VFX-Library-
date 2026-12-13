@@ -2399,7 +2399,7 @@ export default function App() {
               </SpineStageCanvas>
             </div>
 
-            {renderMarks.length > 0 && (
+            {(renderMarks.length > 0 || bundles.length > 0) && (
               <RenderQueuePanel
                 marks={renderMarks}
                 bundles={bundles}
@@ -2410,6 +2410,10 @@ export default function App() {
                 collapsed={queueCollapsed}
                 onToggleCollapsed={() => setQueueCollapsed((v) => !v)}
                 onRendered={() => setThumbRefresh((n) => n + 1)}
+                onOpenSettings={() => {
+                  setBatchInitialSelected(undefined);
+                  setBatchModalOpen(true);
+                }}
                 estimateSec={(m) =>
                   m.bundleKey === activeBundleKey
                     ? animations.find((a) => a.name === m.animation)?.duration

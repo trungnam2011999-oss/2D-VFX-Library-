@@ -27,6 +27,8 @@ interface Props {
   onRendered?: () => void;
   /** Animation length in seconds, when known, for the ETA. */
   estimateSec?: (mark: RenderMark) => number | undefined;
+  /** "Render settings" button: open the settings dialog at this tab. */
+  onOpenSettings?: (tab: 'thumb' | 'seq') => void;
 }
 
 interface StatusInfo {
@@ -101,7 +103,9 @@ export function RenderQueuePanel({
   onToggleCollapsed,
   onRendered,
   estimateSec,
+  onOpenSettings,
 }: Props) {
+  const [tab, setTab] = useState<'thumb' | 'seq'>('thumb');
   const [statuses, setStatuses] = useState<Record<string, StatusInfo>>({});
   const [files, setFiles] = useState<Record<string, File | null>>({});
   const [running, setRunning] = useState(false);
@@ -288,83 +292,85 @@ export function RenderQueuePanel({
     return total;
   }, [marks, statuses, running, estimateSec]);
 
+  const doneKeys = marks.filter((m) => statuses[m.key]?.status === 'done').map((m) => m.key);
   const header = (
-    <div style={{ height: 44, flex: 'none', boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px', borderBottom: collapsed ? 0 : '1px solid rgba(var(--ov),.08)' }}>
-      <button
-        type="button"
-        aria-label={collapsed ? 'Show Render Queue' : 'Hide Render Queue'}
-        onClick={onToggleCollapsed}
-        className="lib-btn"
-        style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.14)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <div className="fx2" style={{ height: 46, flex: 'none', boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 10, padding: '0 16px', borderBottom: collapsed ? 0 : '1px solid var(--d-line)' }}>
+      <button type="button" className="fx2-btn" aria-label={collapsed ? 'Show Render panel' : 'Hide Render panel'} onClick={onToggleCollapsed}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d={collapsed ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'} />
         </svg>
         {collapsed ? 'Show' : 'Hide'}
       </button>
-      <span style={{ fontFamily: 'Outfit,sans-serif', fontWeight: 600, fontSize: 15, color: 'var(--c-f1f5f9)' }}>Render Queue</span>
-      <span style={{ fontFamily: MONO, fontSize: 11, color: 'var(--c-94a3b8)', padding: '2px 7px', background: 'var(--c-171b24)', borderRadius: 10 }}>{marks.length}</span>
-      <span
-        title={`Thumbnails are written to the _thumbs folder next to each skeleton`}
-        style={{ fontFamily: MONO, fontSize: 11, color: 'var(--c-cbd5e1)', padding: '3px 8px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.08)', borderRadius: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, maxWidth: 260 }}
-      >
-        {targetLabel(marks)}
-      </span>
-      {notice && (
-        <span title={notice} style={{ fontSize: 11, color: 'var(--c-fcd34d)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, flex: '0 1 auto' }}>
+      <span style={{ fontWeight: 600, fontSize: 15 }}>Render</span>
+      <div className="fx2-seg sm" style={{ padding: 2 }}>
+        <button type="button" aria-pressed={tab === 'thumb'} onClick={() => setTab('thumb')}>
+          Thumbnail render <span className="fx2-cnt" style={{ marginLeft: 4 }}>{toRender.length}</span>
+        </button>
+        <button type="button" aria-pressed={tab === 'seq'} onClick={() => setTab('seq')}>
+          Seq render <span className="fx2-cnt" style={{ marginLeft: 4 }}>0</span>
+        </button>
+      </div>
+      {tab === 'thumb' && notice && (
+        <span title={notice} style={{ fontSize: 11, color: 'var(--d-yellow)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, flex: '0 1 auto' }}>
           {notice}
         </span>
       )}
-      <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap' }}>
-        ETA <b style={{ fontFamily: MONO, color: 'var(--c-e2e8f0)' }}>{etaSec == null ? '–' : `${etaSec.toFixed(1)} s`}</b>
+      <span style={{ marginLeft: 'auto', fontSize: 12.5, color: 'var(--d-ink2)', whiteSpace: 'nowrap' }} title={tab === 'thumb' ? targetLabel(marks) : undefined}>
+        {tab === 'thumb' && <>ETA <b className="mono" style={{ color: 'var(--d-ink)', fontWeight: 500 }}>{etaSec == null ? '–' : `${etaSec.toFixed(1)} s`}</b></>}
       </span>
-      <button
-        type="button"
-        disabled={running || marks.length === 0}
-        onClick={onClear}
-        title="Unmark all"
-        className="lib-btn"
-        style={{ padding: '6px 12px', background: 'transparent', border: '1px solid rgba(var(--ov),.14)', borderRadius: 8, color: 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600, cursor: 'pointer', opacity: running || marks.length === 0 ? 0.45 : 1 }}
-      >
-        Clear
-      </button>
-      {running ? (
-        <button
-          type="button"
-          onClick={() => {
-            cancelRef.current = true;
-          }}
-          className="lib-btn"
-          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', background: 'rgba(239,68,68,.15)', border: '1px solid rgba(248,113,113,.5)', borderRadius: 8, color: 'var(--c-fecaca)', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
-        >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" /></svg>
-          Stop
-        </button>
-      ) : (
-        <button
-          type="button"
-          disabled={toRender.length === 0}
-          onClick={() => void renderMarks(toRender)}
-          className="lib-btn"
-          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', background: 'var(--c-f97316)', border: 0, borderRadius: 8, color: '#FFFFFF', fontSize: 12, fontWeight: 700, cursor: 'pointer', opacity: toRender.length === 0 ? 0.45 : 1 }}
-        >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
-          Render all ({toRender.length})
+      {tab === 'thumb' && doneKeys.length > 0 && !running && (
+        <button type="button" className="fx2-btn" onClick={() => doneKeys.forEach((k) => onRemove(k))} title="Remove the finished jobs from the list">
+          Clear done
         </button>
       )}
+      {tab === 'thumb' && (
+        <button type="button" className="fx2-btn" disabled={running || marks.length === 0} onClick={onClear} title="Remove every job">
+          Clear
+        </button>
+      )}
+      {onOpenSettings && tab === 'seq' && (
+        <button type="button" className="fx2-btn" onClick={() => onOpenSettings(tab)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2.2" /><circle cx="9" cy="17" r="2.2" /></svg>
+          Render settings
+        </button>
+      )}
+      {tab === 'thumb' &&
+        (running ? (
+          <button type="button" className="fx2-btn" onClick={() => { cancelRef.current = true; }} style={{ color: 'var(--d-red)' }}>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" /></svg>
+            Stop
+          </button>
+        ) : (
+          <button type="button" className="fx2-btn primary" disabled={toRender.length === 0} onClick={() => void renderMarks(toRender)}>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+            Start ({toRender.length})
+          </button>
+        ))}
     </div>
   );
 
   return (
     <div
-      style={{ height: collapsed ? 44 : 236, flex: 'none', display: 'flex', flexDirection: 'column', background: 'var(--c-11141b)', borderTop: '1px solid rgba(var(--ov),.14)', boxShadow: '0 -8px 24px rgba(0,0,0,.35)', lineHeight: 'normal', fontSize: 13, color: 'var(--c-f1f5f9)' }}
+      style={{ height: collapsed ? 46 : 236, transition: 'height .3s ease', flex: 'none', display: 'flex', flexDirection: 'column', background: 'var(--d-surface)', borderTop: '1px solid var(--d-line)', boxShadow: '0 -8px 24px rgba(0,0,0,.08)', lineHeight: 'normal', fontSize: 13, color: 'var(--c-f1f5f9)' }}
     >
       {header}
-      {!collapsed && (
+      {!collapsed && tab === 'seq' && (
+        <div className="fx2" style={{ flex: 1, minHeight: 0, display: 'grid', placeItems: 'center', padding: 16, textAlign: 'center', color: 'var(--d-ink2)', fontSize: 13 }}>
+          <div>
+            No sequence jobs yet. Open Render settings, pick the animations, then export them as PNG sequence, sprite sheet, GIF or WebM.
+            {onOpenSettings && (
+              <div style={{ marginTop: 10 }}>
+                <button type="button" className="fx2-btn" onClick={() => onOpenSettings('seq')}>Render settings</button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+      {!collapsed && tab === 'thumb' && (
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px' }}>
           {marks.length === 0 && (
-            <p style={{ fontSize: 12, color: 'var(--c-64748b)', textAlign: 'center', padding: '28px 12px' }}>
-              No animation is queued. Tick the checkbox next to an animation to add it.
+            <p className="fx2" style={{ fontSize: 13, color: 'var(--d-ink2)', textAlign: 'center', padding: '28px 12px' }}>
+              No thumbnail jobs yet. Tick animations in the list on the left (or right-click a folder › Queue all animations), then press Start.
             </p>
           )}
           {marks.map((m) => {
