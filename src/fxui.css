@@ -330,3 +330,10 @@
 .fx2-theme-sw.light { background: linear-gradient(90deg, #fff 0 30%, #F2F5F9 30%); }
 .fx2-theme-sw.dark { background: linear-gradient(90deg, #161C26 0 30%, #0F141C 30%); border-color: #0F141C; }
 .fx2-theme-sw.system { background: linear-gradient(135deg, #F2F5F9 0 50%, #0F141C 50%); }
+
+/* Library: no search result (prototype "Màn lỗi") */
+.fx2-nomatch { align-self: center; width: min(420px, 100%); margin-top: 24px; padding: 32px 28px; text-align: center; border: 1px solid var(--d-line); border-radius: 12px; background: var(--d-surface); box-shadow: var(--d-shadow-s); }
+.fx2-nomatch-ic { width: 96px; height: 96px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: var(--d-hover); color: var(--d-ink2); }
+.fx2-nomatch-ic svg { width: 40px; height: 40px; stroke-width: 1.6; }
+.fx2-nomatch h3 { margin: 0 0 8px; font-size: 17px; font-weight: 500; color: var(--d-ink); overflow-wrap: anywhere; }
+.fx2-nomatch p { margin: 0 0 16px; font-size: 13px; color: var(--d-ink2); }

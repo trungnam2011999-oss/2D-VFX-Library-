@@ -3156,8 +3156,31 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
               <span className="fx2-kbd">Ctrl + F</span>
             </label>
             {dSearch.trim() && visibleItems.length === 0 && (
-              <div className="fx2-lnone fx2">
-                No FX match “<b style={{ fontWeight: 500, color: 'var(--d-ink)' }}>{dSearch.trim()}</b>”
+              <div className="fx2-nomatch fx2">
+                <span className="fx2-nomatch-ic" aria-hidden="true">
+                  <Search />
+                </span>
+                <h3>No FX match “{dSearch.trim()}”</h3>
+                <p>
+                  Try fewer words
+                  {tagFilter.size > 0 ? `, or clear the tag filters (${tagFilter.size} on)` : folder || seqOnly ? ', or search every pack' : ''}.
+                </p>
+                <div style={{ display: 'flex', gap: 8, justifyContent: 'center' }}>
+                  {tagFilter.size > 0 || seqOnly ? (
+                    <button type="button" className="fx2-btn" onClick={() => { setTagFilter(new Set()); setSeqOnly(false); }}>
+                      Clear filters
+                    </button>
+                  ) : (
+                    <button type="button" className="fx2-btn" onClick={() => setSearch('')}>
+                      Clear search
+                    </button>
+                  )}
+                  {folder !== '' && (
+                    <button type="button" className="fx2-btn" onClick={() => setFolder('')}>
+                      Search all packs
+                    </button>
+                  )}
+                </div>
               </div>
             )}
             {shownItems.length === 0 && scanning && (
