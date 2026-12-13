@@ -78,7 +78,18 @@ cũng đang rất tốt thế nên bạn đừng làm lỗi nó."
   Left for polish: Tags tab still old styling (works); PNG seq preview pane (SeqPreviewPane) not restyled
   (phase 3); "Edit VFX" opens the old Split screen until phase 3; "Thumbnails" meter counts stale
   thumbnails (the app has no count of skeletons without thumbnails).
-- [ ] Phase 2 (JSON Preview: folder toolbar, file tree with JSON/IMG/SEQ, Render panel, Render settings)
+- [ ] Phase 2 — started. Done: JSON toolbar has "Render…" (opens the existing batch export modal);
+  floating breadcrumb / BG bar / playback bar use `var(--d-surface)` so they are white in light mode.
+  To do (in this order):
+  1. Folder column header toolbar: Show (file types JSON/IMG/SEQ popover), List/Tree, Import folder,
+     Collapse/Expand all, Hide panel — `src/components/FolderExplorerSidebar.tsx`.
+  2. Tree lists every file (JSON / IMG / SEQ badges, counts per folder, hide empty folders), "Recent" at the bottom.
+  3. Toolbar: replace "Set Default Folder" with the chip "Default: <pack> ×"; Skeleton dropdown.
+  4. Bottom "Render" panel with tabs Thumbnail render | Seq render (`src/library/RenderQueuePanel.tsx`).
+  5. "Render settings" dialog, 1120px, 2 tabs, multi-JSON animation picker (spec §7); Seq render can reuse
+     `src/components/BatchExportModal.tsx` export code; "Render…" should open this dialog instead.
+  Note: in the headless test the lrsc45 skeleton canvas stayed blank in JSON Preview (also before the
+  redesign); check in the real app.
 - [ ] Phase 3
 - [ ] Phase 4
 
