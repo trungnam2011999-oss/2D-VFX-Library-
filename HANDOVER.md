@@ -97,11 +97,15 @@ cũng đang rất tốt thế nên bạn đừng làm lỗi nó."
 - [ ] Phase 4
 
 ## Next step
-Phase 3 DONE: VFX edit (`VfxEditScreen.tsx`, `vfxEffects.ts`) and PNG sequence edit restyle
-(`SeqPreviewPane.tsx`, `SeqEditor.tsx`, switches + Compare in `vfxStudio/components/PreviewPanel.tsx`).
-Gaps: VFX "Save as new" has no card until rendered (no NEW badge); Size/Resample not for Spine VFX;
-Saved presets are still in the Color tab body of PreviewPanel (old look).
-Next: phase 4 — boot screen (spec 2), empty states (spec 3), Importing bar (spec 4).
+Phases 1-4 DONE (phase 4: `src/components/BootScreen.tsx`, `src/components/ImportBar.tsx`, empty states).
+Remaining gaps (polish, in order):
+1. Importing: files do not appear one by one (parseSpineFilesInput parses everything at once), no Cancel,
+   no Add-pack progress group in the Library grid.
+2. VFX "Save as new": no card until its thumbnail is rendered, no NEW badge.
+3. Thumbnail formats WebP / PNG still, "One ZIP for all", output folder choice in Render settings.
+4. Old-style leftovers: Tags tab, folder column "Open Root Folder" button, PreviewPanel inner controls,
+   Packs dialog, context menus.
+5. Electron runtime check of everything above.
 
 ## Earlier commits on this branch (already done, keep working)
 - 1275ea2 light/dark theme + FXStack branding (colour vars in `src/theme.css`, `src/brand.css`, `src/theme.ts`).
