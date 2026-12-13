@@ -97,13 +97,11 @@ cũng đang rất tốt thế nên bạn đừng làm lỗi nó."
 - [ ] Phase 4
 
 ## Next step
-Phase 3 status: VFX edit DONE (`src/library/VfxEditScreen.tsx`, `src/library/vfxEffects.ts`).
-Known gaps: a VFX saved as new has no card until its thumbnail is rendered (no "NEW" badge yet);
-Change Size / Resample for Spine VFX not implemented; Compare sync is a restart of both stages.
-Next: restyle PNG sequence edit (`SeqPreviewPane.tsx`, `SeqEditor.tsx`, the old
-`src/vfxStudio/components/PreviewPanel.tsx` body): checker stage, chips, Compare, BgBar, on/off
-switches per effect, Saved presets in the Color tab, footer Overwrite / Save as New (spec 8).
-Then phase 4 (boot screen, empty states, Importing bar).
+Phase 3 DONE: VFX edit (`VfxEditScreen.tsx`, `vfxEffects.ts`) and PNG sequence edit restyle
+(`SeqPreviewPane.tsx`, `SeqEditor.tsx`, switches + Compare in `vfxStudio/components/PreviewPanel.tsx`).
+Gaps: VFX "Save as new" has no card until rendered (no NEW badge); Size/Resample not for Spine VFX;
+Saved presets are still in the Color tab body of PreviewPanel (old look).
+Next: phase 4 — boot screen (spec 2), empty states (spec 3), Importing bar (spec 4).
 
 ## Earlier commits on this branch (already done, keep working)
 - 1275ea2 light/dark theme + FXStack branding (colour vars in `src/theme.css`, `src/brand.css`, `src/theme.ts`).
