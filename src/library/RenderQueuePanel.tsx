@@ -12,6 +12,23 @@ import {
 import { getBundleKey, type RenderMark, type RenderStatus, type ThumbEntry } from './types';
 import './library.css';
 
+/** A Seq render job (one ZIP for one skeleton), run by App with the batch exporter. */
+export interface SeqJob {
+  id: string;
+  bundleName: string;
+  animations: string[];
+  format: string;
+  fps: number;
+  resolution: number;
+  frames: number;
+  status: 'pending' | 'running' | 'done' | 'error' | 'cancelled';
+  progress: number;
+  message: string;
+  fileName?: string;
+}
+
+const SEQ_FMT_LABEL: Record<string, string> = { 'png-zip': 'PNG seq', 'spritesheet-zip': 'Sprite sheet', 'gif-zip': 'GIF', 'webm-zip': 'WebM' };
+
 interface Props {
   marks: RenderMark[];
   bundles: SpineBundleFiles[];
@@ -29,6 +46,15 @@ interface Props {
   estimateSec?: (mark: RenderMark) => number | undefined;
   /** "Render settings" button: open the settings dialog at this tab. */
   onOpenSettings?: (tab: 'thumb' | 'seq') => void;
+  seqJobs?: SeqJob[];
+  onRemoveSeqJob?: (id: string) => void;
+  onStopSeqJob?: (id: string) => void;
+  onRetrySeqJob?: (id: string) => void;
+  onClearSeqDone?: () => void;
+  /** Switch to this tab when n changes (after "Add to Render Queue"). */
+  tabRequest?: { tab: 'thumb' | 'seq'; n: number } | null;
+  /** Start rendering these thumbnail jobs when n changes. */
+  autoStart?: { keys: string[]; n: number } | null;
 }
 
 interface StatusInfo {
@@ -104,8 +130,18 @@ export function RenderQueuePanel({
   onRendered,
   estimateSec,
   onOpenSettings,
+  seqJobs = [],
+  onRemoveSeqJob,
+  onStopSeqJob,
+  onRetrySeqJob,
+  onClearSeqDone,
+  tabRequest,
+  autoStart,
 }: Props) {
   const [tab, setTab] = useState<'thumb' | 'seq'>('thumb');
+  useEffect(() => {
+    if (tabRequest) setTab(tabRequest.tab);
+  }, [tabRequest]);
   const [statuses, setStatuses] = useState<Record<string, StatusInfo>>({});
   const [files, setFiles] = useState<Record<string, File | null>>({});
   const [running, setRunning] = useState(false);
@@ -268,6 +304,21 @@ export function RenderQueuePanel({
     [bundleByKey, rootHandle, running, setStatus, versionPref, loadThumb, onRendered]
   );
 
+  const startRef = useRef<{ run: typeof renderMarks; marks: RenderMark[]; statuses: Record<string, StatusInfo>; running: boolean }>(null!);
+  startRef.current = { run: renderMarks, marks, statuses, running };
+  useEffect(() => {
+    if (!autoStart) return;
+    // Wait a moment so the _thumbs status of the new jobs is read first (done ones are skipped).
+    const t = window.setTimeout(() => {
+      const { run, marks: all, statuses: st, running: busy } = startRef.current;
+      if (busy) return;
+      const want = new Set(autoStart.keys);
+      const list = all.filter((m) => want.has(m.key) && ['pending', 'stale', 'error', undefined].includes(st[m.key]?.status));
+      if (list.length) void run(list);
+    }, 700);
+    return () => window.clearTimeout(t);
+  }, [autoStart]);
+
   const multiSkeleton = useMemo(() => new Set(marks.map((x) => x.bundleKey)).size > 1, [marks]);
 
   const toRender = marks.filter((m) => {
@@ -307,7 +358,7 @@ export function RenderQueuePanel({
           Thumbnail render <span className="fx2-cnt" style={{ marginLeft: 4 }}>{toRender.length}</span>
         </button>
         <button type="button" aria-pressed={tab === 'seq'} onClick={() => setTab('seq')}>
-          Seq render <span className="fx2-cnt" style={{ marginLeft: 4 }}>0</span>
+          Seq render <span className="fx2-cnt" style={{ marginLeft: 4 }}>{seqJobs.filter((j) => j.status === 'pending' || j.status === 'running').length}</span>
         </button>
       </div>
       {tab === 'thumb' && notice && (
@@ -327,6 +378,9 @@ export function RenderQueuePanel({
         <button type="button" className="fx2-btn" disabled={running || marks.length === 0} onClick={onClear} title="Remove every job">
           Clear
         </button>
+      )}
+      {tab === 'seq' && onClearSeqDone && seqJobs.some((j) => j.status !== 'pending' && j.status !== 'running') && (
+        <button type="button" className="fx2-btn" onClick={onClearSeqDone}>Clear done</button>
       )}
       {onOpenSettings && tab === 'seq' && (
         <button type="button" className="fx2-btn" onClick={() => onOpenSettings(tab)}>
@@ -354,7 +408,7 @@ export function RenderQueuePanel({
       style={{ height: collapsed ? 46 : 236, transition: 'height .3s ease', flex: 'none', display: 'flex', flexDirection: 'column', background: 'var(--d-surface)', borderTop: '1px solid var(--d-line)', boxShadow: '0 -8px 24px rgba(0,0,0,.08)', lineHeight: 'normal', fontSize: 13, color: 'var(--c-f1f5f9)' }}
     >
       {header}
-      {!collapsed && tab === 'seq' && (
+      {!collapsed && tab === 'seq' && seqJobs.length === 0 && (
         <div className="fx2" style={{ flex: 1, minHeight: 0, display: 'grid', placeItems: 'center', padding: 16, textAlign: 'center', color: 'var(--d-ink2)', fontSize: 13 }}>
           <div>
             No sequence jobs yet. Open Render settings, pick the animations, then export them as PNG sequence, sprite sheet, GIF or WebM.
@@ -364,6 +418,45 @@ export function RenderQueuePanel({
               </div>
             )}
           </div>
+        </div>
+      )}
+      {!collapsed && tab === 'seq' && seqJobs.length > 0 && (
+        <div className="fx2" style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px' }}>
+          {seqJobs.map((j) => {
+            const color = j.status === 'done' ? 'var(--d-green)' : j.status === 'error' ? 'var(--d-red)' : j.status === 'running' ? 'var(--d-blue)' : 'var(--d-ink3)';
+            const label = j.status === 'done' ? 'Done' : j.status === 'error' ? 'Failed' : j.status === 'running' ? `${Math.round(j.progress * 100)}%` : j.status === 'cancelled' ? 'Stopped' : 'Waiting';
+            return (
+              <div key={j.id} style={{ height: 46, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 14, padding: '0 14px', borderRadius: 8, background: 'var(--d-bg)', border: '1px solid var(--d-line)', marginBottom: 6 }}>
+                <div style={{ width: 220, flex: 'none', minWidth: 0 }}>
+                  <div style={{ fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{j.bundleName}</div>
+                  <div className="mono" style={{ fontSize: 11, color: 'var(--d-ink3)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {SEQ_FMT_LABEL[j.format] ?? j.format} · {j.animations.length} anim · {j.fps} fps · {j.resolution}px · {j.frames}f
+                  </div>
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ height: 6, borderRadius: 3, background: 'var(--d-line)', overflow: 'hidden' }}>
+                    <div style={{ width: `${Math.round((j.status === 'done' ? 1 : j.progress) * 100)}%`, height: 6, background: color, transition: 'width .15s linear' }} />
+                  </div>
+                  {j.message && (
+                    <div title={j.message} style={{ fontSize: 11, color: j.status === 'error' ? 'var(--d-red)' : 'var(--d-ink3)', marginTop: 3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{j.message}</div>
+                  )}
+                </div>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 6, width: 80, fontSize: 12, color: 'var(--d-ink2)' }}>
+                  <span style={{ width: 7, height: 7, borderRadius: '50%', background: color }} />
+                  {label}
+                </span>
+                {(j.status === 'running' || j.status === 'pending') && onStopSeqJob && (
+                  <button type="button" className="fx2-btn" onClick={() => onStopSeqJob(j.id)}>Stop</button>
+                )}
+                {(j.status === 'error' || j.status === 'cancelled') && onRetrySeqJob && (
+                  <button type="button" className="fx2-btn" onClick={() => onRetrySeqJob(j.id)}>Retry</button>
+                )}
+                {j.status !== 'running' && onRemoveSeqJob && (
+                  <button type="button" className="fx2-btn icon" aria-label="Remove job" onClick={() => onRemoveSeqJob(j.id)}>{X_ICON}</button>
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
       {!collapsed && tab === 'thumb' && (

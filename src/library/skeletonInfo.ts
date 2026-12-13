@@ -4,6 +4,11 @@ import type { SpineBundleFiles, SpineVersionTag } from '../types/spine';
 export interface SkeletonInfo {
   animations: { name: string; duration?: number }[];
   skins: string[];
+  /** From the JSON `skeleton` block when present (Spine editor fps, bounds). */
+  fps?: number;
+  width?: number;
+  height?: number;
+  version?: string;
 }
 
 const cache = new Map<string, SkeletonInfo>();
@@ -27,7 +32,11 @@ function jsonDuration(anim: unknown): number {
 
 function fromJson(text: string): SkeletonInfo | null {
   try {
-    const root = JSON.parse(text) as { animations?: Record<string, unknown>; skins?: unknown };
+    const root = JSON.parse(text) as {
+      animations?: Record<string, unknown>;
+      skins?: unknown;
+      skeleton?: { fps?: unknown; width?: unknown; height?: unknown; spine?: unknown };
+    };
     const animations = Object.entries(root.animations ?? {}).map(([name, a]) => ({ name, duration: jsonDuration(a) }));
     let skins: string[] = [];
     if (Array.isArray(root.skins)) {
@@ -37,7 +46,16 @@ function fromJson(text: string): SkeletonInfo | null {
       // Spine <= 3.7: { skinName: { ... } }
       skins = Object.keys(root.skins);
     }
-    return { animations, skins };
+    const sk = root.skeleton ?? {};
+    const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : undefined);
+    return {
+      animations,
+      skins,
+      fps: num(sk.fps),
+      width: num(sk.width),
+      height: num(sk.height),
+      version: typeof sk.spine === 'string' ? sk.spine : undefined,
+    };
   } catch {
     return null;
   }

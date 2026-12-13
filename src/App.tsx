@@ -32,6 +32,9 @@ import {
   SPINESTAGE_DRAG_NODE_MIME,
 } from './components/FolderExplorerSidebar';
 import { BatchExportModal } from './components/BatchExportModal';
+import { RenderSettingsDialog, type RenderTab, type SeqJobSpec } from './components/RenderSettingsDialog';
+import { runBatchAnimationExport } from './engine/batchRenderer';
+import type { SeqJob } from './library/RenderQueuePanel';
 import { SpineStageCanvas, type SpineStageHandle } from './components/SpineStageCanvas';
 import { FxStackMark, SettingsButton, ThemeToggle } from './components/Brand';
 import AnimationLibraryApp from './library/AnimationLibraryApp';
@@ -1340,6 +1343,67 @@ export default function App() {
 
   // Rendered / stale state of each animation's thumbnail for the current skin (status dots).
   const [thumbStatus, setThumbStatus] = useState<Record<string, 'done' | 'stale'>>({});
+
+  // Render settings dialog + Seq render jobs (spec 7). Thumbnail jobs stay in renderMarks.
+  const [renderDialog, setRenderDialog] = useState<{ open: boolean; tab: RenderTab }>({ open: false, tab: 'thumb' });
+  const [seqJobs, setSeqJobs] = useState<Array<SeqJob & SeqJobSpec>>([]);
+  const [panelTabReq, setPanelTabReq] = useState<{ tab: RenderTab; n: number } | null>(null);
+  const [thumbAutoStart, setThumbAutoStart] = useState<{ keys: string[]; n: number } | null>(null);
+  const seqAbortRef = useRef<{ id: string; ctrl: AbortController } | null>(null);
+  const seqRunning = seqJobs.some((j) => j.status === 'running');
+  useEffect(() => {
+    if (seqRunning) return;
+    const job = seqJobs.find((j) => j.status === 'pending');
+    if (!job) return;
+    const bundle = bundles.find((b) => b.id === job.bundleId);
+    const patch = (p: Partial<Pick<SeqJob, 'status' | 'progress' | 'message' | 'fileName'>>) => setSeqJobs((list) => list.map((j) => (j.id === job.id ? { ...j, ...p } : j)));
+    if (!bundle) {
+      patch({ status: 'error', message: 'Skeleton is no longer loaded' });
+      return;
+    }
+    const ctrl = new AbortController();
+    seqAbortRef.current = { id: job.id, ctrl };
+    patch({ status: 'running', progress: 0, message: 'Preparing…' });
+    void runBatchAnimationExport({
+      bundle,
+      skinName: job.skin,
+      versionPref,
+      config: {
+        animations: job.animations,
+        format: job.format,
+        fps: job.fps,
+        resolution: job.resolution,
+        paddingPercent: job.paddingPercent,
+        framingMode: job.framingMode,
+        transparentBg: job.transparentBg,
+        bgColor: '#0B0D11',
+        pmaMode: transformOptions.pmaMode,
+        flipX: transformOptions.flipX,
+        flipY: transformOptions.flipY,
+      },
+      onProgress: (pr) => {
+        const f = pr.totalAnimations > 0 ? (pr.animationIndex - 1 + pr.currentFrame / Math.max(1, pr.totalFrames)) / pr.totalAnimations : 0;
+        patch({ progress: Math.max(0, Math.min(1, f)), message: pr.message });
+      },
+      signal: ctrl.signal,
+    }).then(
+      (item) => {
+        patch({ status: 'done', progress: 1, message: `${item.fileName} · saved to Downloads`, fileName: item.fileName });
+        const a = document.createElement('a');
+        a.href = item.downloadUrl;
+        a.download = item.fileName;
+        a.click();
+      },
+      (err) => {
+        const cancelled = ctrl.signal.aborted;
+        patch({ status: cancelled ? 'cancelled' : 'error', message: cancelled ? 'Stopped' : err instanceof Error ? err.message : String(err) });
+      }
+    ).finally(() => {
+      if (seqAbortRef.current?.id === job.id) seqAbortRef.current = null;
+    });
+    // Runs one job at a time; next one starts when this one leaves 'running'.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seqJobs, seqRunning]);
   useEffect(() => {
     let cancelled = false;
     setThumbStatus({});
@@ -1750,11 +1814,8 @@ export default function App() {
             type="button"
             className="fx2-btn primary"
             disabled={!activeBundle || animations.length === 0}
-            onClick={() => {
-              setBatchInitialSelected(undefined);
-              setBatchModalOpen(true);
-            }}
-            title="Render the animations of this skeleton"
+            onClick={() => setRenderDialog({ open: true, tab: 'thumb' })}
+            title="Render settings: thumbnails or sequences of one or more skeletons"
           >
             <Film />
             Render…
@@ -2398,7 +2459,7 @@ export default function App() {
               </SpineStageCanvas>
             </div>
 
-            {(renderMarks.length > 0 || bundles.length > 0) && (
+            {(renderMarks.length > 0 || bundles.length > 0 || seqJobs.length > 0) && (
               <RenderQueuePanel
                 marks={renderMarks}
                 bundles={bundles}
@@ -2409,10 +2470,17 @@ export default function App() {
                 collapsed={queueCollapsed}
                 onToggleCollapsed={() => setQueueCollapsed((v) => !v)}
                 onRendered={() => setThumbRefresh((n) => n + 1)}
-                onOpenSettings={() => {
-                  setBatchInitialSelected(undefined);
-                  setBatchModalOpen(true);
+                onOpenSettings={(tab) => setRenderDialog({ open: true, tab })}
+                seqJobs={seqJobs}
+                onRemoveSeqJob={(id) => setSeqJobs((l) => l.filter((j) => j.id !== id))}
+                onStopSeqJob={(id) => {
+                  if (seqAbortRef.current?.id === id) seqAbortRef.current.ctrl.abort();
+                  else setSeqJobs((l) => l.map((j) => (j.id === id && j.status === 'pending' ? { ...j, status: 'cancelled', message: 'Stopped' } : j)));
                 }}
+                onRetrySeqJob={(id) => setSeqJobs((l) => l.map((j) => (j.id === id ? { ...j, status: 'pending', progress: 0, message: '' } : j)))}
+                onClearSeqDone={() => setSeqJobs((l) => l.filter((j) => j.status === 'pending' || j.status === 'running'))}
+                tabRequest={panelTabReq}
+                autoStart={thumbAutoStart}
                 estimateSec={(m) =>
                   m.bundleKey === activeBundleKey
                     ? animations.find((a) => a.name === m.animation)?.duration
@@ -2726,6 +2794,40 @@ export default function App() {
       )}
 
       </div>
+
+      <RenderSettingsDialog
+        open={renderDialog.open}
+        initialTab={renderDialog.tab}
+        onClose={() => setRenderDialog((d) => ({ ...d, open: false }))}
+        bundles={bundles}
+        activeBundleId={activeBundle?.id ?? null}
+        activeSkin={effectiveSkin}
+        versionPref={versionPref}
+        activeThumbStatus={thumbStatus}
+        onAddThumbJobs={(marks, durations) => {
+          durations.forEach((v, k) => bulkDurations.current.set(k, v));
+          setRenderMarks((prev) => {
+            const have = new Set(prev.map((m) => m.key));
+            return [...prev, ...marks.filter((m) => !have.has(m.key) && (have.add(m.key), true))];
+          });
+          setQueueCollapsed(false);
+          setPanelTabReq((r) => ({ tab: 'thumb', n: (r?.n ?? 0) + 1 }));
+          setThumbAutoStart((r) => ({ keys: marks.map((m) => m.key), n: (r?.n ?? 0) + 1 }));
+          setBulkStatus(`Added ${marks.length} job${marks.length === 1 ? '' : 's'} to the Render queue`);
+          window.setTimeout(() => setBulkStatus(null), 4000);
+        }}
+        onAddSeqJobs={(jobs: SeqJobSpec[]) => {
+          const stamp = Date.now();
+          setSeqJobs((prev) => [
+            ...prev,
+            ...jobs.map((j, i) => ({ ...j, id: `seq-${stamp}-${i}`, status: 'pending' as const, progress: 0, message: '' })),
+          ]);
+          setQueueCollapsed(false);
+          setPanelTabReq((r) => ({ tab: 'seq', n: (r?.n ?? 0) + 1 }));
+          setBulkStatus(`Added ${jobs.length} job${jobs.length === 1 ? '' : 's'} to the Render queue`);
+          window.setTimeout(() => setBulkStatus(null), 4000);
+        }}
+      />
 
       {/* Batch Render Modal */}
       {activeBundle && (
