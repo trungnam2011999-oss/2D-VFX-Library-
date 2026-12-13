@@ -461,12 +461,32 @@ def data_version(path: Path, spine_exe: str) -> str:
                 pass
         raise ValueError(f"Không đọc được version của {path}")
     if suf == ".spine":
-        out = run_spine_cli(spine_exe, ["-i", str(path)])
-        m = re.search(r"Spine version:\s*([\d.]+)", out)
-        if not m:
-            raise ValueError(f"Không đọc được version của {path}:\n{out[-600:]}")
-        return m.group(1)
+        return project_info(spine_exe, path)["version"]
     raise ValueError(f"Không hỗ trợ file {path}")
+
+
+def project_info(spine_exe: str, path: Path) -> dict:
+    """Version và tên các skeleton của dự án .spine. Dự án mới hơn editor mặc định được đọc lại bằng đúng version của nó."""
+    def run(version: Optional[str]) -> str:
+        cmd = [spine_exe] + (["-u", version] if version else []) + ["-i", str(path)]
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=900)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError(f"Spine CLI không trả lời khi đọc {path}")
+        return (r.stdout or "") + (r.stderr or "")
+
+    out = run(None)
+    m = re.search(r"^\s*Spine version:\s*([\d.]+)\s*$", out, re.M)
+    if not m or "Project info:" not in out:
+        newer = re.search(r"Project version:\s*([\d.]+)", out)
+        if newer:
+            out = run(newer.group(1))
+            m = re.search(r"^\s*Spine version:\s*([\d.]+)\s*$", out, re.M)
+    if not m or "Project info:" not in out:
+        lines = [l for l in out.splitlines() if "rror" in l or "version" in l.lower()]
+        raise ValueError(f"Không đọc được dự án {path}:\n" + "\n".join(lines[-6:]))
+    info = out[out.index("Project info:"):]
+    return {"version": m.group(1), "skeletons": re.findall(r"^\s*Skeleton:\s*(.+?)\s*$", info, re.M)}
 
 
 def _vkey(v: str) -> Tuple[int, ...]:
@@ -485,7 +505,7 @@ def export_settings(work: Path) -> Path:
     return p
 
 
-def export_to_json(spine_exe: str, path: Path, version: str, work: Path, name: str) -> Path:
+def export_to_json(spine_exe: str, path: Path, version: str, work: Path, name: str, skeleton: Optional[str] = None) -> Path:
     """File nguồn/đích -> JSON của `version`. Dự án .spine được Spine nâng version khi mở."""
     work.mkdir(parents=True, exist_ok=True)
     suf = path.suffix.lower()
@@ -500,6 +520,12 @@ def export_to_json(spine_exe: str, path: Path, version: str, work: Path, name: s
             )
         if _vkey(own) < (3, 7):
             # CLI của Spine 3.6 trở về trước không có lệnh import (-r): chỉ mở được dự án .spine
+            projects = sorted(path.parent.glob("*.spine"))
+            same = [p for p in projects if p.stem.lower() == path.stem.lower()]
+            if len(same) == 1 or len(projects) == 1:
+                proj = (same or projects)[0]
+                print(f"  {path.name} là Spine {own}: dùng dự án {proj.name} cạnh nó")
+                return export_to_json(spine_exe, proj, version, work, name)
             raise RuntimeError(
                 f"{path.name} là Spine {own}: Spine CLI {own} không import được file data. "
                 f"Hãy dùng file dự án .spine của nó"
@@ -515,6 +541,11 @@ def export_to_json(spine_exe: str, path: Path, version: str, work: Path, name: s
     files = sorted(out_dir.rglob("*.json"))
     if not files:
         raise FileNotFoundError(f"Không tìm thấy file JSON sau khi export {path}")
+    if skeleton:
+        pick = [f for f in files if f.stem == skeleton]
+        if not pick:
+            raise RuntimeError(f"Dự án {path.name} không có skeleton '{skeleton}' (có: {', '.join(f.stem for f in files)})")
+        return pick[0]
     if len(files) > 1:
         print(f"  Dự án có {len(files)} skeleton, dùng {files[0].stem}")
     return files[0]
@@ -534,56 +565,92 @@ def images_dir_of(data: dict, json_path: Path, original: Path) -> Optional[Path]
     return None
 
 
-def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(
-        description="Import Skeleton + Animation từ 1 dự án Spine sang dự án Spine khác, tự động đổi tên khi trùng."
-    )
-    parser.add_argument("--source", required=True, help="File .spine / .json / .skel nguồn (Project mẫu)")
-    parser.add_argument("--target", required=True, help="File .spine / .json / .skel đích (Project B)")
-    parser.add_argument("--output", required=True, help="File .spine hoặc .json đầu ra (khác file đích)")
-    parser.add_argument("--spine-exe", default=DEFAULT_SPINE, help="Đường dẫn Spine CLI (Windows: Spine.com)")
-    parser.add_argument(
-        "--spine-version",
-        default=None,
-        help="Version Spine của kết quả (VD 4.1.24). Mặc định: version của dự án đích, "
-        "hoặc version mới hơn của nguồn nếu nguồn mới hơn đích.",
-    )
-    parser.add_argument("--wrap-bone", default=None, help="Tạo 1 xương tổng bọc toàn bộ xương import (VD: IMPORTED_FX)")
-    parser.add_argument(
-        "--merge-anims",
-        action="store_true",
-        help="Gộp keyframe nếu trùng tên animation (mặc định tự đổi tên thành _2, _3...)",
-    )
-    parser.add_argument("--src-images", default=None, help="Thư mục ảnh nguồn (mặc định: tự tìm)")
-    parser.add_argument("--dst-images", default=None, help="Thư mục ảnh đích (mặc định: thư mục ảnh của đích)")
-    parser.add_argument("--no-images", action="store_true", help="Không copy ảnh")
-    args = parser.parse_args(argv)
+def attachment_images(data: dict) -> List[Tuple[str, Optional[dict]]]:
+    """(path ảnh, sequence) của mọi attachment có ảnh trong skeleton."""
+    out = []
+    skins, _ = normalize_skins_to_list(data.get("skins", []))
+    for sk in skins:
+        for atts in sk.get("attachments", {}).values():
+            for att_name, att in atts.items():
+                if att.get("type", "region") in ("region", "mesh", "linkedmesh"):
+                    out.append((att.get("path") or att.get("name") or att_name, att.get("sequence")))
+    return out
 
-    src_path = Path(args.source).resolve()
-    tgt_path = Path(args.target).resolve()
-    out_path = Path(args.output).resolve()
-    for p in (src_path, tgt_path):
-        if not p.is_file():
-            parser.error(f"Không thấy file {p}")
-    if out_path == tgt_path:
-        parser.error("--output phải khác --target (import vào dự án có sẵn sẽ thêm skeleton mới thay vì thay thế)")
-    if out_path.suffix.lower() == ".spine" and out_path.exists():
-        parser.error(f"{out_path} đã tồn tại: Spine sẽ thêm skeleton vào dự án đó. Hãy chọn tên khác hoặc xóa file.")
 
-    needs_cli = any(p.suffix.lower() in (".spine", ".skel") for p in (src_path, tgt_path, out_path))
+def unique_file(p: Path) -> Path:
+    if not p.exists():
+        return p
+    n = 2
+    while p.with_name(f"{p.stem}_{n}{p.suffix}").exists():
+        n += 1
+    return p.with_name(f"{p.stem}_{n}{p.suffix}")
+
+
+def emit_result(enabled: bool, **data) -> None:
+    """Dòng kết quả cho app (SpineStage đọc dòng bắt đầu bằng @@RESULT)."""
+    if enabled:
+        print("@@RESULT " + json.dumps(data, ensure_ascii=False), flush=True)
+
+
+def add_as_skeleton(args, src_path: Path, tgt_path: Path, out_path: Path) -> dict:
+    """Cách A: thêm FX thành một skeleton mới trong bản sao của dự án đích (giữ mọi skeleton cũ)."""
+    if tgt_path.suffix.lower() != ".spine" or out_path.suffix.lower() != ".spine":
+        raise RuntimeError("Thêm skeleton mới cần dự án đích và file kết quả .spine")
+    info = project_info(args.spine_exe, tgt_path)
+    version = args.spine_version or info["version"]
     src_v = data_version(src_path, args.spine_exe)
-    tgt_v = data_version(tgt_path, args.spine_exe)
+    print(f"Nguồn: Spine {src_v} | Đích: Spine {info['version']} | Kết quả: Spine {version}")
+    name = make_unique_name(args.skeleton_name or src_path.stem, set(info["skeletons"]))
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        src_json = export_to_json(args.spine_exe, src_path, version, tmp_dir / "src", "source")
+        with open(src_json, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        src_images = Path(args.src_images).resolve() if args.src_images else images_dir_of(data, src_json, src_path)
+        copied = 0
+        if src_images and not args.no_images:
+            # ảnh của FX vào thư mục riêng cạnh dự án: images/<tên skeleton>/
+            dst_images = Path(args.dst_images).resolve() if args.dst_images else tgt_path.parent / "images" / name
+            log: Dict[str, str] = {}
+            for rel, seq in attachment_images(data):
+                if copy_image_if_needed(rel, src_images, dst_images, log, name, seq):
+                    copied += 1
+            data.setdefault("skeleton", {})["images"] = str(dst_images).replace("\\", "/") + "/"
+            print(f"Ảnh: {copied} ảnh -> {dst_images}")
+        elif src_images:
+            data.setdefault("skeleton", {})["images"] = str(src_images).replace("\\", "/") + "/"
+        else:
+            print("Ảnh: không tìm thấy thư mục ảnh của nguồn (dùng --src-images).")
+        data.setdefault("skeleton", {})["spine"] = version
+        fx_json = tmp_dir / f"{name}.json"
+        with open(fx_json, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False)
+        shutil.copy2(tgt_path, out_path)
+        try:
+            run_spine_cli(args.spine_exe, ["-i", str(fx_json), "-o", str(out_path), "-r", name], version)
+        except Exception:
+            out_path.unlink(missing_ok=True)
+            raise
+    return {"output": str(out_path), "version": version, "skeleton": name, "images": copied}
+
+
+def merge_into(args, src_path: Path, tgt_path: Path, out_path: Path) -> dict:
+    """Cách B: gộp bone/slot/animation của nguồn vào một skeleton của đích."""
+    needs_cli = any(p.suffix.lower() in (".spine", ".skel") for p in (src_path, tgt_path, out_path))
+    if needs_cli and not os.path.isfile(args.spine_exe):
+        raise RuntimeError(f"Cần Spine CLI nhưng không thấy {args.spine_exe} (dùng --spine-exe)")
+    src_v = data_version(src_path, args.spine_exe)
+    tgt_info = project_info(args.spine_exe, tgt_path) if tgt_path.suffix.lower() == ".spine" else None
+    tgt_v = tgt_info["version"] if tgt_info else data_version(tgt_path, args.spine_exe)
     version = args.spine_version or max(src_v, tgt_v, key=_vkey)
     print(f"Nguồn: Spine {src_v} | Đích: Spine {tgt_v} | Kết quả: Spine {version}")
-    if src_v != version or tgt_v != version:
-        needs_cli = True
-    if needs_cli and not os.path.isfile(args.spine_exe):
-        parser.error(f"Cần Spine CLI nhưng không thấy {args.spine_exe} (dùng --spine-exe)")
+    if (src_v != version or tgt_v != version) and not os.path.isfile(args.spine_exe):
+        raise RuntimeError(f"Cần Spine CLI nhưng không thấy {args.spine_exe} (dùng --spine-exe)")
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         src_json = export_to_json(args.spine_exe, src_path, version, tmp_dir / "src", "source")
-        tgt_json = export_to_json(args.spine_exe, tgt_path, version, tmp_dir / "tgt", "target")
+        tgt_json = export_to_json(args.spine_exe, tgt_path, version, tmp_dir / "tgt", "target", args.target_skeleton)
         with open(src_json, "r", encoding="utf-8") as f:
             source_data = json.load(f)
         with open(tgt_json, "r", encoding="utf-8") as f:
@@ -613,20 +680,102 @@ def main(argv: Optional[List[str]] = None) -> int:
             merged_data.setdefault("skeleton", {})["images"] = str(img).replace("\\", "/") + "/"
         merged_data.setdefault("skeleton", {})["spine"] = version
 
+        skel_name = out_path.stem
         if out_path.suffix.lower() == ".spine":
-            merged_json_path = tmp_dir / f"{out_path.stem}.json"
+            if args.keep_target:
+                # bản sao dự án đích + skeleton đã gộp thêm vào (skeleton cũ giữ nguyên)
+                if not tgt_info:
+                    raise RuntimeError("--keep-target cần dự án đích .spine")
+                if tgt_v != version:
+                    raise RuntimeError("--keep-target cần dự án đích cùng version với kết quả")
+                have = set(tgt_info["skeletons"])
+                skel_name = make_unique_name(f"{tgt_json.stem}_{src_path.stem}", have)
+                shutil.copy2(tgt_path, out_path)
+            merged_json_path = tmp_dir / f"{skel_name}.json"
             with open(merged_json_path, "w", encoding="utf-8") as f:
                 json.dump(merged_data, f, ensure_ascii=False, indent=2)
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            run_spine_cli(args.spine_exe, ["-i", str(merged_json_path), "-o", str(out_path), "-r", out_path.stem], version)
+            try:
+                run_spine_cli(args.spine_exe, ["-i", str(merged_json_path), "-o", str(out_path), "-r", skel_name], version)
+            except Exception:
+                if args.keep_target:
+                    out_path.unlink(missing_ok=True)
+                raise
             if not out_path.is_file():
                 raise RuntimeError(f"Spine không tạo ra {out_path}")
         else:
             out_path.parent.mkdir(parents=True, exist_ok=True)
             with open(out_path, "w", encoding="utf-8") as f:
                 json.dump(merged_data, f, ensure_ascii=False, indent=2)
+    return {"output": str(out_path), "version": version, "skeleton": skel_name}
 
-    print(f"Hoàn tất! File đã được lưu tại: {out_path}")
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Import Skeleton + Animation từ 1 dự án Spine sang dự án Spine khác, tự động đổi tên khi trùng."
+    )
+    parser.add_argument("--info", default=None, help="Chỉ in version (và skeleton của dự án .spine) dưới dạng @@RESULT rồi thoát")
+    parser.add_argument("--source", help="File .spine / .json / .skel nguồn (Project mẫu)")
+    parser.add_argument("--target", help="File .spine / .json / .skel đích (Project B)")
+    parser.add_argument("--output", help="File .spine hoặc .json đầu ra (khác file đích)")
+    parser.add_argument(
+        "--mode", choices=("merge", "skeleton"), default="merge",
+        help="merge: gộp vào skeleton của đích (mặc định). skeleton: thêm nguồn thành skeleton mới trong dự án đích",
+    )
+    parser.add_argument("--target-skeleton", default=None, help="merge: skeleton của dự án đích để gộp vào (mặc định: skeleton đầu tiên)")
+    parser.add_argument("--keep-target", action="store_true", help="merge: kết quả là bản sao dự án đích + skeleton đã gộp")
+    parser.add_argument("--skeleton-name", default=None, help="skeleton: tên skeleton mới (mặc định: tên file nguồn)")
+    parser.add_argument("--auto-output", action="store_true", help="Nếu --output đã tồn tại thì thêm _2, _3...")
+    parser.add_argument("--result-json", action="store_true", help="In dòng @@RESULT {json} khi xong (cho app)")
+    parser.add_argument("--spine-exe", default=DEFAULT_SPINE, help="Đường dẫn Spine CLI (Windows: Spine.com)")
+    parser.add_argument(
+        "--spine-version",
+        default=None,
+        help="Version Spine của kết quả (VD 4.1.24). Mặc định: version của dự án đích, "
+        "hoặc version mới hơn của nguồn nếu nguồn mới hơn đích.",
+    )
+    parser.add_argument("--wrap-bone", default=None, help="Tạo 1 xương tổng bọc toàn bộ xương import (VD: IMPORTED_FX)")
+    parser.add_argument(
+        "--merge-anims",
+        action="store_true",
+        help="Gộp keyframe nếu trùng tên animation (mặc định tự đổi tên thành _2, _3...)",
+    )
+    parser.add_argument("--src-images", default=None, help="Thư mục ảnh nguồn (mặc định: tự tìm)")
+    parser.add_argument("--dst-images", default=None, help="Thư mục ảnh đích (mặc định: thư mục ảnh của đích)")
+    parser.add_argument("--no-images", action="store_true", help="Không copy ảnh")
+    args = parser.parse_args(argv)
+
+    if args.info:
+        p = Path(args.info).resolve()
+        if not p.is_file():
+            parser.error(f"Không thấy file {p}")
+        if p.suffix.lower() == ".spine":
+            emit_result(True, **project_info(args.spine_exe, p))
+        else:
+            emit_result(True, version=data_version(p, args.spine_exe), skeletons=[])
+        return 0
+    for k in ("source", "target", "output"):
+        if not getattr(args, k):
+            parser.error(f"--{k} là bắt buộc")
+
+    src_path = Path(args.source).resolve()
+    tgt_path = Path(args.target).resolve()
+    out_path = Path(args.output).resolve()
+    for p in (src_path, tgt_path):
+        if not p.is_file():
+            parser.error(f"Không thấy file {p}")
+    if args.auto_output:
+        out_path = unique_file(out_path)
+    if out_path == tgt_path:
+        parser.error("--output phải khác --target (import vào dự án có sẵn sẽ thêm skeleton mới thay vì thay thế)")
+    if out_path.suffix.lower() == ".spine" and out_path.exists():
+        parser.error(f"{out_path} đã tồn tại: Spine sẽ thêm skeleton vào dự án đó. Hãy chọn tên khác hoặc xóa file.")
+    if args.mode == "skeleton" and not os.path.isfile(args.spine_exe):
+        parser.error(f"Cần Spine CLI nhưng không thấy {args.spine_exe} (dùng --spine-exe)")
+
+    res = (add_as_skeleton if args.mode == "skeleton" else merge_into)(args, src_path, tgt_path, out_path)
+    print(f"Hoàn tất! File đã được lưu tại: {res['output']}")
+    emit_result(args.result_json, ok=True, **res)
     return 0
 
 
@@ -635,4 +784,6 @@ if __name__ == "__main__":
         sys.exit(main())
     except (RuntimeError, ValueError, FileNotFoundError) as e:
         print(f"LỖI: {e}", file=sys.stderr)
+        if "--result-json" in sys.argv:
+            print("@@RESULT " + json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False), flush=True)
         sys.exit(1)

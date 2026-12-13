@@ -20,4 +20,15 @@ contextBridge.exposeInMainWorld('spinestageNative', {
   libraryRead: (kind) => ipcRenderer.invoke('library:read', kind),
   libraryWrite: (kind, text) => ipcRenderer.invoke('library:write', kind, text),
   libraryPath: () => ipcRenderer.invoke('library:path'),
+  /** Import to Spine: tool check, file info (version, skeletons), import job, its log lines and cancel. */
+  spineEnv: (spineExe) => ipcRenderer.invoke('spine:env', spineExe),
+  spineInfo: (file, spineExe) => ipcRenderer.invoke('spine:info', file, spineExe),
+  spineImport: (opts, spineExe) => ipcRenderer.invoke('spine:import', opts, spineExe),
+  spineCancel: () => ipcRenderer.invoke('spine:cancel'),
+  pickSpineFile: (kind) => ipcRenderer.invoke('spine:pick-file', kind),
+  onSpineLog: (cb) => {
+    const h = (_e, line) => cb(line);
+    ipcRenderer.on('spine:log', h);
+    return () => ipcRenderer.removeListener('spine:log', h);
+  },
 });

@@ -35,6 +35,7 @@ import { thumbnailCache } from '../vfxStudio/utils/lruMediaCache';
 import { ThumbCard } from './ThumbCard';
 import { canPickDirectory, loadLibraryPacks, pickLibraryRoot, saveLibraryPacks } from './rootStore';
 import { isMultiRoot, isReachable, nameMembers, relationTo, rootOf } from './packSet';
+import { SpineImportDialog } from './SpineImportDialog';
 import { PackPickDialog, PacksDialog, type PackCandidate, type PackRow } from './PacksDialog';
 import {
   ensurePermission,
@@ -900,14 +901,15 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     if (!native) return showToast('Import to Spine is only available in the desktop app.');
     const p = await needAbs([...item.asset.relPath, item.asset.skeletonFile]);
     if (!p) return;
-    try {
-      await navigator.clipboard.writeText(p);
-    } catch {
-      /* clipboard may be blocked */
+    if (!native.spineImport) {
+      // older desktop build: reveal the file to drag into Spine
+      await native.showItemInFolder(p);
+      return showToast('File revealed. Drag it into Spine (File → Import Data).');
     }
-    await native.showItemInFolder(p);
-    showToast('Path copied and file revealed. Drag it into Spine (File → Import Data) to create a skeleton.');
+    const name = item.asset.skeletonFile.replace(/\.[^.]+$/, '');
+    setSpineImport({ source: p, fxName: labelsRef.current[item.id] ?? (name || item.label) });
   };
+  const [spineImport, setSpineImport] = useState<{ source: string; fxName: string } | null>(null);
 
   const doRenameFolder = async () => {
     if (!root || !renamingFolder) return;
@@ -3112,7 +3114,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 <LayoutGrid className="w-4 h-4" color="#FB923C" />
                 <span style={{ flex: 1 }}>Split images</span>
               </button>
-              <button type="button" style={menuRow()} onClick={() => void importToSpine(menuItem)}>
+              <button type="button" style={menuRow()} onClick={() => { setMenu(null); void importToSpine(menuItem); }}>
                 <Download className="w-4 h-4" color="#94A3B8" />
                 <span style={{ flex: 1 }}>Import to Spine</span>
               </button>
@@ -3224,6 +3226,16 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         </div>
       )}
 
+      {spineImport && native && (
+        <SpineImportDialog
+          native={native}
+          source={spineImport.source}
+          fxName={spineImport.fxName}
+          onClose={() => setSpineImport(null)}
+          onRevealFile={(p) => void native.showItemInFolder(p)}
+          onOpenFile={(p) => void native.openPath(p).then((ok) => !ok && showToast('Could not open the file. Is Spine installed?'))}
+        />
+      )}
       {packsOpen && (
         <PacksDialog
           rows={packRows}

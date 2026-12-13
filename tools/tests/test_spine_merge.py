@@ -275,9 +275,16 @@ class MergeUnitTests(unittest.TestCase):
 
 # ---------------------------------------------------------------- Spine CLI round trip on real VFX
 
+LIBRARY = Path(r'D:\SPINE\Library')   # sorted packs (folders moved out of VFXS)
+
+
 def find(rel):
     p = VFXS / rel
-    return p if p.is_file() else None
+    if p.is_file():
+        return p
+    rel = Path(rel)
+    hits = sorted(LIBRARY.glob(f'*/{rel.parent.name}/{rel.name}')) if LIBRARY.is_dir() else []
+    return hits[0] if hits else None
 
 
 SAMPLES = {
@@ -425,9 +432,16 @@ class SpineCliTests(unittest.TestCase):
         if not skel: self.skipTest('no 3.6 .skel sample')
         work = self.tmp / 'v36'
         shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
-        code, out = self.run_script('--source', skel, '--target', find(SAMPLES['events']), '--output', work / 'x.json', '--no-images')
+        alone = work / 'alone'
+        alone.mkdir()
+        shutil.copy2(skel, alone / skel.name)          # no project next to it: a clear error
+        code, out = self.run_script('--source', alone / skel.name, '--target', find(SAMPLES['events']), '--output', work / 'x.json', '--no-images')
         self.assertNotEqual(code, 0)
         self.assertIn('.spine', out.splitlines()[-1])
+        if list(skel.parent.glob('*.spine')):           # its project next to it is used instead
+            code, out = self.run_script('--source', skel, '--target', find(SAMPLES['events']), '--output', work / 'y.json', '--no-images')
+            self.assertEqual(code, 0, out[-1500:])
+            self.assertIn('dùng dự án', out)
 
     def test_spine_36_project_into_41_json(self):
         """A Spine 3.6 project opens in 4.1 and is merged as 4.1 data."""
@@ -467,6 +481,123 @@ class SpineCliTests(unittest.TestCase):
         code, out = self.run_script('--source', tgt, '--target', tgt, '--output', tgt)
         self.assertNotEqual(code, 0)
         self.assertIn('--output', out)
+
+    # ---------------- modes used by the app (Import to Spine)
+
+    def result_of(self, out):
+        line = [l for l in out.splitlines() if l.startswith('@@RESULT ')]
+        self.assertTrue(line, out[-1500:])
+        return json.loads(line[-1][len('@@RESULT '):])
+
+    def two_skeleton_project(self, work):
+        """A Spine 4.1 project with two skeletons (events, path) made from library samples."""
+        target, tdata = self.project_41('events', work)
+        _, pdata = self.load('path')
+        pj = work / 'second.json'
+        pj.write_text(json.dumps(pdata), encoding='utf-8')
+        code, out = cli('-u', '4.1.24', '-i', str(pj), '-o', str(target), '-r', 'second')
+        self.assertEqual(code, 0, out[-800:])
+        return target
+
+    def test_info_lists_version_and_skeletons(self):
+        work = self.tmp / 'info'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        target = self.two_skeleton_project(work)
+        code, out = self.run_script('--info', target)
+        self.assertEqual(code, 0, out[-1500:])
+        r = self.result_of(out)
+        self.assertEqual(r['version'], '4.1.24')
+        self.assertEqual(r['skeletons'], ['events', 'second'])
+        code, out = self.run_script('--info', find(SAMPLES['weighted']))
+        self.assertEqual(self.result_of(out)['version'], '3.8.75')
+
+    def test_info_of_a_project_newer_than_the_default_editor(self):
+        work = self.tmp / 'info42'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        _, data = self.load('events')
+        j = work / 'e.json'
+        j.write_text(json.dumps(data), encoding='utf-8')
+        code, out = cli('-u', '4.1.24', '-i', str(j), '-o', str(work / 'p41.spine'), '-r', 'events')
+        code, out = cli('-u', '4.2.43', '-i', str(work / 'p41.spine'), '-o', str(work / 'p42.spine'), '-r', 'events')
+        if code != 0 or not (work / 'p42.spine').is_file(): self.skipTest('Spine 4.2 not available')
+        code, out = self.run_script('--info', work / 'p42.spine')
+        self.assertEqual(code, 0, out[-1500:])
+        self.assertEqual(self.result_of(out)['version'], '4.2.43')
+
+    def test_mode_skeleton_adds_a_38_fx_to_a_41_project(self):
+        """Option A: the FX becomes one more skeleton; the project's skeletons stay; images go to images/<name>/."""
+        work = self.tmp / 'modeA'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        target = self.two_skeleton_project(work)
+        before = target.read_bytes()
+        src = find(SAMPLES['weighted'])            # Spine 3.8.75 JSON with images next to it
+        out_spine = work / 'hero_fx.spine'
+        code, out = self.run_script('--mode', 'skeleton', '--source', src, '--target', target,
+                                    '--output', out_spine, '--result-json')
+        self.assertEqual(code, 0, out[-2000:])
+        r = self.result_of(out)
+        self.assertTrue(r['ok']); self.assertEqual(r['version'], '4.1.24'); self.assertEqual(r['skeleton'], src.stem)
+        self.assertEqual(target.read_bytes(), before, 'the target project must not change')
+        info = sm.project_info(SPINE, out_spine)
+        self.assertEqual(info['skeletons'], ['events', 'second', src.stem])
+        self.assertGreater(r['images'], 0)
+        self.assertTrue(any((work / 'images' / src.stem).rglob('*.png')))
+        d = work / 'exportA'
+        code, log = cli('-u', '4.1.24', '-i', str(out_spine), '-o', str(d), '-e', 'json')
+        self.assertEqual(code, 0, log[-800:])
+        fx = json.loads((d / f'{src.stem}.json').read_text(encoding='utf-8'))
+        orig = json.loads(src.read_text(encoding='utf-8'))
+        self.assertEqual(sorted(fx['animations']), sorted(orig['animations']))
+        self.assertEqual(len(fx['bones']), len(orig['bones']))
+        # a second import gets a new skeleton name and a new file name
+        code, out = self.run_script('--mode', 'skeleton', '--source', src, '--target', out_spine,
+                                    '--output', out_spine, '--result-json')
+        self.assertNotEqual(code, 0)
+        code, out = self.run_script('--mode', 'skeleton', '--source', src, '--target', out_spine,
+                                    '--output', work / 'hero_fx.spine', '--auto-output', '--result-json')
+        self.assertEqual(code, 0, out[-1500:])
+        r2 = self.result_of(out)
+        self.assertEqual(r2['skeleton'], f'{src.stem}_2')
+        self.assertTrue(r2['output'].endswith('hero_fx_2.spine'))
+
+    def test_mode_merge_into_a_chosen_skeleton_keeping_the_others(self):
+        """Option B: merged into 'second'; the result project keeps events and second and adds second_<fx>."""
+        work = self.tmp / 'modeB'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        target = self.two_skeleton_project(work)
+        src = find(SAMPLES['weighted'])
+        out_spine = work / 'merged.spine'
+        code, out = self.run_script('--source', src, '--target', target, '--output', out_spine,
+                                    '--target-skeleton', 'second', '--keep-target', '--spine-version', '4.1.24',
+                                    '--wrap-bone', 'FX', '--result-json')
+        self.assertEqual(code, 0, out[-2000:])
+        r = self.result_of(out)
+        self.assertEqual(r['skeleton'], f'second_{src.stem}')
+        self.assertEqual(sm.project_info(SPINE, out_spine)['skeletons'], ['events', 'second', f'second_{src.stem}'])
+        d = work / 'exportB'
+        code, log = cli('-u', '4.1.24', '-i', str(out_spine), '-o', str(d), '-e', 'json')
+        merged = json.loads((d / f'second_{src.stem}.json').read_text(encoding='utf-8'))
+        second = json.loads((d / 'second.json').read_text(encoding='utf-8'))
+        orig = json.loads(src.read_text(encoding='utf-8'))
+        self.assertEqual(len(merged['animations']), len(second['animations']) + len(orig['animations']))
+        self.assertIn('FX', [b['name'] for b in merged['bones']])
+        self.assertEqual(problems(merged), [])
+
+    def test_mode_merge_refuses_a_newer_fx(self):
+        work = self.tmp / 'modeB_down'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        _, data = self.load('events')
+        j = work / 'e.json'
+        j.write_text(json.dumps(data), encoding='utf-8')
+        target = work / 'old.spine'
+        code, out = cli('-u', '3.8.75', '-i', str(find(SAMPLES['events'])), '-o', str(target), '-r', 'events')
+        self.assertEqual(code, 0, out[-800:])
+        code, out = self.run_script('--source', j, '--target', target, '--output', work / 'x.spine',
+                                    '--keep-target', '--spine-version', '3.8.75', '--result-json')
+        self.assertNotEqual(code, 0)
+        r = self.result_of(out)
+        self.assertFalse(r['ok']); self.assertIn('không hạ version', r['error'])
+        self.assertFalse((work / 'x.spine').exists())
 
 
 if __name__ == '__main__':

@@ -205,3 +205,30 @@
   background: rgba(255, 255, 255, 0.1);
   color: #f1f5f9;
 }
+
+/* small inline spinner (Import to Spine, loading states) */
+.lib-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid rgba(249, 115, 22, 0.25);
+  border-top-color: #fb923c;
+  animation: lib-spin 0.8s linear infinite;
+  vertical-align: -2px;
+}
+@keyframes lib-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* selectable option cards */
+.lib-choice {
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+  cursor: pointer;
+}
+.lib-choice:hover {
+  border-color: rgba(249, 115, 22, 0.45) !important;
+  transform: translateY(-1px);
+}

@@ -14,6 +14,42 @@ export interface SpinestageNative {
   libraryRead?(kind: string): Promise<string | null>;
   libraryWrite?(kind: string, text: string): Promise<boolean>;
   libraryPath?(): Promise<string>;
+  /** Import to Spine (desktop app with Python 3 and Spine installed). */
+  spineEnv?(spineExe?: string): Promise<SpineEnv>;
+  spineInfo?(file: string, spineExe?: string): Promise<SpineResult>;
+  spineImport?(opts: SpineImportOptions, spineExe?: string): Promise<SpineResult>;
+  spineCancel?(): Promise<boolean>;
+  pickSpineFile?(kind: 'project' | 'exe'): Promise<string | null>;
+  onSpineLog?(cb: (line: string) => void): () => void;
+}
+
+export interface SpineEnv {
+  python: string | null;
+  script: string | null;
+  spine: string | null;
+}
+
+export interface SpineResult {
+  ok?: boolean;
+  error?: string;
+  version?: string;
+  skeletons?: string[];
+  output?: string;
+  skeleton?: string;
+  images?: number;
+}
+
+export interface SpineImportOptions {
+  source: string;
+  target: string;
+  output: string;
+  /** skeleton: the FX becomes a new skeleton (A). merge: merged into targetSkeleton (B). */
+  mode: 'skeleton' | 'merge';
+  version?: string;
+  targetSkeleton?: string;
+  wrapBone?: string;
+  mergeAnims?: boolean;
+  skeletonName?: string;
 }
 
 export function getNative(): SpinestageNative | null {

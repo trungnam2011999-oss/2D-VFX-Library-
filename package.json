@@ -40,7 +40,13 @@
           ]
         }
       ]
-    }
+    },
+    "extraResources": [
+      {
+        "from": "tools/spine_merge.py",
+        "to": "tools/spine_merge.py"
+      }
+    ]
   },
   "dependencies": {
     "@esotericsoftware/spine-webgl": "^4.3.13",
