@@ -53,36 +53,39 @@ const card: React.CSSProperties = {
   maxHeight: 'calc(100vh - 64px)',
   boxSizing: 'border-box',
   padding: 22,
-  borderRadius: 16,
-  background: 'var(--c-171b24)',
-  border: '1px solid rgba(var(--ov),.16)',
-  boxShadow: '0 24px 64px rgba(0,0,0,.6)',
+  borderRadius: 12,
+  background: 'var(--d-surface)',
+  border: '1px solid var(--d-line)',
+  boxShadow: 'var(--d-shadow)',
+  fontFamily: "'Outfit', system-ui, sans-serif",
+  animation: 'fx2-in .22s ease-out',
   display: 'flex',
   flexDirection: 'column',
   gap: 14,
   fontSize: 13,
-  color: 'var(--c-f1f5f9)',
+  color: 'var(--d-ink)',
   overflow: 'auto',
 };
-const box: React.CSSProperties = { padding: '10px 12px', borderRadius: 10, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.08)' };
-const label: React.CSSProperties = { fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--c-94a3b8)' };
+const box: React.CSSProperties = { padding: '10px 12px', borderRadius: 10, background: 'var(--d-bg)', border: '1px solid var(--d-line)' };
+const label: React.CSSProperties = { fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--d-ink2)' };
 const btn = (primary = false, disabled = false): React.CSSProperties => ({
-  padding: '8px 14px',
-  background: primary ? 'var(--c-f97316)' : 'transparent',
-  border: primary ? 0 : '1px solid rgba(var(--ov),.14)',
-  borderRadius: 8,
-  color: primary ? 'var(--c-0b0d11)' : 'var(--c-e2e8f0)',
+  height: 34,
+  padding: '0 14px',
+  background: primary ? 'var(--d-blue)' : 'var(--d-surface)',
+  border: `1px solid ${primary ? 'var(--d-blue)' : 'var(--d-line)'}`,
+  borderRadius: 6,
+  color: primary ? '#fff' : 'var(--d-ink)',
   fontSize: 13,
-  fontWeight: primary ? 700 : 600,
+  fontWeight: 500,
   opacity: disabled ? 0.45 : 1,
   cursor: disabled ? 'not-allowed' : 'pointer',
 });
 const input: React.CSSProperties = {
   padding: '6px 9px',
-  background: 'var(--c-0b0d11)',
-  border: '1px solid rgba(var(--ov),.14)',
+  background: 'var(--d-bg)',
+  border: '1px solid var(--d-line)',
   borderRadius: 7,
-  color: 'var(--c-f1f5f9)',
+  color: 'var(--d-ink)',
   fontSize: 13,
   outline: 'none',
 };
@@ -315,9 +318,9 @@ export function SpineImportDialog(props: {
           textAlign: 'left',
           padding: 12,
           borderRadius: 12,
-          background: on ? 'rgba(var(--acc),.10)' : 'var(--c-0b0d11)',
-          border: `1px solid ${on ? 'rgba(var(--acc),.6)' : 'rgba(var(--ov),.08)'}`,
-          color: 'var(--c-f1f5f9)',
+          background: on ? 'var(--d-blue50)' : 'var(--d-bg)',
+          border: `1px solid ${on ? 'var(--d-blue)' : 'var(--d-line)'}`,
+          color: 'var(--d-ink)',
           display: 'flex',
           flexDirection: 'column',
           gap: 6,
@@ -325,20 +328,20 @@ export function SpineImportDialog(props: {
       >
         <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700 }}>
           <span
-            style={{ width: 20, height: 20, borderRadius: 6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontFamily: mono, fontSize: 11, background: on ? 'var(--c-f97316)' : 'var(--c-171b24)', color: on ? 'var(--c-0b0d11)' : 'var(--c-94a3b8)' }}
+            style={{ width: 20, height: 20, borderRadius: 6, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontFamily: mono, fontSize: 11, background: on ? 'var(--d-blue)' : 'var(--d-hover)', color: on ? '#fff' : 'var(--d-ink2)' }}
           >
             {letter}
           </span>
           {title}
         </span>
-        <span style={{ fontSize: 12, color: 'var(--c-94a3b8)', lineHeight: 1.45 }}>{body}</span>
+        <span style={{ fontSize: 12, color: 'var(--d-ink2)', lineHeight: 1.45 }}>{body}</span>
       </button>
     );
   };
 
   const busy = phase === 'running';
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: 'rgba(7,8,11,.72)' }} onClick={() => !busy && props.onClose()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: 'rgba(10,14,21,.45)' }} onClick={() => !busy && props.onClose()}>
       <div
         role="dialog"
         aria-label="Import to Spine"
@@ -346,16 +349,16 @@ export function SpineImportDialog(props: {
         onAnimationEnd={() => setShake(false)}
         onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.key === 'Escape' && !busy && props.onClose()} style={card}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ flex: 'none', width: 40, height: 40, boxSizing: 'border-box', borderRadius: 10, background: 'rgba(var(--acc),.14)', border: '1px solid rgba(var(--acc),.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--c-fb923c)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <span style={{ flex: 'none', width: 40, height: 40, boxSizing: 'border-box', borderRadius: 10, background: 'var(--d-blue50)', border: '1px solid var(--d-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--d-blue)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
             </svg>
           </span>
           <div style={{ minWidth: 0 }}>
             <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 18 }}>Import to Spine</div>
-            <div style={{ fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={source}>
+            <div style={{ fontSize: 12, color: 'var(--d-ink2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={source}>
               {fxName} · <span style={{ fontFamily: mono }}>{baseName(source)}</span>{' '}
-              {src.state === 'loading' ? <Spinner /> : src.version ? <span style={{ fontFamily: mono, color: 'var(--c-cbd5e1)' }}>Spine {src.version}</span> : null}
+              {src.state === 'loading' ? <Spinner /> : src.version ? <span style={{ fontFamily: mono, color: 'var(--d-ink)' }}>Spine {src.version}</span> : null}
             </div>
           </div>
         </div>
@@ -366,7 +369,7 @@ export function SpineImportDialog(props: {
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <span style={{ ...label, flex: 1 }}>Spine project</span>
                 {canWatch && (
-                  <div role="tablist" aria-label="Import into" style={{ display: 'flex', padding: 3, gap: 2, borderRadius: 9, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.08)' }}>
+                  <div role="tablist" aria-label="Import into" style={{ display: 'flex', padding: 3, gap: 2, borderRadius: 9, background: 'var(--d-bg)', border: '1px solid var(--d-line)' }}>
                     {(
                       [
                         ['open', 'Current Project'],
@@ -380,7 +383,7 @@ export function SpineImportDialog(props: {
                         aria-selected={where === w}
                         className="lib-choice"
                         onClick={() => chooseWhere(w)}
-                        style={{ padding: '4px 10px', borderRadius: 7, border: 0, fontSize: 12, fontWeight: 600, background: where === w ? 'var(--c-f97316)' : 'transparent', color: where === w ? 'var(--c-0b0d11)' : 'var(--c-cbd5e1)' }}
+                        style={{ padding: '4px 10px', borderRadius: 7, border: 0, fontSize: 12, fontWeight: 600, background: where === w ? 'var(--d-surface)' : 'transparent', color: where === w ? 'var(--d-ink)' : 'var(--d-ink2)', boxShadow: where === w ? 'var(--d-shadow-s)' : 'none', cursor: 'pointer' }}
                       >
                         {t}
                       </button>
@@ -389,10 +392,10 @@ export function SpineImportDialog(props: {
                 )}
               </div>
               {where === 'open' && !openReady ? (
-                <div key="wait" style={{ ...box, borderColor: 'rgba(252,211,77,.35)', display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <div style={{ flex: 1, minWidth: 0, fontSize: 12, color: 'var(--c-fcd34d)', lineHeight: 1.5 }}>
+                <div key="wait" style={{ ...box, borderColor: 'var(--d-yellow)', display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <div style={{ flex: 1, minWidth: 0, fontSize: 12, color: 'var(--d-ink)', lineHeight: 1.5 }}>
                     {!open ? (
-                      <span style={{ color: 'var(--c-94a3b8)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <span style={{ color: 'var(--d-ink2)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                         <Spinner /> Looking for Spine…
                       </span>
                     ) : open.supported === false ? (
@@ -423,13 +426,13 @@ export function SpineImportDialog(props: {
                   )}
                 </div>
               ) : (
-                <div key="project" style={{ ...box, borderColor: 'rgba(var(--ov),.08)', display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div key="project" style={{ ...box, borderColor: 'var(--d-line)', display: 'flex', alignItems: 'center', gap: 10 }}>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', display: 'flex', alignItems: 'center', gap: 8 }} title={target}>
-                      {where === 'open' && <span style={{ width: 8, height: 8, borderRadius: '50%', flex: 'none', background: open?.dirty ? 'var(--c-fcd34d)' : 'var(--c-4ade80)' }} />}
+                      {where === 'open' && <span style={{ width: 8, height: 8, borderRadius: '50%', flex: 'none', background: open?.dirty ? 'var(--d-yellow)' : 'var(--d-green)' }} />}
                       {target ? baseName(target) : 'No project chosen'}
                     </div>
-                    <div style={{ fontSize: 12, color: tgt.state === 'error' ? 'var(--c-fca5a5)' : 'var(--c-94a3b8)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <div style={{ fontSize: 12, color: tgt.state === 'error' ? 'var(--d-red)' : 'var(--d-ink2)', display: 'flex', alignItems: 'center', gap: 6 }}>
                       {tgt.state === 'loading' && (
                         <>
                           <Spinner /> Reading the project with Spine…
@@ -459,9 +462,9 @@ export function SpineImportDialog(props: {
                     ...box,
                     fontSize: 12,
                     lineHeight: 1.5,
-                    borderColor: open?.dirty ? (nudged ? 'rgba(239,68,68,.7)' : 'rgba(252,211,77,.45)') : 'rgba(74,222,128,.3)',
-                    color: open?.dirty ? (nudged ? 'var(--c-f87171)' : 'var(--c-fcd34d)') : 'var(--c-86efac)',
-                    background: open?.dirty ? (nudged ? 'rgba(239,68,68,.1)' : 'rgba(252,211,77,.06)') : 'var(--c-0b0d11)',
+                    borderColor: open?.dirty ? (nudged ? 'var(--d-red)' : 'var(--d-yellow)') : 'var(--d-green)',
+                    color: open?.dirty ? (nudged ? 'var(--d-red)' : 'var(--d-ink)') : 'var(--d-green)',
+                    background: open?.dirty ? (nudged ? 'rgba(239,74,64,.08)' : 'rgba(255,194,46,.12)') : 'var(--d-bg)',
                     transition: 'color .2s, border-color .2s, background .2s',
                   }}
                 >
@@ -480,7 +483,7 @@ export function SpineImportDialog(props: {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <span style={label}>How</span>
               <div style={{ display: 'flex', gap: 10 }}>
-                {modeCard('skeleton', 'Add as a new skeleton', 'The FX keeps its own skeleton in the project. Copy its keys onto your character in Spine.', 'A')}
+                {modeCard('skeleton', 'New skeleton', 'The FX keeps its own skeleton in the project. Copy its keys onto your character in Spine.', 'A')}
                 {modeCard('merge', 'Merge into a skeleton', 'Bones, slots and animations of the FX go into one of the project skeletons (an animation with the same name gets 1, 2…).', 'B')}
               </div>
             </div>
@@ -488,7 +491,7 @@ export function SpineImportDialog(props: {
             {mode === 'merge' && (
               <div style={{ ...box, display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span style={{ width: 120, color: 'var(--c-cbd5e1)' }}>Into skeleton</span>
+                  <span style={{ width: 120, color: 'var(--d-ink)' }}>Into skeleton</span>
                   <select value={targetSkel} onChange={(e) => setTargetSkel(e.target.value)} disabled={tgt.state !== 'ok'} style={{ ...input, flex: 1 }}>
                     {(tgt.skeletons ?? []).map((s) => (
                       <option key={s} value={s}>
@@ -504,13 +507,13 @@ export function SpineImportDialog(props: {
                       [true, `Into ${targetSkel || 'the skeleton'} itself (no new skeleton)`],
                     ] as const
                   ).map(([v, t]) => (
-                    <label key={String(v)} style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--c-cbd5e1)' }}>
+                    <label key={String(v)} style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--d-ink)' }}>
                       <input type="radio" name="spine-replace" checked={replace === v} onChange={() => setReplace(v)} />
                       {t}
                     </label>
                   ))}
                   {replace && (
-                    <span style={{ fontSize: 12, color: 'var(--c-fcd34d)', lineHeight: 1.5, paddingLeft: 24 }}>
+                    <span style={{ fontSize: 12, color: 'var(--d-ink)', lineHeight: 1.5, paddingLeft: 24 }}>
                       Spine cannot change a skeleton from outside, so the project is rebuilt from the data of its skeletons. Keys,
                       bones, slots, skins and images are kept; Spine-only settings (hidden slots or bones, views, pack settings) are
                       not. The current file is kept as a backup.
@@ -518,12 +521,12 @@ export function SpineImportDialog(props: {
                   )}
                 </div>
                 <label style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span style={{ width: 120, color: 'var(--c-cbd5e1)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span style={{ width: 120, color: 'var(--d-ink)', display: 'flex', alignItems: 'center', gap: 6 }}>
                     <input type="checkbox" checked={wrap} onChange={(e) => setWrap(e.target.checked)} /> Parent bone
                   </span>
                   <input value={wrapName} onChange={(e) => setWrapName(e.target.value)} disabled={!wrap} style={{ ...input, flex: 1, opacity: wrap ? 1 : 0.5 }} />
                 </label>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--c-cbd5e1)' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--d-ink)' }}>
                   <input type="checkbox" checked={mergeAnims} onChange={(e) => setMergeAnims(e.target.checked)} />
                   Animations with the same name: merge their keys (otherwise the FX one is renamed: action1, action2…)
                 </label>
@@ -531,13 +534,13 @@ export function SpineImportDialog(props: {
             )}
 
             {versionNote && (
-              <div style={{ fontSize: 12, color: versionNote.ok ? 'var(--c-86efac)' : 'var(--c-fca5a5)' }}>
+              <div style={{ fontSize: 12, color: versionNote.ok ? 'var(--d-green)' : 'var(--d-red)' }}>
                 {versionNote.ok ? '✓ ' : '✕ '}
                 {versionNote.text}
               </div>
             )}
             {prepKey && prep.key === prepKey && prep.state !== 'failed' && (
-              <div role="status" style={{ fontSize: 12, color: prep.state === 'ready' ? 'var(--c-86efac)' : 'var(--c-94a3b8)', display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div role="status" style={{ fontSize: 12, color: prep.state === 'ready' ? 'var(--d-green)' : 'var(--d-ink2)', display: 'flex', alignItems: 'center', gap: 6 }}>
                 {prep.state === 'running' ? (
                   <>
                     <Spinner /> Getting the FX ready in the background…
@@ -547,9 +550,9 @@ export function SpineImportDialog(props: {
                 )}
               </div>
             )}
-            {src.state === 'error' && <div style={{ fontSize: 12, color: 'var(--c-fca5a5)', whiteSpace: 'pre-wrap' }}>{src.error}</div>}
+            {src.state === 'error' && <div style={{ fontSize: 12, color: 'var(--d-red)', whiteSpace: 'pre-wrap' }}>{src.error}</div>}
             {target && where === 'open' && (
-              <div style={{ fontSize: 12, color: 'var(--c-94a3b8)' }}>
+              <div style={{ fontSize: 12, color: 'var(--d-ink2)' }}>
                 {mode === 'skeleton'
                   ? `Adds the skeleton ${safe(fxName)} to ${baseName(target)}. The FX images are copied into the images folder the project uses.`
                   : replace
@@ -558,13 +561,13 @@ export function SpineImportDialog(props: {
               </div>
             )}
             {target && where === 'file' && (
-              <div style={{ fontSize: 12, color: 'var(--c-94a3b8)' }}>
-                Saved as <span style={{ fontFamily: mono, color: 'var(--c-cbd5e1)' }}>{baseName(output)}</span> next to the project
+              <div style={{ fontSize: 12, color: 'var(--d-ink2)' }}>
+                Saved as <span style={{ fontFamily: mono, color: 'var(--d-ink)' }}>{baseName(output)}</span> next to the project
                 . The FX images are copied into the images folder the project uses. Your project file is not changed.
               </div>
             )}
             {missing && (
-              <div style={{ ...box, borderColor: 'rgba(252,211,77,.35)', color: 'var(--c-fcd34d)', fontSize: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div style={{ ...box, borderColor: 'var(--d-yellow)', color: 'var(--d-ink)', fontSize: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
                 <span style={{ flex: 1 }}>{missing} was not found on this computer. {missing === 'Python 3' ? 'Install it from python.org (tick "Add to PATH").' : ''}</span>
                 {missing === 'Spine' && (
                   <button type="button" className="lib-btn" style={btn()} onClick={() => void pickExe()}>
@@ -577,24 +580,24 @@ export function SpineImportDialog(props: {
         )}
 
         {phase !== 'form' && (
-          <div ref={logRef} style={{ ...box, height: 200, overflow: 'auto', fontFamily: mono, fontSize: 11, lineHeight: 1.6, color: 'var(--c-94a3b8)', whiteSpace: 'pre-wrap' }}>
+          <div ref={logRef} style={{ ...box, height: 200, overflow: 'auto', fontFamily: mono, fontSize: 11, lineHeight: 1.6, color: 'var(--d-ink2)', whiteSpace: 'pre-wrap' }}>
             {log.length === 0 && busy ? 'Starting Spine…' : log.join('\n')}
           </div>
         )}
         {phase === 'done' && (
-          <div style={{ ...box, borderColor: 'rgba(74,222,128,.35)', display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <span style={{ color: 'var(--c-86efac)', fontWeight: 700 }}>
+          <div style={{ ...box, borderColor: 'var(--d-green)', display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <span style={{ color: 'var(--d-green)', fontWeight: 700 }}>
               Done: skeleton {result.skeleton} (Spine {result.version}){result.images ? `, ${result.images} images copied` : ''}
               {result.inPlace ? ` → ${baseName(result.output ?? '')}` : ''}.
             </span>
-            <span style={{ fontFamily: mono, fontSize: 12, color: 'var(--c-cbd5e1)', wordBreak: 'break-all' }}>{result.output}</span>
+            <span style={{ fontFamily: mono, fontSize: 12, color: 'var(--d-ink)', wordBreak: 'break-all' }}>{result.output}</span>
             {copiedFrom && result.skeleton && result.skeleton !== copiedFrom && (
-              <div style={{ margin: '6px 0 2px', padding: '10px 12px', borderRadius: 8, background: 'rgba(var(--acc),.1)', border: '1px solid rgba(var(--acc),.35)', fontSize: 12, lineHeight: 1.55, color: 'var(--c-e2e8f0)' }}>
-                <b style={{ color: 'var(--ink-hi)' }}>
+              <div style={{ margin: '6px 0 2px', padding: '10px 12px', borderRadius: 8, background: 'var(--d-blue50)', border: '1px solid var(--d-blue)', fontSize: 12, lineHeight: 1.55, color: 'var(--d-ink)' }}>
+                <b style={{ color: 'var(--d-ink)' }}>
                   New skeleton {result.skeleton}: a copy of {copiedFrom} with the FX inside.
                 </b>{' '}
                 All animations, bones, slots, skins and images of {copiedFrom} are in it. {copiedFrom} itself was not changed.
-                <div style={{ marginTop: 6, fontWeight: 600, color: 'var(--ink-hi)' }}>To finish, in Spine:</div>
+                <div style={{ marginTop: 6, fontWeight: 600, color: 'var(--d-ink)' }}>To finish, in Spine:</div>
                 <ol style={{ margin: '2px 0 0', paddingLeft: 20, listStyle: 'decimal' }}>
                   <li>Delete the old skeleton {copiedFrom}.</li>
                   <li>Rename {result.skeleton} to {copiedFrom} (double-click its name).</li>
@@ -603,7 +606,7 @@ export function SpineImportDialog(props: {
               </div>
             )}
             {result.inPlace && (
-              <span style={{ fontSize: 12, color: 'var(--c-cbd5e1)', lineHeight: 1.5 }}>
+              <span style={{ fontSize: 12, color: 'var(--d-ink)', lineHeight: 1.5 }}>
                 {result.reloaded
                   ? 'Spine is opening the project again. If it still shows the old version, use File › Open Recent and pick this project (do not save the old one).'
                   : 'Open the project again in Spine to see the FX (File › Open Recent). Do not save the old one over it.'}
@@ -617,11 +620,11 @@ export function SpineImportDialog(props: {
             )}
           </div>
         )}
-        {phase === 'failed' && <div style={{ ...box, borderColor: 'rgba(239,68,68,.4)', color: 'var(--c-fca5a5)', whiteSpace: 'pre-wrap', fontSize: 12 }}>{result.error}</div>}
+        {phase === 'failed' && <div style={{ ...box, borderColor: 'var(--d-red)', color: 'var(--d-red)', whiteSpace: 'pre-wrap', fontSize: 12 }}>{result.error}</div>}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'flex-end' }}>
           {busy && (
-            <span style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--c-94a3b8)', fontSize: 12 }}>
+            <span style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 8, color: 'var(--d-ink2)', fontSize: 12 }}>
               <Spinner /> Working with Spine… this can take a minute.
             </span>
           )}
