@@ -1851,7 +1851,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
 
   return (
     <div
-      className={`flex-1 min-h-0 w-full flex flex-col bg-[#0D0F13] text-[#E6EAF2] overflow-hidden select-none vfx-shell-root ${
+      className={`flex-1 min-h-0 w-full flex flex-col bg-[var(--c-0d0f13)] text-[var(--c-e6eaf2)] overflow-hidden select-none vfx-shell-root ${
         lightTheme ? 'vfx-light-theme' : ''
       }`}
     >
@@ -1873,7 +1873,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
       />
 
       {/* Top Header Bar */}
-      <header className="shrink-0 h-[52px] px-3.5 flex items-center justify-between gap-2.5 border-b border-[#1F242E] bg-[#101217]">
+      <header className="shrink-0 h-[52px] px-3.5 flex items-center justify-between gap-2.5 border-b border-[var(--c-1f242e)] bg-[var(--c-101217)]">
         <div className="flex items-center gap-2.5 min-w-0 shrink-0">
           <button
             type="button"
@@ -1882,8 +1882,8 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
             aria-label="Toggle sidebar"
             className={`w-8 h-8 rounded-md flex items-center justify-center transition-colors shrink-0 ${
               isSidebarOpen
-                ? 'text-[#C8D0DF] hover:bg-[#1A1F29]'
-                : 'bg-[#1D222D] text-[#3B82F6]'
+                ? 'text-[var(--c-c8d0df)] hover:bg-[var(--c-1a1f29)]'
+                : 'bg-[var(--c-1d222d)] text-[var(--c-3b82f6)]'
             }`}
           >
             <PanelLeft className="w-4 h-4" />
@@ -1898,40 +1898,40 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
               aria-expanded={isRecentMenuOpen}
               className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 isRecentMenuOpen
-                  ? 'bg-[#1D3557] border-[#3B82F6] text-[#BFDBFE]'
-                  : 'bg-[#161A22] border-[#252B37] text-[#D8DFEC] hover:bg-[#1D222D] hover:border-[#343C4D]'
+                  ? 'bg-[var(--c-1d3557)] border-[var(--c-3b82f6)] text-[var(--c-bfdbfe)]'
+                  : 'bg-[var(--c-161a22)] border-[var(--c-252b37)] text-[var(--c-d8dfec)] hover:bg-[var(--c-1d222d)] hover:border-[var(--c-343c4d)]'
               }`}
             >
-              <History className="w-3.5 h-3.5 text-[#60A5FA]" />
+              <History className="w-3.5 h-3.5 text-[var(--c-60a5fa)]" />
               <span>Recent</span>
-              <ChevronDown className="w-3 h-3 text-[#7E8799]" />
+              <ChevronDown className="w-3 h-3 text-[var(--c-7e8799)]" />
             </button>
 
             {isRecentMenuOpen && (
-              <div className="absolute left-0 mt-1.5 w-80 rounded-lg bg-[#14171F] border border-[#252B37] shadow-2xl z-50 overflow-hidden">
-                <div className="px-3 py-2 border-b border-[#1F242E] flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8B95A7]">
+              <div className="absolute left-0 mt-1.5 w-80 rounded-lg bg-[var(--c-14171f)] border border-[var(--c-252b37)] shadow-2xl z-50 overflow-hidden">
+                <div className="px-3 py-2 border-b border-[var(--c-1f242e)] flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--c-8b95a7)]">
                     Open Recent &amp; Default
                   </span>
                   {recentFolders.length > 0 && (
                     <button
                       type="button"
                       onClick={handleClearRecent}
-                      className="text-[11px] text-[#7E8799] hover:text-red-400 transition-colors"
+                      className="text-[11px] text-[var(--c-7e8799)] hover:text-[var(--c-f87171)] transition-colors"
                     >
                       Clear History
                     </button>
                   )}
                 </div>
 
-                <div className="p-2 border-b border-[#1F242E] space-y-1 bg-[#101217]/60">
+                <div className="p-2 border-b border-[var(--c-1f242e)] space-y-1 bg-[var(--c-101217)]/60">
                   {isLiveDiskMode && (
                     <button
                       type="button"
                       onClick={handleSetCurrentAsDefault}
-                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-[#E6EAF2] hover:bg-[#1D222D] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-[var(--c-e6eaf2)] hover:bg-[var(--c-1d222d)] transition-colors text-left"
                     >
-                      <Pin className="w-3.5 h-3.5 text-[#3B82F6] shrink-0" />
+                      <Pin className="w-3.5 h-3.5 text-[var(--c-3b82f6)] shrink-0" />
                       <span className="truncate">
                         Set &ldquo;{rootName}&rdquo; as Default Folder
                       </span>
@@ -1943,18 +1943,18 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
                       setIsRecentMenuOpen(false);
                       void handleOpenRootFolderForPane('A', true);
                     }}
-                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-[#9BA3B4] hover:text-white hover:bg-[#1D222D] transition-colors text-left"
+                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1d222d)] transition-colors text-left"
                   >
-                    <FolderOpen className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
+                    <FolderOpen className="w-3.5 h-3.5 text-[var(--c-60a5fa)] shrink-0" />
                     <span>Choose New Default Folder...</span>
                   </button>
                 </div>
 
                 <div className="max-h-64 overflow-y-auto p-1.5 space-y-0.5">
                   {recentFolders.length === 0 ? (
-                    <div className="px-3 py-5 text-center text-xs text-[#6B7280]">
+                    <div className="px-3 py-5 text-center text-xs text-[var(--c-6b7280)]">
                       No recently opened folders yet.
-                      <div className="mt-1 text-[11px] text-[#555D6E]">
+                      <div className="mt-1 text-[11px] text-[var(--c-555d6e)]">
                         Open a folder via Connect / Import Root to save it automatically.
                       </div>
                     </div>
@@ -1962,7 +1962,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
                     recentFolders.map((rec) => (
                       <div
                         key={rec.id}
-                        className="group flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-md hover:bg-[#1A1F2B] transition-colors"
+                        className="group flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-md hover:bg-[var(--c-1a1f2b)] transition-colors"
                       >
                         <button
                           type="button"
@@ -1973,23 +1973,23 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
                           <Star
                             className={`w-3.5 h-3.5 shrink-0 ${
                               rec.isDefault
-                                ? 'text-amber-400 fill-amber-400'
-                                : 'text-[#555D6E]'
+                                ? 'text-[var(--c-fbbf24)] fill-[var(--c-fbbf24)]'
+                                : 'text-[var(--c-555d6e)]'
                             }`}
                           />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-medium text-[#E6EAF2] truncate">
+                              <span className="text-xs font-medium text-[var(--c-e6eaf2)] truncate">
                                 {rec.name}
                               </span>
                               {rec.isDefault && (
-                                <span className="text-[10px] font-mono text-amber-300 shrink-0">
+                                <span className="text-[10px] font-mono text-[var(--c-fcd34d)] shrink-0">
                                   DEFAULT
                                 </span>
                               )}
                             </div>
                             {typeof rec.totalSequences === 'number' && (
-                              <div className="text-[10px] font-mono text-[#6B7280]">
+                              <div className="text-[10px] font-mono text-[var(--c-6b7280)]">
                                 {rec.totalSequences} fx
                               </div>
                             )}
@@ -2002,7 +2002,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
                               type="button"
                               onClick={() => void handleOpenRecentEntry(rec, 'B')}
                               title="Open in Window 2"
-                              className="px-1.5 h-6 rounded text-[10px] font-mono text-[#8B95A7] hover:text-white hover:bg-[#252B37]"
+                              className="px-1.5 h-6 rounded text-[10px] font-mono text-[var(--c-8b95a7)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-252b37)]"
                             >
                               W2
                             </button>
@@ -2018,8 +2018,8 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
                             aria-label="Pin as default folder"
                             className={`p-1 rounded transition-colors ${
                               rec.isDefault
-                                ? 'text-amber-400 hover:bg-[#252B37]'
-                                : 'text-[#6B7280] hover:text-amber-300 hover:bg-[#252B37]'
+                                ? 'text-[var(--c-fbbf24)] hover:bg-[var(--c-252b37)]'
+                                : 'text-[var(--c-6b7280)] hover:text-[var(--c-fcd34d)] hover:bg-[var(--c-252b37)]'
                             }`}
                           >
                             <Pin className="w-3 h-3" />
@@ -2029,7 +2029,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
                             onClick={() => void handleRemoveRecentEntry(rec.id)}
                             title="Remove from recent list"
                             aria-label="Remove from recent list"
-                            className="p-1 rounded text-[#6B7280] hover:text-red-400 hover:bg-[#252B37] opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="p-1 rounded text-[var(--c-6b7280)] hover:text-[var(--c-f87171)] hover:bg-[var(--c-252b37)] opacity-0 group-hover:opacity-100 transition-opacity"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -2042,21 +2042,21 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
             )}
           </div>
 
-          <div className="w-7 h-7 rounded-md bg-[#3B82F6] flex items-center justify-center text-white shrink-0">
+          <div className="w-7 h-7 rounded-md bg-[var(--c-3b82f6)] flex items-center justify-center text-white shrink-0">
             <Layers className="w-4 h-4" />
           </div>
 
-          <span className="text-[14px] font-semibold tracking-tight text-[#F3F6FC] whitespace-nowrap shrink-0">
+          <span className="text-[14px] font-semibold tracking-tight text-[var(--c-f3f6fc)] whitespace-nowrap shrink-0">
             VFX Sequence
           </span>
 
-          <div className="hidden sm:flex items-center gap-1.5 text-xs text-[#6B7280] font-mono tabular-nums truncate max-w-[230px]">
+          <div className="hidden sm:flex items-center gap-1.5 text-xs text-[var(--c-6b7280)] font-mono tabular-nums truncate max-w-[230px]">
             <span>/</span>
-            <span className="truncate font-sans text-[#9BA3B4]">{rootName}</span>
+            <span className="truncate font-sans text-[var(--c-9ba3b4)]">{rootName}</span>
             <span>·</span>
             <span className="whitespace-nowrap">{totalSequences} fx</span>
             <span>·</span>
-            <span className="font-sans whitespace-nowrap text-[#7E8799]">
+            <span className="font-sans whitespace-nowrap text-[var(--c-7e8799)]">
               {isLiveDiskMode ? 'Live Sync' : groups.length > 0 ? 'Saved' : 'Empty'}
             </span>
           </div>
@@ -2065,21 +2065,21 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
         {/* Center Controls */}
         <div className="flex items-center gap-2 min-w-0">
           <div className="relative w-40 md:w-52 lg:w-64">
-            <Search className="w-3.5 h-3.5 text-[#6B7280] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-[var(--c-6b7280)] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter FX, tag, note..."
               aria-label="Filter VFX sequence"
-              className="w-full h-8 pl-8 pr-7 rounded-md bg-[#14171F] border border-[#232834] text-xs text-[#E6EAF2] placeholder:text-[#6B7280] focus:outline-none focus:border-[#3B82F6] transition-colors"
+              className="w-full h-8 pl-8 pr-7 rounded-md bg-[var(--c-14171f)] border border-[var(--c-232834)] text-xs text-[var(--c-e6eaf2)] placeholder:text-[var(--c-6b7280)] focus:outline-none focus:border-[var(--c-3b82f6)] transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#E6EAF2]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--c-6b7280)] hover:text-[var(--c-e6eaf2)]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -2093,8 +2093,8 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
             title="Open 2 side-by-side folder panes for cross-window VFX drag & drop"
             className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
               isDualWindow
-                ? 'bg-[#1D3557] border-[#3B82F6] text-[#BFDBFE]'
-                : 'bg-[#14171F] border-[#232834] text-[#9BA3B4] hover:text-white hover:bg-[#1D222D]'
+                ? 'bg-[var(--c-1d3557)] border-[var(--c-3b82f6)] text-[var(--c-bfdbfe)]'
+                : 'bg-[var(--c-14171f)] border-[var(--c-232834)] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1d222d)]'
             }`}
           >
             <Columns2 className="w-3.5 h-3.5" />
@@ -2108,8 +2108,8 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
             title="Toggle lightweight animation preview when hovering thumbnails"
             className={`hidden xl:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
               hoverPreviewEnabled
-                ? 'bg-[#172133] border-[#2C4875] text-[#93C5FD]'
-                : 'bg-[#14171F] border-[#232834] text-[#7E8799] hover:text-[#D0D7E3]'
+                ? 'bg-[var(--c-172133)] border-[var(--c-2c4875)] text-[var(--c-93c5fd)]'
+                : 'bg-[var(--c-14171f)] border-[var(--c-232834)] text-[var(--c-7e8799)] hover:text-[var(--c-d0d7e3)]'
             }`}
           >
             <Play className="w-3 h-3" />
@@ -2125,7 +2125,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
               onClick={handleRefreshLiveDisk}
               title="Resync changes from disk folder"
               aria-label="Resync from disk"
-              className="w-8 h-8 rounded-md bg-[#14171F] border border-[#232834] flex items-center justify-center text-[#8B95A7] hover:text-white hover:bg-[#1D222D] transition-colors shrink-0"
+              className="w-8 h-8 rounded-md bg-[var(--c-14171f)] border border-[var(--c-232834)] flex items-center justify-center text-[var(--c-8b95a7)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1d222d)] transition-colors shrink-0"
             >
               <RefreshCw className="w-3.5 h-3.5" />
             </button>
@@ -2137,7 +2137,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
             onClick={() => setLightTheme((v) => !v)}
             title={lightTheme ? 'Switch to Dark Studio Theme' : 'Switch to Light Theme'}
             aria-label="Toggle Light/Dark theme"
-            className="w-8 h-8 rounded-md bg-[#14171F] border border-[#232834] flex items-center justify-center text-[#8B95A7] hover:text-white hover:bg-[#1D222D] transition-colors shrink-0"
+            className="w-8 h-8 rounded-md bg-[var(--c-14171f)] border border-[var(--c-232834)] flex items-center justify-center text-[var(--c-8b95a7)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1d222d)] transition-colors shrink-0"
           >
             {lightTheme ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
           </button>
@@ -2146,11 +2146,11 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
 
       {/* Default Folder 1-Click Reconnect Bar */}
       {pendingDefaultFolder && (
-        <div className="shrink-0 px-4 py-2 bg-[#131C2E] border-b border-[#243B63] flex items-center justify-between gap-3 text-xs text-[#DBEAFE]">
+        <div className="shrink-0 px-4 py-2 bg-[var(--c-131c2e)] border-b border-[var(--c-243b63)] flex items-center justify-between gap-3 text-xs text-[var(--c-dbeafe)]">
           <div className="flex items-center gap-2 min-w-0">
-            <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400 shrink-0" />
+            <Star className="w-3.5 h-3.5 text-[var(--c-fbbf24)] fill-[var(--c-fbbf24)] shrink-0" />
             <span className="truncate">
-              Default folder <strong className="text-white">{pendingDefaultFolder.name}</strong> is
+              Default folder <strong className="text-[var(--ink-hi)]">{pendingDefaultFolder.name}</strong> is
               ready — click to reopen immediately without browsing.
             </span>
           </div>
@@ -2158,7 +2158,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
             <button
               type="button"
               onClick={() => void handleOpenRecentEntry(pendingDefaultFolder, 'A')}
-              className="h-7 px-3 rounded-md bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-semibold text-white transition-colors whitespace-nowrap"
+              className="h-7 px-3 rounded-md bg-[var(--c-3b82f6)] hover:bg-[var(--c-2563eb)] text-xs font-semibold text-white transition-colors whitespace-nowrap"
             >
               Open Default Folder
             </button>
@@ -2166,7 +2166,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
               type="button"
               onClick={() => setPendingDefaultFolder(null)}
               aria-label="Dismiss"
-              className="p-1 rounded text-[#93C5FD] hover:text-white hover:bg-white/10"
+              className="p-1 rounded text-[var(--c-93c5fd)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.1)]"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -2176,13 +2176,13 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
 
       {/* Slim Notification Banner */}
       {statusBanner && (
-        <div className="shrink-0 px-4 py-1.5 bg-[#121926] border-b border-[#1E2E4A] flex items-center justify-between gap-3 text-xs text-[#BFDBFE]">
+        <div className="shrink-0 px-4 py-1.5 bg-[var(--c-121926)] border-b border-[var(--c-1e2e4a)] flex items-center justify-between gap-3 text-xs text-[var(--c-bfdbfe)]">
           <span className="truncate">{statusBanner}</span>
           <button
             type="button"
             onClick={() => setStatusBanner(null)}
             aria-label="Close notification"
-            className="p-0.5 rounded text-[#93C5FD] hover:text-white hover:bg-white/10 shrink-0"
+            className="p-0.5 rounded text-[var(--c-93c5fd)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.1)] shrink-0"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -2262,15 +2262,15 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
 
         {/* Explorer Pane B (Window 2 — Cross-Window Drag & Drop + Sync Compare) */}
         {isDualWindow && (
-          <div className="flex-1 min-w-0 h-full flex flex-col border-l border-[#1F242E] bg-[#0D0F13]">
-            <div className="shrink-0 h-10 px-3 bg-[#101217] border-b border-[#1F242E] flex items-center justify-between gap-2">
+          <div className="flex-1 min-w-0 h-full flex flex-col border-l border-[var(--c-1f242e)] bg-[var(--c-0d0f13)]">
+            <div className="shrink-0 h-10 px-3 bg-[var(--c-101217)] border-b border-[var(--c-1f242e)] flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="text-[10px] font-mono font-semibold text-[#93C5FD] shrink-0">
+                <span className="text-[10px] font-mono font-semibold text-[var(--c-93c5fd)] shrink-0">
                   WIN 2
                 </span>
-                <span className="text-xs font-semibold text-[#E6EAF2] truncate">{rootNameB}</span>
+                <span className="text-xs font-semibold text-[var(--c-e6eaf2)] truncate">{rootNameB}</span>
                 {isLiveDiskModeB && (
-                  <span className="text-[10px] font-mono text-emerald-400 shrink-0">Live</span>
+                  <span className="text-[10px] font-mono text-[var(--c-34d399)] shrink-0">Live</span>
                 )}
               </div>
 
@@ -2279,13 +2279,13 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
                   type="button"
                   onClick={handleOpenDualSyncCompare}
                   title="Compare Window 1 & Window 2 selected FX side-by-side with synced playback"
-                  className="inline-flex items-center gap-1 h-6 px-2 rounded bg-[#1D3557] border border-[#3B82F6]/60 text-[11px] font-medium text-[#DBEAFE] hover:bg-[#254570]"
+                  className="inline-flex items-center gap-1 h-6 px-2 rounded bg-[var(--c-1d3557)] border border-[var(--c-3b82f6)]/60 text-[11px] font-medium text-[var(--c-dbeafe)] hover:bg-[var(--c-254570)]"
                 >
                   <Columns2 className="w-3 h-3" />
                   Sync Compare
                 </button>
 
-                <div className="flex items-center p-0.5 rounded bg-[#14171F] border border-[#232834]">
+                <div className="flex items-center p-0.5 rounded bg-[var(--c-14171f)] border border-[var(--c-232834)]">
                   {(['copy', 'move'] as const).map((act) => (
                     <button
                       key={act}
@@ -2293,8 +2293,8 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
                       onClick={() => setCrossDragAction(act)}
                       className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
                         crossDragAction === act
-                          ? 'bg-[#252B37] text-white'
-                          : 'text-[#7E8799] hover:text-white'
+                          ? 'bg-[var(--c-252b37)] text-[var(--ink-hi)]'
+                          : 'text-[var(--c-7e8799)] hover:text-[var(--ink-hi)]'
                       }`}
                     >
                       {act === 'copy' ? 'Copy' : 'Move'}
@@ -2306,7 +2306,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
                   type="button"
                   onClick={() => setCreateFolderPane('B')}
                   title="Create new folder in Window 2"
-                  className="inline-flex items-center gap-1 h-6 px-2 rounded bg-[#161A22] border border-[#252B37] text-[11px] text-[#C8D0DF] hover:text-white"
+                  className="inline-flex items-center gap-1 h-6 px-2 rounded bg-[var(--c-161a22)] border border-[var(--c-252b37)] text-[11px] text-[var(--c-c8d0df)] hover:text-[var(--ink-hi)]"
                 >
                   <Plus className="w-3 h-3" />
                   New
@@ -2315,7 +2315,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
                 <button
                   type="button"
                   onClick={() => handleOpenRootFolderForPane('B')}
-                  className="inline-flex items-center gap-1 h-6 px-2 rounded bg-[#3B82F6] hover:bg-[#2563EB] text-[11px] font-semibold text-white"
+                  className="inline-flex items-center gap-1 h-6 px-2 rounded bg-[var(--c-3b82f6)] hover:bg-[var(--c-2563eb)] text-[11px] font-semibold text-white"
                 >
                   <FolderPlus className="w-3 h-3" />
                   Open Folder 2
@@ -2370,7 +2370,7 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
             isResizingRef.current = true;
             document.body.style.cursor = 'col-resize';
           }}
-          className="hidden md:flex w-1 shrink-0 cursor-col-resize bg-[#0D0F13] hover:bg-[#3B82F6]/60 transition-colors"
+          className="hidden md:flex w-1 shrink-0 cursor-col-resize bg-[var(--c-0d0f13)] hover:bg-[var(--c-3b82f6)]/60 transition-colors"
         />
 
         {/* Right Preview & Spine Tools Inspector */}
@@ -2405,14 +2405,14 @@ export default function VfxStudioApp({ isActive = true }: { isActive?: boolean }
       </main>
 
       {/* Bottom Status Bar */}
-      <footer className="shrink-0 h-9 px-4 border-t border-[#1F242E] bg-[#101217] flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-[11px] text-[#7E8799] font-mono tabular-nums truncate">
-          <span className="truncate font-sans text-[#9BA3B4]">{rootName}</span>
+      <footer className="shrink-0 h-9 px-4 border-t border-[var(--c-1f242e)] bg-[var(--c-101217)] flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-[11px] text-[var(--c-7e8799)] font-mono tabular-nums truncate">
+          <span className="truncate font-sans text-[var(--c-9ba3b4)]">{rootName}</span>
           <span aria-hidden="true">·</span>
           <span>{groups.length} folders</span>
           <span aria-hidden="true">·</span>
           <span>{totalSequences} fx</span>
-          <span className="hidden lg:inline text-[#555D6E]">
+          <span className="hidden lg:inline text-[var(--c-555d6e)]">
             · Shortcuts: Space, ←/→, J/K/L, O (Onion), B (Alpha Box), P (Pixels), \ (Before/After), Ctrl+Z
           </span>
         </div>

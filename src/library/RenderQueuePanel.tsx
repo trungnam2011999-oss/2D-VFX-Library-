@@ -46,19 +46,19 @@ const X_ICON = (
 function statusView(info: StatusInfo): { label: string; color: string; bar: string; width: number } {
   switch (info.status) {
     case 'done':
-      return { label: 'Done', color: '#4ADE80', bar: '#4ADE80', width: 100 };
+      return { label: 'Done', color: 'var(--c-4ade80)', bar: 'var(--c-4ade80)', width: 100 };
     case 'rendering': {
       const pct = Math.round((info.progress ?? 0) * 100);
-      return { label: `Rendering ${pct}%`, color: '#FDBA74', bar: '#F97316', width: pct };
+      return { label: `Rendering ${pct}%`, color: 'var(--c-fdba74)', bar: 'var(--c-f97316)', width: pct };
     }
     case 'stale':
-      return { label: 'Needs re-render', color: '#FBBF24', bar: '#FBBF24', width: 100 };
+      return { label: 'Needs re-render', color: 'var(--c-fbbf24)', bar: 'var(--c-fbbf24)', width: 100 };
     case 'error':
-      return { label: 'Error', color: '#F87171', bar: '#F87171', width: 100 };
+      return { label: 'Error', color: 'var(--c-f87171)', bar: 'var(--c-f87171)', width: 100 };
     case 'unavailable':
-      return { label: 'File not loaded', color: '#64748B', bar: '#475569', width: 0 };
+      return { label: 'File not loaded', color: 'var(--c-64748b)', bar: 'var(--c-475569)', width: 0 };
     default:
-      return { label: 'Queued', color: '#94A3B8', bar: '#475569', width: 0 };
+      return { label: 'Queued', color: 'var(--c-94a3b8)', bar: 'var(--c-475569)', width: 0 };
   }
 }
 
@@ -84,7 +84,7 @@ function Thumb({ file }: { file: File | null }) {
     if (url) URL.revokeObjectURL(url);
   }, [url]);
   return (
-    <div style={{ width: 52, height: 30, flex: 'none', borderRadius: 6, background: '#0B0D11', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+    <div style={{ width: 52, height: 30, flex: 'none', borderRadius: 6, background: 'var(--c-0b0d11)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
       {url && <video src={url} muted loop autoPlay playsInline style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
     </div>
   );
@@ -289,34 +289,34 @@ export function RenderQueuePanel({
   }, [marks, statuses, running, estimateSec]);
 
   const header = (
-    <div style={{ height: 44, flex: 'none', boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px', borderBottom: collapsed ? 0 : '1px solid rgba(255,255,255,.08)' }}>
+    <div style={{ height: 44, flex: 'none', boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px', borderBottom: collapsed ? 0 : '1px solid rgba(var(--ov),.08)' }}>
       <button
         type="button"
         aria-label={collapsed ? 'Show Render Queue' : 'Hide Render Queue'}
         onClick={onToggleCollapsed}
         className="lib-btn"
-        style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+        style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.14)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d={collapsed ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'} />
         </svg>
         {collapsed ? 'Show' : 'Hide'}
       </button>
-      <span style={{ fontFamily: 'Outfit,sans-serif', fontWeight: 600, fontSize: 15, color: '#F1F5F9' }}>Render Queue</span>
-      <span style={{ fontFamily: MONO, fontSize: 11, color: '#94A3B8', padding: '2px 7px', background: '#171B24', borderRadius: 10 }}>{marks.length}</span>
+      <span style={{ fontFamily: 'Outfit,sans-serif', fontWeight: 600, fontSize: 15, color: 'var(--c-f1f5f9)' }}>Render Queue</span>
+      <span style={{ fontFamily: MONO, fontSize: 11, color: 'var(--c-94a3b8)', padding: '2px 7px', background: 'var(--c-171b24)', borderRadius: 10 }}>{marks.length}</span>
       <span
         title={`Thumbnails are written to the _thumbs folder next to each skeleton`}
-        style={{ fontFamily: MONO, fontSize: 11, color: '#CBD5E1', padding: '3px 8px', background: '#171B24', border: '1px solid rgba(255,255,255,.08)', borderRadius: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, maxWidth: 260 }}
+        style={{ fontFamily: MONO, fontSize: 11, color: 'var(--c-cbd5e1)', padding: '3px 8px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.08)', borderRadius: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, maxWidth: 260 }}
       >
         {targetLabel(marks)}
       </span>
       {notice && (
-        <span title={notice} style={{ fontSize: 11, color: '#FCD34D', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, flex: '0 1 auto' }}>
+        <span title={notice} style={{ fontSize: 11, color: 'var(--c-fcd34d)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, flex: '0 1 auto' }}>
           {notice}
         </span>
       )}
-      <span style={{ marginLeft: 'auto', fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap' }}>
-        ETA <b style={{ fontFamily: MONO, color: '#E2E8F0' }}>{etaSec == null ? '–' : `${etaSec.toFixed(1)} s`}</b>
+      <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap' }}>
+        ETA <b style={{ fontFamily: MONO, color: 'var(--c-e2e8f0)' }}>{etaSec == null ? '–' : `${etaSec.toFixed(1)} s`}</b>
       </span>
       <button
         type="button"
@@ -324,7 +324,7 @@ export function RenderQueuePanel({
         onClick={onClear}
         title="Unmark all"
         className="lib-btn"
-        style={{ padding: '6px 12px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600, cursor: 'pointer', opacity: running || marks.length === 0 ? 0.45 : 1 }}
+        style={{ padding: '6px 12px', background: 'transparent', border: '1px solid rgba(var(--ov),.14)', borderRadius: 8, color: 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600, cursor: 'pointer', opacity: running || marks.length === 0 ? 0.45 : 1 }}
       >
         Clear
       </button>
@@ -335,7 +335,7 @@ export function RenderQueuePanel({
             cancelRef.current = true;
           }}
           className="lib-btn"
-          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', background: 'rgba(239,68,68,.15)', border: '1px solid rgba(248,113,113,.5)', borderRadius: 8, color: '#FECACA', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', background: 'rgba(239,68,68,.15)', border: '1px solid rgba(248,113,113,.5)', borderRadius: 8, color: 'var(--c-fecaca)', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" /></svg>
           Stop
@@ -346,7 +346,7 @@ export function RenderQueuePanel({
           disabled={toRender.length === 0}
           onClick={() => void renderMarks(toRender)}
           className="lib-btn"
-          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 12, fontWeight: 700, cursor: 'pointer', opacity: toRender.length === 0 ? 0.45 : 1 }}
+          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 14px', background: 'var(--c-f97316)', border: 0, borderRadius: 8, color: '#FFFFFF', fontSize: 12, fontWeight: 700, cursor: 'pointer', opacity: toRender.length === 0 ? 0.45 : 1 }}
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
           Render all ({toRender.length})
@@ -357,13 +357,13 @@ export function RenderQueuePanel({
 
   return (
     <div
-      style={{ height: collapsed ? 44 : 236, flex: 'none', display: 'flex', flexDirection: 'column', background: '#11141B', borderTop: '1px solid rgba(255,255,255,.14)', boxShadow: '0 -8px 24px rgba(0,0,0,.35)', lineHeight: 'normal', fontSize: 13, color: '#F1F5F9' }}
+      style={{ height: collapsed ? 44 : 236, flex: 'none', display: 'flex', flexDirection: 'column', background: 'var(--c-11141b)', borderTop: '1px solid rgba(var(--ov),.14)', boxShadow: '0 -8px 24px rgba(0,0,0,.35)', lineHeight: 'normal', fontSize: 13, color: 'var(--c-f1f5f9)' }}
     >
       {header}
       {!collapsed && (
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 16px' }}>
           {marks.length === 0 && (
-            <p style={{ fontSize: 12, color: '#64748B', textAlign: 'center', padding: '28px 12px' }}>
+            <p style={{ fontSize: 12, color: 'var(--c-64748b)', textAlign: 'center', padding: '28px 12px' }}>
               No animation is queued. Tick the checkbox next to an animation to add it.
             </p>
           )}
@@ -377,18 +377,18 @@ export function RenderQueuePanel({
                 key={m.key}
                 className="rq-row"
                 title={info.message ?? `${m.bundleName} · ${m.animation}`}
-                style={{ height: 44, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 14, padding: '0 14px', borderRadius: 10, background: '#171B24', border: '1px solid rgba(255,255,255,.08)', marginBottom: 6 }}
+                style={{ height: 44, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 14, padding: '0 14px', borderRadius: 10, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.08)', marginBottom: 6 }}
               >
                 <Thumb file={files[m.key] ?? null} />
                 <div style={{ width: 180, flex: 'none', minWidth: 0 }}>
                   <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.animation}</div>
-                  <div style={{ fontSize: 11, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <div style={{ fontSize: 11, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     skin {m.skin}
                     {multiSkeleton ? ` · ${m.bundleName}` : ''}
                   </div>
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ height: 6, borderRadius: 3, background: '#2A3040', overflow: 'hidden' }}>
+                  <div style={{ height: 6, borderRadius: 3, background: 'var(--c-2a3040)', overflow: 'hidden' }}>
                     <div style={{ width: `${v.width}%`, height: 6, background: v.bar, transition: 'width .15s linear' }} />
                   </div>
                 </div>
@@ -396,7 +396,7 @@ export function RenderQueuePanel({
                   <span style={{ width: 7, height: 7, borderRadius: '50%', background: v.color, flex: 'none' }} />
                   {v.label}
                 </span>
-                <span style={{ width: 70, flex: 'none', textAlign: 'right', fontFamily: MONO, fontSize: 11, color: '#94A3B8' }}>{size}</span>
+                <span style={{ width: 70, flex: 'none', textAlign: 'right', fontFamily: MONO, fontSize: 11, color: 'var(--c-94a3b8)' }}>{size}</span>
                 <button
                   type="button"
                   aria-label="Render this item"
@@ -404,7 +404,7 @@ export function RenderQueuePanel({
                   disabled={!canRender}
                   onClick={() => void renderMarks([m])}
                   className="rq-hover"
-                  style={{ display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: '#FB923C', cursor: 'pointer', visibility: canRender ? undefined : 'hidden' }}
+                  style={{ display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: 'var(--c-fb923c)', cursor: 'pointer', visibility: canRender ? undefined : 'hidden' }}
                 >
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
                 </button>
@@ -414,7 +414,7 @@ export function RenderQueuePanel({
                   title="Remove from queue"
                   disabled={running}
                   onClick={() => onRemove(m.key)}
-                  style={{ display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: '#94A3B8', cursor: 'pointer', opacity: running ? 0.4 : 1 }}
+                  style={{ display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: 'var(--c-94a3b8)', cursor: 'pointer', opacity: running ? 0.4 : 1 }}
                 >
                   {X_ICON}
                 </button>

@@ -46,20 +46,20 @@ export function Splitter({ side, width, min, max, collapsed, onResize, onDraggin
       title="Drag to resize · double-click to collapse"
       style={
         subtle
-          ? { position: 'relative', flex: 'none', width: 1, background: 'rgba(255,255,255,.08)', cursor: collapsed ? 'default' : 'col-resize', touchAction: 'none', zIndex: 5 }
-          : { position: 'relative', flex: 'none', width: 8, background: '#0B0D11', cursor: collapsed ? 'default' : 'col-resize', touchAction: 'none', zIndex: 5 }
+          ? { position: 'relative', flex: 'none', width: 1, background: 'rgba(var(--ov),.08)', cursor: collapsed ? 'default' : 'col-resize', touchAction: 'none', zIndex: 5 }
+          : { position: 'relative', flex: 'none', width: 8, background: 'var(--c-0b0d11)', cursor: collapsed ? 'default' : 'col-resize', touchAction: 'none', zIndex: 5 }
       }
     >
       {subtle && <div style={{ position: 'absolute', left: -4, right: -4, top: 0, bottom: 0 }} />}
-      <div className="lib-line" style={{ position: 'absolute', left: subtle ? 0 : 3, top: 0, bottom: 0, width: subtle ? 1 : 2, background: subtle ? 'transparent' : 'rgba(255,255,255,.1)' }} />
-      <div className="lib-grip" style={{ position: 'absolute', left: subtle ? -2.5 : 1, top: '50%', marginTop: -16, width: 6, height: 32, borderRadius: 3, background: '#3A4357' }} />
+      <div className="lib-line" style={{ position: 'absolute', left: subtle ? 0 : 3, top: 0, bottom: 0, width: subtle ? 1 : 2, background: subtle ? 'transparent' : 'rgba(var(--ov),.1)' }} />
+      <div className="lib-grip" style={{ position: 'absolute', left: subtle ? -2.5 : 1, top: '50%', marginTop: -16, width: 6, height: 32, borderRadius: 3, background: 'var(--c-3a4357)' }} />
       <button
         type="button"
         className="lib-split-btn"
         aria-label={collapsed ? `Expand ${label}` : `Collapse ${label}`}
         title={collapsed ? `Expand ${label}` : `Collapse ${label} (double-click the edge)`}
         onClick={onToggle}
-        style={{ position: 'absolute', left: subtle ? -10.5 : -7, top: 14, width: 22, height: 22, padding: 0, borderRadius: 11, background: '#171B24', border: '1px solid rgba(255,255,255,.2)', color: '#CBD5E1', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 3 }}
+        style={{ position: 'absolute', left: subtle ? -10.5 : -7, top: 14, width: 22, height: 22, padding: 0, borderRadius: 11, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.2)', color: 'var(--c-cbd5e1)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 3 }}
       >
         <Icon style={{ width: 12, height: 12 }} strokeWidth={2.5} />
       </button>

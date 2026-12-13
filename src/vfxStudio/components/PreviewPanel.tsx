@@ -151,15 +151,15 @@ export interface ExternalPlayback {
 
 // Board (SeqEdit) styles for the Edit panel tools.
 const B_MONO = "'JetBrains Mono', monospace";
-const bSection: React.CSSProperties = { borderTop: '1px solid rgba(255,255,255,.08)', paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 10 };
-const bTitle: React.CSSProperties = { fontWeight: 700, fontSize: 13, color: '#F1F5F9' };
-const bAccordion: React.CSSProperties = { width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 38, boxSizing: 'border-box', padding: '0 12px', borderRadius: 10, background: '#171B24', border: '1px solid rgba(255,255,255,.08)', fontSize: 12, fontWeight: 600, color: '#CBD5E1' };
-const bSegWrap: React.CSSProperties = { display: 'flex', padding: 3, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 };
-const bSeg = (on: boolean): React.CSSProperties => ({ padding: '4px 10px', borderRadius: 6, border: 0, background: on ? 'rgba(249,115,22,.2)' : 'transparent', color: on ? '#FED7AA' : '#94A3B8', fontSize: 12, fontWeight: on ? 700 : 600, textTransform: 'capitalize' });
-const bBtn = (on = false): React.CSSProperties => ({ height: 32, padding: '0 10px', borderRadius: 8, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: on ? 'rgba(249,115,22,.18)' : '#171B24', border: `1px solid ${on ? '#F97316' : 'rgba(255,255,255,.12)'}`, color: on ? '#FED7AA' : '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' });
-const bField: React.CSSProperties = { height: 32, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 6, padding: '0 10px', borderRadius: 8, background: '#0B0D11', border: '1px solid rgba(255,255,255,.12)', color: '#F1F5F9', fontSize: 12 };
-const bLabel: React.CSSProperties = { fontSize: 12, color: '#94A3B8' };
-const warnChip: React.CSSProperties = { padding: '3px 9px', borderRadius: 12, background: 'rgba(245,158,11,.15)', border: '1px solid rgba(245,158,11,.45)', color: '#FCD34D', fontSize: 12, fontWeight: 600 };
+const bSection: React.CSSProperties = { borderTop: '1px solid rgba(var(--ov),.08)', paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 10 };
+const bTitle: React.CSSProperties = { fontWeight: 700, fontSize: 13, color: 'var(--c-f1f5f9)' };
+const bAccordion: React.CSSProperties = { width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 38, boxSizing: 'border-box', padding: '0 12px', borderRadius: 10, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.08)', fontSize: 12, fontWeight: 600, color: 'var(--c-cbd5e1)' };
+const bSegWrap: React.CSSProperties = { display: 'flex', padding: 3, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8 };
+const bSeg = (on: boolean): React.CSSProperties => ({ padding: '4px 10px', borderRadius: 6, border: 0, background: on ? 'rgba(var(--acc),.2)' : 'transparent', color: on ? 'var(--c-fed7aa)' : 'var(--c-94a3b8)', fontSize: 12, fontWeight: on ? 700 : 600, textTransform: 'capitalize' });
+const bBtn = (on = false): React.CSSProperties => ({ height: 32, padding: '0 10px', borderRadius: 8, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: on ? 'rgba(var(--acc),.18)' : 'var(--c-171b24)', border: `1px solid ${on ? 'var(--c-f97316)' : 'rgba(var(--ov),.12)'}`, color: on ? 'var(--c-fed7aa)' : 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' });
+const bField: React.CSSProperties = { height: 32, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 6, padding: '0 10px', borderRadius: 8, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.12)', color: 'var(--c-f1f5f9)', fontSize: 12 };
+const bLabel: React.CSSProperties = { fontSize: 12, color: 'var(--c-94a3b8)' };
+const warnChip: React.CSSProperties = { padding: '3px 9px', borderRadius: 12, background: 'rgba(245,158,11,.15)', border: '1px solid rgba(245,158,11,.45)', color: 'var(--c-fcd34d)', fontSize: 12, fontWeight: 600 };
 const ALPHA_LABELS: Record<AlphaCleanupMode, [string, string]> = {
   none: ['None', 'None (Straight Alpha)'],
   'defringe-white': ['De-fringe White', 'De-fringe White Halo'],
@@ -1412,10 +1412,10 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
   if (!sequence) {
     return (
-      <aside className="w-full h-full bg-[#0F1218] border-l border-[#1F242E] flex items-center justify-center p-6 text-center text-[#6F7889]">
+      <aside className="w-full h-full bg-[var(--c-0f1218)] border-l border-[var(--c-1f242e)] flex items-center justify-center p-6 text-center text-[var(--c-6f7889)]">
         <div>
-          <Layers className="w-9 h-9 mx-auto mb-2.5 text-[#363E4F]" />
-          <p className="text-xs font-medium text-[#C8D0DF]">Select a VFX sequence to inspect</p>
+          <Layers className="w-9 h-9 mx-auto mb-2.5 text-[var(--c-363e4f)]" />
+          <p className="text-xs font-medium text-[var(--c-c8d0df)]">Select a VFX sequence to inspect</p>
         </div>
       </aside>
     );
@@ -1533,9 +1533,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
       className={
         toolsOnly
           ? 'w-full h-full flex flex-col overflow-hidden select-none'
-          : 'w-full h-full bg-[#0F1218] border-l border-[#1F242E] flex flex-col overflow-hidden select-none'
+          : 'w-full h-full bg-[var(--c-0f1218)] border-l border-[var(--c-1f242e)] flex flex-col overflow-hidden select-none'
       }
-      style={toolsOnly ? { background: '#11141B', color: '#F1F5F9', fontSize: 13 } : undefined}
+      style={toolsOnly ? { background: 'var(--c-11141b)', color: 'var(--c-f1f5f9)', fontSize: 13 } : undefined}
     >
       {/* Hidden Custom Game Background File Input */}
       <input
@@ -1552,7 +1552,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
       <div style={toolsOnly ? { display: 'none' } : { display: 'contents' }}>
       {/* Top Inspector Header */}
-      <div className="shrink-0 px-3.5 py-2.5 border-b border-[#1D222C] space-y-2">
+      <div className="shrink-0 px-3.5 py-2.5 border-b border-[var(--c-1d222c)] space-y-2">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
             {isRenamingHeader ? (
@@ -1571,7 +1571,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     setIsRenamingHeader(false);
                   }
                 }}
-                className="w-full h-6 px-2 rounded bg-[#0B0E14] border border-[#F97316] text-sm font-semibold text-[#F3F6FC] focus:outline-none select-text"
+                className="w-full h-6 px-2 rounded bg-[var(--c-0b0e14)] border border-[var(--c-f97316)] text-sm font-semibold text-[var(--c-f3f6fc)] focus:outline-none select-text"
               />
             ) : (
               <h2
@@ -1580,7 +1580,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                   setHeaderRenameDraft(sequence.name);
                   setIsRenamingHeader(true);
                 }}
-                className={`text-sm font-semibold text-[#F3F6FC] truncate ${
+                className={`text-sm font-semibold text-[var(--c-f3f6fc)] truncate ${
                   onRenameSequenceInline ? 'cursor-text hover:underline decoration-dotted underline-offset-2' : ''
                 }`}
                 title={onRenameSequenceInline ? `${sequence.name} (Double-click to rename)` : sequence.name}
@@ -1588,7 +1588,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 {sequence.name}
               </h2>
             )}
-            <div className="mt-0.5 text-[11px] font-mono tabular-nums text-[#7E8799] truncate">
+            <div className="mt-0.5 text-[11px] font-mono tabular-nums text-[var(--c-7e8799)] truncate">
               {sequence.groupName} · {playbackOps.length}f · {finalOutW || '—'}×{finalOutH || '—'} ·{' '}
               {formatSizeBytes(totalBytes)} · {formatVramEstimate(playbackOps.length, finalOutW, finalOutH)}
             </div>
@@ -1599,9 +1599,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               type="button"
               onClick={() => onFocusFolder(sequence.folderPath)}
               title="Open this sequence's folder in Explorer"
-              className="inline-flex items-center gap-1 h-7 px-2 rounded-md bg-[#161A22] border border-[#252B37] hover:border-[#F97316]/60 text-[11px] text-[#C8D0DF] hover:text-white"
+              className="inline-flex items-center gap-1 h-7 px-2 rounded-md bg-[var(--c-161a22)] border border-[var(--c-252b37)] hover:border-[var(--c-f97316)]/60 text-[11px] text-[var(--c-c8d0df)] hover:text-[var(--ink-hi)]"
             >
-              <FolderOpen className="w-3 h-3 text-[#7E8799]" />
+              <FolderOpen className="w-3 h-3 text-[var(--c-7e8799)]" />
               Folder
             </button>
 
@@ -1613,8 +1613,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               title="Hold (or hold Backslash \) to compare original unedited frame"
               className={`h-7 px-2 rounded-md border text-[11px] font-medium transition-colors ${
                 showBeforeOriginal
-                  ? 'bg-amber-500/25 border-amber-400 text-amber-200'
-                  : 'bg-[#161A22] border-[#252B37] text-[#AEB6C6] hover:text-white'
+                  ? 'bg-[var(--c-f59e0b)]/25 border-[var(--c-fbbf24)] text-[var(--c-fde68a)]'
+                  : 'bg-[var(--c-161a22)] border-[var(--c-252b37)] text-[var(--c-aeb6c6)] hover:text-[var(--ink-hi)]'
               }`}
             >
               {showBeforeOriginal ? 'Original' : 'Before'}
@@ -1643,8 +1643,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 aria-label={b.label}
                 className={`w-5 h-5 rounded border transition-all preserve-true-color ${b.cls} ${
                   backdrop === b.id
-                    ? 'border-[#F97316] ring-1 ring-[#F97316]'
-                    : 'border-[#2D3444] hover:border-[#556078]'
+                    ? 'border-[var(--c-f97316)] ring-1 ring-[var(--c-f97316)]'
+                    : 'border-[var(--c-2d3444)] hover:border-[var(--c-556078)]'
                 }`}
               />
             ))}
@@ -1655,8 +1655,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               title="3-Column Split Test: Dark | Light | Game BG simultaneously"
               className={`h-5 px-1.5 rounded border text-[10px] inline-flex items-center gap-1 ${
                 backdrop === 'split'
-                  ? 'bg-[#1D3557] border-[#F97316] text-white'
-                  : 'bg-[#141821] border-[#262D3B] text-[#8A94A6] hover:text-white'
+                  ? 'bg-[var(--c-1d3557)] border-[var(--c-f97316)] text-[var(--ink-hi)]'
+                  : 'bg-[var(--c-141821)] border-[var(--c-262d3b)] text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)]'
               }`}
             >
               <Columns3 className="w-3 h-3" />
@@ -1669,8 +1669,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               title="Load real game screenshot as preview background (or drag an image onto the canvas)"
               className={`h-5 px-1.5 rounded border text-[10px] inline-flex items-center gap-1 ${
                 backdrop === 'custom'
-                  ? 'bg-[#1D3557] border-[#F97316] text-white'
-                  : 'bg-[#141821] border-[#262D3B] text-[#8A94A6] hover:text-white'
+                  ? 'bg-[var(--c-1d3557)] border-[var(--c-f97316)] text-[var(--ink-hi)]'
+                  : 'bg-[var(--c-141821)] border-[var(--c-262d3b)] text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)]'
               }`}
             >
               <ImagePlus className="w-3 h-3" />
@@ -1686,8 +1686,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               title="Toggle Alpha Channel Mask View (White = Opaque, Black = Transparent)"
               className={`h-6 px-1.5 rounded border text-[10px] font-mono ${
                 channelMode === 'alpha'
-                  ? 'bg-[#F97316] border-[#FB923C] text-white'
-                  : 'bg-[#141821] border-[#262D3B] text-[#9BA3B4] hover:text-white'
+                  ? 'bg-[var(--c-f97316)] border-[var(--c-fb923c)] text-white'
+                  : 'bg-[var(--c-141821)] border-[var(--c-262d3b)] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)]'
               }`}
             >
               α
@@ -1701,8 +1701,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               title={`Spine Pivot Crosshair Guide (Current: ${pivotMode})`}
               className={`h-6 w-6 rounded border flex items-center justify-center ${
                 pivotMode !== 'off'
-                  ? 'bg-[#1D3557] border-[#F97316] text-[#93C5FD]'
-                  : 'bg-[#141821] border-[#262D3B] text-[#9BA3B4] hover:text-white'
+                  ? 'bg-[var(--c-1d3557)] border-[var(--c-f97316)] text-[var(--c-93c5fd)]'
+                  : 'bg-[var(--c-141821)] border-[var(--c-262d3b)] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)]'
               }`}
             >
               <Crosshair className="w-3.5 h-3.5" />
@@ -1714,8 +1714,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               title="Toggle Onion Skin — Ghost Previous (Cyan) & Next (Magenta) Frames [O]"
               className={`h-6 w-6 rounded border flex items-center justify-center ${
                 onionSkin
-                  ? 'bg-[#1D3557] border-[#F97316] text-[#93C5FD]'
-                  : 'bg-[#141821] border-[#262D3B] text-[#9BA3B4] hover:text-white'
+                  ? 'bg-[var(--c-1d3557)] border-[var(--c-f97316)] text-[var(--c-93c5fd)]'
+                  : 'bg-[var(--c-141821)] border-[var(--c-262d3b)] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)]'
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -1727,8 +1727,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               title="Show Alpha Content Bounding Box to inspect trimmable empty padding [B]"
               className={`h-6 w-6 rounded border flex items-center justify-center ${
                 showAlphaBox
-                  ? 'bg-[#1D3557] border-[#F97316] text-[#93C5FD]'
-                  : 'bg-[#141821] border-[#262D3B] text-[#9BA3B4] hover:text-white'
+                  ? 'bg-[var(--c-1d3557)] border-[var(--c-f97316)] text-[var(--c-93c5fd)]'
+                  : 'bg-[var(--c-141821)] border-[var(--c-262d3b)] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)]'
               }`}
             >
               <BoxSelect className="w-3.5 h-3.5" />
@@ -1740,8 +1740,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               title="Toggle Pixel Grid overlay (visible at >= 400% zoom) [P]"
               className={`h-6 w-6 rounded border flex items-center justify-center ${
                 showPixelGrid
-                  ? 'bg-[#1D3557] border-[#F97316] text-[#93C5FD]'
-                  : 'bg-[#141821] border-[#262D3B] text-[#9BA3B4] hover:text-white'
+                  ? 'bg-[var(--c-1d3557)] border-[var(--c-f97316)] text-[var(--c-93c5fd)]'
+                  : 'bg-[var(--c-141821)] border-[var(--c-262d3b)] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)]'
               }`}
             >
               <Grid className="w-3.5 h-3.5" />
@@ -1755,8 +1755,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               title={`Mobile/Desktop Camera Frame Overlay (Current: ${deviceFrame})`}
               className={`h-6 w-6 rounded border flex items-center justify-center ${
                 deviceFrame !== 'off'
-                  ? 'bg-amber-500/20 border-amber-400 text-amber-300'
-                  : 'bg-[#141821] border-[#262D3B] text-[#9BA3B4] hover:text-white'
+                  ? 'bg-[var(--c-f59e0b)]/20 border-[var(--c-fbbf24)] text-[var(--c-fcd34d)]'
+                  : 'bg-[var(--c-141821)] border-[var(--c-262d3b)] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)]'
               }`}
             >
               <Smartphone className="w-3.5 h-3.5" />
@@ -1766,7 +1766,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               type="button"
               onClick={handleFitToContent}
               title="Fit to Content — Auto-zoom onto tight non-transparent alpha bounds"
-              className="h-6 w-6 rounded border bg-[#141821] border-[#262D3B] text-[#9BA3B4] hover:text-white flex items-center justify-center"
+              className="h-6 w-6 rounded border bg-[var(--c-141821)] border-[var(--c-262d3b)] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)] flex items-center justify-center"
             >
               <Maximize2 className="w-3.5 h-3.5" />
             </button>
@@ -1824,7 +1824,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
         {/* Top-Left Blend Mode + Additive Overbright Warning */}
         <div className={toolsOnly ? 'absolute top-11 left-3 flex items-center gap-1.5' : 'absolute top-2 left-2 flex items-center gap-1.5'}>
-          <div className="flex items-center p-0.5 rounded bg-black/70 border border-white/10 text-[10px]" style={toolsOnly ? { display: 'none' } : undefined}>
+          <div className="flex items-center p-0.5 rounded bg-black/70 border border-[rgba(var(--ov),0.1)] text-[10px]" style={toolsOnly ? { display: 'none' } : undefined}>
             {(['normal', 'additive', 'screen'] as const).map((bm) => (
               <button
                 key={bm}
@@ -1832,7 +1832,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 onClick={() => setBlendMode(bm)}
                 title={`Preview Blend Mode: ${bm}`}
                 className={`px-1.5 py-0.5 rounded capitalize transition-colors ${
-                  blendMode === bm ? 'bg-[#F97316] text-white font-semibold' : 'text-[#AEB6C6] hover:text-white'
+                  blendMode === bm ? 'bg-[var(--c-f97316)] text-white font-semibold' : 'text-[var(--c-aeb6c6)] hover:text-[var(--ink-hi)]'
                 }`}
               >
                 {bm === 'additive' ? 'Add' : bm}
@@ -1843,7 +1843,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
           {overbrightWarn && (
             <span
               title="High white saturation detected in Additive mode — may clip/wash out in game engine"
-              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/85 text-[10px] font-semibold text-black"
+              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--c-f59e0b)]/85 text-[10px] font-semibold text-black"
             >
               <AlertTriangle className="w-3 h-3" />
               Hot Add
@@ -1851,13 +1851,13 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
           )}
 
           {showBeforeOriginal && (
-            <span className="px-2 py-0.5 rounded bg-amber-500/90 text-[10px] font-semibold text-black">
+            <span className="px-2 py-0.5 rounded bg-[var(--c-f59e0b)]/90 text-[10px] font-semibold text-black">
               BEFORE (ORIGINAL)
             </span>
           )}
 
           {eyedropperActive && (
-            <span className="px-2 py-0.5 rounded bg-[#F97316] text-[10px] font-semibold text-white">
+            <span className="px-2 py-0.5 rounded bg-[var(--c-f97316)] text-[10px] font-semibold text-white">
               Click canvas to sample color
             </span>
           )}
@@ -1872,7 +1872,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               setPan({ x: 0, y: 0 });
             }}
             title="Click to reset zoom & pan [R]"
-            className="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/75 border border-white/15 text-[10px] font-mono tabular-nums text-[#E6EAF2] hover:bg-black"
+            className="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/75 border border-[rgba(var(--ov),0.15)] text-[10px] font-mono tabular-nums text-[var(--c-e6eaf2)] hover:bg-black"
           >
             {Math.round(zoom * 100)}% · Reset
           </button>
@@ -1880,7 +1880,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
         {/* Corrupt PNG Warning */}
         {frameDecodeError && (
-          <div className="absolute inset-x-3 top-10 px-3 py-2 rounded-lg bg-rose-950/90 border border-rose-500/50 text-xs text-rose-200 flex items-center gap-2">
+          <div className="absolute inset-x-3 top-10 px-3 py-2 rounded-lg bg-[var(--c-4c0519)]/90 border border-[var(--c-f43f5e)]/50 text-xs text-[var(--c-fecdd3)] flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span className="truncate">{frameDecodeError}</span>
           </div>
@@ -1888,10 +1888,10 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
         {/* Bottom HUD: Filename & Frame Counter */}
         <div className="pointer-events-none absolute inset-x-2.5 bottom-2 flex items-center justify-between gap-2" style={toolsOnly ? { display: 'none' } : undefined}>
-          <span className="px-2 py-0.5 rounded bg-black/75 text-[11px] font-mono text-[#D0D7E3] truncate max-w-[68%]">
+          <span className="px-2 py-0.5 rounded bg-black/75 text-[11px] font-mono text-[var(--c-d0d7e3)] truncate max-w-[68%]">
             {currentFileName}
           </span>
-          <span className="px-2 py-0.5 rounded bg-black/75 text-[11px] font-mono tabular-nums text-[#F3F6FC]">
+          <span className="px-2 py-0.5 rounded bg-black/75 text-[11px] font-mono tabular-nums text-[var(--c-f3f6fc)]">
             {String(Math.min(currentFrame + 1, Math.max(1, totalPlayFrames))).padStart(2, '0')} /{' '}
             {String(Math.max(1, totalPlayFrames)).padStart(2, '0')}
           </span>
@@ -1901,7 +1901,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
       <div style={toolsOnly ? { display: 'none' } : { display: 'contents' }}>
       {/* Transport & Scrubber Bar (Fixed clipped FPS button bug!) */}
-      <div className="shrink-0 px-3.5 py-2.5 border-t border-[#1D222C] bg-[#10131A] space-y-2">
+      <div className="shrink-0 px-3.5 py-2.5 border-t border-[var(--c-1d222c)] bg-[var(--c-10131a)] space-y-2">
         <div className="flex items-center gap-2">
           <StudioSlider
             layout="inline"
@@ -1910,7 +1910,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
             max={Math.max(effectiveIn + 1, effectiveOut + 1)}
             inputWidthClass="w-10"
             suffixLabel={
-              <span className="font-mono text-[10px] text-[#7E8799] select-none">
+              <span className="font-mono text-[10px] text-[var(--c-7e8799)] select-none">
                 /{Math.max(1, totalPlayFrames)}f
               </span>
             }
@@ -1924,7 +1924,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
             type="button"
             onClick={() => setShowTimelineEditor((v) => !v)}
             className={`text-[11px] font-medium inline-flex items-center gap-0.5 shrink-0 transition-colors ${
-              showTimelineEditor ? 'text-[#FB923C]' : 'text-[#8A94A6] hover:text-white'
+              showTimelineEditor ? 'text-[var(--c-fb923c)]' : 'text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)]'
             }`}
           >
             Frames
@@ -1946,7 +1946,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 setCurrentFrame((f) => (f <= effectiveIn ? effectiveOut : f - 1));
               }}
               title="Previous Frame [←]"
-              className="w-7 h-7 rounded-md bg-[#161A22] border border-[#252B37] hover:text-white text-[#C8D0DF] flex items-center justify-center"
+              className="w-7 h-7 rounded-md bg-[var(--c-161a22)] border border-[var(--c-252b37)] hover:text-[var(--ink-hi)] text-[var(--c-c8d0df)] flex items-center justify-center"
             >
               <SkipBack className="w-3.5 h-3.5" />
             </button>
@@ -1954,7 +1954,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               type="button"
               onClick={() => setIsPlaying((p) => !p)}
               title="Play / Pause [Space]"
-              className="w-8 h-7 rounded-md bg-[#F97316] hover:bg-[#EA580C] text-white flex items-center justify-center"
+              className="w-8 h-7 rounded-md bg-[var(--c-f97316)] hover:bg-[var(--c-ea580c)] text-white flex items-center justify-center"
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
             </button>
@@ -1965,7 +1965,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 setCurrentFrame((f) => (f >= effectiveOut ? effectiveIn : f + 1));
               }}
               title="Next Frame [→]"
-              className="w-7 h-7 rounded-md bg-[#161A22] border border-[#252B37] hover:text-white text-[#C8D0DF] flex items-center justify-center"
+              className="w-7 h-7 rounded-md bg-[var(--c-161a22)] border border-[var(--c-252b37)] hover:text-[var(--ink-hi)] text-[var(--c-c8d0df)] flex items-center justify-center"
             >
               <SkipForward className="w-3.5 h-3.5" />
             </button>
@@ -1976,16 +1976,16 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 setLoopMode((m) => (m === 'loop' ? 'pingpong' : m === 'pingpong' ? 'once' : 'loop'))
               }
               title={`Playback Loop Mode: ${loopMode}`}
-              className="h-7 px-2 rounded-md bg-[#161A22] border border-[#252B37] text-[11px] text-[#C8D0DF] hover:text-white inline-flex items-center gap-1 whitespace-nowrap"
+              className="h-7 px-2 rounded-md bg-[var(--c-161a22)] border border-[var(--c-252b37)] text-[11px] text-[var(--c-c8d0df)] hover:text-[var(--ink-hi)] inline-flex items-center gap-1 whitespace-nowrap"
             >
-              <Repeat className="w-3 h-3 text-[#7E8799]" />
+              <Repeat className="w-3 h-3 text-[var(--c-7e8799)]" />
               {loopMode === 'loop' ? 'Loop' : loopMode === 'pingpong' ? 'PingPong' : 'Once'}
             </button>
           </div>
 
           {/* FPS Presets — min-w-[28px] px-2 whitespace-nowrap prevents 30/60 clipping! */}
           <div className="flex items-center gap-1 flex-wrap">
-            <div className="flex items-center p-0.5 rounded-md bg-[#14171F] border border-[#232834]">
+            <div className="flex items-center p-0.5 rounded-md bg-[var(--c-14171f)] border border-[var(--c-232834)]">
               {[12, 24, 30, 60].map((val) => (
                 <button
                   key={val}
@@ -1996,8 +1996,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                   }}
                   className={`min-w-[28px] px-2 h-6 rounded text-[11px] font-mono tabular-nums whitespace-nowrap shrink-0 transition-colors ${
                     !lowEndSim15 && fps === val
-                      ? 'bg-[#252B37] text-white font-semibold'
-                      : 'text-[#8A94A6] hover:text-white'
+                      ? 'bg-[var(--c-252b37)] text-[var(--ink-hi)] font-semibold'
+                      : 'text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)]'
                   }`}
                 >
                   {val}
@@ -2011,30 +2011,30 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               title="Simulate low-end mobile device frame drops at 15fps"
               className={`h-7 px-1.5 rounded-md border text-[10px] font-mono whitespace-nowrap shrink-0 ${
                 lowEndSim15
-                  ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-semibold'
-                  : 'bg-[#161A22] border-[#252B37] text-[#8A94A6] hover:text-white'
+                  ? 'bg-[var(--c-f59e0b)]/20 border-[var(--c-fbbf24)] text-[var(--c-fcd34d)] font-semibold'
+                  : 'bg-[var(--c-161a22)] border-[var(--c-252b37)] text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)]'
               }`}
             >
               15fps
             </button>
 
-            <div className="flex items-center h-7 rounded-md bg-[#14171F] border border-[#232834] px-1 gap-1 shrink-0">
+            <div className="flex items-center h-7 rounded-md bg-[var(--c-14171f)] border border-[var(--c-232834)] px-1 gap-1 shrink-0">
               <button
                 type="button"
                 onClick={() => setFps((f) => Math.max(1, f - 1))}
                 aria-label="Decrease FPS"
-                className="text-[#8A94A6] hover:text-white p-0.5"
+                className="text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)] p-0.5"
               >
                 <Minus className="w-3 h-3" />
               </button>
-              <span className="text-[11px] font-mono tabular-nums text-[#E6EAF2] min-w-[38px] text-center whitespace-nowrap">
+              <span className="text-[11px] font-mono tabular-nums text-[var(--c-e6eaf2)] min-w-[38px] text-center whitespace-nowrap">
                 {effectiveFps} fps
               </span>
               <button
                 type="button"
                 onClick={() => setFps((f) => Math.min(120, f + 1))}
                 aria-label="Increase FPS"
-                className="text-[#8A94A6] hover:text-white p-0.5"
+                className="text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)] p-0.5"
               >
                 <Plus className="w-3 h-3" />
               </button>
@@ -2066,21 +2066,21 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
       </div>
 
       {/* Collapsible Tools Toggle Header + Undo/Redo + History */}
-      <div className="shrink-0 px-3.5 py-2 border-t border-[#1D222C] bg-[#12161F] flex items-center justify-between gap-2">
+      <div className="shrink-0 px-3.5 py-2 border-t border-[var(--c-1d222c)] bg-[var(--c-12161f)] flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => setIsToolsOpen((v) => !v)}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#F3F6FC] hover:text-[#FB923C] transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--c-f3f6fc)] hover:text-[var(--c-fb923c)] transition-colors"
         >
-          <Wrench className="w-3.5 h-3.5 text-[#FB923C]" />
+          <Wrench className="w-3.5 h-3.5 text-[var(--c-fb923c)]" />
           <span>Tools &amp; VFX Optimization</span>
           {hasEdits && (
-            <span className="text-[10px] font-mono text-amber-300">(Modified)</span>
+            <span className="text-[10px] font-mono text-[var(--c-fcd34d)]">(Modified)</span>
           )}
           {isToolsOpen ? (
-            <ChevronDown className="w-3.5 h-3.5 text-[#7E8799]" />
+            <ChevronDown className="w-3.5 h-3.5 text-[var(--c-7e8799)]" />
           ) : (
-            <ChevronRight className="w-3.5 h-3.5 text-[#7E8799]" />
+            <ChevronRight className="w-3.5 h-3.5 text-[var(--c-7e8799)]" />
           )}
         </button>
 
@@ -2090,7 +2090,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
             onClick={handleUndo}
             disabled={historyIdx <= 0}
             title="Undo [Ctrl+Z]"
-            className="p-1 rounded text-[#9BA3B4] hover:text-white hover:bg-[#1E2433] disabled:opacity-30"
+            className="p-1 rounded text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1e2433)] disabled:opacity-30"
           >
             <Undo2 className="w-3.5 h-3.5" />
           </button>
@@ -2099,7 +2099,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
             onClick={handleRedo}
             disabled={historyIdx >= history.length - 1}
             title="Redo [Ctrl+Y]"
-            className="p-1 rounded text-[#9BA3B4] hover:text-white hover:bg-[#1E2433] disabled:opacity-30"
+            className="p-1 rounded text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1e2433)] disabled:opacity-30"
           >
             <Redo2 className="w-3.5 h-3.5" />
           </button>
@@ -2109,8 +2109,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
             title="Toggle Edit History Panel"
             className={`p-1 rounded transition-colors ${
               showHistoryPopover
-                ? 'bg-[#1D3557] text-[#93C5FD]'
-                : 'text-[#9BA3B4] hover:text-white hover:bg-[#1E2433]'
+                ? 'bg-[var(--c-1d3557)] text-[var(--c-93c5fd)]'
+                : 'text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1e2433)]'
             }`}
           >
             <History className="w-3.5 h-3.5" />
@@ -2120,7 +2120,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               type="button"
               onClick={handleResetAllTools}
               title="Reset all color, trim, resize, and timeline adjustments"
-              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] text-[#9BA3B4] hover:text-white hover:bg-[#1E2433]"
+              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1e2433)]"
             >
               <RotateCcw className="w-3 h-3" />
               Reset
@@ -2131,8 +2131,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
       {/* Inline Undo History Strip */}
       {showHistoryPopover && (
-        <div className="shrink-0 max-h-28 overflow-y-auto px-3.5 py-2 bg-[#0D1017] border-t border-[#1D222C] space-y-1">
-          <div className="text-[10px] font-semibold uppercase tracking-wide text-[#6F7889]">
+        <div className="shrink-0 max-h-28 overflow-y-auto px-3.5 py-2 bg-[var(--c-0d1017)] border-t border-[var(--c-1d222c)] space-y-1">
+          <div className="text-[10px] font-semibold uppercase tracking-wide text-[var(--c-6f7889)]">
             Edit History ({history.length} steps)
           </div>
           {history.map((snap, i) => (
@@ -2148,16 +2148,16 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               }}
               className={`w-full text-left px-2 py-0.5 rounded text-[11px] flex items-center justify-between ${
                 i === historyIdx
-                  ? 'bg-[#1D3557] text-white font-medium'
+                  ? 'bg-[var(--c-1d3557)] text-[var(--ink-hi)] font-medium'
                   : i > historyIdx
-                  ? 'text-[#555D6E] hover:text-[#9BA3B4]'
-                  : 'text-[#9BA3B4] hover:bg-[#161B26]'
+                  ? 'text-[var(--c-555d6e)] hover:text-[var(--c-9ba3b4)]'
+                  : 'text-[var(--c-9ba3b4)] hover:bg-[var(--c-161b26)]'
               }`}
             >
               <span className="truncate">
                 {i + 1}. {snap.label}
               </span>
-              {i === historyIdx && <Check className="w-3 h-3 text-[#FB923C] shrink-0" />}
+              {i === historyIdx && <Check className="w-3 h-3 text-[var(--c-fb923c)] shrink-0" />}
             </button>
           ))}
         </div>
@@ -2168,12 +2168,12 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
       {/* Scrollable Tools Body (with clear visible scrollbar!) */}
       {(isToolsOpen || toolsOnly) && (
         <div
-          className={toolsOnly ? 'flex-1 min-h-0 overflow-y-auto' : 'flex-1 min-h-0 overflow-y-auto px-3.5 py-3 space-y-3.5 bg-[#0F1218]'}
+          className={toolsOnly ? 'flex-1 min-h-0 overflow-y-auto' : 'flex-1 min-h-0 overflow-y-auto px-3.5 py-3 space-y-3.5 bg-[var(--c-0f1218)]'}
           style={toolsOnly ? { padding: splitLayout ? '14px 18px' : '12px 18px', display: 'flex', flexDirection: 'column', gap: 10 } : undefined}
         >
           {toolsOnly && showHistoryPopover && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: 8, borderRadius: 10, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', maxHeight: 160, overflowY: 'auto' }}>
-              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', padding: '0 4px 4px' }}>EDIT HISTORY · {history.length}</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: 8, borderRadius: 10, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.1)', maxHeight: 160, overflowY: 'auto' }}>
+              <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: 'var(--c-94a3b8)', padding: '0 4px 4px' }}>EDIT HISTORY · {history.length}</div>
               {history.map((snap, i) => (
                 <button
                   key={`${snap.label}_${i}`}
@@ -2185,7 +2185,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     setSpine(snap.spine);
                     setFrameOps(snap.frameOps);
                   }}
-                  style={{ textAlign: 'left', padding: '4px 6px', borderRadius: 6, fontSize: 12, background: i === historyIdx ? 'rgba(249,115,22,.18)' : 'transparent', color: i === historyIdx ? '#FED7AA' : i > historyIdx ? '#64748B' : '#CBD5E1', border: 0 }}
+                  style={{ textAlign: 'left', padding: '4px 6px', borderRadius: 6, fontSize: 12, background: i === historyIdx ? 'rgba(var(--acc),.18)' : 'transparent', color: i === historyIdx ? 'var(--c-fed7aa)' : i > historyIdx ? 'var(--c-64748b)' : 'var(--c-cbd5e1)', border: 0 }}
                 >
                   {i + 1}. {snap.label}
                 </button>
@@ -2198,10 +2198,10 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <button type="button" onClick={() => setShowPresets((v) => !v)} className="lib-btn" style={bAccordion}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Star className="w-3.5 h-3.5" color="#FB923C" />
+                    <Star className="w-3.5 h-3.5" color="var(--c-fb923c)" />
                     Saved Presets ({savedPresets.length})
                   </span>
-                  <span style={{ display: 'flex', color: '#94A3B8' }}>
+                  <span style={{ display: 'flex', color: 'var(--c-94a3b8)' }}>
                     {showPresets ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                   </span>
                 </button>
@@ -2233,7 +2233,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                           setPresetNameDraft('');
                         }}
                         className="lib-btn lib-btn-primary"
-                        style={{ height: 32, padding: '0 12px', borderRadius: 8, background: '#F97316', border: 0, color: '#0B0D11', fontSize: 12, fontWeight: 700 }}
+                        style={{ height: 32, padding: '0 12px', borderRadius: 8, background: 'var(--c-f97316)', border: 0, color: '#FFFFFF', fontSize: 12, fontWeight: 700 }}
                       >
                         Save
                       </button>
@@ -2244,7 +2244,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                         {savedPresets.map((p) => (
                           <div
                             key={p.id}
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: 4, height: 26, padding: '0 4px 0 9px', borderRadius: 7, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600, color: '#E2E8F0' }}
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: 4, height: 26, padding: '0 4px 0 9px', borderRadius: 7, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', fontSize: 12, fontWeight: 600, color: 'var(--c-e2e8f0)' }}
                           >
                             <button
                               type="button"
@@ -2271,7 +2271,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                                 setSize(nextSize);
                                 pushSnapshot(`Preset: ${p.name}`, nextColor, nextSize, nextSpine, frameOps);
                               }}
-                              className="hover:text-[#FB923C]"
+                              className="hover:text-[var(--c-fb923c)]"
                             >
                               {p.name}
                             </button>
@@ -2279,8 +2279,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                               type="button"
                               aria-label={`Delete preset ${p.name}`}
                               onClick={() => onDeletePreset(p.id)}
-                              className="hover:text-rose-400"
-                              style={{ display: 'flex', padding: 3, color: '#94A3B8' }}
+                              className="hover:text-[var(--c-fb7185)]"
+                              style={{ display: 'flex', padding: 3, color: 'var(--c-94a3b8)' }}
                             >
                               <Trash2 className="w-3 h-3" />
                             </button>
@@ -2312,7 +2312,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                   title="Clear Tint"
                   aria-label="Clear Tint"
                   className="lib-swatch"
-                  style={{ flex: 'none', width: 22, height: 22, padding: 0, borderRadius: 6, background: '#171B24', border: color.tintOpacity === 0 ? '2px solid #fff' : '1px solid rgba(255,255,255,.25)' }}
+                  style={{ flex: 'none', width: 22, height: 22, padding: 0, borderRadius: 6, background: 'var(--c-171b24)', border: color.tintOpacity === 0 ? '2px solid #fff' : '1px solid rgba(var(--ov),.25)' }}
                 />
                 {TINT_SWATCHES.map((hex) => {
                   const on = color.tintColor.toUpperCase() === hex && color.tintOpacity > 0;
@@ -2329,13 +2329,13 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                         }))
                       }
                       className="lib-swatch preserve-true-color"
-                      style={{ flex: 'none', width: 22, height: 22, padding: 0, borderRadius: 6, background: hex, border: on ? '2px solid #fff' : '1px solid rgba(255,255,255,.2)' }}
+                      style={{ flex: 'none', width: 22, height: 22, padding: 0, borderRadius: 6, background: hex, border: on ? '2px solid #fff' : '1px solid rgba(var(--ov),.2)' }}
                     />
                   );
                 })}
                 <label
                   title="Custom tint colour"
-                  style={{ marginLeft: 'auto', position: 'relative', fontFamily: B_MONO, fontSize: 12, padding: '3px 8px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.12)', borderRadius: 6, color: '#F1F5F9', cursor: 'pointer' }}
+                  style={{ marginLeft: 'auto', position: 'relative', fontFamily: B_MONO, fontSize: 12, padding: '3px 8px', background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.12)', borderRadius: 6, color: 'var(--c-f1f5f9)', cursor: 'pointer' }}
                 >
                   <input
                     type="color"
@@ -2411,10 +2411,10 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <button type="button" onClick={() => setShowCurves((v) => !v)} className="lib-btn" style={bAccordion}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <SlidersHorizontal className="w-3.5 h-3.5" color="#FB923C" />
+                    <SlidersHorizontal className="w-3.5 h-3.5" color="var(--c-fb923c)" />
                     Tone Curves (Shadows / Mids / Highs)
                   </span>
-                  <span style={{ display: 'flex', color: '#94A3B8' }}>
+                  <span style={{ display: 'flex', color: 'var(--c-94a3b8)' }}>
                     {showCurves ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                   </span>
                 </button>
@@ -2471,7 +2471,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                 <span style={bTitle}>Spine &amp; Game Optimization</span>
                 {savedVram > 0 && (
-                  <span style={{ fontFamily: B_MONO, fontSize: 11, color: '#4ADE80', whiteSpace: 'nowrap' }}>Saves {formatBytesCompact(savedVram)} VRAM</span>
+                  <span style={{ fontFamily: B_MONO, fontSize: 11, color: 'var(--c-4ade80)', whiteSpace: 'nowrap' }}>Saves {formatBytesCompact(savedVram)} VRAM</span>
                 )}
               </div>
 
@@ -2490,9 +2490,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     justifyContent: 'center',
                     gap: 7,
                     borderRadius: 8,
-                    border: spine.trimBounds ? '1px solid rgba(249,115,22,.5)' : '1px solid rgba(255,255,255,.12)',
-                    background: spine.trimBounds ? 'rgba(249,115,22,.12)' : '#171B24',
-                    color: spine.trimBounds ? '#FED7AA' : '#E2E8F0',
+                    border: spine.trimBounds ? '1px solid rgba(var(--acc),.5)' : '1px solid rgba(var(--ov),.12)',
+                    background: spine.trimBounds ? 'rgba(var(--acc),.12)' : 'var(--c-171b24)',
+                    color: spine.trimBounds ? 'var(--c-fed7aa)' : 'var(--c-e2e8f0)',
                     fontSize: 12,
                     fontWeight: 700,
                   }}
@@ -2507,7 +2507,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 <label
                   title="Keep Spine center bone origin (0,0) locked with symmetric crop"
                   className="lib-btn"
-                  style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '0 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, color: '#CBD5E1', cursor: 'pointer' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '0 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', fontSize: 12, color: 'var(--c-cbd5e1)', cursor: 'pointer' }}
                 >
                   <input
                     type="checkbox"
@@ -2515,8 +2515,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     onChange={(e) => setSpine((s) => ({ ...s, keepPivotCentered: e.target.checked }))}
                     style={{ position: 'absolute', opacity: 0, width: 0, height: 0 }}
                   />
-                  <span style={{ width: 15, height: 15, boxSizing: 'border-box', borderRadius: 4, background: spine.keepPivotCentered ? '#F97316' : 'transparent', border: spine.keepPivotCentered ? 0 : '1.5px solid #64748B', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    {spine.keepPivotCentered && <Check className="w-2.5 h-2.5" color="#0B0D11" strokeWidth={3.5} />}
+                  <span style={{ width: 15, height: 15, boxSizing: 'border-box', borderRadius: 4, background: spine.keepPivotCentered ? 'var(--c-f97316)' : 'transparent', border: spine.keepPivotCentered ? 0 : '1.5px solid var(--c-64748b)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    {spine.keepPivotCentered && <Check className="w-2.5 h-2.5" color="var(--c-0b0d11)" strokeWidth={3.5} />}
                   </span>
                   Center Pivot
                 </label>
@@ -2541,7 +2541,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                       pushSnapshot(b.snap, color, size, b.next, frameOps);
                     }}
                     className="lib-btn"
-                    style={{ height: 32, borderRadius: 8, border: b.on ? '1px solid #F97316' : '1px solid rgba(255,255,255,.12)', background: b.on ? 'rgba(249,115,22,.15)' : '#171B24', color: b.on ? '#FED7AA' : '#CBD5E1', fontSize: 12, fontWeight: 600, fontFamily: b.k === 'half' ? B_MONO : undefined }}
+                    style={{ height: 32, borderRadius: 8, border: b.on ? '1px solid var(--c-f97316)' : '1px solid rgba(var(--ov),.12)', background: b.on ? 'rgba(var(--acc),.15)' : 'var(--c-171b24)', color: b.on ? 'var(--c-fed7aa)' : 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600, fontFamily: b.k === 'half' ? B_MONO : undefined }}
                   >
                     {b.label}
                   </button>
@@ -2554,7 +2554,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 <label
                   title={ALPHA_LABELS[spine.alphaCleanup][1]}
                   className="lib-btn"
-                  style={{ position: 'relative', height: 32, boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 12px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, color: '#E2E8F0', cursor: 'pointer' }}
+                  style={{ position: 'relative', height: 32, boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 12px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', fontSize: 12, color: 'var(--c-e2e8f0)', cursor: 'pointer' }}
                 >
                   {ALPHA_LABELS[spine.alphaCleanup][0]} ▾
                   <select
@@ -2583,7 +2583,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     onClick={() => void handleScanFrames()}
                     disabled={frameScan === 'scanning'}
                     className="lib-btn"
-                    style={{ height: 28, padding: '0 10px', borderRadius: 7, background: '#171B24', border: '1px solid rgba(255,255,255,.14)', color: '#E2E8F0', fontSize: 12, fontWeight: 600 }}
+                    style={{ height: 28, padding: '0 10px', borderRadius: 7, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.14)', color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600 }}
                   >
                     {frameScan === 'scanning' ? 'Scanning…' : 'Scan dupes / empty'}
                   </button>
@@ -2591,7 +2591,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 {frameScan && frameScan !== 'scanning' && (
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                     {frameScan.dupes.length === 0 && frameScan.empty.length === 0 && (
-                      <span style={{ fontSize: 12, color: '#86EFAC' }}>No duplicate or empty frames.</span>
+                      <span style={{ fontSize: 12, color: 'var(--c-86efac)' }}>No duplicate or empty frames.</span>
                     )}
                     {frameScan.dupes.length > 0 && (
                       <button type="button" title="Remove the duplicate frames from the timeline" onClick={() => removeSourceFrames(frameScan.dupes, 'Remove duplicate frames')} className="lib-btn" style={warnChip}>
@@ -2613,7 +2613,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                           removeSourceFrames(cut, 'Trim empty ends');
                         }}
                         className="lib-btn"
-                        style={{ ...warnChip, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', color: '#CBD5E1' }}
+                        style={{ ...warnChip, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', color: 'var(--c-cbd5e1)' }}
                       >
                         Trim {String(frameScan.first + 1).padStart(2, '0')} – {String(frameScan.last + 1).padStart(2, '0')}
                       </button>
@@ -2634,9 +2634,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                       ['VRAM', `${formatBytesCompact(origVram)} → ${formatBytesCompact(newVram)}`, newVram < origVram],
                     ] as [string, string, boolean][]
                   ).map(([k, v, better]) => (
-                    <div key={k} style={{ padding: '8px 10px', borderRadius: 8, background: '#0B0D11', border: '1px solid rgba(255,255,255,.08)', minWidth: 0 }}>
-                      <div style={{ fontSize: 11, color: '#94A3B8' }}>{k}</div>
-                      <div style={{ fontFamily: B_MONO, fontSize: 12, color: better ? '#4ADE80' : '#E2E8F0', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{v}</div>
+                    <div key={k} style={{ padding: '8px 10px', borderRadius: 8, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.08)', minWidth: 0 }}>
+                      <div style={{ fontSize: 11, color: 'var(--c-94a3b8)' }}>{k}</div>
+                      <div style={{ fontFamily: B_MONO, fontSize: 12, color: better ? 'var(--c-4ade80)' : 'var(--c-e2e8f0)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{v}</div>
                     </div>
                   ))}
                 </div>
@@ -2672,7 +2672,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <label style={{ ...bField, flex: 1, minWidth: 0 }}>
-                  <span style={{ color: '#94A3B8' }}>W</span>
+                  <span style={{ color: 'var(--c-94a3b8)' }}>W</span>
                   <input
                     type="number"
                     min={8}
@@ -2689,7 +2689,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                         height: s.lockAspect ? Math.max(8, Math.round(w * aspect)) : s.height,
                       }));
                     }}
-                    style={{ width: '100%', minWidth: 0, background: 'transparent', border: 0, outline: 'none', color: '#F1F5F9', fontFamily: B_MONO, fontSize: 12 }}
+                    style={{ width: '100%', minWidth: 0, background: 'transparent', border: 0, outline: 'none', color: 'var(--c-f1f5f9)', fontFamily: B_MONO, fontSize: 12 }}
                   />
                 </label>
                 <button
@@ -2703,7 +2703,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                   {size.lockAspect ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
                 </button>
                 <label style={{ ...bField, flex: 1, minWidth: 0 }}>
-                  <span style={{ color: '#94A3B8' }}>H</span>
+                  <span style={{ color: 'var(--c-94a3b8)' }}>H</span>
                   <input
                     type="number"
                     min={8}
@@ -2720,7 +2720,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                         width: s.lockAspect ? Math.max(8, Math.round(h * aspect)) : s.width,
                       }));
                     }}
-                    style={{ width: '100%', minWidth: 0, background: 'transparent', border: 0, outline: 'none', color: '#F1F5F9', fontFamily: B_MONO, fontSize: 12 }}
+                    style={{ width: '100%', minWidth: 0, background: 'transparent', border: 0, outline: 'none', color: 'var(--c-f1f5f9)', fontFamily: B_MONO, fontSize: 12 }}
                   />
                 </label>
               </div>
@@ -2782,7 +2782,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
               {/* Separate Canvas Size (pad/crop without stretching FX) */}
               <div style={{ ...bSection, gap: 8 }}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 600, color: '#E2E8F0', cursor: 'pointer' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, fontWeight: 600, color: 'var(--c-e2e8f0)', cursor: 'pointer' }}>
                   <input
                     type="checkbox"
                     checked={size.useCustomCanvas}
@@ -2797,7 +2797,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     className="accent-[#F97316]"
                   />
                   Separate Canvas Size
-                  <span style={{ fontWeight: 500, color: '#94A3B8' }}>(pad / crop, no stretch)</span>
+                  <span style={{ fontWeight: 500, color: 'var(--c-94a3b8)' }}>(pad / crop, no stretch)</span>
                 </label>
                 {size.useCustomCanvas && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -2810,7 +2810,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                       onChange={(e) => setSize((s) => ({ ...s, canvasWidth: Math.max(8, Number(e.target.value) || 8) }))}
                       style={{ ...bField, flex: 1, minWidth: 0, fontFamily: B_MONO, outline: 'none' }}
                     />
-                    <span style={{ color: '#94A3B8' }}>×</span>
+                    <span style={{ color: 'var(--c-94a3b8)' }}>×</span>
                     <input
                       type="number"
                       min={8}
@@ -2822,9 +2822,9 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     />
                   </div>
                 )}
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#94A3B8' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--c-94a3b8)' }}>
                   <span>Output</span>
-                  <span style={{ fontFamily: B_MONO, color: '#F1F5F9' }}>
+                  <span style={{ fontFamily: B_MONO, color: 'var(--c-f1f5f9)' }}>
                     {finalOutW}×{finalOutH}
                   </span>
                 </div>
@@ -2834,21 +2834,21 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
 
           {/* Organization: Tags, Rating, Review Status, Boards, Notes (VFX Studio only; the library has its own tags) */}
           {!toolsOnly && (
-          <div className="rounded-lg bg-[#131720] border border-[#202634] px-2.5 py-2 space-y-2">
+          <div className="rounded-lg bg-[var(--c-131720)] border border-[var(--c-202634)] px-2.5 py-2 space-y-2">
             <button
               type="button"
               onClick={() => setShowMetaSection((v) => !v)}
-              className="w-full flex items-center justify-between text-[11px] font-medium text-[#C8D0DF]"
+              className="w-full flex items-center justify-between text-[11px] font-medium text-[var(--c-c8d0df)]"
             >
               <span className="inline-flex items-center gap-1.5">
-                <Tag className="w-3 h-3 text-[#FB923C]" />
+                <Tag className="w-3 h-3 text-[var(--c-fb923c)]" />
                 Tags, Review Status &amp; Notes
               </span>
               {showMetaSection ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
             </button>
 
             {showMetaSection && (
-              <div className="space-y-2.5 pt-1.5 border-t border-[#1E2432] text-[11px]">
+              <div className="space-y-2.5 pt-1.5 border-t border-[var(--c-1e2432)] text-[11px]">
                 {/* Status + Star Rating */}
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1">
@@ -2859,8 +2859,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                         onClick={() => onUpdateMeta(sequence.id, { status: st })}
                         className={`px-2 py-0.5 rounded text-[10px] capitalize ${
                           meta.status === st
-                            ? 'bg-[#F97316] text-white font-semibold'
-                            : 'bg-[#0D0F13] text-[#8A94A6] hover:text-white'
+                            ? 'bg-[var(--c-f97316)] text-white font-semibold'
+                            : 'bg-[var(--c-0d0f13)] text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)]'
                         }`}
                       >
                         {st}
@@ -2879,7 +2879,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                           })
                         }
                         className={`text-sm leading-none ${
-                          star <= meta.rating ? 'text-amber-400' : 'text-[#3B4254] hover:text-amber-200'
+                          star <= meta.rating ? 'text-[var(--c-fbbf24)]' : 'text-[var(--c-3b4254)] hover:text-[var(--c-fde68a)]'
                         }`}
                       >
                         ★
@@ -2894,7 +2894,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                     {meta.tags.map((t) => (
                       <span
                         key={t}
-                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#1B2335] text-[10px] text-[#93C5FD]"
+                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[var(--c-1b2335)] text-[10px] text-[var(--c-93c5fd)]"
                       >
                         #{t}
                         <button
@@ -2904,7 +2904,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                               tags: meta.tags.filter((x) => x !== t),
                             })
                           }
-                          className="hover:text-rose-400"
+                          className="hover:text-[var(--c-fb7185)]"
                         >
                           ×
                         </button>
@@ -2926,7 +2926,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                         }
                       }}
                       placeholder="Add tag (slash, hit, aura) + Enter..."
-                      className="flex-1 h-6 px-2 rounded bg-[#0D0F13] border border-[#252B37] text-[10px] text-[#E6EAF2]"
+                      className="flex-1 h-6 px-2 rounded bg-[var(--c-0d0f13)] border border-[var(--c-252b37)] text-[10px] text-[var(--c-e6eaf2)]"
                     />
                   </div>
                 </div>
@@ -2934,7 +2934,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 {/* Project Boards */}
                 {availableCollections.length > 0 && (
                   <div className="flex flex-wrap items-center gap-1">
-                    <Bookmark className="w-3 h-3 text-[#7E8799] mr-0.5" />
+                    <Bookmark className="w-3 h-3 text-[var(--c-7e8799)] mr-0.5" />
                     {availableCollections.map((col) => {
                       const active = meta.collections.includes(col);
                       return (
@@ -2950,8 +2950,8 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                           }
                           className={`px-1.5 py-0.5 rounded text-[10px] ${
                             active
-                              ? 'bg-emerald-600 text-white'
-                              : 'bg-[#0D0F13] text-[#8A94A6] hover:text-white'
+                              ? 'bg-[var(--c-059669)] text-white'
+                              : 'bg-[var(--c-0d0f13)] text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)]'
                           }`}
                         >
                           {col}
@@ -2967,7 +2967,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                   value={meta.notes}
                   onChange={(e) => onUpdateMeta(sequence.id, { notes: e.target.value })}
                   placeholder="Artist notes, Spine slot name, or review feedback..."
-                  className="w-full p-2 rounded bg-[#0D0F13] border border-[#252B37] text-[11px] text-[#E6EAF2] resize-none focus:outline-none focus:border-[#F97316]"
+                  className="w-full p-2 rounded bg-[var(--c-0d0f13)] border border-[var(--c-252b37)] text-[11px] text-[var(--c-e6eaf2)] resize-none focus:outline-none focus:border-[var(--c-f97316)]"
                 />
               </div>
             )}
@@ -2978,13 +2978,13 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
             <div style={toolsOnly ? { display: 'flex', flexDirection: 'column', gap: 10 } : bSection}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                 <span style={bTitle}>Export for Engine &amp; Review</span>
-                {exportNote && <span style={{ fontSize: 11, color: '#FB923C' }}>{exportNote}</span>}
+                {exportNote && <span style={{ fontSize: 11, color: 'var(--c-fb923c)' }}>{exportNote}</span>}
               </div>
               {(
                 [
-                  { key: 'atlas', icon: <Archive className="w-4 h-4" color="#FB923C" />, title: 'Atlas Pack', hint: 'Sprite sheet PNG + Spine .atlas + Unity/Cocos .json + Godot .tres (ZIP)', run: handleExportEngineAtlasPack },
-                  { key: 'video', icon: <Film className="w-4 h-4" color="#4ADE80" />, title: 'Black Video', hint: 'MP4/WebM preview on black for team review', run: handleExportVideo },
-                  { key: 'zip', icon: <Eye className="w-4 h-4" color="#FCD34D" />, title: 'PNG Zip', hint: 'All processed PNG frames in a ZIP', run: handleDownloadFramesZip },
+                  { key: 'atlas', icon: <Archive className="w-4 h-4" color="var(--c-fb923c)" />, title: 'Atlas Pack', hint: 'Sprite sheet PNG + Spine .atlas + Unity/Cocos .json + Godot .tres (ZIP)', run: handleExportEngineAtlasPack },
+                  { key: 'video', icon: <Film className="w-4 h-4" color="var(--c-4ade80)" />, title: 'Black Video', hint: 'MP4/WebM preview on black for team review', run: handleExportVideo },
+                  { key: 'zip', icon: <Eye className="w-4 h-4" color="var(--c-fcd34d)" />, title: 'PNG Zip', hint: 'All processed PNG frames in a ZIP', run: handleDownloadFramesZip },
                 ] as const
               ).map((x) => (
                 <button
@@ -2994,16 +2994,16 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                   onClick={() => void x.run()}
                   title={x.hint}
                   className="lib-btn"
-                  style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 10, background: '#171B24', border: '1px solid rgba(255,255,255,.08)', textAlign: 'left', opacity: isExporting ? 0.6 : 1 }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 10, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.08)', textAlign: 'left', opacity: isExporting ? 0.6 : 1 }}
                 >
-                  <span style={{ flex: 'none', width: 32, height: 32, borderRadius: 8, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{x.icon}</span>
+                  <span style={{ flex: 'none', width: 32, height: 32, borderRadius: 8, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{x.icon}</span>
                   <span style={{ minWidth: 0 }}>
-                    <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: '#F1F5F9' }}>{x.title}</span>
-                    <span style={{ display: 'block', fontSize: 12, color: '#94A3B8', whiteSpace: 'normal' }}>{x.hint}</span>
+                    <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: 'var(--c-f1f5f9)' }}>{x.title}</span>
+                    <span style={{ display: 'block', fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'normal' }}>{x.hint}</span>
                   </span>
                 </button>
               ))}
-              <div style={{ fontSize: 11, color: '#94A3B8', lineHeight: 1.5 }}>
+              <div style={{ fontSize: 11, color: 'var(--c-94a3b8)', lineHeight: 1.5 }}>
                 Exports use the current Color, Optimize and Size settings. Overwrite and Save as New below write PNGs next to the source.
               </div>
             </div>
@@ -3012,14 +3012,14 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
       )}
 
       {/* STICKY BOTTOM SAVE & FILE ACTION FOOTER — Never cut off! */}
-      <div style={{ flex: 'none', padding: splitLayout ? '12px 18px' : '10px 18px', borderTop: '1px solid rgba(255,255,255,.1)', background: '#0E1117', display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div style={{ flex: 'none', padding: splitLayout ? '12px 18px' : '10px 18px', borderTop: '1px solid rgba(var(--ov),.1)', background: 'var(--c-0e1117)', display: 'flex', flexDirection: 'column', gap: 8 }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           <button
             type="button"
             onClick={handleTriggerOverwrite}
             title={hasLiveFsHandle ? 'Backs up the original frames into .vfx_backup/ before overwriting' : 'Overwrite the frames'}
             className="lib-btn lib-btn-primary"
-            style={{ height: splitLayout ? 36 : 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 13, fontWeight: 700 }}
+            style={{ height: splitLayout ? 36 : 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: 'var(--c-f97316)', border: 0, borderRadius: 8, color: '#FFFFFF', fontSize: 13, fontWeight: 700 }}
           >
             {splitLayout && <Save className="w-3.5 h-3.5" />}
             Overwrite
@@ -3033,19 +3033,19 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
               })
             }
             className="lib-btn"
-            style={{ height: splitLayout ? 36 : 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: '#171B24', border: '1px solid rgba(255,255,255,.16)', borderRadius: 8, color: '#F1F5F9', fontSize: 13, fontWeight: 700 }}
+            style={{ height: splitLayout ? 36 : 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.16)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 13, fontWeight: 700 }}
           >
             {splitLayout && <Plus className="w-3.5 h-3.5" />}
             Save as New
           </button>
         </div>
         {splitLayout && (
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#94A3B8' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--c-94a3b8)' }}>
             <span>
               Backup: <span style={{ fontFamily: B_MONO }}>.vfx_backup/</span>
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: hasLiveFsHandle ? '#4ADE80' : '#64748B' }} />
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: hasLiveFsHandle ? 'var(--c-4ade80)' : 'var(--c-64748b)' }} />
               Auto {hasLiveFsHandle ? 'ON' : 'OFF'}
             </span>
           </div>

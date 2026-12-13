@@ -70,16 +70,16 @@ export const ConflictRenameModal: React.FC<ConflictRenameModalProps> = ({
         if (e.target === e.currentTarget) onCancel();
       }}
     >
-      <div className="w-full max-w-xl max-h-[82vh] flex flex-col rounded-xl bg-[#101217] border border-[#232834] overflow-hidden shadow-2xl">
-        <div className="shrink-0 flex items-start justify-between gap-4 px-5 py-4 border-b border-[#1F242E]">
+      <div className="w-full max-w-xl max-h-[82vh] flex flex-col rounded-xl bg-[var(--c-101217)] border border-[var(--c-232834)] overflow-hidden shadow-2xl">
+        <div className="shrink-0 flex items-start justify-between gap-4 px-5 py-4 border-b border-[var(--c-1f242e)]">
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0 mt-0.5">
-              <AlertTriangle className="w-4 h-4 text-amber-400" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--c-f59e0b)]/15 border border-[var(--c-f59e0b)]/30 flex items-center justify-center shrink-0 mt-0.5">
+              <AlertTriangle className="w-4 h-4 text-[var(--c-fbbf24)]" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-[#F3F6FC]">{title}</h3>
-              <p className="mt-0.5 text-xs text-[#7E8799]">
-                Target folder <span className="text-[#E6EAF2] font-medium">{targetFolderName}</span> already has a sequence with the same name. Rename before importing or overwrite.
+              <h3 className="text-sm font-semibold text-[var(--c-f3f6fc)]">{title}</h3>
+              <p className="mt-0.5 text-xs text-[var(--c-7e8799)]">
+                Target folder <span className="text-[var(--c-e6eaf2)] font-medium">{targetFolderName}</span> already has a sequence with the same name. Rename before importing or overwrite.
               </p>
             </div>
           </div>
@@ -87,7 +87,7 @@ export const ConflictRenameModal: React.FC<ConflictRenameModalProps> = ({
             type="button"
             onClick={onCancel}
             aria-label="Close"
-            className="p-1.5 rounded-md text-[#7E8799] hover:text-white hover:bg-[#1D222D]"
+            className="p-1.5 rounded-md text-[var(--c-7e8799)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1d222d)]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -99,18 +99,18 @@ export const ConflictRenameModal: React.FC<ConflictRenameModalProps> = ({
             return (
               <div
                 key={item.id}
-                className="rounded-lg bg-[#14171F] border border-[#232834] p-3.5 space-y-2.5"
+                className="rounded-lg bg-[var(--c-14171f)] border border-[var(--c-232834)] p-3.5 space-y-2.5"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="text-xs text-[#9BA3B4]">
+                  <div className="text-xs text-[var(--c-9ba3b4)]">
                     Conflict:{' '}
-                    <span className="font-mono font-semibold text-[#F3F6FC]">{item.originalName}</span>
-                    <span className="text-[#6B7280] font-mono ml-2">
+                    <span className="font-mono font-semibold text-[var(--c-f3f6fc)]">{item.originalName}</span>
+                    <span className="text-[var(--c-6b7280)] font-mono ml-2">
                       {item.frameCount}f · {item.extension}
                     </span>
                   </div>
 
-                  <div className="flex items-center p-0.5 rounded-md bg-[#0D0F13] border border-[#232834]">
+                  <div className="flex items-center p-0.5 rounded-md bg-[var(--c-0d0f13)] border border-[var(--c-232834)]">
                     {(
                       [
                         { id: 'rename', label: 'Rename' },
@@ -124,8 +124,8 @@ export const ConflictRenameModal: React.FC<ConflictRenameModalProps> = ({
                         onClick={() => updateDraft(item.id, { resolution: opt.id })}
                         className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                           item.resolution === opt.id
-                            ? 'bg-[#283041] text-white'
-                            : 'text-[#8B95A7] hover:text-white'
+                            ? 'bg-[var(--c-283041)] text-[var(--ink-hi)]'
+                            : 'text-[var(--c-8b95a7)] hover:text-[var(--ink-hi)]'
                         }`}
                       >
                         {opt.label}
@@ -136,23 +136,23 @@ export const ConflictRenameModal: React.FC<ConflictRenameModalProps> = ({
 
                 {item.resolution === 'rename' && (
                   <div className="space-y-1">
-                    <label className="block text-[11px] text-[#7E8799]">
+                    <label className="block text-[11px] text-[var(--c-7e8799)]">
                       New sequence name (renames all {item.frameCount} frames automatically):
                     </label>
                     <input
                       type="text"
                       value={item.proposedName}
                       onChange={(e) => updateDraft(item.id, { proposedName: e.target.value })}
-                      className={`w-full h-8 px-3 rounded-md bg-[#0D0F13] border text-xs font-mono text-[#F3F6FC] focus:outline-none ${
-                        err ? 'border-red-400' : 'border-[#252B37] focus:border-[#F97316]'
+                      className={`w-full h-8 px-3 rounded-md bg-[var(--c-0d0f13)] border text-xs font-mono text-[var(--c-f3f6fc)] focus:outline-none ${
+                        err ? 'border-[var(--c-f87171)]' : 'border-[var(--c-252b37)] focus:border-[var(--c-f97316)]'
                       }`}
                     />
-                    {err && <p className="text-[11px] text-red-400">{err}</p>}
+                    {err && <p className="text-[11px] text-[var(--c-f87171)]">{err}</p>}
                   </div>
                 )}
 
                 {item.resolution === 'overwrite' && (
-                  <p className="text-[11px] text-amber-300">
+                  <p className="text-[11px] text-[var(--c-fcd34d)]">
                     All existing frames of "{item.originalName}" in the target folder will be replaced.
                   </p>
                 )}
@@ -161,11 +161,11 @@ export const ConflictRenameModal: React.FC<ConflictRenameModalProps> = ({
           })}
         </div>
 
-        <div className="shrink-0 flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[#1F242E] bg-[#0D0F13]">
+        <div className="shrink-0 flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[var(--c-1f242e)] bg-[var(--c-0d0f13)]">
           <button
             type="button"
             onClick={onCancel}
-            className="h-8 px-3.5 rounded-md bg-[#161A22] border border-[#252B37] text-xs font-medium text-[#D8DFEC] hover:bg-[#1D222D] transition-colors"
+            className="h-8 px-3.5 rounded-md bg-[var(--c-161a22)] border border-[var(--c-252b37)] text-xs font-medium text-[var(--c-d8dfec)] hover:bg-[var(--c-1d222d)] transition-colors"
           >
             Cancel
           </button>
@@ -173,7 +173,7 @@ export const ConflictRenameModal: React.FC<ConflictRenameModalProps> = ({
             type="button"
             disabled={hasAnyError}
             onClick={() => onConfirm(drafts)}
-            className="h-8 px-4 rounded-md bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold disabled:opacity-40 transition-colors"
+            className="h-8 px-4 rounded-md bg-[var(--c-f97316)] hover:bg-[var(--c-ea580c)] text-white text-xs font-semibold disabled:opacity-40 transition-colors"
           >
             Confirm &amp; Import
           </button>
@@ -243,54 +243,54 @@ export const TextInputModal: React.FC<TextInputModalProps> = ({
     >
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md rounded-xl bg-[#101217] border border-[#232834] overflow-hidden shadow-2xl"
+        className="w-full max-w-md rounded-xl bg-[var(--c-101217)] border border-[var(--c-232834)] overflow-hidden shadow-2xl"
       >
-        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-[#1F242E]">
+        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-[var(--c-1f242e)]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#1D3557]/60 border border-[#F97316]/40 flex items-center justify-center text-[#FB923C]">
+            <div className="w-8 h-8 rounded-lg bg-[var(--c-1d3557)]/60 border border-[var(--c-f97316)]/40 flex items-center justify-center text-[var(--c-fb923c)]">
               {icon === 'folder' ? <FolderPlus className="w-4 h-4" /> : <Pencil className="w-4 h-4" />}
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-[#F3F6FC]">{title}</h3>
-              <p className="text-xs text-[#7E8799]">{description}</p>
+              <h3 className="text-sm font-semibold text-[var(--c-f3f6fc)]">{title}</h3>
+              <p className="text-xs text-[var(--c-7e8799)]">{description}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onCancel}
             aria-label="Close"
-            className="p-1.5 rounded-md text-[#7E8799] hover:text-white hover:bg-[#1D222D]"
+            className="p-1.5 rounded-md text-[var(--c-7e8799)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1d222d)]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-5 space-y-2">
-          <label className="block text-xs font-medium text-[#D0D7E3]">{label}</label>
+          <label className="block text-xs font-medium text-[var(--c-d0d7e3)]">{label}</label>
           <input
             autoFocus
             type="text"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            className={`w-full h-9 px-3 rounded-md bg-[#0D0F13] border text-xs font-mono text-[#F3F6FC] focus:outline-none ${
-              error ? 'border-red-400' : 'border-[#252B37] focus:border-[#F97316]'
+            className={`w-full h-9 px-3 rounded-md bg-[var(--c-0d0f13)] border text-xs font-mono text-[var(--c-f3f6fc)] focus:outline-none ${
+              error ? 'border-[var(--c-f87171)]' : 'border-[var(--c-252b37)] focus:border-[var(--c-f97316)]'
             }`}
           />
-          {error && <p className="text-[11px] text-red-400">{error}</p>}
+          {error && <p className="text-[11px] text-[var(--c-f87171)]">{error}</p>}
         </div>
 
-        <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[#1F242E] bg-[#0D0F13]">
+        <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[var(--c-1f242e)] bg-[var(--c-0d0f13)]">
           <button
             type="button"
             onClick={onCancel}
-            className="h-8 px-3.5 rounded-md bg-[#161A22] border border-[#252B37] text-xs font-medium text-[#D8DFEC] hover:bg-[#1D222D] transition-colors"
+            className="h-8 px-3.5 rounded-md bg-[var(--c-161a22)] border border-[var(--c-252b37)] text-xs font-medium text-[var(--c-d8dfec)] hover:bg-[var(--c-1d222d)] transition-colors"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={!!error}
-            className="h-8 px-4 rounded-md bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold disabled:opacity-40 transition-colors"
+            className="h-8 px-4 rounded-md bg-[var(--c-f97316)] hover:bg-[var(--c-ea580c)] text-white text-xs font-semibold disabled:opacity-40 transition-colors"
           >
             {confirmLabel}
           </button>
@@ -331,37 +331,37 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
         if (e.target === e.currentTarget) onCancel();
       }}
     >
-      <div className="w-full max-w-md rounded-xl bg-[#101217] border border-[#232834] overflow-hidden shadow-2xl">
-        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-[#1F242E]">
+      <div className="w-full max-w-md rounded-xl bg-[var(--c-101217)] border border-[var(--c-232834)] overflow-hidden shadow-2xl">
+        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-[var(--c-1f242e)]">
           <div className="flex items-center gap-2.5">
             <div
               className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                 destructive
-                  ? 'bg-red-500/15 border border-red-500/30 text-red-400'
-                  : 'bg-amber-500/15 border border-amber-500/30 text-amber-400'
+                  ? 'bg-[var(--c-ef4444)]/15 border border-[var(--c-ef4444)]/30 text-[var(--c-f87171)]'
+                  : 'bg-[var(--c-f59e0b)]/15 border border-[var(--c-f59e0b)]/30 text-[var(--c-fbbf24)]'
               }`}
             >
               {destructive ? <Trash2 className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
             </div>
-            <h3 className="text-sm font-semibold text-[#F3F6FC]">{title}</h3>
+            <h3 className="text-sm font-semibold text-[var(--c-f3f6fc)]">{title}</h3>
           </div>
           <button
             type="button"
             onClick={onCancel}
             aria-label="Close"
-            className="p-1.5 rounded-md text-[#7E8799] hover:text-white hover:bg-[#1D222D]"
+            className="p-1.5 rounded-md text-[var(--c-7e8799)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1d222d)]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <p className="p-5 text-xs text-[#9BA3B4] leading-relaxed">{message}</p>
+        <p className="p-5 text-xs text-[var(--c-9ba3b4)] leading-relaxed">{message}</p>
 
-        <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[#1F242E] bg-[#0D0F13]">
+        <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[var(--c-1f242e)] bg-[var(--c-0d0f13)]">
           <button
             type="button"
             onClick={onCancel}
-            className="h-8 px-3.5 rounded-md bg-[#161A22] border border-[#252B37] text-xs font-medium text-[#D8DFEC] hover:bg-[#1D222D] transition-colors"
+            className="h-8 px-3.5 rounded-md bg-[var(--c-161a22)] border border-[var(--c-252b37)] text-xs font-medium text-[var(--c-d8dfec)] hover:bg-[var(--c-1d222d)] transition-colors"
           >
             Cancel
           </button>
@@ -370,8 +370,8 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             onClick={onConfirm}
             className={`h-8 px-4 rounded-md text-xs font-semibold transition-colors ${
               destructive
-                ? 'bg-red-600 text-white hover:bg-red-500'
-                : 'bg-[#F97316] text-white hover:bg-[#EA580C]'
+                ? 'bg-[var(--c-dc2626)] text-white hover:bg-[var(--c-ef4444)]'
+                : 'bg-[var(--c-f97316)] text-white hover:bg-[var(--c-ea580c)]'
             }`}
           >
             {confirmLabel}
@@ -405,15 +405,15 @@ export const OverwriteConfirmModal: React.FC<OverwriteConfirmModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-[2px] p-4">
-      <div className="w-full max-w-md rounded-xl border border-[#262C38] bg-[#11141B] shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1F242E]">
+      <div className="w-full max-w-md rounded-xl border border-[var(--c-262c38)] bg-[var(--c-11141b)] shadow-2xl overflow-hidden">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--c-1f242e)]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#F97316]/15 border border-[#F97316]/35 flex items-center justify-center text-[#FB923C]">
+            <div className="w-8 h-8 rounded-lg bg-[var(--c-f97316)]/15 border border-[var(--c-f97316)]/35 flex items-center justify-center text-[var(--c-fb923c)]">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-[#F3F6FC]">Confirm Overwrite</h3>
-              <p className="text-[11px] text-[#7E8799] truncate max-w-[260px]">
+              <h3 className="text-sm font-semibold text-[var(--c-f3f6fc)]">Confirm Overwrite</h3>
+              <p className="text-[11px] text-[var(--c-7e8799)] truncate max-w-[260px]">
                 {summary.sequenceName} · {summary.folderName}
               </p>
             </div>
@@ -422,35 +422,35 @@ export const OverwriteConfirmModal: React.FC<OverwriteConfirmModalProps> = ({
             type="button"
             onClick={onCancel}
             aria-label="Close"
-            className="p-1.5 rounded-md text-[#7E8799] hover:text-white hover:bg-[#1D222D]"
+            className="p-1.5 rounded-md text-[var(--c-7e8799)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1d222d)]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-5 space-y-3 text-xs">
-          <div className="rounded-lg bg-[#151923] border border-[#232A38] p-3 space-y-2 font-mono tabular-nums">
+          <div className="rounded-lg bg-[var(--c-151923)] border border-[var(--c-232a38)] p-3 space-y-2 font-mono tabular-nums">
             <div className="flex items-center justify-between">
-              <span className="text-[#8A94A6] font-sans">Frames</span>
-              <span className="text-[#F3F6FC]">
+              <span className="text-[var(--c-8a94a6)] font-sans">Frames</span>
+              <span className="text-[var(--c-f3f6fc)]">
                 {summary.frameCountBefore}f → {summary.frameCountAfter}f
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#8A94A6] font-sans">Resolution</span>
-              <span className="text-[#F3F6FC]">
+              <span className="text-[var(--c-8a94a6)] font-sans">Resolution</span>
+              <span className="text-[var(--c-f3f6fc)]">
                 {summary.oldWidth}×{summary.oldHeight} → {summary.newWidth}×{summary.newHeight}px
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#8A94A6] font-sans">GPU VRAM Impact</span>
+              <span className="text-[var(--c-8a94a6)] font-sans">GPU VRAM Impact</span>
               <span
                 className={
                   vramDelta > 0
-                    ? 'text-emerald-400 font-semibold'
+                    ? 'text-[var(--c-34d399)] font-semibold'
                     : vramDelta < 0
-                    ? 'text-amber-300'
-                    : 'text-[#9BA3B4]'
+                    ? 'text-[var(--c-fcd34d)]'
+                    : 'text-[var(--c-9ba3b4)]'
                 }
               >
                 {vramDelta > 0
@@ -463,8 +463,8 @@ export const OverwriteConfirmModal: React.FC<OverwriteConfirmModalProps> = ({
           </div>
 
           {summary.actions.length > 0 && (
-            <div className="text-[11px] text-[#9BA3B4]">
-              <span className="text-[#6F7889]">Changes: </span>
+            <div className="text-[11px] text-[var(--c-9ba3b4)]">
+              <span className="text-[var(--c-6f7889)]">Changes: </span>
               {summary.actions.join(' · ')}
             </div>
           )}
@@ -472,8 +472,8 @@ export const OverwriteConfirmModal: React.FC<OverwriteConfirmModalProps> = ({
           <div
             className={`rounded-lg px-3 py-2 text-[11px] border ${
               summary.willBackupToDisk
-                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                ? 'bg-[var(--c-10b981)]/10 border-[var(--c-10b981)]/30 text-[var(--c-6ee7b7)]'
+                : 'bg-[var(--c-f59e0b)]/10 border-[var(--c-f59e0b)]/30 text-[var(--c-fcd34d)]'
             }`}
           >
             {summary.willBackupToDisk
@@ -482,18 +482,18 @@ export const OverwriteConfirmModal: React.FC<OverwriteConfirmModalProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[#1F242E] bg-[#0D0F13]">
+        <div className="flex items-center justify-end gap-2 px-5 py-3.5 border-t border-[var(--c-1f242e)] bg-[var(--c-0d0f13)]">
           <button
             type="button"
             onClick={onCancel}
-            className="h-8 px-3.5 rounded-md bg-[#161A22] border border-[#252B37] text-xs font-medium text-[#D8DFEC] hover:bg-[#1D222D] transition-colors"
+            className="h-8 px-3.5 rounded-md bg-[var(--c-161a22)] border border-[var(--c-252b37)] text-xs font-medium text-[var(--c-d8dfec)] hover:bg-[var(--c-1d222d)] transition-colors"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="h-8 px-4 rounded-md bg-[#F97316] hover:bg-[#EA580C] text-xs font-semibold text-white transition-colors"
+            className="h-8 px-4 rounded-md bg-[var(--c-f97316)] hover:bg-[var(--c-ea580c)] text-xs font-semibold text-white transition-colors"
           >
             Backup &amp; Overwrite
           </button>

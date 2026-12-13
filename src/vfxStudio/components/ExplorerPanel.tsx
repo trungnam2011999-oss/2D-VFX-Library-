@@ -86,9 +86,9 @@ interface ExplorerPanelProps {
 }
 
 const STATUS_DOT: Record<string, string> = {
-  wip: 'bg-amber-400',
-  review: 'bg-sky-400',
-  approved: 'bg-emerald-400',
+  wip: 'bg-[var(--c-fbbf24)]',
+  review: 'bg-[var(--c-38bdf8)]',
+  approved: 'bg-[var(--c-34d399)]',
 };
 
 interface SequenceCardProps {
@@ -315,15 +315,15 @@ const SequenceCard: React.FC<SequenceCardProps> = React.memo(
           if (!isEditingName) onCardClick(e, sequence);
         }}
         className={`group relative rounded-xl overflow-hidden cursor-pointer select-none border transition-colors ${
-          isDragging ? 'opacity-45 border-dashed border-[#3B82F6]' : ''
+          isDragging ? 'opacity-45 border-dashed border-[var(--c-3b82f6)]' : ''
         } ${
           isMultiSelected
-            ? 'bg-[#172133] border-[#60A5FA] ring-1 ring-[#60A5FA]/50'
+            ? 'bg-[var(--c-172133)] border-[var(--c-60a5fa)] ring-1 ring-[var(--c-60a5fa)]/50'
             : isSelected
-            ? 'bg-[#151923] border-[#3B82F6] ring-1 ring-[#3B82F6]/35'
+            ? 'bg-[var(--c-151923)] border-[var(--c-3b82f6)] ring-1 ring-[var(--c-3b82f6)]/35'
             : isOverBudget
-            ? 'bg-[#151218] border-rose-500/60 hover:border-rose-400'
-            : 'bg-[#12151C] border-[#1F242E] hover:border-[#323A4B]'
+            ? 'bg-[var(--c-151218)] border-[var(--c-f43f5e)]/60 hover:border-[var(--c-fb7185)]'
+            : 'bg-[var(--c-12151c)] border-[var(--c-1f242e)] hover:border-[var(--c-323a4b)]'
         }`}
       >
         {/* Top-Left Multi-Select Checkbox + Over-Budget Warning */}
@@ -335,8 +335,8 @@ const SequenceCard: React.FC<SequenceCardProps> = React.memo(
               onToggleMultiCheck(sequence.id);
             }}
             title="Toggle multi-selection for Batch or Compare (or Ctrl+Click)"
-            className={`p-1 rounded bg-[#0D0F13]/85 text-[#9BA3B4] hover:text-white transition-opacity ${
-              isMultiSelected ? 'opacity-100 text-[#60A5FA]' : 'opacity-0 group-hover:opacity-100'
+            className={`p-1 rounded bg-[var(--c-0d0f13)]/85 text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)] transition-opacity ${
+              isMultiSelected ? 'opacity-100 text-[var(--c-60a5fa)]' : 'opacity-0 group-hover:opacity-100'
             }`}
           >
             {isMultiSelected ? (
@@ -349,7 +349,7 @@ const SequenceCard: React.FC<SequenceCardProps> = React.memo(
           {isOverBudget && (
             <span
               title={budgetHint}
-              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-rose-600/90 text-[9px] font-semibold text-white"
+              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[var(--c-e11d48)]/90 text-[9px] font-semibold text-[var(--ink-hi)]"
             >
               <AlertTriangle className="w-2.5 h-2.5" />
               BUDGET
@@ -369,7 +369,7 @@ const SequenceCard: React.FC<SequenceCardProps> = React.memo(
               className="w-full h-full object-contain p-2 pointer-events-none"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-[#3A4150]">
+            <div className="w-full h-full flex items-center justify-center text-[var(--c-3a4150)]">
               <Layers className="w-6 h-6" />
             </div>
           )}
@@ -383,8 +383,8 @@ const SequenceCard: React.FC<SequenceCardProps> = React.memo(
                 onToggleFavorite(sequence.id);
               }}
               title={isFavorite ? 'Remove favorite' : 'Favorite'}
-              className={`p-1 rounded bg-[#0D0F13]/85 hover:bg-[#1B2230] ${
-                isFavorite ? 'text-amber-400' : 'text-[#9BA3B4] hover:text-white'
+              className={`p-1 rounded bg-[var(--c-0d0f13)]/85 hover:bg-[var(--c-1b2230)] ${
+                isFavorite ? 'text-[var(--c-fbbf24)]' : 'text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)]'
               }`}
             >
               <Star className={`w-3 h-3 ${isFavorite ? 'fill-amber-400' : ''}`} />
@@ -396,7 +396,7 @@ const SequenceCard: React.FC<SequenceCardProps> = React.memo(
                 onRename(sequence);
               }}
               title="Rename sequence"
-              className="p-1 rounded bg-[#0D0F13]/85 hover:bg-[#1B2230] text-[#9BA3B4] hover:text-white"
+              className="p-1 rounded bg-[var(--c-0d0f13)]/85 hover:bg-[var(--c-1b2230)] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)]"
             >
               <Pencil className="w-3 h-3" />
             </button>
@@ -407,21 +407,21 @@ const SequenceCard: React.FC<SequenceCardProps> = React.memo(
                 onDelete(sequence);
               }}
               title="Delete sequence"
-              className="p-1 rounded bg-[#0D0F13]/85 hover:bg-rose-500/20 text-[#9BA3B4] hover:text-rose-400"
+              className="p-1 rounded bg-[var(--c-0d0f13)]/85 hover:bg-[var(--c-f43f5e)]/20 text-[var(--c-9ba3b4)] hover:text-[var(--c-fb7185)]"
             >
               <Trash2 className="w-3 h-3" />
             </button>
           </div>
 
           {hoverFrameUrl && (
-            <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-mono tabular-nums text-[#60A5FA]">
+            <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-mono tabular-nums text-[var(--c-60a5fa)]">
               {hoverIndex}/{Math.min(frameCount, 8)}
             </div>
           )}
         </div>
 
         {/* Clean Card Footer */}
-        <div className="px-3 py-2 bg-[#131720] border-t border-[#1D222C]">
+        <div className="px-3 py-2 bg-[var(--c-131720)] border-t border-[var(--c-1d222c)]">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 min-w-0 flex-1">
               {meta?.status && meta.status !== 'none' && (
@@ -453,7 +453,7 @@ const SequenceCard: React.FC<SequenceCardProps> = React.memo(
                       setIsEditingName(false);
                     }
                   }}
-                  className="w-full min-w-0 h-5 px-1.5 rounded bg-[#0B0E14] border border-[#3B82F6] text-xs font-semibold text-[#F3F6FC] focus:outline-none select-text"
+                  className="w-full min-w-0 h-5 px-1.5 rounded bg-[var(--c-0b0e14)] border border-[var(--c-3b82f6)] text-xs font-semibold text-[var(--c-f3f6fc)] focus:outline-none select-text"
                 />
               ) : (
                 <span
@@ -464,7 +464,7 @@ const SequenceCard: React.FC<SequenceCardProps> = React.memo(
                     setNameDraft(sequence.name);
                     setIsEditingName(true);
                   }}
-                  className={`text-xs font-semibold text-[#E6EAF2] truncate ${
+                  className={`text-xs font-semibold text-[var(--c-e6eaf2)] truncate ${
                     onInlineRename ? 'cursor-text hover:underline decoration-dotted underline-offset-2' : ''
                   }`}
                   title={onInlineRename ? `${sequence.name} (Double-click name to rename)` : sequence.name}
@@ -475,18 +475,18 @@ const SequenceCard: React.FC<SequenceCardProps> = React.memo(
             </div>
             <div className="flex items-center gap-1 shrink-0">
               {meta && meta.rating > 0 && (
-                <span className="text-[10px] font-mono text-amber-400">{'★'.repeat(meta.rating)}</span>
+                <span className="text-[10px] font-mono text-[var(--c-fbbf24)]">{'★'.repeat(meta.rating)}</span>
               )}
-              {isFavorite && <Star className="w-3 h-3 text-amber-400 fill-amber-400" />}
+              {isFavorite && <Star className="w-3 h-3 text-[var(--c-fbbf24)] fill-[var(--c-fbbf24)]" />}
             </div>
           </div>
 
-          <div className="mt-0.5 flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-[#7C8598]">
+          <div className="mt-0.5 flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-[var(--c-7c8598)]">
             <span>
-              {frameCount}f <span className="mx-1 text-[#434B5C]">·</span> {dimText}
+              {frameCount}f <span className="mx-1 text-[var(--c-434b5c)]">·</span> {dimText}
             </span>
             {meta && meta.tags.length > 0 && (
-              <span className="truncate max-w-[110px] font-sans text-[10px] text-[#60A5FA]">
+              <span className="truncate max-w-[110px] font-sans text-[10px] text-[var(--c-60a5fa)]">
                 #{meta.tags[0]}
                 {meta.tags.length > 1 ? ` +${meta.tags.length - 1}` : ''}
               </span>
@@ -752,22 +752,22 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
           onDropExternalToFolder(e.dataTransfer, targetPath);
         }
       }}
-      className="relative flex-1 min-w-0 h-full bg-[#0D0F13] flex flex-col overflow-hidden"
+      className="relative flex-1 min-w-0 h-full bg-[var(--c-0d0f13)] flex flex-col overflow-hidden"
     >
       {/* Explorer Top View Controls Bar (Frame 1 | Mid Frame & 2 | 3 | 4 Columns) */}
       {(onChangeThumbFrameMode || onChangeColumns) && (
-        <div className="shrink-0 px-5 py-2 border-b border-[#1A1F29] bg-[#101218] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs text-[#9BA3B4] min-w-0">
-            <span className="font-medium text-[#E6EAF2] truncate">{rootName}</span>
-            <span className="text-[#555D6E]">·</span>
-            <span className="font-mono text-[11px] text-[#7E8799] tabular-nums shrink-0">
+        <div className="shrink-0 px-5 py-2 border-b border-[var(--c-1a1f29)] bg-[var(--c-101218)] flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs text-[var(--c-9ba3b4)] min-w-0">
+            <span className="font-medium text-[var(--c-e6eaf2)] truncate">{rootName}</span>
+            <span className="text-[var(--c-555d6e)]">·</span>
+            <span className="font-mono text-[11px] text-[var(--c-7e8799)] tabular-nums shrink-0">
               {filteredGroups.reduce((sum, g) => sum + g.sequences.length, 0)} fx
             </span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             {onChangeThumbFrameMode && (
-              <div className="flex items-center p-0.5 rounded-md bg-[#14171F] border border-[#232834] shrink-0">
+              <div className="flex items-center p-0.5 rounded-md bg-[var(--c-14171f)] border border-[var(--c-232834)] shrink-0">
                 {(
                   [
                     { id: 'first', label: 'Frame 1' },
@@ -780,8 +780,8 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                     onClick={() => onChangeThumbFrameMode(opt.id)}
                     className={`px-2.5 py-0.5 rounded text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       thumbFrameMode === opt.id
-                        ? 'bg-[#252B37] text-[#F3F6FC]'
-                        : 'text-[#7E8799] hover:text-[#D0D7E3]'
+                        ? 'bg-[var(--c-252b37)] text-[var(--c-f3f6fc)]'
+                        : 'text-[var(--c-7e8799)] hover:text-[var(--c-d0d7e3)]'
                     }`}
                   >
                     {opt.label}
@@ -791,7 +791,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
             )}
 
             {onChangeColumns && (
-              <div className="flex items-center p-0.5 rounded-md bg-[#14171F] border border-[#232834] shrink-0">
+              <div className="flex items-center p-0.5 rounded-md bg-[var(--c-14171f)] border border-[var(--c-232834)] shrink-0">
                 {([2, 3, 4] as const).map((col) => (
                   <button
                     key={col}
@@ -800,8 +800,8 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                     title={`Show ${col} columns`}
                     className={`w-7 py-0.5 rounded text-xs font-mono tabular-nums transition-colors ${
                       columns === col
-                        ? 'bg-[#252B37] text-[#F3F6FC] font-semibold'
-                        : 'text-[#7E8799] hover:text-[#D0D7E3]'
+                        ? 'bg-[var(--c-252b37)] text-[var(--c-f3f6fc)] font-semibold'
+                        : 'text-[var(--c-7e8799)] hover:text-[var(--c-d0d7e3)]'
                     }`}
                   >
                     {col}
@@ -815,14 +815,14 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
 
       {/* Floating Multi-Select Batch & Compare Action Bar */}
       {selectedArray.length > 0 && (
-        <div className="shrink-0 px-4 py-2 bg-[#132036] border-b border-[#3B82F6]/50 flex items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 text-[#DBEAFE] font-medium">
-            <CheckSquare className="w-4 h-4 text-[#60A5FA]" />
+        <div className="shrink-0 px-4 py-2 bg-[var(--c-132036)] border-b border-[var(--c-3b82f6)]/50 flex items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-[var(--c-dbeafe)] font-medium">
+            <CheckSquare className="w-4 h-4 text-[var(--c-60a5fa)]" />
             <span className="font-mono tabular-nums">{selectedArray.length} selected</span>
             <button
               type="button"
               onClick={() => onChangeMultiSelectedIds(new Set(flatVisibleSeqIds))}
-              className="text-[11px] text-[#93C5FD] hover:text-white underline"
+              className="text-[11px] text-[var(--c-93c5fd)] hover:text-[var(--ink-hi)] underline"
             >
               Select Visible ({flatVisibleSeqIds.length})
             </button>
@@ -831,7 +831,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
             <button
               type="button"
               onClick={() => onOpenMultiCompare(selectedArray.slice(0, 4))}
-              className="inline-flex items-center gap-1 h-7 px-2.5 rounded bg-[#1D3557] border border-[#3B82F6]/60 text-white hover:bg-[#254570] font-medium"
+              className="inline-flex items-center gap-1 h-7 px-2.5 rounded bg-[var(--c-1d3557)] border border-[var(--c-3b82f6)]/60 text-[var(--ink-hi)] hover:bg-[var(--c-254570)] font-medium"
             >
               <Columns2 className="w-3.5 h-3.5" />
               Compare ({Math.min(4, selectedArray.length)})
@@ -839,7 +839,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
             <button
               type="button"
               onClick={() => onOpenBatchModal(selectedArray)}
-              className="inline-flex items-center gap-1 h-7 px-2.5 rounded bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold"
+              className="inline-flex items-center gap-1 h-7 px-2.5 rounded bg-[var(--c-3b82f6)] hover:bg-[var(--c-2563eb)] text-white font-semibold"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               Batch Tools...
@@ -848,7 +848,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
               type="button"
               onClick={() => onChangeMultiSelectedIds(new Set())}
               title="Clear selection"
-              className="p-1 rounded text-[#93C5FD] hover:text-white hover:bg-white/10"
+              className="p-1 rounded text-[var(--c-93c5fd)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.1)]"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -858,9 +858,9 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
 
       <div className="flex-1 min-h-0 overflow-y-auto px-5 py-4">
         {renderedGroups.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-center py-16 text-[#6F7889]">
-            <FolderOpen className="w-9 h-9 mb-3 text-[#3C4454]" />
-            <p className="text-sm font-medium text-[#C8D0DF]">
+          <div className="h-full flex flex-col items-center justify-center text-center py-16 text-[var(--c-6f7889)]">
+            <FolderOpen className="w-9 h-9 mb-3 text-[var(--c-3c4454)]" />
+            <p className="text-sm font-medium text-[var(--c-c8d0df)]">
               {isFavoritesView
                 ? 'No favorite VFX sequences yet'
                 : query
@@ -869,7 +869,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                 ? 'No VFX folder connected yet'
                 : 'No sequences match the active filters'}
             </p>
-            <p className="text-xs mt-1 text-[#6F7889]">
+            <p className="text-xs mt-1 text-[var(--c-6f7889)]">
               {groups.length === 0
                 ? 'Click "Connect / Import Root" in the sidebar or drag PNG sequences / MP4 videos here.'
                 : 'Drag PNG sequences or MP4/WebM videos directly into any folder to import.'}
@@ -894,12 +894,12 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                   onDrop={(e) => handleFolderDrop(e, group.path)}
                   className={`rounded-xl transition-colors ${
                     isDropTarget
-                      ? 'ring-2 ring-[#3B82F6] bg-[#131C2D]/60 p-3 -m-3'
+                      ? 'ring-2 ring-[var(--c-3b82f6)] bg-[var(--c-131c2d)]/60 p-3 -m-3'
                       : ''
                   }`}
                 >
                   {/* Group Heading */}
-                  <div className="flex items-center justify-between gap-3 pb-2.5 mb-3 border-b border-[#191D26]">
+                  <div className="flex items-center justify-between gap-3 pb-2.5 mb-3 border-b border-[var(--c-191d26)]">
                     <div className="flex items-center gap-2 min-w-0 flex-1">
                       {(() => {
                         const canRenameGroup = Boolean(group.path !== '' && onRenameFolder);
@@ -923,7 +923,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                           return (
                             <div className="flex items-center gap-1 min-w-0 flex-1 max-w-sm">
                               {parentPrefix && (
-                                <span className="text-sm font-semibold text-[#7E8799] shrink-0">
+                                <span className="text-sm font-semibold text-[var(--c-7e8799)] shrink-0">
                                   {parentPrefix}
                                 </span>
                               )}
@@ -949,7 +949,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                                     setRenamingFolderPath(null);
                                   }
                                 }}
-                                className="flex-1 min-w-0 h-6 px-2 rounded bg-[#0B0E14] border border-[#3B82F6] text-sm font-semibold text-[#F3F6FC] focus:outline-none select-text"
+                                className="flex-1 min-w-0 h-6 px-2 rounded bg-[var(--c-0b0e14)] border border-[var(--c-3b82f6)] text-sm font-semibold text-[var(--c-f3f6fc)] focus:outline-none select-text"
                               />
                             </div>
                           );
@@ -970,7 +970,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                                 : undefined
                             }
                             className={`text-sm font-semibold truncate ${
-                              isActive ? 'text-[#F3F6FC]' : 'text-[#D7DFEC]'
+                              isActive ? 'text-[var(--c-f3f6fc)]' : 'text-[var(--c-d7dfec)]'
                             } ${
                               canRenameGroup
                                 ? 'cursor-text hover:underline decoration-dotted underline-offset-2'
@@ -982,7 +982,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                         );
                       })()}
                       {isDropTarget && (
-                        <span className="text-[11px] text-[#60A5FA] font-medium">
+                        <span className="text-[11px] text-[var(--c-60a5fa)] font-medium">
                           Drop to add here
                         </span>
                       )}
@@ -995,12 +995,12 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                           e.stopPropagation();
                           onAddFilesToFolder(group.path);
                         }}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#7E8799] hover:text-[#60A5FA] transition-colors"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--c-7e8799)] hover:text-[var(--c-60a5fa)] transition-colors"
                       >
                         <Upload className="w-3 h-3" />
                         Add Files
                       </button>
-                      <span className="text-[11px] font-mono tabular-nums text-[#677082]">
+                      <span className="text-[11px] font-mono tabular-nums text-[var(--c-677082)]">
                         {group.sequences.length} fx
                       </span>
                     </div>
@@ -1013,9 +1013,9 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                         e.stopPropagation();
                         onAddFilesToFolder(group.path);
                       }}
-                      className="rounded-xl border border-dashed border-[#232936] bg-[#10131A] hover:border-[#3B82F6]/60 py-7 px-4 text-center cursor-pointer transition-colors"
+                      className="rounded-xl border border-dashed border-[var(--c-232936)] bg-[var(--c-10131a)] hover:border-[var(--c-3b82f6)]/60 py-7 px-4 text-center cursor-pointer transition-colors"
                     >
-                      <p className="text-xs text-[#8A94A6]">
+                      <p className="text-xs text-[var(--c-8a94a6)]">
                         Empty folder — Drag PNG sequence or MP4/WebM here, or click to import
                       </p>
                     </div>
@@ -1058,7 +1058,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                 ref={loadMoreSentinelRef}
                 className="flex items-center justify-center py-4 gap-3"
               >
-                <span className="text-xs font-mono text-[#7E8799]">
+                <span className="text-xs font-mono text-[var(--c-7e8799)]">
                   Showing {renderedGroups.length} of {filteredGroups.length} folders
                 </span>
                 <button
@@ -1066,7 +1066,7 @@ export const ExplorerPanel: React.FC<ExplorerPanelProps> = ({
                   onClick={() =>
                     setVisibleGroupLimit((n) => Math.min(filteredGroups.length, n + 40))
                   }
-                  className="px-3 py-1 rounded bg-[#181D28] border border-[#283042] text-xs text-[#C8D0DF] hover:text-white"
+                  className="px-3 py-1 rounded bg-[var(--c-181d28)] border border-[var(--c-283042)] text-xs text-[var(--c-c8d0df)] hover:text-[var(--ink-hi)]"
                 >
                   Load More Folders
                 </button>

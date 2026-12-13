@@ -181,7 +181,7 @@ function createWindow(targetUrl) {
     minWidth: 1024,
     minHeight: 680,
     backgroundColor: '#0B0D11',
-    title: 'SpineStage Studio',
+    title: 'FXStack',
     icon: path.join(__dirname, 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: {

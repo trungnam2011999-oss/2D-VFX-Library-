@@ -162,9 +162,9 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
   };
 
   return (
-    <div className="space-y-2.5 pt-2.5 border-t border-[#1D222C]">
+    <div className="space-y-2.5 pt-2.5 border-t border-[var(--c-1d222c)]">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-medium text-[#C8D0DF]">
+        <span className="text-[11px] font-medium text-[var(--c-c8d0df)]">
           Frame Timeline Editor ({frameOps.length}f)
         </span>
         <div className="flex items-center gap-1">
@@ -173,7 +173,7 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
             onClick={() => void handleScanDuplicates()}
             disabled={isScanningDups}
             title="Scan for duplicate frames, empty frames, and loop seam continuity"
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#161A22] border border-[#252B37] text-[10px] text-[#AEB6C6] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--c-161a22)] border border-[var(--c-252b37)] text-[10px] text-[var(--c-aeb6c6)] hover:text-[var(--ink-hi)] transition-colors"
           >
             <ScanSearch className="w-3 h-3" />
             {isScanningDups ? 'Scanning...' : 'Scan Dups'}
@@ -182,7 +182,7 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
             <button
               type="button"
               onClick={handleStripDuplicates}
-              className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/50 text-[10px] font-medium text-amber-300 hover:bg-amber-500/30"
+              className="px-2 py-0.5 rounded bg-[var(--c-f59e0b)]/20 border border-[var(--c-f59e0b)]/50 text-[10px] font-medium text-[var(--c-fcd34d)] hover:bg-[var(--c-f59e0b)]/30"
             >
               Strip {dupSet.size} Dups
             </button>
@@ -192,16 +192,16 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
 
       {/* Scan Diagnostics Summary */}
       {(dupSet.size > 0 || emptySet.size > 0 || firstLastDiff !== null) && (
-        <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-[#9BA3B4] bg-[#14171F] border border-[#232834] rounded px-2 py-1">
-          <span>Dups: <strong className={dupSet.size > 0 ? 'text-amber-300' : 'text-emerald-400'}>{dupSet.size}</strong></span>
+        <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono text-[var(--c-9ba3b4)] bg-[var(--c-14171f)] border border-[var(--c-232834)] rounded px-2 py-1">
+          <span>Dups: <strong className={dupSet.size > 0 ? 'text-[var(--c-fcd34d)]' : 'text-[var(--c-34d399)]'}>{dupSet.size}</strong></span>
           <span>·</span>
-          <span>Empty: <strong className={emptySet.size > 0 ? 'text-rose-400' : 'text-emerald-400'}>{emptySet.size}</strong></span>
+          <span>Empty: <strong className={emptySet.size > 0 ? 'text-[var(--c-fb7185)]' : 'text-[var(--c-34d399)]'}>{emptySet.size}</strong></span>
           {firstLastDiff !== null && (
             <>
               <span>·</span>
               <span>
                 Loop Seam:{' '}
-                <strong className={firstLastDiff < 12 ? 'text-emerald-400' : 'text-amber-300'}>
+                <strong className={firstLastDiff < 12 ? 'text-[var(--c-34d399)]' : 'text-[var(--c-fcd34d)]'}>
                   {firstLastDiff < 12 ? 'Smooth' : 'Hard Cut'}
                 </strong>
               </span>
@@ -233,12 +233,12 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
               }${isDup ? ' [Duplicate]' : ''}${isEmpty ? ' [Empty]' : ''} — Drag to reorder`}
               className={`relative w-11 h-12 shrink-0 rounded border overflow-hidden cursor-pointer transition-all select-none bg-checkerboard-thumb ${
                 isCurrent
-                  ? 'border-[#F97316] ring-1 ring-[#F97316]/60'
+                  ? 'border-[var(--c-f97316)] ring-1 ring-[var(--c-f97316)]/60'
                   : isDup
-                  ? 'border-amber-500/70'
+                  ? 'border-[var(--c-f59e0b)]/70'
                   : isEmpty
-                  ? 'border-rose-500/70'
-                  : 'border-[#252B37] hover:border-[#4B5568]'
+                  ? 'border-[var(--c-f43f5e)]/70'
+                  : 'border-[var(--c-252b37)] hover:border-[var(--c-4b5568)]'
               } ${!isInRange ? 'opacity-35' : ''}`}
             >
               {thumbUrl ? (
@@ -249,19 +249,19 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
                   className="w-full h-full object-contain p-0.5 pointer-events-none"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-[9px] font-mono text-[#5D6678]">
+                <div className="w-full h-full flex items-center justify-center text-[9px] font-mono text-[var(--c-5d6678)]">
                   {idx + 1}
                 </div>
               )}
-              <span className="absolute bottom-0 left-0 right-0 text-center bg-black/75 text-[9px] font-mono tabular-nums text-[#D0D7E3] leading-tight">
+              <span className="absolute bottom-0 left-0 right-0 text-center bg-black/75 text-[9px] font-mono tabular-nums text-[var(--c-d0d7e3)] leading-tight">
                 {idx + 1}
                 {op.blendWithIndex !== undefined ? '~' : ''}
               </span>
               {isDup && (
-                <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-400" />
+                <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-[var(--c-fbbf24)]" />
               )}
               {isEmpty && (
-                <span className="absolute top-0.5 left-0.5 w-1.5 h-1.5 rounded-full bg-rose-500" />
+                <span className="absolute top-0.5 left-0.5 w-1.5 h-1.5 rounded-full bg-[var(--c-f43f5e)]" />
               )}
             </div>
           );
@@ -274,7 +274,7 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
           type="button"
           onClick={handleDuplicateCurrent}
           title="Duplicate current frame"
-          className="h-6 px-1.5 rounded bg-[#161A22] border border-[#252B37] hover:border-[#F97316]/60 text-[10px] text-[#C8D0DF] flex items-center justify-center gap-1"
+          className="h-6 px-1.5 rounded bg-[var(--c-161a22)] border border-[var(--c-252b37)] hover:border-[var(--c-f97316)]/60 text-[10px] text-[var(--c-c8d0df)] flex items-center justify-center gap-1"
         >
           <Copy className="w-2.5 h-2.5" />
           Dup
@@ -284,7 +284,7 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
           onClick={handleInterpolateNext}
           disabled={currentFrameIndex >= frameOps.length - 1}
           title="Insert 50/50 blended frame between current and next frame"
-          className="h-6 px-1.5 rounded bg-[#161A22] border border-[#252B37] hover:border-[#F97316]/60 text-[10px] text-[#C8D0DF] disabled:opacity-40 flex items-center justify-center gap-1"
+          className="h-6 px-1.5 rounded bg-[var(--c-161a22)] border border-[var(--c-252b37)] hover:border-[var(--c-f97316)]/60 text-[10px] text-[var(--c-c8d0df)] disabled:opacity-40 flex items-center justify-center gap-1"
         >
           <Sparkles className="w-2.5 h-2.5" />
           Blend
@@ -293,7 +293,7 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
           type="button"
           onClick={handleReverseSelectedRange}
           title="Reverse frame order inside Trim In–Out range"
-          className="h-6 px-1.5 rounded bg-[#161A22] border border-[#252B37] hover:border-[#F97316]/60 text-[10px] text-[#C8D0DF] flex items-center justify-center gap-1"
+          className="h-6 px-1.5 rounded bg-[var(--c-161a22)] border border-[var(--c-252b37)] hover:border-[var(--c-f97316)]/60 text-[10px] text-[var(--c-c8d0df)] flex items-center justify-center gap-1"
         >
           <ArrowLeftRight className="w-2.5 h-2.5" />
           Rev Range
@@ -303,7 +303,7 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
           onClick={handleDeleteCurrent}
           disabled={frameOps.length <= 1}
           title="Delete current frame"
-          className="h-6 px-1.5 rounded bg-[#161A22] border border-[#252B37] hover:border-rose-500/60 hover:text-rose-300 text-[10px] text-[#C8D0DF] disabled:opacity-40 flex items-center justify-center gap-1"
+          className="h-6 px-1.5 rounded bg-[var(--c-161a22)] border border-[var(--c-252b37)] hover:border-[var(--c-f43f5e)]/60 hover:text-[var(--c-fda4af)] text-[10px] text-[var(--c-c8d0df)] disabled:opacity-40 flex items-center justify-center gap-1"
         >
           <Trash2 className="w-2.5 h-2.5" />
           Del
@@ -312,22 +312,22 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
 
       {/* Trim In / Out Loop Range & Per-Frame Pivot Nudge */}
       <div className="grid grid-cols-2 gap-2 text-[10px]">
-        <div className="bg-[#14171F] border border-[#232834] rounded px-2 py-1.5 space-y-1">
-          <div className="flex items-center justify-between text-[#9BA3B4]">
+        <div className="bg-[var(--c-14171f)] border border-[var(--c-232834)] rounded px-2 py-1.5 space-y-1">
+          <div className="flex items-center justify-between text-[var(--c-9ba3b4)]">
             <span>Loop Range</span>
             <button
               type="button"
               onClick={handleApplyTrimRange}
               disabled={effectiveIn === 0 && effectiveOut === frameOps.length - 1}
               title="Cut sequence down to selected In–Out range"
-              className="inline-flex items-center gap-0.5 text-[#FB923C] hover:text-white disabled:opacity-35"
+              className="inline-flex items-center gap-0.5 text-[var(--c-fb923c)] hover:text-[var(--ink-hi)] disabled:opacity-35"
             >
               <Scissors className="w-2.5 h-2.5" />
               Cut
             </button>
           </div>
           <div className="flex items-center gap-1">
-            <span className="text-[#6F7889]">In</span>
+            <span className="text-[var(--c-6f7889)]">In</span>
             <input
               type="number"
               min={1}
@@ -339,9 +339,9 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
                   trimOut
                 )
               }
-              className="w-11 h-5 px-1 rounded bg-[#0F1218] border border-[#252B37] font-mono text-[#E6EAF2]"
+              className="w-11 h-5 px-1 rounded bg-[var(--c-0f1218)] border border-[var(--c-252b37)] font-mono text-[var(--c-e6eaf2)]"
             />
-            <span className="text-[#6F7889]">Out</span>
+            <span className="text-[var(--c-6f7889)]">Out</span>
             <input
               type="number"
               min={effectiveIn + 1}
@@ -351,14 +351,14 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
                 const v = Math.max(effectiveIn, Math.min(frameOps.length - 1, Number(e.target.value) - 1));
                 onChangeTrimRange(effectiveIn, v === frameOps.length - 1 ? -1 : v);
               }}
-              className="w-11 h-5 px-1 rounded bg-[#0F1218] border border-[#252B37] font-mono text-[#E6EAF2]"
+              className="w-11 h-5 px-1 rounded bg-[var(--c-0f1218)] border border-[var(--c-252b37)] font-mono text-[var(--c-e6eaf2)]"
             />
           </div>
         </div>
 
         {/* Per-Frame Pivot Offset */}
-        <div className="bg-[#14171F] border border-[#232834] rounded px-2 py-1.5 space-y-1">
-          <div className="flex items-center justify-between text-[#9BA3B4]">
+        <div className="bg-[var(--c-14171f)] border border-[var(--c-232834)] rounded px-2 py-1.5 space-y-1">
+          <div className="flex items-center justify-between text-[var(--c-9ba3b4)]">
             <span className="inline-flex items-center gap-1">
               <Move className="w-2.5 h-2.5" />
               Frame Pivot
@@ -373,42 +373,42 @@ export const FrameTimelineEditor: React.FC<FrameTimelineEditorProps> = ({
                   onChangeFrameOps(next, `Reset frame #${currentFrameIndex + 1} pivot`);
                 }}
                 title="Reset frame pivot offset"
-                className="text-[#7E8799] hover:text-white"
+                className="text-[var(--c-7e8799)] hover:text-[var(--ink-hi)]"
               >
                 <RotateCcw className="w-2.5 h-2.5" />
               </button>
             )}
           </div>
-          <div className="flex items-center gap-1 font-mono text-[#D0D7E3]">
+          <div className="flex items-center gap-1 font-mono text-[var(--c-d0d7e3)]">
             <button
               type="button"
               onClick={() => handleOffsetChange('offsetX', -2)}
-              className="px-1 rounded bg-[#0F1218] border border-[#252B37] hover:text-white"
+              className="px-1 rounded bg-[var(--c-0f1218)] border border-[var(--c-252b37)] hover:text-[var(--ink-hi)]"
             >
               -X
             </button>
             <button
               type="button"
               onClick={() => handleOffsetChange('offsetX', 2)}
-              className="px-1 rounded bg-[#0F1218] border border-[#252B37] hover:text-white"
+              className="px-1 rounded bg-[var(--c-0f1218)] border border-[var(--c-252b37)] hover:text-[var(--ink-hi)]"
             >
               +X
             </button>
             <button
               type="button"
               onClick={() => handleOffsetChange('offsetY', -2)}
-              className="px-1 rounded bg-[#0F1218] border border-[#252B37] hover:text-white"
+              className="px-1 rounded bg-[var(--c-0f1218)] border border-[var(--c-252b37)] hover:text-[var(--ink-hi)]"
             >
               -Y
             </button>
             <button
               type="button"
               onClick={() => handleOffsetChange('offsetY', 2)}
-              className="px-1 rounded bg-[#0F1218] border border-[#252B37] hover:text-white"
+              className="px-1 rounded bg-[var(--c-0f1218)] border border-[var(--c-252b37)] hover:text-[var(--ink-hi)]"
             >
               +Y
             </button>
-            <span className="text-[9px] text-[#7E8799] ml-auto">
+            <span className="text-[9px] text-[var(--c-7e8799)] ml-auto">
               {activeOp ? `${activeOp.offsetX},${activeOp.offsetY}` : '0,0'}
             </span>
           </div>

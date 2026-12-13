@@ -95,12 +95,12 @@ export function ColorPopover({ value, onApply, onReset, onClose, style }: Props)
       ref={boxRef}
       role="dialog"
       aria-label="Custom background color"
-      style={{ width: 244, boxSizing: 'border-box', padding: 12, borderRadius: 12, background: '#171B24', border: '1px solid rgba(255,255,255,.18)', boxShadow: '0 12px 32px rgba(0,0,0,.55)', display: 'flex', flexDirection: 'column', gap: 10, zIndex: 8, ...style }}
+      style={{ width: 244, boxSizing: 'border-box', padding: 12, borderRadius: 12, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.18)', boxShadow: '0 12px 32px rgba(0,0,0,.55)', display: 'flex', flexDirection: 'column', gap: 10, zIndex: 8, ...style }}
     >
       <div style={{ fontWeight: 700, fontSize: 13 }}>Custom background color</div>
       <div
         onPointerDown={(e) => drag(e.currentTarget, e, (x, y) => setHsv(([h]) => [h, x, 1 - y]))}
-        style={{ position: 'relative', height: 112, borderRadius: 8, background: `linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(${hsv[0]},100%,50%))`, border: '1px solid rgba(255,255,255,.2)', cursor: 'crosshair', touchAction: 'none' }}
+        style={{ position: 'relative', height: 112, borderRadius: 8, background: `linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(${hsv[0]},100%,50%))`, border: '1px solid rgba(var(--ov),.2)', cursor: 'crosshair', touchAction: 'none' }}
       >
         <span style={{ position: 'absolute', left: `${hsv[1] * 100}%`, top: `${(1 - hsv[2]) * 100}%`, width: 14, height: 14, margin: '-7px 0 0 -7px', borderRadius: '50%', border: '2px solid #fff', boxShadow: '0 0 0 1px rgba(0,0,0,.5)', boxSizing: 'border-box', pointerEvents: 'none' }} />
       </div>
@@ -111,8 +111,8 @@ export function ColorPopover({ value, onApply, onReset, onClose, style }: Props)
         <span style={{ position: 'absolute', left: `${(hsv[0] / 360) * 100}%`, top: -2, width: 16, height: 16, marginLeft: -8, borderRadius: '50%', border: '2px solid #fff', background: hex, boxSizing: 'border-box', pointerEvents: 'none' }} />
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ width: 28, height: 28, boxSizing: 'border-box', borderRadius: 6, background: hex, border: '1px solid rgba(255,255,255,.3)' }} />
-        <span style={{ fontSize: 12, color: '#94A3B8' }}>HEX</span>
+        <span style={{ width: 28, height: 28, boxSizing: 'border-box', borderRadius: 6, background: hex, border: '1px solid rgba(var(--ov),.3)' }} />
+        <span style={{ fontSize: 12, color: 'var(--c-94a3b8)' }}>HEX</span>
         <input
           type="text"
           value={hexDraft}
@@ -123,25 +123,25 @@ export function ColorPopover({ value, onApply, onReset, onClose, style }: Props)
             const full = v.startsWith('#') ? v : `#${v}`;
             if (/^#[0-9a-f]{6}$/i.test(full)) setHsv(hexToHsv(full));
           }}
-          style={{ flex: 1, minWidth: 0, height: 28, boxSizing: 'border-box', padding: '0 8px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.14)', borderRadius: 6, color: '#F1F5F9', fontFamily: mono, fontSize: 12, outline: 'none' }}
+          style={{ flex: 1, minWidth: 0, height: 28, boxSizing: 'border-box', padding: '0 8px', background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.14)', borderRadius: 6, color: 'var(--c-f1f5f9)', fontFamily: mono, fontSize: 12, outline: 'none' }}
         />
       </div>
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#94A3B8', marginBottom: 6 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--c-94a3b8)', marginBottom: 6 }}>
           <span>Opacity</span>
-          <span style={{ fontFamily: mono, color: '#E2E8F0' }}>{Math.round(alpha * 100)}%</span>
+          <span style={{ fontFamily: mono, color: 'var(--c-e2e8f0)' }}>{Math.round(alpha * 100)}%</span>
         </div>
         <div
           onPointerDown={(e) => drag(e.currentTarget, e, (x) => setAlpha(Math.round(x * 100) / 100))}
-          style={{ height: 6, borderRadius: 3, backgroundColor: '#1B1F28', backgroundImage: 'conic-gradient(#3A4150 25%,#1B1F28 0 50%,#3A4150 0 75%,#1B1F28 0)', backgroundSize: '8px 8px', position: 'relative', cursor: 'pointer', touchAction: 'none' }}
+          style={{ height: 6, borderRadius: 3, backgroundColor: 'var(--c-1b1f28)', backgroundImage: 'conic-gradient(var(--c-3a4150) 25%,var(--c-1b1f28) 0 50%,var(--c-3a4150) 0 75%,var(--c-1b1f28) 0)', backgroundSize: '8px 8px', position: 'relative', cursor: 'pointer', touchAction: 'none' }}
         >
           <div style={{ position: 'absolute', inset: 0, borderRadius: 3, background: `linear-gradient(90deg,${hex}00,${hex})` }} />
           <span style={{ position: 'absolute', left: `calc(${alpha * 100}% - 8px)`, top: -5, width: 16, height: 16, boxSizing: 'border-box', borderRadius: '50%', border: '2px solid #fff', background: hex, pointerEvents: 'none' }} />
         </div>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <span style={{ fontSize: 11, color: '#94A3B8', marginRight: 4 }}>Recent</span>
-        {recent.length === 0 && <span style={{ fontSize: 11, color: '#64748B' }}>none yet</span>}
+        <span style={{ fontSize: 11, color: 'var(--c-94a3b8)', marginRight: 4 }}>Recent</span>
+        {recent.length === 0 && <span style={{ fontSize: 11, color: 'var(--c-64748b)' }}>none yet</span>}
         {recent.map((c) => (
           <button key={c} type="button" title={c} aria-label={`Recent colour ${c}`} onClick={() => setHsv(hexToHsv(c))} className="lib-swatch" style={{ width: 20, height: 20, padding: 0, borderRadius: 5, background: c, border: '1px solid rgba(255,255,255,.25)' }} />
         ))}
@@ -154,11 +154,11 @@ export function ColorPopover({ value, onApply, onReset, onClose, style }: Props)
             onApply(result);
           }}
           className="lib-btn lib-btn-primary"
-          style={{ flex: 1, height: 30, background: '#F97316', border: 0, borderRadius: 7, color: '#0B0D11', fontSize: 12, fontWeight: 700 }}
+          style={{ flex: 1, height: 30, background: 'var(--c-f97316)', border: 0, borderRadius: 7, color: '#FFFFFF', fontSize: 12, fontWeight: 700 }}
         >
           Apply
         </button>
-        <button type="button" onClick={onReset} className="lib-btn" style={{ height: 30, padding: '0 12px', background: 'transparent', border: '1px solid rgba(255,255,255,.18)', borderRadius: 7, color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}>
+        <button type="button" onClick={onReset} className="lib-btn" style={{ height: 30, padding: '0 12px', background: 'transparent', border: '1px solid rgba(var(--ov),.18)', borderRadius: 7, color: 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600 }}>
           Reset
         </button>
       </div>

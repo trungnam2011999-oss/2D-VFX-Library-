@@ -147,10 +147,10 @@ function SeqCardImpl({
         boxSizing: 'border-box',
         borderRadius: 12,
         overflow: 'hidden',
-        background: '#11141B',
+        background: 'var(--c-11141b)',
         cursor: 'pointer',
-        border: `1px solid ${selected ? '#F97316' : 'rgba(255,255,255,.08)'}`,
-        boxShadow: selected && !compact ? '0 0 0 1px rgba(249,115,22,.6), 0 8px 24px rgba(249,115,22,.18)' : 'none',
+        border: `1px solid ${selected ? 'var(--c-f97316)' : 'rgba(var(--ov),.08)'}`,
+        boxShadow: selected && !compact ? '0 0 0 1px rgba(var(--acc),.6), 0 8px 24px rgba(var(--acc),.18)' : 'none',
         alignSelf: compact ? 'flex-start' : undefined,
         position: 'relative',
       }}
@@ -161,7 +161,7 @@ function SeqCardImpl({
         style={{
           position: 'relative',
           height: compact ? 84 : Math.round((w * 104) / 168),
-          backgroundColor: '#0B0D11',
+          backgroundColor: 'var(--stage)',
           ...(compact
             ? { backgroundImage: 'conic-gradient(rgba(255,255,255,.05) 25%, transparent 0 50%, rgba(255,255,255,.05) 0 75%, transparent 0)', backgroundSize: '16px 16px' }
             : null),
@@ -173,17 +173,17 @@ function SeqCardImpl({
         {urls.length > 0 ? (
           <img ref={imgRef} src={urls[0]} alt="" draggable={false} onLoad={(e) => !dim && setDim({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} style={compact ? { maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' } : { width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
         ) : failed ? (
-          <span style={{ fontSize: 11, color: '#475569' }}>Cannot read file</span>
+          <span style={{ fontSize: 11, color: 'var(--c-475569)' }}>Cannot read file</span>
         ) : null}
         {onCheck && <CardCheck id={id} checked={checked} onCheck={onCheck} />}
         {!isSingle && (
-          <span style={{ position: 'absolute', ...(compact ? { left: 6 } : { right: 6 }), top: 6, padding: '2px 6px', borderRadius: 5, background: compact ? 'rgba(249,115,22,.9)' : 'rgba(249,115,22,.92)', color: '#0B0D11', fontFamily: mono, fontSize: 11, fontWeight: 600 }}>
+          <span style={{ position: 'absolute', ...(compact ? { left: 6 } : { right: 6 }), top: 6, padding: '2px 6px', borderRadius: 5, background: compact ? 'rgba(var(--acc),.9)' : 'rgba(var(--acc),.92)', color: 'var(--c-0b0d11)', fontFamily: mono, fontSize: 11, fontWeight: 600 }}>
             SEQ {seq.frames.length}f
           </span>
         )}
         {!isSingle && compact && (
           <span style={{ position: 'absolute', right: 6, bottom: 6, display: 'flex', alignItems: 'center', gap: 4, padding: '1px 6px', borderRadius: 4, background: 'rgba(0,0,0,.65)', color: '#CBD5E1', fontSize: 11 }}>
-            <svg width="8" height="8" viewBox="0 0 24 24" fill="#4ADE80" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg>
+            <svg width="8" height="8" viewBox="0 0 24 24" fill="var(--c-4ade80)" aria-hidden="true"><path d="M6 4l14 8-14 8z" /></svg>
             loop
           </span>
         )}
@@ -196,7 +196,7 @@ function SeqCardImpl({
       {compact ? (
         <div style={{ padding: '6px 9px 7px' }}>
           <div style={{ fontWeight: 600, fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{name}</div>
-          <div style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <div style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {isSingle
               ? dim ? `${dim.w}×${dim.h}` : 'image'
               : `${seq.frames.length} f${dim ? ` · ${dim.w === dim.h ? `${dim.w}²` : `${dim.w}×${dim.h}`}` : ''}`}
@@ -215,7 +215,7 @@ function SeqCardImpl({
         ) : (
           <div style={{ fontWeight: 600, fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{name}</div>
         )}
-        <div style={{ marginTop: 2, fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <div style={{ marginTop: 2, fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {isSingle ? 'image' : `PNG seq · ${seq.frames.length} frame`}
         </div>
       </div>

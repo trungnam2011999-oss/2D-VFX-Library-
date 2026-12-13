@@ -34,8 +34,8 @@ export default function AnimationLibraryApp({
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '0 24px',
-          background: '#0E1117',
-          borderBottom: '1px solid rgba(255,255,255,.08)',
+          background: 'var(--c-0e1117)',
+          borderBottom: '1px solid rgba(var(--ov),.08)',
         }}
       >
         <div style={{ display: 'flex', gap: 6 }}>
@@ -52,9 +52,9 @@ export default function AnimationLibraryApp({
                   gap: 8,
                   padding: '7px 14px',
                   borderRadius: 8,
-                  background: on ? 'rgba(249,115,22,.15)' : 'transparent',
-                  border: `1px solid ${on ? 'rgba(249,115,22,.5)' : 'transparent'}`,
-                  color: on ? '#FED7AA' : '#94A3B8',
+                  background: on ? 'rgba(var(--acc),.15)' : 'transparent',
+                  border: `1px solid ${on ? 'rgba(var(--acc),.5)' : 'transparent'}`,
+                  color: on ? 'var(--c-fed7aa)' : 'var(--c-94a3b8)',
                   fontSize: 13,
                   fontWeight: on ? 700 : 600,
                 }}

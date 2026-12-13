@@ -176,8 +176,8 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
     padding: '4px 10px',
     borderRadius: 6,
     border: 0,
-    background: on ? 'rgba(249,115,22,.2)' : 'transparent',
-    color: on ? '#FED7AA' : '#94A3B8',
+    background: on ? 'rgba(var(--acc),.2)' : 'transparent',
+    color: on ? 'var(--c-fed7aa)' : 'var(--c-94a3b8)',
     fontSize: 12,
     fontWeight: on ? 700 : 600,
   });
@@ -187,15 +187,15 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
     gap: 5,
     padding: '4px 9px',
     borderRadius: 7,
-    background: on ? 'rgba(249,115,22,.2)' : '#171B24',
-    border: `1px solid ${on ? '#F97316' : 'rgba(255,255,255,.12)'}`,
-    color: on ? '#FED7AA' : '#F1F5F9',
+    background: on ? 'rgba(var(--acc),.2)' : 'var(--c-171b24)',
+    border: `1px solid ${on ? 'var(--c-f97316)' : 'rgba(var(--ov),.12)'}`,
+    color: on ? 'var(--c-fed7aa)' : 'var(--c-f1f5f9)',
     fontSize: 12,
     fontWeight: 600,
   });
 
   return (
-    <div style={{ borderTop: '1px solid rgba(255,255,255,.08)', paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <div style={{ borderTop: '1px solid rgba(var(--ov),.08)', paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
       {/* Header Row */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 13 }}>
@@ -207,8 +207,8 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
             className="lib-btn"
             style={
               value.enabled
-                ? { padding: '2px 8px', borderRadius: 6, background: 'rgba(74,222,128,.15)', border: '1px solid rgba(74,222,128,.4)', color: '#86EFAC', fontSize: 11, fontWeight: 700 }
-                : { padding: '2px 8px', borderRadius: 6, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', color: '#94A3B8', fontSize: 11, fontWeight: 700 }
+                ? { padding: '2px 8px', borderRadius: 6, background: 'rgba(74,222,128,.15)', border: '1px solid rgba(74,222,128,.4)', color: 'var(--c-86efac)', fontSize: 11, fontWeight: 700 }
+                : { padding: '2px 8px', borderRadius: 6, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', color: 'var(--c-94a3b8)', fontSize: 11, fontWeight: 700 }
             }
           >
             {value.enabled ? 'ON' : 'OFF'}
@@ -235,8 +235,8 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
 
       {/* Remap Source Channel Selector */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: 12, color: '#94A3B8' }}>Map Channel</span>
-        <div style={{ display: 'flex', padding: 3, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
+        <span style={{ fontSize: 12, color: 'var(--c-94a3b8)' }}>Map Channel</span>
+        <div style={{ display: 'flex', padding: 3, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8 }}>
           {CHANNEL_OPTIONS.map((ch) => (
             <button
               key={ch.id}
@@ -259,7 +259,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
             onClick={() => handleApplyPreset(preset.stops)}
             title={`Apply ${preset.label} gradient preset`}
             className="lib-btn"
-            style={{ display: 'flex', alignItems: 'center', gap: 6, height: 26, padding: '0 9px', borderRadius: 7, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600, color: '#E2E8F0' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 6, height: 26, padding: '0 9px', borderRadius: 7, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', fontSize: 12, fontWeight: 600, color: 'var(--c-e2e8f0)' }}
           >
             <span className="preserve-true-color" style={{ width: 22, height: 9, borderRadius: 3, background: stopsToCssGradient(preset.stops) }} />
             {preset.label}
@@ -278,7 +278,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
         onClick={handleBarClick}
         title="Click anywhere on the ramp to add a color stop; drag handles to reposition"
         className="preserve-true-color"
-        style={{ position: 'relative', height: 18, borderRadius: 6, background: gradientCss, border: '1px solid rgba(255,255,255,.2)', cursor: 'crosshair', userSelect: 'none' }}
+        style={{ position: 'relative', height: 18, borderRadius: 6, background: gradientCss, border: '1px solid rgba(var(--ov),.2)', cursor: 'crosshair', userSelect: 'none' }}
       >
         {sortedStops.map((stop) => {
           const isSelected = stopEditorOpen && activeStop?.id === stop.id;
@@ -305,7 +305,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
                 setStopEditorOpen(true);
               }}
               title={`Stop ${stop.position}% (${stop.color}) — drag to move`}
-              style={{ position: 'absolute', left: `calc(${stop.position}% - ${stop.position / 10}px)`, top: -3, width: 10, height: 22, padding: 0, borderRadius: 3, background: stop.color, border: '2px solid #fff', boxShadow: isSelected ? '0 0 0 2px #F97316' : 'none', cursor: 'ew-resize', zIndex: isSelected ? 2 : 1 }}
+              style={{ position: 'absolute', left: `calc(${stop.position}% - ${stop.position / 10}px)`, top: -3, width: 10, height: 22, padding: 0, borderRadius: 3, background: stop.color, border: '2px solid #fff', boxShadow: isSelected ? '0 0 0 2px var(--c-f97316)' : 'none', cursor: 'ew-resize', zIndex: isSelected ? 2 : 1 }}
             />
           );
         })}
@@ -313,8 +313,8 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
 
       {/* Active Stop Editor */}
       {activeStop && stopEditorOpen && (
-        <div className="flex items-center gap-2 bg-[#14171F] border border-[#232834] rounded-md px-2 py-1.5">
-          <label className="relative w-6 h-6 rounded border border-[#323A4A] overflow-hidden shrink-0 cursor-pointer preserve-true-color">
+        <div className="flex items-center gap-2 bg-[var(--c-14171f)] border border-[var(--c-232834)] rounded-md px-2 py-1.5">
+          <label className="relative w-6 h-6 rounded border border-[var(--c-323a4a)] overflow-hidden shrink-0 cursor-pointer preserve-true-color">
             <input
               type="color"
               value={activeStop.color}
@@ -327,21 +327,21 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
             />
           </label>
 
-          <span className="text-[11px] font-mono text-[#D0D7E3] uppercase w-16 shrink-0">
+          <span className="text-[11px] font-mono text-[var(--c-d0d7e3)] uppercase w-16 shrink-0">
             {activeStop.color}
           </span>
 
           <div className="flex items-center gap-1 flex-1 min-w-0">
-            <span className="text-[10px] text-[#7E8799]">Pos</span>
+            <span className="text-[10px] text-[var(--c-7e8799)]">Pos</span>
             <input
               type="number"
               min={0}
               max={100}
               value={activeStop.position}
               onChange={(e) => handleStopPositionChange(Number(e.target.value))}
-              className="w-12 h-6 px-1.5 rounded bg-[#0F1218] border border-[#252B37] text-[11px] font-mono text-[#E6EAF2] focus:outline-none focus:border-[#F97316]"
+              className="w-12 h-6 px-1.5 rounded bg-[var(--c-0f1218)] border border-[var(--c-252b37)] text-[11px] font-mono text-[var(--c-e6eaf2)] focus:outline-none focus:border-[var(--c-f97316)]"
             />
-            <span className="text-[10px] text-[#7E8799]">%</span>
+            <span className="text-[10px] text-[var(--c-7e8799)]">%</span>
           </div>
 
           <button
@@ -357,7 +357,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
               setSelectedStopId(newStop.id);
             }}
             title="Add new gradient stop"
-            className="p-1 rounded text-[#9BA3B4] hover:text-white hover:bg-[#222836]"
+            className="p-1 rounded text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-222836)]"
           >
             <Plus className="w-3.5 h-3.5" />
           </button>
@@ -367,7 +367,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
             onClick={handleDeleteActiveStop}
             disabled={value.stops.length <= 2}
             title="Remove selected stop (min 2 stops)"
-            className="p-1 rounded text-[#9BA3B4] hover:text-rose-400 hover:bg-rose-500/10 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="p-1 rounded text-[var(--c-9ba3b4)] hover:text-[var(--c-fb7185)] hover:bg-[var(--c-f43f5e)]/10 disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>

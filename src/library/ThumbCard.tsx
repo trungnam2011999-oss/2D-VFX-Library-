@@ -109,13 +109,13 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
         boxSizing: 'border-box',
         borderRadius: 12,
         overflow: 'hidden',
-        background: '#11141B',
+        background: 'var(--c-11141b)',
         cursor: 'pointer',
-        border: `1px solid ${selected ? '#F97316' : 'rgba(255,255,255,.08)'}`,
-        boxShadow: selected ? '0 0 0 1px rgba(249,115,22,.6), 0 8px 24px rgba(249,115,22,.18)' : 'none',
+        border: `1px solid ${selected ? 'var(--c-f97316)' : 'rgba(var(--ov),.08)'}`,
+        boxShadow: selected ? '0 0 0 1px rgba(var(--acc),.6), 0 8px 24px rgba(var(--acc),.18)' : 'none',
       }}
     >
-      <div ref={boxRef} style={{ position: 'relative', height: Math.round((width * 104) / 168), background: '#0B0D11', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div ref={boxRef} style={{ position: 'relative', height: Math.round((width * 104) / 168), background: 'var(--stage)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {url ? (
           <video
             ref={videoRef}
@@ -128,11 +128,11 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
             style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
           />
         ) : (
-          <span style={{ fontSize: 11, color: '#475569' }}>{failed ? 'Cannot read file' : '…'}</span>
+          <span style={{ fontSize: 11, color: 'var(--c-475569)' }}>{failed ? 'Cannot read file' : '…'}</span>
         )}
         {onCheck && <CardCheck id={item.id} checked={checked} onCheck={onCheck} />}
         {stale && (
-          <span title="The spine file changed after this thumbnail was rendered (right-click › Re-render thumbnail)" style={{ position: 'absolute', left: onCheck ? 36 : 6, top: 6, padding: '2px 7px', borderRadius: 5, background: 'rgba(245,158,11,.2)', border: '1px solid rgba(245,158,11,.45)', color: '#FCD34D', fontSize: 11, fontWeight: 600 }}>
+          <span title="The spine file changed after this thumbnail was rendered (right-click › Re-render thumbnail)" style={{ position: 'absolute', left: onCheck ? 36 : 6, top: 6, padding: '2px 7px', borderRadius: 5, background: 'rgba(245,158,11,.2)', border: '1px solid rgba(245,158,11,.45)', color: 'var(--c-fcd34d)', fontSize: 11, fontWeight: 600 }}>
             Needs re-render
           </span>
         )}
@@ -142,7 +142,7 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
       </div>
       <div style={{ padding: '8px 10px 9px' }}>
         <CardTitle value={label} editing={editing} onStart={() => onStartRename(item.id)} onCommit={(n) => onCommitRename(item.id, n)} onCancel={onCancelRename} />
-        <div style={{ marginTop: 2, fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <div style={{ marginTop: 2, fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {item.entry.animation} · {item.entry.skin}
         </div>
       </div>

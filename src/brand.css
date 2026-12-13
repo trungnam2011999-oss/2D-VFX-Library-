@@ -1,0 +1,44 @@
+/* FXStack brand: named tokens for new UI pieces (the old colours are mapped in theme.css). */
+:root, [data-theme=dark] {
+  --fx-bg: #0F141C;
+  --fx-surface: #161C26;
+  --fx-soft: #1C2330;
+  --fx-line: #262F3D;
+  --fx-ink: #E6EBF3;
+  --fx-ink2: #9CA8BA;
+  --fx-blue: #2E6AFF;
+  --fx-blue-word: #6A94FF;
+  --fx-blue50: rgba(46, 106, 255, .16);
+  --fx-shadow-s: 0 1px 3px rgba(0, 0, 0, .45);
+}
+[data-theme=light] {
+  --fx-bg: #F2F5F9;
+  --fx-surface: #FFFFFF;
+  --fx-soft: #F5F7FA;
+  --fx-line: #E3E8EF;
+  --fx-ink: #1B2230;
+  --fx-ink2: #5E6A7A;
+  --fx-blue: #1557FF;
+  --fx-blue-word: #1557FF;
+  --fx-blue50: #EAF0FF;
+  --fx-shadow-s: 0 2px 6px rgba(28, 58, 120, .08);
+}
+
+::selection { background: rgba(var(--acc), .3); }
+
+.fx-header { background: var(--fx-surface); border-bottom: 1px solid var(--fx-line); }
+.fx-word { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: -.01em; color: var(--fx-ink); }
+.fx-word em { font-style: normal; color: var(--fx-blue-word); }
+
+.fx-seg { display: flex; gap: 2px; padding: 3px; border-radius: 7px; background: var(--fx-soft); border: 1px solid var(--fx-line); }
+.fx-seg button { padding: 6px 16px; border-radius: 5px; font-size: 13px; font-weight: 500; color: var(--fx-ink2); white-space: nowrap; transition: background-color .15s, color .15s; }
+.fx-seg button:hover { color: var(--fx-ink); }
+.fx-seg button[aria-pressed=true] { background: var(--fx-surface); color: var(--fx-ink); box-shadow: var(--fx-shadow-s); }
+[data-theme=dark] .fx-seg button[aria-pressed=true] { background: #262F3D; }
+
+.fx-iconbtn { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 7px; border: 1px solid var(--fx-line); background: var(--fx-surface); color: var(--fx-ink2); transition: color .15s, border-color .15s; }
+.fx-iconbtn:hover { color: var(--fx-ink); border-color: var(--fx-blue); }
+
+/* colours change smoothly when the theme switches */
+html.fx-theme-anim, html.fx-theme-anim * { transition: background-color .2s, border-color .2s, color .2s !important; }
+@media (prefers-reduced-motion: reduce) { html.fx-theme-anim, html.fx-theme-anim * { transition: none !important; } }

@@ -177,14 +177,14 @@ export function SeqEditor({ seq, root, isActive, existingNames, onChanged, onClo
   };
 
   return (
-    <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column', position: 'relative', background: '#11141B', color: '#F1F5F9' }}>
+    <div style={{ flex: 1, minWidth: 0, minHeight: 0, display: 'flex', flexDirection: 'column', position: 'relative', background: 'var(--c-11141b)', color: 'var(--c-f1f5f9)' }}>
       {split ? (
         <>
-          <div style={{ height: 48, flex: 'none', boxSizing: 'content-box', display: 'flex', alignItems: 'center', gap: 4, padding: '0 14px 0 18px', borderBottom: '1px solid rgba(255,255,255,.08)' }}>
+          <div style={{ height: 48, flex: 'none', boxSizing: 'content-box', display: 'flex', alignItems: 'center', gap: 4, padding: '0 14px 0 18px', borderBottom: '1px solid rgba(var(--ov),.08)' }}>
             <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 15 }}>Edit</span>
-            <span title="Tools & VFX Optimization" style={{ fontSize: 11, color: '#94A3B8', marginLeft: 6 }}>Tools</span>
+            <span title="Tools & VFX Optimization" style={{ fontSize: 11, color: 'var(--c-94a3b8)', marginLeft: 6 }}>Tools</span>
             {edited && (
-              <span title="Edited" style={{ fontSize: 11, fontWeight: 600, color: '#FCD34D', marginLeft: 6, padding: '1px 6px', borderRadius: 5, background: 'rgba(245,158,11,.15)', border: '1px solid rgba(245,158,11,.4)' }}>Edited</span>
+              <span title="Edited" style={{ fontSize: 11, fontWeight: 600, color: 'var(--c-fcd34d)', marginLeft: 6, padding: '1px 6px', borderRadius: 5, background: 'rgba(245,158,11,.15)', border: '1px solid rgba(245,158,11,.4)' }}>Edited</span>
             )}
             <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 2 }}>
               {(
@@ -194,22 +194,22 @@ export function SeqEditor({ seq, root, isActive, existingNames, onChanged, onClo
                   ['Edit history', History, () => actionsRef.current?.toggleHistory(), false],
                 ] as const
               ).map(([title, Icon, run, disabled]) => (
-                <button key={title} type="button" title={title} aria-label={title} disabled={disabled} onClick={run} className="lib-btn" style={{ display: 'flex', padding: 6, background: 'transparent', border: 0, borderRadius: 6, color: '#94A3B8', opacity: disabled ? 0.45 : 1 }}>
+                <button key={title} type="button" title={title} aria-label={title} disabled={disabled} onClick={run} className="lib-btn" style={{ display: 'flex', padding: 6, background: 'transparent', border: 0, borderRadius: 6, color: 'var(--c-94a3b8)', opacity: disabled ? 0.45 : 1 }}>
                   <Icon style={{ width: 15, height: 15 }} />
                 </button>
               ))}
-              <button type="button" title="Reset all colour, trim, size and timeline edits" onClick={() => actionsRef.current?.reset()} className="lib-btn" style={{ marginLeft: 4, padding: '5px 9px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 6, color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}>
+              <button type="button" title="Reset all colour, trim, size and timeline edits" onClick={() => actionsRef.current?.reset()} className="lib-btn" style={{ marginLeft: 4, padding: '5px 9px', background: 'transparent', border: '1px solid rgba(var(--ov),.14)', borderRadius: 6, color: 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600 }}>
                 Reset
               </button>
             </span>
           </div>
-          <div style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 10, margin: '12px 18px 0', padding: 8, borderRadius: 10, background: '#171B24', border: '1px solid rgba(249,115,22,.5)' }}>
-            <div style={{ width: 48, height: 36, flex: 'none', borderRadius: 6, background: '#0B0D11', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+          <div style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 10, margin: '12px 18px 0', padding: 8, borderRadius: 10, background: 'var(--c-171b24)', border: '1px solid rgba(var(--acc),.5)' }}>
+            <div style={{ width: 48, height: 36, flex: 'none', borderRadius: 6, background: 'var(--c-0b0d11)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               {thumb && <img src={thumb.url} alt="" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />}
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
               <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{seq.name}</div>
-              <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: "'JetBrains Mono', monospace", whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div style={{ fontSize: 11, color: 'var(--c-94a3b8)', fontFamily: "'JetBrains Mono', monospace", whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {seq.frames.length > 1 ? 'Sequence' : 'Image'} · {seq.frames.length} frame{seq.frames.length > 1 ? 's' : ''}
                 {thumb ? ` · ${thumb.w}×${thumb.h}` : ''}
               </div>
@@ -217,13 +217,13 @@ export function SeqEditor({ seq, root, isActive, existingNames, onChanged, onClo
           </div>
         </>
       ) : (
-      <div style={{ height: 60, flex: 'none', boxSizing: 'border-box', padding: '0 18px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: '1px solid rgba(255,255,255,.08)' }}>
+      <div style={{ height: 60, flex: 'none', boxSizing: 'border-box', padding: '0 18px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: '1px solid rgba(var(--ov),.08)' }}>
         <span style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 16 }}>Edit</span>
-        <span title={seq.relativePath} style={{ flex: 1, minWidth: 0, fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <span title={seq.relativePath} style={{ flex: 1, minWidth: 0, fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {seq.name}
         </span>
         {edited && (
-          <span title="This sequence has unsaved edits" style={{ padding: '2px 8px', borderRadius: 6, background: 'rgba(245,158,11,.18)', border: '1px solid rgba(245,158,11,.45)', color: '#FCD34D', fontSize: 11, fontWeight: 700 }}>
+          <span title="This sequence has unsaved edits" style={{ padding: '2px 8px', borderRadius: 6, background: 'rgba(245,158,11,.18)', border: '1px solid rgba(245,158,11,.45)', color: 'var(--c-fcd34d)', fontSize: 11, fontWeight: 700 }}>
             Edited
           </span>
         )}
@@ -233,13 +233,13 @@ export function SeqEditor({ seq, root, isActive, existingNames, onChanged, onClo
           aria-label="Close Edit"
           title="Close Edit (preview goes back to full width)"
           className="lib-btn"
-          style={{ display: 'flex', padding: 6, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0' }}
+          style={{ display: 'flex', padding: 6, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', borderRadius: 8, color: 'var(--c-e2e8f0)' }}
         >
           <X style={{ width: 14, height: 14 }} />
         </button>
       </div>
       )}
-      <div role="tablist" style={{ flex: 'none', display: 'flex', alignItems: 'center', padding: '0 10px', marginTop: split ? 10 : 0, borderBottom: '1px solid rgba(255,255,255,.08)' }}>
+      <div role="tablist" style={{ flex: 'none', display: 'flex', alignItems: 'center', padding: '0 10px', marginTop: split ? 10 : 0, borderBottom: '1px solid rgba(var(--ov),.08)' }}>
         {TABS.map((t) => {
           const on = tab === t.id;
           return (
@@ -250,7 +250,7 @@ export function SeqEditor({ seq, root, isActive, existingNames, onChanged, onClo
               aria-selected={on}
               onClick={() => setTab(t.id)}
               className="lib-tab"
-              style={{ flex: 1, textAlign: 'center', padding: split ? '11px 0' : '10px 0', fontSize: 13, fontWeight: on ? 700 : 600, color: on ? '#fff' : '#94A3B8', background: 'transparent', border: 0, borderBottom: `2px solid ${on ? '#F97316' : 'transparent'}` }}
+              style={{ flex: 1, textAlign: 'center', padding: split ? '11px 0' : '10px 0', fontSize: 13, fontWeight: on ? 700 : 600, color: on ? 'var(--ink-hi)' : 'var(--c-94a3b8)', background: 'transparent', border: 0, borderBottom: `2px solid ${on ? 'var(--c-f97316)' : 'transparent'}` }}
             >
               {t.label}
             </button>
@@ -258,7 +258,7 @@ export function SeqEditor({ seq, root, isActive, existingNames, onChanged, onClo
         })}
       </div>
       {error && (
-        <div className="px-3 py-1.5 text-xs text-red-300 bg-red-500/10 flex gap-2">
+        <div className="px-3 py-1.5 text-xs text-[var(--c-fca5a5)] bg-[var(--c-ef4444)]/10 flex gap-2">
           <span className="flex-1">{error}</span>
           <button type="button" onClick={() => setError(null)}>
             ×

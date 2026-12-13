@@ -32,6 +32,7 @@ import {
 } from './components/FolderExplorerSidebar';
 import { BatchExportModal } from './components/BatchExportModal';
 import { SpineStageCanvas, type SpineStageHandle } from './components/SpineStageCanvas';
+import { FxStackMark, ThemeToggle } from './components/Brand';
 import AnimationLibraryApp from './library/AnimationLibraryApp';
 import { RenderQueuePanel } from './library/RenderQueuePanel';
 import { getSourceModified, readAssetThumbs, resolveFolderHandle } from './library/thumbFs';
@@ -106,9 +107,9 @@ function transportBtn(active: boolean): React.CSSProperties {
     padding: 7,
     borderRadius: 8,
     cursor: 'pointer',
-    background: active ? 'rgba(249,115,22,.15)' : '#171B24',
-    border: active ? '1px solid rgba(249,115,22,.5)' : '1px solid rgba(255,255,255,.12)',
-    color: active ? '#FED7AA' : '#E2E8F0',
+    background: active ? 'rgba(var(--acc),.15)' : 'var(--c-171b24)',
+    border: active ? '1px solid rgba(var(--acc),.5)' : '1px solid rgba(var(--ov),.12)',
+    color: active ? 'var(--c-fed7aa)' : 'var(--c-e2e8f0)',
   };
 }
 
@@ -299,7 +300,7 @@ export default function App() {
 
       const anchor = document.createElement('a');
       anchor.href = blobUrl;
-      anchor.download = 'SpineStage-Studio-win-x64.zip';
+      anchor.download = 'FXStack-win-x64.zip';
       document.body.appendChild(anchor);
       anchor.click();
       document.body.removeChild(anchor);
@@ -1372,46 +1373,33 @@ export default function App() {
   );
 
   return (
-    <div className="h-screen w-screen flex flex-col bg-[#0B0D11] text-slate-100 overflow-hidden select-none">
+    <div className="h-screen w-screen flex flex-col bg-[var(--c-0b0d11)] text-[var(--c-f1f5f9)] overflow-hidden select-none">
       {/* Top Bar (3-zone contract: Wordmark — 2 App Switching Tabs — Primary Action) */}
-      <header className="flex items-center justify-between gap-8 px-6 border-b border-white/[0.08] bg-[#11141B] shrink-0" style={{ height: 56, boxSizing: 'content-box', lineHeight: 'normal' }}>
+      <header className="fx-header flex items-center justify-between gap-8 px-5 shrink-0" style={{ height: 56, boxSizing: 'content-box', lineHeight: 'normal' }}>
         <a
           href="#top"
           onClick={(e) => {
             e.preventDefault();
             setMainApp('spine');
           }}
-          className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0"
+          className="fx-word whitespace-nowrap shrink-0"
+          aria-label="FXStack"
         >
-          SpineStage Studio
+          <FxStackMark size={30} />
+          <span>FX<em>Stack</em></span>
         </a>
 
-        <nav className="flex items-center gap-7 text-sm font-medium">
-          <button
-            type="button"
-            onClick={() => setMainApp('spine')}
-            className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
-              mainApp === 'spine'
-                ? 'border-orange-500 text-white'
-                : 'border-transparent text-slate-400 hover:text-slate-100'
-            }`}
-          >
+        <nav className="fx-seg" aria-label="Screens">
+          <button type="button" aria-pressed={mainApp === 'spine'} onClick={() => setMainApp('spine')}>
             JSON Preview
           </button>
-          <button
-            type="button"
-            onClick={() => setMainApp('library')}
-            className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
-              mainApp === 'library'
-                ? 'border-orange-500 text-white'
-                : 'border-transparent text-slate-400 hover:text-slate-100'
-            }`}
-          >
+          <button type="button" aria-pressed={mainApp === 'library'} onClick={() => setMainApp('library')}>
             Animation Library
           </button>
         </nav>
 
         <div className="flex items-center justify-end gap-2 shrink-0 min-w-[110px]">
+          <ThemeToggle />
           <a
             href={(() => {
               const url = new URL(window.location.href);
@@ -1422,9 +1410,9 @@ export default function App() {
             rel="noopener noreferrer"
             title="Open a second window to drag & drop folders or files between windows"
             className="lib-btn"
-            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 12px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 12px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
           >
-            <ExternalLink className="w-3.5 h-3.5 text-orange-400" />
+            <ExternalLink className="w-3.5 h-3.5 text-[var(--c-fb923c)]" />
             New Window
           </a>
           {mainApp === 'spine' && (
@@ -1436,7 +1424,7 @@ export default function App() {
                 setBatchModalOpen(true);
               }}
               className="disabled:opacity-40"
-              style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 12px', background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap', flex: 'none' }}
+              style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 12px', background: 'var(--c-f97316)', border: 0, borderRadius: 8, color: '#FFFFFF', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap', flex: 'none' }}
             >
               <Film className="w-3.5 h-3.5" />
               Export All
@@ -1449,21 +1437,21 @@ export default function App() {
               aria-label="More"
               title={isRunningInElectron ? 'More' : 'Download Windows App (.zip)'}
               className="lib-btn"
-              style={{ display: 'flex', padding: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#E2E8F0' }}
+              style={{ display: 'flex', padding: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-e2e8f0)' }}
             >
               <MoreHorizontal className="w-3.5 h-3.5" />
             </button>
             {moreOpen && (
-              <div className="absolute right-0 top-full mt-2 z-50 w-64 p-2 rounded-lg border border-white/10 bg-[#171B24] shadow-xl flex flex-col gap-1.5" onClick={() => setMoreOpen(false)}>
+              <div className="absolute right-0 top-full mt-2 z-50 w-64 p-2 rounded-lg border border-[rgba(var(--ov),0.1)] bg-[var(--c-171b24)] shadow-xl flex flex-col gap-1.5" onClick={() => setMoreOpen(false)}>
           {!isRunningInElectron && (
             <div className="flex flex-col gap-1.5">
               {readyZipUrl ? (
-                <div className="flex items-center rounded-lg bg-emerald-500/20 border border-emerald-400/50 overflow-hidden">
+                <div className="flex items-center rounded-lg bg-[var(--c-10b981)]/20 border border-[var(--c-34d399)]/50 overflow-hidden">
                   <a
                     href={readyZipUrl}
-                    download="SpineStage-Studio-win-x64.zip"
-                    title="Click to save SpineStage-Studio-win-x64.zip"
-                    className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20 transition-colors whitespace-nowrap"
+                    download="FXStack-win-x64.zip"
+                    title="Click to save FXStack-win-x64.zip"
+                    className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--c-a7f3d0)] hover:bg-[var(--c-10b981)]/20 transition-colors whitespace-nowrap"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Save .zip ({windowsBuild?.sizeBytes ? `${Math.round(windowsBuild.sizeBytes / (1024 * 1024))} MB` : 'Ready'})
@@ -1472,7 +1460,7 @@ export default function App() {
                     type="button"
                     onClick={() => setReadyZipUrl(null)}
                     title="Dismiss"
-                    className="px-1.5 py-2 text-emerald-300/80 hover:text-white border-l border-emerald-400/30"
+                    className="px-1.5 py-2 text-[var(--c-6ee7b7)]/80 hover:text-[var(--ink-hi)] border-l border-[var(--c-34d399)]/30"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -1483,7 +1471,7 @@ export default function App() {
                   disabled={winDownloadPct !== null || isPreparingWinBuild}
                   onClick={() => void handleDownloadWindowsBuild()}
                   title="Download Windows x64 1-Folder Package (.zip)"
-                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#171B24] hover:bg-white/10 disabled:opacity-80 text-emerald-300 border border-emerald-500/30 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-[var(--c-171b24)] hover:bg-[rgba(var(--ov),0.1)] disabled:opacity-80 text-[var(--c-6ee7b7)] border border-[var(--c-10b981)]/30 rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   <Download className="w-3.5 h-3.5" />
                   {winDownloadPct !== null
@@ -1497,7 +1485,7 @@ export default function App() {
               )}
             </div>
           )}
-          {isRunningInElectron && <p className="px-2 py-1.5 text-xs text-slate-400">Nothing else here in the desktop app.</p>}
+          {isRunningInElectron && <p className="px-2 py-1.5 text-xs text-[var(--c-94a3b8)]">Nothing else here in the desktop app.</p>}
               </div>
             )}
           </div>
@@ -1508,14 +1496,14 @@ export default function App() {
       {mainApp === 'spine' && (
       <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
       {/* Workspace File Toolbar */}
-      <div style={{ height: 48, boxSizing: 'content-box', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '0 24px', background: '#0E1117', borderBottom: '1px solid rgba(255,255,255,.08)', lineHeight: 'normal', minWidth: 0 }}>
+      <div style={{ height: 48, boxSizing: 'content-box', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '0 24px', background: 'var(--c-0e1117)', borderBottom: '1px solid rgba(var(--ov),.08)', lineHeight: 'normal', minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, overflow: 'hidden' }}>
           {!explorerOpen && (
             <button
               type="button"
               onClick={() => setExplorerOpen(true)}
               title="Show left folder explorer"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-[#171B24] hover:bg-white/10 text-orange-300 border border-orange-500/30 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-[var(--c-171b24)] hover:bg-[rgba(var(--ov),0.1)] text-[var(--c-fdba74)] border border-[var(--c-f97316)]/30 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <PanelLeftOpen className="w-3.5 h-3.5" />
               Folders
@@ -1526,9 +1514,9 @@ export default function App() {
             onClick={() => void handleOpenRootFolder()}
             title="Open a root folder of Spine projects"
             className="lib-btn"
-            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
           >
-            <FolderOpen className="w-3.5 h-3.5 text-orange-400" />
+            <FolderOpen className="w-3.5 h-3.5 text-[var(--c-fb923c)]" />
             Open Folder
           </button>
           <button
@@ -1536,9 +1524,9 @@ export default function App() {
             onClick={() => fileInputRef.current?.click()}
             title="Open Spine files (.json / .skel / .atlas / images) or a .zip"
             className="lib-btn"
-            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
           >
-            <FileIcon className="w-3.5 h-3.5 text-orange-400" />
+            <FileIcon className="w-3.5 h-3.5 text-[var(--c-fb923c)]" />
             Open Files
           </button>
 
@@ -1551,40 +1539,40 @@ export default function App() {
               aria-expanded={isRecentMenuOpen}
               className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                 isRecentMenuOpen
-                  ? 'bg-orange-500/20 border-orange-500 text-orange-200'
-                  : 'bg-[#171B24] hover:bg-white/10 text-slate-200 border-white/10'
+                  ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fed7aa)]'
+                  : 'bg-[var(--c-171b24)] hover:bg-[rgba(var(--ov),0.1)] text-[var(--c-e2e8f0)] border-[rgba(var(--ov),0.1)]'
               }`}
             >
-              <History className="w-3.5 h-3.5 text-orange-400" />
+              <History className="w-3.5 h-3.5 text-[var(--c-fb923c)]" />
               <span>Recent</span>
-              <ChevronDown className="w-3 h-3 text-slate-400" />
+              <ChevronDown className="w-3 h-3 text-[var(--c-94a3b8)]" />
             </button>
 
             {isRecentMenuOpen && (
-              <div className="absolute left-0 mt-1.5 w-80 rounded-lg bg-[#14171F] border border-white/15 shadow-2xl z-50 overflow-hidden">
-                <div className="px-3 py-2 border-b border-white/[0.08] flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="absolute left-0 mt-1.5 w-80 rounded-lg bg-[var(--c-14171f)] border border-[rgba(var(--ov),0.15)] shadow-2xl z-50 overflow-hidden">
+                <div className="px-3 py-2 border-b border-[rgba(var(--ov),0.08)] flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--c-94a3b8)]">
                     Open Recent &amp; Default
                   </span>
                   {recentFolders.length > 0 && (
                     <button
                       type="button"
                       onClick={() => void handleClearRecent()}
-                      className="text-[11px] text-slate-400 hover:text-rose-400 transition-colors"
+                      className="text-[11px] text-[var(--c-94a3b8)] hover:text-[var(--c-fb7185)] transition-colors"
                     >
                       Clear History
                     </button>
                   )}
                 </div>
 
-                <div className="p-2 border-b border-white/[0.08] space-y-1 bg-[#0E1117]/70">
+                <div className="p-2 border-b border-[rgba(var(--ov),0.08)] space-y-1 bg-[var(--c-0e1117)]/70">
                   {currentRootHandle && (
                     <button
                       type="button"
                       onClick={() => void handleSetCurrentAsDefault()}
-                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-slate-100 hover:bg-white/[0.06] transition-colors text-left"
+                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-[var(--c-f1f5f9)] hover:bg-[rgba(var(--ov),0.06)] transition-colors text-left"
                     >
-                      <Pin className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                      <Pin className="w-3.5 h-3.5 text-[var(--c-fb923c)] shrink-0" />
                       <span className="truncate">
                         Set &ldquo;{currentRootName || currentRootHandle.name}&rdquo; as Default Folder
                       </span>
@@ -1596,18 +1584,18 @@ export default function App() {
                       setIsRecentMenuOpen(false);
                       void handleChooseDefaultFolder();
                     }}
-                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors text-left"
+                    className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.06)] transition-colors text-left"
                   >
-                    <FolderOpen className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <FolderOpen className="w-3.5 h-3.5 text-[var(--c-fbbf24)] shrink-0" />
                     <span>Choose New Default Folder...</span>
                   </button>
                 </div>
 
                 <div className="max-h-64 overflow-y-auto p-1.5 space-y-0.5">
                   {recentFolders.length === 0 ? (
-                    <div className="px-3 py-5 text-center text-xs text-slate-500">
+                    <div className="px-3 py-5 text-center text-xs text-[var(--c-64748b)]">
                       No recently opened folders yet.
-                      <div className="mt-1 text-[11px] text-slate-600">
+                      <div className="mt-1 text-[11px] text-[var(--c-475569)]">
                         Open a folder via Open Root Folder to save it automatically.
                       </div>
                     </div>
@@ -1615,7 +1603,7 @@ export default function App() {
                     recentFolders.map((rec) => (
                       <div
                         key={rec.id}
-                        className="group flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-md hover:bg-white/[0.06] transition-colors"
+                        className="group flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-md hover:bg-[rgba(var(--ov),0.06)] transition-colors"
                       >
                         <button
                           type="button"
@@ -1626,24 +1614,24 @@ export default function App() {
                           <Star
                             className={`w-3.5 h-3.5 shrink-0 ${
                               rec.isDefault
-                                ? 'text-amber-400 fill-amber-400'
-                                : 'text-slate-600'
+                                ? 'text-[var(--c-fbbf24)] fill-[var(--c-fbbf24)]'
+                                : 'text-[var(--c-475569)]'
                             }`}
                           />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-medium text-slate-100 truncate">
+                              <span className="text-xs font-medium text-[var(--c-f1f5f9)] truncate">
                                 {rec.name}
                               </span>
                               {rec.isDefault && (
-                                <span className="text-[10px] font-mono text-amber-300 shrink-0">
+                                <span className="text-[10px] font-mono text-[var(--c-fcd34d)] shrink-0">
                                   DEFAULT
                                 </span>
                               )}
                             </div>
                             {(typeof rec.totalSkeletons === 'number' ||
                               typeof rec.totalFiles === 'number') && (
-                              <div className="text-[10px] font-mono text-slate-500">
+                              <div className="text-[10px] font-mono text-[var(--c-64748b)]">
                                 {rec.totalSkeletons ?? 0} spine · {rec.totalFiles ?? 0} files
                               </div>
                             )}
@@ -1662,8 +1650,8 @@ export default function App() {
                             aria-label="Pin as default folder"
                             className={`p-1 rounded transition-colors ${
                               rec.isDefault
-                                ? 'text-amber-400 hover:bg-white/10'
-                                : 'text-slate-500 hover:text-amber-300 hover:bg-white/10'
+                                ? 'text-[var(--c-fbbf24)] hover:bg-[rgba(var(--ov),0.1)]'
+                                : 'text-[var(--c-64748b)] hover:text-[var(--c-fcd34d)] hover:bg-[rgba(var(--ov),0.1)]'
                             }`}
                           >
                             <Pin className="w-3 h-3" />
@@ -1673,7 +1661,7 @@ export default function App() {
                             onClick={() => void handleRemoveRecentEntry(rec.id)}
                             title="Remove from recent list"
                             aria-label="Remove from recent list"
-                            className="p-1 rounded text-slate-500 hover:text-rose-400 hover:bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="p-1 rounded text-[var(--c-64748b)] hover:text-[var(--c-fb7185)] hover:bg-[rgba(var(--ov),0.1)] opacity-0 group-hover:opacity-100 transition-opacity"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -1687,8 +1675,8 @@ export default function App() {
           </div>
 
           {folderScanStatus && (
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-500/30 text-[11px] font-mono text-orange-200 whitespace-nowrap shrink-0">
-              <Loader2 className="w-3 h-3 animate-spin text-orange-400" />
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--c-f97316)]/15 border border-[var(--c-f97316)]/30 text-[11px] font-mono text-[var(--c-fed7aa)] whitespace-nowrap shrink-0">
+              <Loader2 className="w-3 h-3 animate-spin text-[var(--c-fb923c)]" />
               <span>{folderScanStatus}</span>
             </div>
           )}
@@ -1703,22 +1691,22 @@ export default function App() {
                     ? `Sync live disk changes from default folder "${defaultFolder.folderName}"`
                     : `Load default folder "${defaultFolder.folderName}"`
                 }
-                className="flex items-center gap-1.5 hover:bg-amber-500/15 transition-colors whitespace-nowrap"
-                style={{ padding: '5px 6px 5px 10px', color: '#FCD34D', fontSize: 12, fontWeight: 600 }}
+                className="flex items-center gap-1.5 hover:bg-[var(--c-f59e0b)]/15 transition-colors whitespace-nowrap"
+                style={{ padding: '5px 6px 5px 10px', color: 'var(--c-fcd34d)', fontSize: 12, fontWeight: 600 }}
               >
-                <Pin className="w-3.5 h-3.5 shrink-0" style={{ color: '#FCD34D' }} />
+                <Pin className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--c-fcd34d)' }} />
                 <span className="max-w-[180px] truncate">
                   Default: {defaultFolder.folderName}
                 </span>
                 {defaultFolderNeedsSync && defaultFolder.handle && (
-                  <RefreshCw className="w-3 h-3 text-amber-300" />
+                  <RefreshCw className="w-3 h-3 text-[var(--c-fcd34d)]" />
                 )}
               </button>
               <button
                 type="button"
                 onClick={() => void handleChooseDefaultFolder()}
                 title="Change default folder path"
-                className="px-1.5 py-1.5 text-amber-300/80 hover:text-white hover:bg-amber-500/15 border-l border-amber-500/20 transition-colors"
+                className="px-1.5 py-1.5 text-[var(--c-fcd34d)]/80 hover:text-[var(--ink-hi)] hover:bg-[var(--c-f59e0b)]/15 border-l border-[var(--c-f59e0b)]/20 transition-colors"
               >
                 <Pencil className="w-3 h-3" />
               </button>
@@ -1726,7 +1714,7 @@ export default function App() {
                 type="button"
                 onClick={() => void handleClearDefaultFolder()}
                 title="Clear default folder"
-                className="px-1.5 py-1.5 text-amber-300/70 hover:text-rose-300 hover:bg-amber-500/15 border-l border-amber-500/20 transition-colors"
+                className="px-1.5 py-1.5 text-[var(--c-fcd34d)]/70 hover:text-[var(--c-fda4af)] hover:bg-[var(--c-f59e0b)]/15 border-l border-[var(--c-f59e0b)]/20 transition-colors"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -1736,17 +1724,17 @@ export default function App() {
               type="button"
               onClick={() => void handleChooseDefaultFolder()}
               title="Choose a default folder path to auto-load whenever you open the app"
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#171B24] hover:bg-amber-500/15 text-amber-200 border border-amber-500/30 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[var(--c-171b24)] hover:bg-[var(--c-f59e0b)]/15 text-[var(--c-fde68a)] border border-[var(--c-f59e0b)]/30 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
-              <Pin className="w-3.5 h-3.5 text-amber-400" />
+              <Pin className="w-3.5 h-3.5 text-[var(--c-fbbf24)]" />
               Set Default Folder
             </button>
           )}
 
           {activeBundle && (
-            <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 8, fontSize: 12, color: '#94A3B8', flex: 'none' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 8, fontSize: 12, color: 'var(--c-94a3b8)', flex: 'none' }}>
               Skeleton
-              <label title={activeBundle.sourcePath || activeBundle.name} style={{ position: 'relative', height: 30, boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', color: '#F1F5F9', cursor: bundles.length > 1 ? 'pointer' : 'default', whiteSpace: 'nowrap', maxWidth: 220 }}>
+              <label title={activeBundle.sourcePath || activeBundle.name} style={{ position: 'relative', height: 30, boxSizing: 'border-box', display: 'flex', alignItems: 'center', padding: '0 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', color: 'var(--c-f1f5f9)', cursor: bundles.length > 1 ? 'pointer' : 'default', whiteSpace: 'nowrap', maxWidth: 220 }}>
                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeBundle.skeletonFileName}</span>
                 {bundles.length > 1 && <span style={{ marginLeft: 4 }}>▾</span>}
                 {bundles.length > 1 && (
@@ -1771,7 +1759,7 @@ export default function App() {
         {/* Clean Unboxed File Metadata + Right Inspector Toggle */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, flex: 'none' }}>
           {activeBundle ? (
-            <div title={activeBundle.sourcePath || activeBundle.name} style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap' }}>
+            <div title={activeBundle.sourcePath || activeBundle.name} style={{ display: 'flex', alignItems: 'center', gap: 10, fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap' }}>
               <span>Spine {spineVersion || activeRuntimeVersion}</span>
               <span aria-hidden="true">·</span>
               <span>{animations.length} anims</span>
@@ -1781,7 +1769,7 @@ export default function App() {
               <span>{slotsCount} slots</span>
             </div>
           ) : (
-            <div className="text-xs text-slate-500 font-mono">
+            <div className="text-xs text-[var(--c-64748b)] font-mono">
               No Spine skeleton loaded
             </div>
           )}
@@ -1792,7 +1780,7 @@ export default function App() {
               onClick={() => setInspectorOpen((v) => !v)}
               title={inspectorOpen ? 'Hide Inspector & Controls' : 'Show Inspector & Controls'}
               className="lib-btn"
-              style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: inspectorOpen ? 'rgba(249,115,22,.18)' : '#171B24', border: inspectorOpen ? '1px solid rgba(249,115,22,.6)' : '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: inspectorOpen ? '#FED7AA' : '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
+              style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: inspectorOpen ? 'rgba(var(--acc),.18)' : 'var(--c-171b24)', border: inspectorOpen ? '1px solid rgba(var(--acc),.6)' : '1px solid rgba(var(--ov),.12)', borderRadius: 8, color: inspectorOpen ? 'var(--c-fed7aa)' : 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', flex: 'none' }}
             >
               {inspectorOpen ? <PanelRightClose className="w-3.5 h-3.5" /> : <PanelRightOpen className="w-3.5 h-3.5" />}
               Inspector
@@ -1855,25 +1843,25 @@ export default function App() {
 
       {/* Default Folder Pending Permission Banner (for oversized folders without cached snapshot) */}
       {defaultFolder && defaultFolderNeedsSync && defaultFolder.handle && bundles.length === 0 && (
-        <div className="px-6 py-2 bg-amber-500/10 border-b border-amber-500/25 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-100 shrink-0">
+        <div className="px-6 py-2 bg-[var(--c-f59e0b)]/10 border-b border-[var(--c-f59e0b)]/25 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--c-fef3c7)] shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <Pin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <Pin className="w-3.5 h-3.5 text-[var(--c-fbbf24)] shrink-0" />
             <span className="truncate">
-              Default folder <strong className="text-white">{defaultFolder.folderName}</strong> is saved — click to grant disk access and load automatically.
+              Default folder <strong className="text-[var(--ink-hi)]">{defaultFolder.folderName}</strong> is saved — click to grant disk access and load automatically.
             </span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => void handleReloadDefaultFolder()}
-              className="px-3 py-1 text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-md transition-colors whitespace-nowrap"
+              className="px-3 py-1 text-xs font-semibold bg-[var(--c-f59e0b)] hover:bg-[var(--c-fbbf24)] text-[var(--c-020617)] rounded-md transition-colors whitespace-nowrap"
             >
               Load Default Folder
             </button>
             <button
               type="button"
               onClick={() => void handleChooseDefaultFolder()}
-              className="px-2.5 py-1 text-xs font-medium bg-white/10 hover:bg-white/15 text-slate-200 rounded-md transition-colors whitespace-nowrap"
+              className="px-2.5 py-1 text-xs font-medium bg-[rgba(var(--ov),0.1)] hover:bg-[rgba(var(--ov),0.15)] text-[var(--c-e2e8f0)] rounded-md transition-colors whitespace-nowrap"
             >
               Change
             </button>
@@ -1886,9 +1874,9 @@ export default function App() {
         (activeBundle && activeBundle.missingPages.length > 0) ||
         fallbackNotice ||
         loadError) && (
-        <div className="px-6 py-2 bg-amber-500/10 border-b border-amber-500/20 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-200 shrink-0">
+        <div className="px-6 py-2 bg-[var(--c-f59e0b)]/10 border-b border-[var(--c-f59e0b)]/20 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--c-fde68a)] shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-[var(--c-fbbf24)] shrink-0" />
             <span className="truncate">
               {loadError ||
                 (activeBundle && activeBundle.missingPages.length > 0
@@ -1900,7 +1888,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => missingTexInputRef.current?.click()}
-              className="px-2.5 py-1 text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 rounded border border-amber-400/30 whitespace-nowrap shrink-0"
+              className="px-2.5 py-1 text-xs font-semibold bg-[var(--c-f59e0b)]/20 hover:bg-[var(--c-f59e0b)]/30 text-[var(--c-fef3c7)] rounded border border-[var(--c-fbbf24)]/30 whitespace-nowrap shrink-0"
             >
               Attach PNG Textures
             </button>
@@ -1943,16 +1931,16 @@ export default function App() {
         )}
 
         {!activeBundle && (
-          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#0B0D11]">
-            <div className="max-w-md w-full border border-dashed border-white/15 rounded-2xl bg-[#11141B]/70 px-8 py-12 space-y-5">
-              <div className="w-12 h-12 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center mx-auto">
-                <FolderOpen className="w-6 h-6 text-orange-400" />
+          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[var(--c-0b0d11)]">
+            <div className="max-w-md w-full border border-dashed border-[rgba(var(--ov),0.15)] rounded-2xl bg-[var(--c-11141b)]/70 px-8 py-12 space-y-5">
+              <div className="w-12 h-12 rounded-xl bg-[var(--c-f97316)]/15 border border-[var(--c-f97316)]/30 flex items-center justify-center mx-auto">
+                <FolderOpen className="w-6 h-6 text-[var(--c-fb923c)]" />
               </div>
               <div className="space-y-2">
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-[var(--ink-hi)]">
                   Open a Spine 2D Folder or File
                 </h2>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-[var(--c-94a3b8)] leading-relaxed">
                   Select a root project folder, set a Default Folder for automatic loading on startup, or open .zip / individual Spine files.
                 </p>
               </div>
@@ -1961,7 +1949,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => void handleReloadDefaultFolder()}
-                    className="flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[var(--c-f59e0b)] hover:bg-[var(--c-fbbf24)] text-[var(--c-020617)] rounded-lg transition-colors"
                   >
                     <Pin className="w-4 h-4" />
                     Load Default: {defaultFolder.folderName}
@@ -1970,16 +1958,16 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => void handleChooseDefaultFolder()}
-                    className="flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 rounded-lg transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[var(--c-f59e0b)]/20 hover:bg-[var(--c-f59e0b)]/30 text-[var(--c-fde68a)] border border-[var(--c-f59e0b)]/40 rounded-lg transition-colors"
                   >
-                    <Pin className="w-4 h-4 text-amber-400" />
+                    <Pin className="w-4 h-4 text-[var(--c-fbbf24)]" />
                     Set Default Folder
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => void handleOpenRootFolder()}
-                  className="flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-orange-500 hover:bg-orange-400 text-white rounded-lg transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[var(--c-f97316)] hover:bg-[var(--c-fb923c)] text-white rounded-lg transition-colors"
                 >
                   <FolderOpen className="w-4 h-4" />
                   Open Root Folder
@@ -1987,13 +1975,13 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[#171B24] hover:bg-white/10 text-slate-100 border border-white/10 rounded-lg transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[var(--c-171b24)] hover:bg-[rgba(var(--ov),0.1)] text-[var(--c-f1f5f9)] border border-[rgba(var(--ov),0.1)] rounded-lg transition-colors"
                 >
-                  <Upload className="w-4 h-4 text-orange-400" />
+                  <Upload className="w-4 h-4 text-[var(--c-fb923c)]" />
                   Open Files / ZIP
                 </button>
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[var(--c-64748b)]">
                 Or drag and drop a folder or Spine bundle anywhere in the window
               </p>
             </div>
@@ -2006,14 +1994,14 @@ export default function App() {
             <aside
               onDragStart={(e) => e.preventDefault()}
               className="select-none"
-              style={{ width: 240, flex: 'none', boxSizing: 'border-box', background: '#0E1117', borderRight: '1px solid rgba(255,255,255,.08)', display: 'flex', flexDirection: 'column', lineHeight: 'normal', fontSize: 13, color: '#F1F5F9', minHeight: 0 }}
+              style={{ width: 240, flex: 'none', boxSizing: 'border-box', background: 'var(--c-0e1117)', borderRight: '1px solid rgba(var(--ov),.08)', display: 'flex', flexDirection: 'column', lineHeight: 'normal', fontSize: 13, color: 'var(--c-f1f5f9)', minHeight: 0 }}
             >
             {/* Skins Section */}
             {skins.length > 0 && (
-              <div style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,.08)' }}>
+              <div style={{ padding: '12px 14px', borderBottom: '1px solid rgba(var(--ov),.08)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
                   <span style={{ fontWeight: 700 }}>
-                    Skins <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8' }}>({skins.length})</span>
+                    Skins <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--c-94a3b8)' }}>({skins.length})</span>
                   </span>
                 </div>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -2028,9 +2016,9 @@ export default function App() {
                         style={{
                           padding: '5px 11px',
                           borderRadius: 8,
-                          background: selected ? 'rgba(249,115,22,.15)' : '#171B24',
-                          border: selected ? '1px solid rgba(249,115,22,.5)' : '1px solid rgba(255,255,255,.1)',
-                          color: selected ? '#FED7AA' : '#CBD5E1',
+                          background: selected ? 'rgba(var(--acc),.15)' : 'var(--c-171b24)',
+                          border: selected ? '1px solid rgba(var(--acc),.5)' : '1px solid rgba(var(--ov),.1)',
+                          color: selected ? 'var(--c-fed7aa)' : 'var(--c-cbd5e1)',
                           fontWeight: 600,
                           fontSize: 12,
                           cursor: 'pointer',
@@ -2051,14 +2039,14 @@ export default function App() {
             {/* Animations header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 14px 6px' }}>
               <span style={{ fontWeight: 700 }}>
-                Animations <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8' }}>({animations.length})</span>
+                Animations <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--c-94a3b8)' }}>({animations.length})</span>
               </span>
               {filteredAnimations.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setAllRenderMarks(filteredAnimations.map((a) => a.name), !allFilteredMarked)}
                   title={`Tick every animation for the Render Queue (skin ${effectiveSkin})`}
-                  style={{ padding: '3px 8px', background: 'transparent', border: 0, borderRadius: 6, color: '#FB923C', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+                  style={{ padding: '3px 8px', background: 'transparent', border: 0, borderRadius: 6, color: 'var(--c-fb923c)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
                 >
                   {allFilteredMarked ? 'Clear all' : 'Select all'}
                 </button>
@@ -2066,14 +2054,14 @@ export default function App() {
             </div>
             {animations.length > 8 && (
               <div style={{ position: 'relative', padding: '0 14px 8px' }}>
-                <Search className="w-3.5 h-3.5 text-slate-500 absolute pointer-events-none" style={{ left: 24, top: 8 }} />
+                <Search className="w-3.5 h-3.5 text-[var(--c-64748b)] absolute pointer-events-none" style={{ left: 24, top: 8 }} />
                 <input
                   type="text"
                   value={animSearch}
                   onChange={(e) => setAnimSearch(e.target.value)}
                   placeholder="Filter animations…"
                   aria-label="Filter animations"
-                  style={{ width: '100%', boxSizing: 'border-box', height: 30, padding: '0 10px 0 30px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#F1F5F9', fontSize: 12, outline: 'none' }}
+                  style={{ width: '100%', boxSizing: 'border-box', height: 30, padding: '0 10px 0 30px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 12, outline: 'none' }}
                 />
               </div>
             )}
@@ -2109,7 +2097,7 @@ export default function App() {
                         toggleRenderMark(anim.name);
                       }
                     }}
-                    style={{ display: 'flex', alignItems: 'center', gap: 10, height: 40, boxSizing: 'border-box', padding: '0 8px', borderRadius: 8, marginBottom: 2, background: isActive ? 'rgba(249,115,22,.12)' : 'transparent', color: isActive ? '#fff' : '#CBD5E1', fontWeight: isActive ? 700 : 500, cursor: 'pointer', outline: 'none' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: 10, height: 40, boxSizing: 'border-box', padding: '0 8px', borderRadius: 8, marginBottom: 2, background: isActive ? 'rgba(var(--acc),.12)' : 'transparent', color: isActive ? 'var(--ink-hi)' : 'var(--c-cbd5e1)', fontWeight: isActive ? 700 : 500, cursor: 'pointer', outline: 'none' }}
                   >
                     <span
                       role="checkbox"
@@ -2120,14 +2108,14 @@ export default function App() {
                         e.stopPropagation();
                         toggleRenderMark(anim.name);
                       }}
-                      style={{ flex: 'none', width: 16, height: 16, borderRadius: 4, boxSizing: 'border-box', border: `1.5px solid ${isMarked ? '#F97316' : '#64748B'}`, background: isMarked ? '#F97316' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      style={{ flex: 'none', width: 16, height: 16, borderRadius: 4, boxSizing: 'border-box', border: `1.5px solid ${isMarked ? 'var(--c-f97316)' : 'var(--c-64748b)'}`, background: isMarked ? 'var(--c-f97316)' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     >
                       {isMarked && (
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0B0D11" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--c-0b0d11)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>
                       )}
                     </span>
                     <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={anim.name}>{anim.name}</span>
-                    <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8', fontWeight: 400 }}>{anim.duration.toFixed(2)}s</span>
+                    <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--c-94a3b8)', fontWeight: 400 }}>{anim.duration.toFixed(2)}s</span>
                     <span
                       title={st === 'done' ? 'Thumbnail rendered' : st === 'stale' ? 'Thumbnail is older than the skeleton' : 'No thumbnail'}
                       style={{ width: 8, height: 8, borderRadius: '50%', background: dot, flex: 'none' }}
@@ -2137,21 +2125,21 @@ export default function App() {
               })}
 
               {filteredAnimations.length === 0 && (
-                <p className="text-xs text-slate-500 text-center py-8">
+                <p className="text-xs text-[var(--c-64748b)] text-center py-8">
                   No matching animations.
                 </p>
               )}
             </div>
 
             {/* Legend */}
-            <div style={{ padding: '10px 14px', borderTop: '1px solid rgba(255,255,255,.08)', display: 'flex', flexDirection: 'column', gap: 6, fontSize: 11, color: '#94A3B8' }}>
+            <div style={{ padding: '10px 14px', borderTop: '1px solid rgba(var(--ov),.08)', display: 'flex', flexDirection: 'column', gap: 6, fontSize: 11, color: 'var(--c-94a3b8)' }}>
               <div style={{ display: 'flex', gap: 12 }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#4ADE80' }} />Rendered</span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#FBBF24' }} />Stale</span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: '#475569' }} />None</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--c-4ade80)' }} />Rendered</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--c-fbbf24)' }} />Stale</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}><span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--c-475569)' }} />None</span>
               </div>
-              <div>Tick to add to Render Queue; applies to skin <b style={{ color: '#E2E8F0' }}>{effectiveSkin}</b>.</div>
-              <div style={{ color: '#64748B' }}>Right-click a folder → <b style={{ color: '#CBD5E1', fontWeight: 600 }}>Queue all animations</b> to add a whole folder.</div>
+              <div>Tick to add to Render Queue; applies to skin <b style={{ color: 'var(--c-e2e8f0)' }}>{effectiveSkin}</b>.</div>
+              <div style={{ color: 'var(--c-64748b)' }}>Right-click a folder → <b style={{ color: 'var(--c-cbd5e1)', fontWeight: 600 }}>Queue all animations</b> to add a whole folder.</div>
             </div>
           </aside>
 
@@ -2251,13 +2239,13 @@ export default function App() {
                 onZoomChange={setZoomPct}
                 breadcrumb={
                   <>
-                    <b style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500, color: '#F1F5F9', overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeBundle.skeletonFileName}</b>
-                    <span style={{ color: '#475569' }}>/</span>
-                    <span style={{ color: '#CBD5E1' }}>{effectiveSkin}</span>
+                    <b style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500, color: 'var(--c-f1f5f9)', overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeBundle.skeletonFileName}</b>
+                    <span style={{ color: 'var(--c-475569)' }}>/</span>
+                    <span style={{ color: 'var(--c-cbd5e1)' }}>{effectiveSkin}</span>
                     {activeAnimation && (
                       <>
-                        <span style={{ color: '#475569' }}>/</span>
-                        <span style={{ color: '#FED7AA', fontWeight: 600 }}>{activeAnimation}</span>
+                        <span style={{ color: 'var(--c-475569)' }}>/</span>
+                        <span style={{ color: 'var(--c-fed7aa)', fontWeight: 600 }}>{activeAnimation}</span>
                       </>
                     )}
                   </>
@@ -2267,7 +2255,7 @@ export default function App() {
                   <div
                     role="status"
                     className="absolute z-40"
-                    style={{ left: '50%', top: 56, transform: 'translateX(-50%)', maxWidth: 'calc(100% - 28px)', padding: '8px 14px', borderRadius: 10, background: 'rgba(17,20,27,.96)', border: '1px solid rgba(249,115,22,.5)', color: '#FED7AA', fontSize: 12, fontWeight: 600, lineHeight: 'normal', boxShadow: '0 8px 24px rgba(0,0,0,.4)' }}
+                    style={{ left: '50%', top: 56, transform: 'translateX(-50%)', maxWidth: 'calc(100% - 28px)', padding: '8px 14px', borderRadius: 10, background: 'rgba(17,20,27,.96)', border: '1px solid rgba(var(--acc),.5)', color: 'var(--c-fed7aa)', fontSize: 12, fontWeight: 600, lineHeight: 'normal', boxShadow: '0 8px 24px rgba(0,0,0,.4)' }}
                   >
                     {bulkStatus}
                   </div>
@@ -2276,13 +2264,13 @@ export default function App() {
                 <div
                   onDragStart={(e) => e.preventDefault()}
                   className="absolute z-30 select-none"
-                  style={{ left: '50%', bottom: 14, transform: 'translateX(-50%)', width: 'min(560px, calc(100% - 28px))', boxSizing: 'border-box', padding: '10px 12px', borderRadius: 12, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(255,255,255,.12)', display: 'flex', flexDirection: 'column', gap: 8, lineHeight: 'normal' }}
+                  style={{ left: '50%', bottom: 14, transform: 'translateX(-50%)', width: 'min(560px, calc(100% - 28px))', boxSizing: 'border-box', padding: '10px 12px', borderRadius: 12, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(var(--ov),.12)', display: 'flex', flexDirection: 'column', gap: 8, lineHeight: 'normal' }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <div style={{ flex: 1, height: 14, position: 'relative', display: 'flex', alignItems: 'center' }}>
-                      <div style={{ position: 'absolute', left: 0, right: 0, height: 6, borderRadius: 3, background: '#2A3040' }} />
-                      <div style={{ position: 'absolute', left: 0, width: `${timelinePct}%`, height: 6, borderRadius: 3, background: '#FB923C' }} />
-                      <div style={{ position: 'absolute', left: `${timelinePct}%`, width: 14, height: 14, marginLeft: -7, borderRadius: '50%', background: '#F1F5F9', pointerEvents: 'none' }} />
+                      <div style={{ position: 'absolute', left: 0, right: 0, height: 6, borderRadius: 3, background: 'var(--c-2a3040)' }} />
+                      <div style={{ position: 'absolute', left: 0, width: `${timelinePct}%`, height: 6, borderRadius: 3, background: 'var(--c-fb923c)' }} />
+                      <div style={{ position: 'absolute', left: `${timelinePct}%`, width: 14, height: 14, marginLeft: -7, borderRadius: '50%', background: 'var(--c-f1f5f9)', pointerEvents: 'none' }} />
                       <input
                         type="range"
                         aria-label="Timeline time"
@@ -2302,7 +2290,7 @@ export default function App() {
                     </div>
                     <span
                       title={`Frame ${currentFrameAtFps} / ${totalFramesAtFps} at ${timelineFps} fps`}
-                      style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#CBD5E1', whiteSpace: 'nowrap' }}
+                      style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--c-cbd5e1)', whiteSpace: 'nowrap' }}
                     >
                       {Math.min(currentTime, duration).toFixed(2)} / {duration.toFixed(2)} s
                     </span>
@@ -2370,7 +2358,7 @@ export default function App() {
                     <label
                       title="Frame step rate (FPS)"
                       className="lib-btn"
-                      style={{ position: 'relative', padding: '6px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600, color: '#CBD5E1', cursor: 'pointer', whiteSpace: 'nowrap' }}
+                      style={{ position: 'relative', padding: '6px 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', fontSize: 12, fontWeight: 600, color: 'var(--c-cbd5e1)', cursor: 'pointer', whiteSpace: 'nowrap' }}
                     >
                       {timelineFps} fps ▾
                       <select
@@ -2389,18 +2377,18 @@ export default function App() {
                       aria-pressed={loop}
                       onClick={() => setLoop((l) => !l)}
                       className="lib-btn"
-                      style={{ padding: '6px 10px', borderRadius: 8, background: loop ? 'rgba(249,115,22,.15)' : '#171B24', border: loop ? '1px solid rgba(249,115,22,.5)' : '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600, color: loop ? '#FED7AA' : '#CBD5E1', cursor: 'pointer' }}
+                      style={{ padding: '6px 10px', borderRadius: 8, background: loop ? 'rgba(var(--acc),.15)' : 'var(--c-171b24)', border: loop ? '1px solid rgba(var(--acc),.5)' : '1px solid rgba(var(--ov),.12)', fontSize: 12, fontWeight: 600, color: loop ? 'var(--c-fed7aa)' : 'var(--c-cbd5e1)', cursor: 'pointer' }}
                     >
                       Loop
                     </button>
-                    <div style={{ display: 'flex', padding: 3, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
+                    <div style={{ display: 'flex', padding: 3, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8 }}>
                       {[0.5, 1, 2].map((sp) => (
                         <button
                           key={sp}
                           type="button"
                           aria-pressed={speed === sp}
                           onClick={() => setSpeed(sp)}
-                          style={{ padding: '4px 10px', borderRadius: 6, border: 0, background: speed === sp ? 'rgba(249,115,22,.2)' : 'transparent', color: speed === sp ? '#FED7AA' : '#94A3B8', fontSize: 12, fontWeight: speed === sp ? 700 : 600, cursor: 'pointer' }}
+                          style={{ padding: '4px 10px', borderRadius: 6, border: 0, background: speed === sp ? 'rgba(var(--acc),.2)' : 'transparent', color: speed === sp ? 'var(--c-fed7aa)' : 'var(--c-94a3b8)', fontSize: 12, fontWeight: speed === sp ? 700 : 600, cursor: 'pointer' }}
                         >
                           {sp}x
                         </button>
@@ -2412,7 +2400,7 @@ export default function App() {
                         title="Fit to viewport [F]"
                         className="lib-btn"
                         onClick={() => stageRef.current?.fitToView()}
-                        style={{ padding: '6px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600, color: '#CBD5E1', cursor: 'pointer' }}
+                        style={{ padding: '6px 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', fontSize: 12, fontWeight: 600, color: 'var(--c-cbd5e1)', cursor: 'pointer' }}
                       >
                         Fit
                       </button>
@@ -2420,7 +2408,7 @@ export default function App() {
                         type="button"
                         title="Reset zoom to 100% [R]"
                         onClick={() => stageRef.current?.resetView()}
-                        style={{ padding: '6px 8px', fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8', alignSelf: 'center', background: 'transparent', border: 0, cursor: 'pointer' }}
+                        style={{ padding: '6px 8px', fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--c-94a3b8)', alignSelf: 'center', background: 'transparent', border: 0, cursor: 'pointer' }}
                       >
                         {zoomPct}%
                       </button>
@@ -2454,22 +2442,22 @@ export default function App() {
           {inspectorOpen && (
           <aside
             onDragStart={(e) => e.preventDefault()}
-            className="flex w-60 xl:w-68 border-l border-white/[0.08] bg-[#11141B] flex-col overflow-y-auto shrink-0 divide-y divide-white/[0.06] select-none"
+            className="flex w-60 xl:w-68 border-l border-[rgba(var(--ov),0.08)] bg-[var(--c-11141b)] flex-col overflow-y-auto shrink-0 divide-y divide-[rgba(var(--ov),0.06)] select-none"
           >
-            <div className="px-4 py-2.5 flex items-center justify-between bg-[#0E1117] shrink-0">
-              <span className="text-xs font-semibold text-slate-200">Inspector</span>
+            <div className="px-4 py-2.5 flex items-center justify-between bg-[var(--c-0e1117)] shrink-0">
+              <span className="text-xs font-semibold text-[var(--c-e2e8f0)]">Inspector</span>
               <button
                 type="button"
                 onClick={() => setInspectorOpen(false)}
                 title="Hide Inspector"
-                className="p-1 text-slate-400 hover:text-white hover:bg-white/[0.06] rounded-md transition-colors"
+                className="p-1 text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.06)] rounded-md transition-colors"
               >
                 <PanelRightClose className="w-3.5 h-3.5" />
               </button>
             </div>
             {/* Background Mode */}
             <div className="p-4 space-y-2.5">
-              <h3 className="text-xs font-semibold text-slate-300">Stage Background</h3>
+              <h3 className="text-xs font-semibold text-[var(--c-cbd5e1)]">Stage Background</h3>
               <div className="grid grid-cols-2 gap-1.5">
                 {(
                   [
@@ -2492,8 +2480,8 @@ export default function App() {
                     }
                     className={`px-2.5 py-1.5 text-xs rounded-md border text-left transition-colors ${
                       transformOptions.backgroundMode === bg.id
-                        ? 'bg-orange-500/15 border-orange-500 text-white font-medium'
-                        : 'bg-[#171B24] border-white/[0.08] text-slate-300 hover:border-white/20'
+                        ? 'bg-[var(--c-f97316)]/15 border-[var(--c-f97316)] text-[var(--ink-hi)] font-medium'
+                        : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.08)] text-[var(--c-cbd5e1)] hover:border-[rgba(var(--ov),0.2)]'
                     }`}
                   >
                     {bg.label}
@@ -2506,8 +2494,8 @@ export default function App() {
                   onClick={() => stageRef.current?.uploadBackgroundImage()}
                   className={`px-2.5 py-1 text-xs rounded-md border transition-colors ${
                     transformOptions.backgroundMode === 'custom-image'
-                      ? 'bg-orange-500/15 border-orange-500 text-orange-200 font-medium'
-                      : 'bg-[#171B24] border-white/[0.08] text-slate-300 hover:border-white/20'
+                      ? 'bg-[var(--c-f97316)]/15 border-[var(--c-f97316)] text-[var(--c-fed7aa)] font-medium'
+                      : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.08)] text-[var(--c-cbd5e1)] hover:border-[rgba(var(--ov),0.2)]'
                   }`}
                 >
                   {transformOptions.customBgImageUrl ? 'Change BG Image' : 'Upload BG Image'}
@@ -2523,7 +2511,7 @@ export default function App() {
                         customBgImageUrl: null,
                       }))
                     }
-                    className="text-[11px] text-rose-300 hover:text-rose-200"
+                    className="text-[11px] text-[var(--c-fda4af)] hover:text-[var(--c-fecdd3)]"
                   >
                     Clear
                   </button>
@@ -2540,8 +2528,8 @@ export default function App() {
                   }
                   className={`text-xs ${
                     transformOptions.backgroundMode === 'custom'
-                      ? 'text-orange-400 font-medium'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'text-[var(--c-fb923c)] font-medium'
+                      : 'text-[var(--c-94a3b8)] hover:text-[var(--c-e2e8f0)]'
                   }`}
                 >
                   Custom Color
@@ -2557,9 +2545,9 @@ export default function App() {
                         customBgColor: e.target.value,
                       }))
                     }
-                    className="w-6 h-6 rounded border border-white/10 bg-transparent cursor-pointer"
+                    className="w-6 h-6 rounded border border-[rgba(var(--ov),0.1)] bg-transparent cursor-pointer"
                   />
-                  <span className="text-xs font-mono text-slate-400">
+                  <span className="text-xs font-mono text-[var(--c-94a3b8)]">
                     {transformOptions.customBgColor}
                   </span>
                 </div>
@@ -2568,7 +2556,7 @@ export default function App() {
 
             {/* Debug Overlays */}
             <div className="p-4 space-y-2.5">
-              <h3 className="text-xs font-semibold text-slate-300">Debug Overlays</h3>
+              <h3 className="text-xs font-semibold text-[var(--c-cbd5e1)]">Debug Overlays</h3>
               <div className="space-y-1.5">
                 {(
                   [
@@ -2581,7 +2569,7 @@ export default function App() {
                 ).map((item) => (
                   <label
                     key={item.key}
-                    className="flex items-center justify-between py-1 text-xs text-slate-300 cursor-pointer hover:text-white"
+                    className="flex items-center justify-between py-1 text-xs text-[var(--c-cbd5e1)] cursor-pointer hover:text-[var(--ink-hi)]"
                   >
                     <span>{item.label}</span>
                     <input
@@ -2597,7 +2585,7 @@ export default function App() {
                     />
                   </label>
                 ))}
-                <label className="flex items-center justify-between py-1 text-xs text-slate-300 cursor-pointer hover:text-white">
+                <label className="flex items-center justify-between py-1 text-xs text-[var(--c-cbd5e1)] cursor-pointer hover:text-[var(--ink-hi)]">
                   <span>Stage Reference Grid</span>
                   <input
                     type="checkbox"
@@ -2606,9 +2594,9 @@ export default function App() {
                     className="w-4 h-4 accent-orange-500"
                   />
                 </label>
-                <div className="flex items-center justify-between pt-1 text-xs text-slate-300">
+                <div className="flex items-center justify-between pt-1 text-xs text-[var(--c-cbd5e1)]">
                   <span>Camera Safe Frame</span>
-                  <div className="flex items-center gap-1 bg-[#171B24] border border-white/[0.08] rounded p-0.5">
+                  <div className="flex items-center gap-1 bg-[var(--c-171b24)] border border-[rgba(var(--ov),0.08)] rounded p-0.5">
                     {(['off', '9:16', '16:9'] as const).map((cf) => (
                       <button
                         key={cf}
@@ -2616,8 +2604,8 @@ export default function App() {
                         onClick={() => setCameraFrame(cf)}
                         className={`px-1.5 py-0.5 text-[10px] font-mono rounded ${
                           cameraFrame === cf
-                            ? 'bg-amber-500/25 text-amber-200 font-semibold'
-                            : 'text-slate-400 hover:text-white'
+                            ? 'bg-[var(--c-f59e0b)]/25 text-[var(--c-fde68a)] font-semibold'
+                            : 'text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                         }`}
                       >
                         {cf}
@@ -2630,7 +2618,7 @@ export default function App() {
 
             {/* Transform & Blend */}
             <div className="p-4 space-y-3">
-              <h3 className="text-xs font-semibold text-slate-300">Transform & Texture</h3>
+              <h3 className="text-xs font-semibold text-[var(--c-cbd5e1)]">Transform & Texture</h3>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
@@ -2639,8 +2627,8 @@ export default function App() {
                   }
                   className={`py-1.5 px-2.5 text-xs rounded-md border transition-colors ${
                     transformOptions.flipX
-                      ? 'bg-orange-500/15 border-orange-500 text-white font-medium'
-                      : 'bg-[#171B24] border-white/[0.08] text-slate-300'
+                      ? 'bg-[var(--c-f97316)]/15 border-[var(--c-f97316)] text-[var(--ink-hi)] font-medium'
+                      : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.08)] text-[var(--c-cbd5e1)]'
                   }`}
                 >
                   Flip X
@@ -2652,8 +2640,8 @@ export default function App() {
                   }
                   className={`py-1.5 px-2.5 text-xs rounded-md border transition-colors ${
                     transformOptions.flipY
-                      ? 'bg-orange-500/15 border-orange-500 text-white font-medium'
-                      : 'bg-[#171B24] border-white/[0.08] text-slate-300'
+                      ? 'bg-[var(--c-f97316)]/15 border-[var(--c-f97316)] text-[var(--ink-hi)] font-medium'
+                      : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.08)] text-[var(--c-cbd5e1)]'
                   }`}
                 >
                   Flip Y
@@ -2678,10 +2666,10 @@ export default function App() {
               />
 
               <div className="space-y-1.5 pt-1">
-                <label className="block text-xs text-slate-400">
+                <label className="block text-xs text-[var(--c-94a3b8)]">
                   Premultiplied Alpha (PMA)
                 </label>
-                <div className="grid grid-cols-3 gap-1 p-1 bg-[#171B24] border border-white/[0.08] rounded-lg">
+                <div className="grid grid-cols-3 gap-1 p-1 bg-[var(--c-171b24)] border border-[rgba(var(--ov),0.08)] rounded-lg">
                   {(
                     [
                       { id: 'auto', label: 'Auto' },
@@ -2697,8 +2685,8 @@ export default function App() {
                       }
                       className={`py-1 text-xs rounded transition-colors ${
                         transformOptions.pmaMode === m.id
-                          ? 'bg-white/15 text-white font-medium'
-                          : 'text-slate-400 hover:text-white'
+                          ? 'bg-[rgba(var(--ov),0.15)] text-[var(--ink-hi)] font-medium'
+                          : 'text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                       }`}
                     >
                       {m.label}
@@ -2726,15 +2714,15 @@ export default function App() {
             {/* Spine Runtime Version Override */}
             <div className="p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-semibold text-slate-300">Spine Runtime</h3>
-                <span className="text-xs font-mono text-slate-400">
+                <h3 className="text-xs font-semibold text-[var(--c-cbd5e1)]">Spine Runtime</h3>
+                <span className="text-xs font-mono text-[var(--c-94a3b8)]">
                   v{activeRuntimeVersion}
                 </span>
               </div>
               <select
                 value={versionPref}
                 onChange={(e) => setVersionPref(e.target.value as SpineVersionTag)}
-                className="w-full px-3 py-1.5 text-xs bg-[#171B24] border border-white/10 rounded-lg text-slate-100 focus:outline-none focus:border-orange-500/60"
+                className="w-full px-3 py-1.5 text-xs bg-[var(--c-171b24)] border border-[rgba(var(--ov),0.1)] rounded-lg text-[var(--c-f1f5f9)] focus:outline-none focus:border-[var(--c-f97316)]/60"
               >
                 <option value="auto">Auto-detect ({spineVersion || '4.3'})</option>
                 <option value="4.3">Spine 4.3 (Built-in)</option>
@@ -2744,7 +2732,7 @@ export default function App() {
                 <option value="3.8">Spine 3.8 (Built-in)</option>
                 <option value="3.7">Spine 3.3 – 3.7 (Built-in)</option>
               </select>
-              <p className="text-[11px] text-slate-500 leading-relaxed">
+              <p className="text-[11px] text-[var(--c-64748b)] leading-relaxed">
                 Supports dragging & dropping .json, .skel, .atlas, .png, folders, or .zip archives.
               </p>
             </div>
@@ -2787,13 +2775,13 @@ export default function App() {
 
       {/* Global Drag & Drop Overlay (SpineStage Tab) */}
       {mainApp === 'spine' && isDraggingOver && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0D11]/85 backdrop-blur-sm border-2 border-dashed border-orange-500 m-4 rounded-2xl pointer-events-none">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--c-0b0d11)]/85 backdrop-blur-sm border-2 border-dashed border-[var(--c-f97316)] m-4 rounded-2xl pointer-events-none">
           <div className="flex flex-col items-center text-center gap-3 px-6">
-            <Upload className="w-12 h-12 text-orange-400" />
-            <h2 className="text-xl font-semibold text-white">
+            <Upload className="w-12 h-12 text-[var(--c-fb923c)]" />
+            <h2 className="text-xl font-semibold text-[var(--ink-hi)]">
               Drop Spine 2D Files or Folder Here
             </h2>
-            <p className="text-sm text-slate-300 max-w-md">
+            <p className="text-sm text-[var(--c-cbd5e1)] max-w-md">
               Supports (.json or .skel + .atlas + .png), root export folders, or .zip archives
             </p>
           </div>

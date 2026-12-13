@@ -103,11 +103,11 @@ export const StudioSlider: React.FC<StudioSliderProps> = ({
     const pct = max > min ? ((Math.min(max, Math.max(min, value)) - min) / (max - min)) * 100 : 0;
     return (
       <div draggable={false} onDragStart={stopNativeDrag} className="select-none" style={{ minWidth: 0 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, fontSize: 12, color: '#94A3B8', marginBottom: 7 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--c-94a3b8)', marginBottom: 7 }}>
           <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</span>
           <span
             onMouseDown={(e) => e.stopPropagation()}
-            style={{ flex: 'none', display: 'inline-flex', alignItems: 'center', fontFamily: "'JetBrains Mono', monospace", color: '#E2E8F0', padding: '1px 7px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 5 }}
+            style={{ flex: 'none', display: 'inline-flex', alignItems: 'center', fontFamily: "'JetBrains Mono', monospace", color: 'var(--c-e2e8f0)', padding: '1px 7px', background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 5 }}
           >
             <input
               type="number"
@@ -175,8 +175,8 @@ export const StudioSlider: React.FC<StudioSliderProps> = ({
 
   const focusBorder =
     variant === 'spine'
-      ? 'focus-within:border-orange-500 border-white/15 bg-[#0D1017]'
-      : 'focus-within:border-[#3B82F6] border-[#272F40] bg-[#0B0E14]';
+      ? 'focus-within:border-[var(--c-f97316)] border-[rgba(var(--ov),0.15)] bg-[var(--c-0d1017)]'
+      : 'focus-within:border-[var(--c-3b82f6)] border-[var(--c-272f40)] bg-[var(--c-0b0e14)]';
 
   const boxWidth = inputWidthClass ?? (compact ? 'w-11' : 'w-14');
 
@@ -221,12 +221,12 @@ export const StudioSlider: React.FC<StudioSliderProps> = ({
         }}
         draggable={false}
         onDragStart={stopNativeDrag}
-        className={`${boxWidth} no-spinner bg-transparent text-right font-mono tabular-nums text-[#E6EAF2] focus:outline-none select-text ${
+        className={`${boxWidth} no-spinner bg-transparent text-right font-mono tabular-nums text-[var(--c-e6eaf2)] focus:outline-none select-text ${
           compact ? 'text-[10px]' : 'text-[11px]'
         }`}
       />
       {unit && (
-        <span className={`font-mono text-[#7E8799] select-none ${compact ? 'text-[9px]' : 'text-[10px]'}`}>
+        <span className={`font-mono text-[var(--c-7e8799)] select-none ${compact ? 'text-[9px]' : 'text-[10px]'}`}>
           {unit}
         </span>
       )}
@@ -274,7 +274,7 @@ export const StudioSlider: React.FC<StudioSliderProps> = ({
         onDragStart={stopNativeDrag}
         className="flex items-center gap-2 flex-1 min-w-0 select-none"
       >
-        {label && <span className="text-[11px] text-[#9BA3B4] shrink-0">{label}</span>}
+        {label && <span className="text-[11px] text-[var(--c-9ba3b4)] shrink-0">{label}</span>}
         {rangeEl}
         {valueBox}
       </div>
@@ -288,7 +288,7 @@ export const StudioSlider: React.FC<StudioSliderProps> = ({
       className="space-y-0.5 select-none"
     >
       <div className="flex items-center justify-between gap-1.5">
-        <span className={compact ? 'text-[10px] text-[#9BA3B4] truncate' : 'text-[11px] text-[#9BA3B4] truncate'}>
+        <span className={compact ? 'text-[10px] text-[var(--c-9ba3b4)] truncate' : 'text-[11px] text-[var(--c-9ba3b4)] truncate'}>
           {label}
         </span>
         {valueBox}

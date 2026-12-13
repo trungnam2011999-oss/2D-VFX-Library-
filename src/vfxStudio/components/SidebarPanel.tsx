@@ -328,18 +328,18 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
     advancedFilter.minFrames > 0;
 
   return (
-    <aside className="w-[244px] shrink-0 h-full bg-[#0E1015] border-r border-[#1F242E] flex flex-col select-none">
+    <aside className="w-[244px] shrink-0 h-full bg-[var(--c-0e1015)] border-r border-[var(--c-1f242e)] flex flex-col select-none">
       {/* Library Section */}
       <div className="px-3 pt-3 pb-2 space-y-0.5 shrink-0">
-        <div className="px-2 pb-1 text-[11px] font-medium text-[#6B7280] tracking-wide flex items-center justify-between">
+        <div className="px-2 pb-1 text-[11px] font-medium text-[var(--c-6b7280)] tracking-wide flex items-center justify-between">
           <span>Library</span>
           <button
             type="button"
             onClick={() => setShowFiltersPanel((v) => !v)}
             className={`text-[10px] font-medium px-1.5 py-0.5 rounded transition-colors ${
               showFiltersPanel || hasActiveAdvFilter
-                ? 'bg-[#1D3557] text-[#93C5FD]'
-                : 'text-[#6F7889] hover:text-white'
+                ? 'bg-[var(--c-1d3557)] text-[var(--c-93c5fd)]'
+                : 'text-[var(--c-6f7889)] hover:text-[var(--ink-hi)]'
             }`}
           >
             {hasActiveAdvFilter ? 'Filters ●' : 'Filters'}
@@ -351,15 +351,15 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
           onClick={() => onSelectFilter({ type: 'all' })}
           className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
             libraryFilter.type === 'all' && !advancedFilter.overBudgetOnly
-              ? 'bg-[#19202D] text-[#F3F6FC]'
-              : 'text-[#9BA3B4] hover:bg-[#151821] hover:text-[#E6EAF2]'
+              ? 'bg-[var(--c-19202d)] text-[var(--c-f3f6fc)]'
+              : 'text-[var(--c-9ba3b4)] hover:bg-[var(--c-151821)] hover:text-[var(--c-e6eaf2)]'
           }`}
         >
           <span className="flex items-center gap-2 min-w-0">
-            <LayoutGrid className="w-3.5 h-3.5 text-[#7E8799] shrink-0" />
+            <LayoutGrid className="w-3.5 h-3.5 text-[var(--c-7e8799)] shrink-0" />
             <span className="truncate">All Sequences</span>
           </span>
-          <span className="text-[11px] font-mono tabular-nums text-[#7E8799]">
+          <span className="text-[11px] font-mono tabular-nums text-[var(--c-7e8799)]">
             {totalSequences}
           </span>
         </button>
@@ -369,15 +369,15 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
           onClick={() => onSelectFilter({ type: 'favorites' })}
           className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
             libraryFilter.type === 'favorites'
-              ? 'bg-[#19202D] text-[#F3F6FC]'
-              : 'text-[#9BA3B4] hover:bg-[#151821] hover:text-[#E6EAF2]'
+              ? 'bg-[var(--c-19202d)] text-[var(--c-f3f6fc)]'
+              : 'text-[var(--c-9ba3b4)] hover:bg-[var(--c-151821)] hover:text-[var(--c-e6eaf2)]'
           }`}
         >
           <span className="flex items-center gap-2 min-w-0">
-            <Star className="w-3.5 h-3.5 text-[#7E8799] shrink-0" />
+            <Star className="w-3.5 h-3.5 text-[var(--c-7e8799)] shrink-0" />
             <span className="truncate">Favorites</span>
           </span>
-          <span className="text-[11px] font-mono tabular-nums text-[#7E8799]">
+          <span className="text-[11px] font-mono tabular-nums text-[var(--c-7e8799)]">
             {favoritesCount}
           </span>
         </button>
@@ -390,8 +390,8 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
             }
             className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
               advancedFilter.overBudgetOnly
-                ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
-                : 'text-rose-400/90 hover:bg-rose-500/10'
+                ? 'bg-[var(--c-f43f5e)]/20 text-[var(--c-fda4af)] border border-[var(--c-f43f5e)]/40'
+                : 'text-[var(--c-fb7185)]/90 hover:bg-[var(--c-f43f5e)]/10'
             }`}
           >
             <span className="flex items-center gap-2 min-w-0">
@@ -405,10 +405,10 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
 
       {/* Collapsible Advanced Filters & Boards */}
       {showFiltersPanel && (
-        <div className="mx-3 mb-2 p-2 rounded-md bg-[#12151D] border border-[#222836] space-y-2 text-[11px] shrink-0">
+        <div className="mx-3 mb-2 p-2 rounded-md bg-[var(--c-12151d)] border border-[var(--c-222836)] space-y-2 text-[11px] shrink-0">
           {/* Status */}
           <div>
-            <div className="text-[10px] text-[#7E8799] mb-1">Review Status</div>
+            <div className="text-[10px] text-[var(--c-7e8799)] mb-1">Review Status</div>
             <div className="grid grid-cols-4 gap-1">
               {(['all', 'wip', 'review', 'approved'] as const).map((st) => (
                 <button
@@ -417,8 +417,8 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                   onClick={() => onChangeAdvancedFilter({ status: st as ReviewStatus | 'all' })}
                   className={`py-0.5 rounded text-[10px] capitalize transition-colors ${
                     advancedFilter.status === st
-                      ? 'bg-[#3B82F6] text-white font-semibold'
-                      : 'bg-[#181C26] text-[#8A94A6] hover:text-white'
+                      ? 'bg-[var(--c-3b82f6)] text-white font-semibold'
+                      : 'bg-[var(--c-181c26)] text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)]'
                   }`}
                 >
                   {st}
@@ -430,7 +430,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
           {/* Tags */}
           {allTags.length > 0 && (
             <div>
-              <div className="flex items-center gap-1 text-[10px] text-[#7E8799] mb-1">
+              <div className="flex items-center gap-1 text-[10px] text-[var(--c-7e8799)] mb-1">
                 <Tag className="w-2.5 h-2.5" />
                 Tags
               </div>
@@ -444,8 +444,8 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                     }
                     className={`px-1.5 py-0.5 rounded text-[10px] transition-colors ${
                       advancedFilter.tag === t
-                        ? 'bg-[#3B82F6] text-white'
-                        : 'bg-[#181C26] text-[#9BA3B4] hover:text-white'
+                        ? 'bg-[var(--c-3b82f6)] text-white'
+                        : 'bg-[var(--c-181c26)] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)]'
                     }`}
                   >
                     #{t}
@@ -457,7 +457,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
 
           {/* Collections / Boards */}
           <div>
-            <div className="flex items-center gap-1 text-[10px] text-[#7E8799] mb-1">
+            <div className="flex items-center gap-1 text-[10px] text-[var(--c-7e8799)] mb-1">
               <Bookmark className="w-2.5 h-2.5" />
               Project Boards
             </div>
@@ -473,8 +473,8 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                   }
                   className={`px-1.5 py-0.5 rounded text-[10px] transition-colors ${
                     advancedFilter.collection === col
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-[#181C26] text-[#9BA3B4] hover:text-white'
+                      ? 'bg-[var(--c-059669)] text-white'
+                      : 'bg-[var(--c-181c26)] text-[var(--c-9ba3b4)] hover:text-[var(--ink-hi)]'
                   }`}
                 >
                   {col}
@@ -493,7 +493,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                   }
                 }}
                 placeholder="New board..."
-                className="flex-1 min-w-0 h-6 px-1.5 rounded bg-[#0D0F13] border border-[#252B37] text-[10px] text-[#E6EAF2] focus:outline-none focus:border-[#3B82F6]"
+                className="flex-1 min-w-0 h-6 px-1.5 rounded bg-[var(--c-0d0f13)] border border-[var(--c-252b37)] text-[10px] text-[var(--c-e6eaf2)] focus:outline-none focus:border-[var(--c-3b82f6)]"
               />
               <button
                 type="button"
@@ -503,7 +503,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                     setNewCollectionName('');
                   }
                 }}
-                className="h-6 px-1.5 rounded bg-[#1E2430] text-[#C8D0DF] hover:text-white"
+                className="h-6 px-1.5 rounded bg-[var(--c-1e2430)] text-[var(--c-c8d0df)] hover:text-[var(--ink-hi)]"
               >
                 <Plus className="w-3 h-3" />
               </button>
@@ -523,7 +523,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                   collection: '',
                 })
               }
-              className="w-full py-1 rounded bg-[#1A202D] text-[10px] text-[#93C5FD] hover:text-white"
+              className="w-full py-1 rounded bg-[var(--c-1a202d)] text-[10px] text-[var(--c-93c5fd)] hover:text-[var(--ink-hi)]"
             >
               Clear All Filters
             </button>
@@ -532,11 +532,11 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
       )}
 
       {/* Folders Header + Search + Tree Controls */}
-      <div className="px-3 pt-2 pb-1.5 border-t border-[#181C24] space-y-1.5 shrink-0">
+      <div className="px-3 pt-2 pb-1.5 border-t border-[var(--c-181c24)] space-y-1.5 shrink-0">
         <div className="flex items-center justify-between px-1">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#6B7280]">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--c-6b7280)]">
             <span>Folders</span>
-            <span className="font-mono tabular-nums text-[#555D6E]">{groups.length}</span>
+            <span className="font-mono tabular-nums text-[var(--c-555d6e)]">{groups.length}</span>
           </div>
           <div className="flex items-center gap-1">
             <button
@@ -544,7 +544,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
               onClick={() => setCollapseImagesSub((v) => !v)}
               title="Auto-collapse intermediate '/images' folders"
               className={`p-1 rounded transition-colors ${
-                collapseImagesSub ? 'text-[#60A5FA] bg-[#192336]' : 'text-[#6F7889] hover:text-white'
+                collapseImagesSub ? 'text-[var(--c-60a5fa)] bg-[var(--c-192336)]' : 'text-[var(--c-6f7889)] hover:text-[var(--ink-hi)]'
               }`}
             >
               <Minimize2 className="w-3 h-3" />
@@ -554,7 +554,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
               onClick={() => setHideEmptyFolders((v) => !v)}
               title={hideEmptyFolders ? 'Showing non-empty folders only' : 'Hide empty folders'}
               className={`p-1 rounded transition-colors ${
-                hideEmptyFolders ? 'text-[#60A5FA] bg-[#192336]' : 'text-[#6F7889] hover:text-white'
+                hideEmptyFolders ? 'text-[var(--c-60a5fa)] bg-[var(--c-192336)]' : 'text-[var(--c-6f7889)] hover:text-[var(--ink-hi)]'
               }`}
             >
               {hideEmptyFolders ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
@@ -563,7 +563,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
               type="button"
               onClick={onCreateFolder}
               title="Create new VFX folder"
-              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] text-[#7E8799] hover:text-white hover:bg-[#19202D] transition-colors"
+              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] text-[var(--c-7e8799)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-19202d)] transition-colors"
             >
               <Plus className="w-3 h-3" />
               New
@@ -573,13 +573,13 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
 
         {/* Fast Folder Filter */}
         <div className="relative">
-          <Search className="w-3 h-3 text-[#5D6678] absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-3 h-3 text-[var(--c-5d6678)] absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={folderQuery}
             onChange={(e) => setFolderQuery(e.target.value)}
             placeholder="Find folder..."
-            className="w-full h-6 pl-6 pr-2 rounded bg-[#12151D] border border-[#212632] text-[11px] text-[#E6EAF2] placeholder-[#555D6E] focus:outline-none focus:border-[#3B82F6]"
+            className="w-full h-6 pl-6 pr-2 rounded bg-[var(--c-12151d)] border border-[var(--c-212632)] text-[11px] text-[var(--c-e6eaf2)] placeholder-[var(--c-555d6e)] focus:outline-none focus:border-[var(--c-3b82f6)]"
           />
         </div>
       </div>
@@ -641,12 +641,12 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                 onDrop={folder ? (e) => handleDrop(e, folder.path) : undefined}
                 className={`group flex items-center justify-between pr-1.5 rounded-md text-xs transition-colors cursor-pointer ${
                   isDragOver
-                    ? 'bg-[#1D3557] text-white ring-1 ring-[#3B82F6]'
+                    ? 'bg-[var(--c-1d3557)] text-[var(--ink-hi)] ring-1 ring-[var(--c-3b82f6)]'
                     : isSelected
-                    ? 'bg-[#19202D] text-[#F3F6FC] font-medium'
+                    ? 'bg-[var(--c-19202d)] text-[var(--c-f3f6fc)] font-medium'
                     : isActiveTarget
-                    ? 'bg-[#141923] text-[#D7DFEC]'
-                    : 'text-[#8F98AA] hover:bg-[#141720] hover:text-[#E6EAF2]'
+                    ? 'bg-[var(--c-141923)] text-[var(--c-d7dfec)]'
+                    : 'text-[var(--c-8f98aa)] hover:bg-[var(--c-141720)] hover:text-[var(--c-e6eaf2)]'
                 }`}
                 onClick={() => {
                   if (isRenaming) return;
@@ -665,7 +665,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                         e.stopPropagation();
                         toggleCollapseNode(row.key);
                       }}
-                      className="p-0.5 text-[#646E82] hover:text-white shrink-0"
+                      className="p-0.5 text-[var(--c-646e82)] hover:text-[var(--ink-hi)] shrink-0"
                     >
                       {row.isCollapsed ? (
                         <ChevronRight className="w-3 h-3" />
@@ -678,9 +678,9 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                   )}
 
                   {isSelected || isDragOver ? (
-                    <FolderOpen className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
+                    <FolderOpen className="w-3.5 h-3.5 text-[var(--c-60a5fa)] shrink-0" />
                   ) : (
-                    <Folder className="w-3.5 h-3.5 text-[#5D6678] shrink-0" />
+                    <Folder className="w-3.5 h-3.5 text-[var(--c-5d6678)] shrink-0" />
                   )}
 
                   {isRenaming ? (
@@ -706,7 +706,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                           setRenamingFolderKey(null);
                         }
                       }}
-                      className="w-full min-w-0 h-5 px-1.5 rounded bg-[#0B0E14] border border-[#3B82F6] text-xs text-white focus:outline-none select-text"
+                      className="w-full min-w-0 h-5 px-1.5 rounded bg-[var(--c-0b0e14)] border border-[var(--c-3b82f6)] text-xs text-[var(--ink-hi)] focus:outline-none select-text"
                     />
                   ) : canRename ? (
                     <span
@@ -725,7 +725,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
 
                 {!isRenaming && (
                   <div className="flex items-center gap-0.5 shrink-0 ml-1">
-                    <span className="text-[11px] font-mono tabular-nums text-[#677082] mr-0.5">
+                    <span className="text-[11px] font-mono tabular-nums text-[var(--c-677082)] mr-0.5">
                       {row.totalFx}
                     </span>
                     {canRename && (
@@ -733,7 +733,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                         type="button"
                         onClick={startFolderRename}
                         title={`Rename folder ${leafName}`}
-                        className="opacity-0 group-hover:opacity-100 p-0.5 rounded text-[#6F7889] hover:text-white hover:bg-[#1E2430] transition-all"
+                        className="opacity-0 group-hover:opacity-100 p-0.5 rounded text-[var(--c-6f7889)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1e2430)] transition-all"
                       >
                         <Pencil className="w-3 h-3" />
                       </button>
@@ -746,7 +746,7 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
                           onDeleteFolder(folder);
                         }}
                         title={`Delete folder ${folder.name}`}
-                        className="opacity-0 group-hover:opacity-100 p-0.5 rounded text-[#6F7889] hover:text-rose-400 hover:bg-rose-500/10 transition-all"
+                        className="opacity-0 group-hover:opacity-100 p-0.5 rounded text-[var(--c-6f7889)] hover:text-[var(--c-fb7185)] hover:bg-[var(--c-f43f5e)]/10 transition-all"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
@@ -760,17 +760,17 @@ export const SidebarPanel: React.FC<SidebarPanelProps> = ({
       </div>
 
       {/* Bottom Sticky Actions */}
-      <div className="p-3 border-t border-[#181C24] space-y-2 shrink-0">
+      <div className="p-3 border-t border-[var(--c-181c24)] space-y-2 shrink-0">
         <button
           type="button"
           onClick={onOpenRootFolder}
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-xs font-semibold text-white border border-[#60A5FA]/50 shadow-md shadow-blue-500/20 transition-all"
+          className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-[var(--c-3b82f6)] hover:bg-[var(--c-2563eb)] text-xs font-semibold text-white border border-[var(--c-60a5fa)]/50 shadow-md shadow-[var(--c-3b82f6)]/20 transition-all"
         >
-          <Upload className="w-3.5 h-3.5 text-white shrink-0" />
+          <Upload className="w-3.5 h-3.5 text-[var(--ink-hi)] shrink-0" />
           Connect / Import Root
         </button>
 
-        <div className="flex items-center gap-1.5 px-1 pt-0.5 text-[10px] text-[#555D6E]">
+        <div className="flex items-center gap-1.5 px-1 pt-0.5 text-[10px] text-[var(--c-555d6e)]">
           <FolderPlus className="w-3 h-3 shrink-0" />
           <span className="truncate">Drag PNG / MP4 onto any folder</span>
         </div>

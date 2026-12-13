@@ -103,8 +103,8 @@ function swatchStyle(active: boolean, extra: React.CSSProperties): React.CSSProp
     padding: 0,
     borderRadius: 6,
     boxSizing: 'border-box',
-    border: active ? '2px solid #F97316' : '1px solid rgba(255,255,255,.3)',
-    boxShadow: active ? '0 0 0 2px rgba(249,115,22,.25)' : 'none',
+    border: active ? '2px solid var(--c-f97316)' : '1px solid rgba(var(--ov),.3)',
+    boxShadow: active ? '0 0 0 2px rgba(var(--acc),.25)' : 'none',
     cursor: 'pointer',
     ...extra,
   };
@@ -638,7 +638,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
       : bgMode === 'checker'
         ? 'checkerboard-bg'
         : bgMode === 'light'
-          ? 'bg-slate-100'
+          ? 'bg-[#F1F5F9]'
           : bgMode === 'slate'
             ? 'bg-[#2B303B]'
             : bgMode === 'green'
@@ -669,13 +669,13 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
         <div
           className={
             boardChrome
-              ? 'absolute right-[14px] top-[52px] z-40 max-w-[calc(100%-28px)] px-2.5 py-2 rounded-[10px] bg-[rgba(17,20,27,0.97)] border border-white/[0.12] shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-wrap items-center justify-end gap-2'
-              : 'shrink-0 px-3 py-1.5 bg-[#0E1117] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2'
+              ? 'absolute right-[14px] top-[52px] z-40 max-w-[calc(100%-28px)] px-2.5 py-2 rounded-[10px] bg-[rgba(17,20,27,0.97)] border border-[rgba(var(--ov),0.12)] shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex flex-wrap items-center justify-end gap-2'
+              : 'shrink-0 px-3 py-1.5 bg-[var(--c-0e1117)] border-b border-[rgba(var(--ov),0.08)] flex flex-wrap items-center justify-between gap-2'
           }
         >
           {/* Left: Background Swatches, Split, Custom Color, BG Image */}
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] text-slate-400 mr-0.5 hidden sm:inline">BG:</span>
+            <span className="text-[11px] text-[var(--c-94a3b8)] mr-0.5 hidden sm:inline">BG:</span>
             {(
               [
                 { id: 'checker', cls: 'bg-checkerboard-thumb', label: 'Transparent Checkerboard' },
@@ -699,8 +699,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 aria-label={b.label}
                 className={`w-5 h-5 rounded border transition-all shrink-0 ${b.cls} ${
                   bgMode === b.id
-                    ? 'border-orange-400 ring-1 ring-orange-400'
-                    : 'border-white/15 hover:border-white/40'
+                    ? 'border-[var(--c-fb923c)] ring-1 ring-[var(--c-fb923c)]'
+                    : 'border-[rgba(var(--ov),0.15)] hover:border-[rgba(var(--ov),0.4)]'
                 }`}
               />
             ))}
@@ -717,8 +717,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
               title="3-Column Split View: Dark | Light | Slate or BG Image"
               className={`h-6 px-1.5 rounded border text-[11px] inline-flex items-center gap-1 transition-colors shrink-0 ${
                 bgMode === 'split'
-                  ? 'bg-orange-500/20 border-orange-500 text-orange-200 font-medium'
-                  : 'bg-[#171B24] border-white/10 text-slate-300 hover:text-white'
+                  ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fed7aa)] font-medium'
+                  : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)]'
               }`}
             >
               <Columns3 className="w-3 h-3" />
@@ -729,8 +729,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
               title={`Custom Solid Background Color (${transformOptions.customBgColor})`}
               className={`h-6 px-1.5 rounded border inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0 ${
                 bgMode === 'custom'
-                  ? 'bg-orange-500/20 border-orange-500 text-orange-200'
-                  : 'bg-[#171B24] border-white/10 text-slate-300 hover:border-white/25'
+                  ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fed7aa)]'
+                  : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-cbd5e1)] hover:border-[rgba(var(--ov),0.25)]'
               }`}
             >
               <input
@@ -765,8 +765,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
               title="Upload or switch to custom game background image"
               className={`h-6 px-1.5 rounded border text-[11px] inline-flex items-center gap-1 transition-colors shrink-0 ${
                 bgMode === 'custom-image'
-                  ? 'bg-orange-500/20 border-orange-500 text-orange-200 font-medium'
-                  : 'bg-[#171B24] border-white/10 text-slate-300 hover:text-white'
+                  ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fed7aa)] font-medium'
+                  : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)]'
               }`}
             >
               <ImagePlus className="w-3 h-3" />
@@ -779,7 +779,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                   type="button"
                   onClick={() => bgFileInputRef.current?.click()}
                   title="Replace background image"
-                  className="h-6 px-1.5 rounded border bg-[#171B24] border-white/10 text-[10px] text-slate-300 hover:text-white shrink-0"
+                  className="h-6 px-1.5 rounded border bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[10px] text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] shrink-0"
                 >
                   Replace
                 </button>
@@ -793,7 +793,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                     }))
                   }
                   title="Toggle background image sizing (Cover vs Contain)"
-                  className="h-6 px-1.5 rounded border bg-[#171B24] border-white/10 text-[10px] font-mono text-slate-300 hover:text-white shrink-0"
+                  className="h-6 px-1.5 rounded border bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[10px] font-mono text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] shrink-0"
                 >
                   {bgImageFit === 'contain' ? 'Fit' : 'Cover'}
                 </button>
@@ -811,7 +811,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                     }));
                   }}
                   title="Clear custom background image"
-                  className="h-6 w-6 rounded border bg-[#171B24] border-white/10 text-slate-400 hover:text-rose-300 flex items-center justify-center shrink-0"
+                  className="h-6 w-6 rounded border bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-94a3b8)] hover:text-[var(--c-fda4af)] flex items-center justify-center shrink-0"
                 >
                   <X className="w-3 h-3" />
                 </button>
@@ -831,8 +831,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                   title="Toggle Bones & Paths [B]"
                   className={`h-6 w-6 rounded border flex items-center justify-center transition-colors ${
                     debugOptions.bones
-                      ? 'bg-orange-500/20 border-orange-500 text-orange-300'
-                      : 'bg-[#171B24] border-white/10 text-slate-400 hover:text-white'
+                      ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fdba74)]'
+                      : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                   }`}
                 >
                   <Bone className="w-3.5 h-3.5" />
@@ -845,8 +845,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                   title="Toggle Region Bounds"
                   className={`h-6 w-6 rounded border flex items-center justify-center transition-colors ${
                     debugOptions.regions
-                      ? 'bg-orange-500/20 border-orange-500 text-orange-300'
-                      : 'bg-[#171B24] border-white/10 text-slate-400 hover:text-white'
+                      ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fdba74)]'
+                      : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                   }`}
                 >
                   <BoxSelect className="w-3.5 h-3.5" />
@@ -859,8 +859,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                   title="Toggle Mesh Triangles & Hull"
                   className={`h-6 w-6 rounded border flex items-center justify-center transition-colors ${
                     debugOptions.meshes
-                      ? 'bg-orange-500/20 border-orange-500 text-orange-300'
-                      : 'bg-[#171B24] border-white/10 text-slate-400 hover:text-white'
+                      ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fdba74)]'
+                      : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                   }`}
                 >
                   <Triangle className="w-3.5 h-3.5" />
@@ -873,8 +873,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                   title="Toggle Bounding Boxes"
                   className={`h-6 w-6 rounded border flex items-center justify-center transition-colors ${
                     debugOptions.bounds
-                      ? 'bg-orange-500/20 border-orange-500 text-orange-300'
-                      : 'bg-[#171B24] border-white/10 text-slate-400 hover:text-white'
+                      ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fdba74)]'
+                      : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                   }`}
                 >
                   <Scan className="w-3.5 h-3.5" />
@@ -887,8 +887,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                   title="Toggle Origin Crosshair (0, 0)"
                   className={`h-6 w-6 rounded border flex items-center justify-center transition-colors ${
                     debugOptions.origin
-                      ? 'bg-orange-500/20 border-orange-500 text-orange-300'
-                      : 'bg-[#171B24] border-white/10 text-slate-400 hover:text-white'
+                      ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fdba74)]'
+                      : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                   }`}
                 >
                   <Crosshair className="w-3.5 h-3.5" />
@@ -903,8 +903,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 title="Toggle Stage Reference Grid [G]"
                 className={`h-6 w-6 rounded border flex items-center justify-center transition-colors ${
                   showGrid
-                    ? 'bg-orange-500/20 border-orange-500 text-orange-300'
-                    : 'bg-[#171B24] border-white/10 text-slate-400 hover:text-white'
+                    ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fdba74)]'
+                    : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                 }`}
               >
                 <Grid className="w-3.5 h-3.5" />
@@ -918,8 +918,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 title={`Camera Safe Frame Overlay (Current: ${cameraFrame})`}
                 className={`h-6 px-1.5 rounded border text-[10px] font-mono inline-flex items-center gap-1 transition-colors ${
                   cameraFrame !== 'off'
-                    ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-semibold'
-                    : 'bg-[#171B24] border-white/10 text-slate-400 hover:text-white'
+                    ? 'bg-[var(--c-f59e0b)]/20 border-[var(--c-fbbf24)] text-[var(--c-fcd34d)] font-semibold'
+                    : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                 }`}
               >
                 <Smartphone className="w-3 h-3" />
@@ -929,7 +929,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
 
             {onChangeTransformOptions && (
               <>
-                <div className="w-px h-4 bg-white/10 mx-0.5" />
+                <div className="w-px h-4 bg-[rgba(var(--ov),0.1)] mx-0.5" />
                 <button
                   type="button"
                   onClick={() =>
@@ -938,8 +938,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                   title="Flip Skeleton Horizontally (Flip X)"
                   className={`h-6 w-6 rounded border flex items-center justify-center transition-colors ${
                     transformOptions.flipX
-                      ? 'bg-orange-500/20 border-orange-500 text-orange-300'
-                      : 'bg-[#171B24] border-white/10 text-slate-400 hover:text-white'
+                      ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fdba74)]'
+                      : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                   }`}
                 >
                   <FlipHorizontal2 className="w-3.5 h-3.5" />
@@ -952,8 +952,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                   title="Flip Skeleton Vertically (Flip Y)"
                   className={`h-6 w-6 rounded border flex items-center justify-center transition-colors ${
                     transformOptions.flipY
-                      ? 'bg-orange-500/20 border-orange-500 text-orange-300'
-                      : 'bg-[#171B24] border-white/10 text-slate-400 hover:text-white'
+                      ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)] text-[var(--c-fdba74)]'
+                      : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                   }`}
                 >
                   <FlipVertical2 className="w-3.5 h-3.5" />
@@ -968,8 +968,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 title="Toggle Setup / Bind Pose preview"
                 className={`h-6 px-1.5 rounded border text-[11px] inline-flex items-center gap-1 transition-colors ${
                   setupPosePreview
-                    ? 'bg-amber-500/20 border-amber-400 text-amber-200 font-medium'
-                    : 'bg-[#171B24] border-white/10 text-slate-300 hover:text-white'
+                    ? 'bg-[var(--c-f59e0b)]/20 border-[var(--c-fbbf24)] text-[var(--c-fde68a)] font-medium'
+                    : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.1)] text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)]'
                 }`}
               >
                 <Eye className="w-3 h-3" />
@@ -989,7 +989,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 setZoomDisplay(Math.round((1 / next) * 100));
               }}
               title="Zoom out"
-              className="p-1 text-slate-300 hover:text-white hover:bg-white/10 rounded transition-colors"
+              className="p-1 text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.1)] rounded transition-colors"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
@@ -1001,7 +1001,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 setZoomDisplay(100);
               }}
               title="Reset zoom to 100%"
-              className="px-1.5 text-[11px] font-mono text-slate-300 hover:text-white min-w-[44px] text-center"
+              className="px-1.5 text-[11px] font-mono text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] min-w-[44px] text-center"
             >
               {zoomDisplay}%
             </button>
@@ -1014,16 +1014,16 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 setZoomDisplay(Math.round((1 / next) * 100));
               }}
               title="Zoom in"
-              className="p-1 text-slate-300 hover:text-white hover:bg-white/10 rounded transition-colors"
+              className="p-1 text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.1)] rounded transition-colors"
             >
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
-            <div className="w-px h-4 bg-white/10 mx-0.5" />
+            <div className="w-px h-4 bg-[rgba(var(--ov),0.1)] mx-0.5" />
             <button
               type="button"
               onClick={() => { stopAutoFit(); fitCamera(); }}
               title="Fit to viewport [F]"
-              className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-slate-200 hover:text-white hover:bg-white/10 rounded transition-colors whitespace-nowrap shrink-0"
+              className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-[var(--c-e2e8f0)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.1)] rounded transition-colors whitespace-nowrap shrink-0"
             >
               <Maximize2 className="w-3 h-3" />
               Fit
@@ -1036,16 +1036,16 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 setZoomDisplay(100);
               }}
               title="Reset camera [R]"
-              className="p-1 text-slate-300 hover:text-white hover:bg-white/10 rounded transition-colors"
+              className="p-1 text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.1)] rounded transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
-            <div className="w-px h-4 bg-white/10 mx-0.5" />
+            <div className="w-px h-4 bg-[rgba(var(--ov),0.1)] mx-0.5" />
             <button
               type="button"
               onClick={() => captureSnapshot(false)}
               title="Capture transparent PNG frame"
-              className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-orange-300 hover:text-orange-200 hover:bg-orange-500/15 rounded transition-colors whitespace-nowrap shrink-0"
+              className="flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-[var(--c-fdba74)] hover:text-[var(--c-fed7aa)] hover:bg-[var(--c-f97316)]/15 rounded transition-colors whitespace-nowrap shrink-0"
             >
               <Camera className="w-3.5 h-3.5" />
               Snapshot
@@ -1055,7 +1055,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 type="button"
                 onClick={() => captureSnapshot(true)}
                 title="Capture PNG frame composited onto current background"
-                className="px-1.5 py-1 text-[10px] font-mono text-slate-300 hover:text-white hover:bg-white/10 rounded border border-white/10 transition-colors whitespace-nowrap shrink-0"
+                className="px-1.5 py-1 text-[10px] font-mono text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.1)] rounded border border-[rgba(var(--ov),0.1)] transition-colors whitespace-nowrap shrink-0"
               >
                 +BG
               </button>
@@ -1093,8 +1093,8 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
           {/* 3-Column Split Backdrop (Dark | Light | Custom Image or Neutral Slate) */}
           {bgMode === 'split' && (
             <div className="pointer-events-none absolute inset-0 grid grid-cols-3">
-              <div className="bg-[#07080B] border-r border-white/20" />
-              <div className="bg-[#E5E7EB] border-r border-white/20" />
+              <div className="bg-[#07080B] border-r border-[rgba(var(--ov),0.2)]" />
+              <div className="bg-[var(--c-e5e7eb)] border-r border-[rgba(var(--ov),0.2)]" />
               <div className="relative bg-[#1E293B] overflow-hidden">
                 {transformOptions.customBgImageUrl && (
                   <img
@@ -1137,7 +1137,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
           {boardChrome && breadcrumb && (
             <div
               className="absolute z-30 flex items-center"
-              style={{ left: 14, top: 14, gap: 6, padding: '5px 10px', borderRadius: 8, background: 'rgba(17,20,27,.92)', border: '1px solid rgba(255,255,255,.1)', fontSize: 12, lineHeight: 'normal', maxWidth: 'calc(100% - 420px)', overflow: 'hidden', whiteSpace: 'nowrap' }}
+              style={{ left: 14, top: 14, gap: 6, padding: '5px 10px', borderRadius: 8, background: 'rgba(17,20,27,.92)', border: '1px solid rgba(var(--ov),.1)', fontSize: 12, lineHeight: 'normal', maxWidth: 'calc(100% - 420px)', overflow: 'hidden', whiteSpace: 'nowrap' }}
             >
               {breadcrumb}
             </div>
@@ -1146,9 +1146,9 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
           {boardChrome && (
             <div
               className="absolute z-30 flex items-center"
-              style={{ right: 14, top: 14, gap: 6, padding: '5px 8px', borderRadius: 10, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(255,255,255,.12)', lineHeight: 'normal' }}
+              style={{ right: 14, top: 14, gap: 6, padding: '5px 8px', borderRadius: 10, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(var(--ov),.12)', lineHeight: 'normal' }}
             >
-              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', marginRight: 2 }}>BG</span>
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: 'var(--c-94a3b8)', marginRight: 2 }}>BG</span>
               {(
                 [
                   { id: 'dark', label: 'Dark', bg: '#0B0D11' },
@@ -1166,14 +1166,14 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                   style={swatchStyle(bgMode === b.id, { background: b.bg })}
                 />
               ))}
-              <span style={{ width: 1, height: 16, background: 'rgba(255,255,255,.14)', margin: '0 2px' }} />
+              <span style={{ width: 1, height: 16, background: 'rgba(var(--ov),.14)', margin: '0 2px' }} />
               <button
                 type="button"
                 aria-label="Background Transparent"
                 title="Transparent"
                 onClick={() => onChangeTransformOptions?.((prev) => ({ ...prev, backgroundMode: 'checker' }))}
                 style={swatchStyle(bgMode === 'checker', {
-                  backgroundColor: '#1B1F28',
+                  backgroundColor: 'var(--c-1b1f28)',
                   backgroundImage: 'conic-gradient(#3A4150 25%,#1B1F28 0 50%,#3A4150 0 75%,#1B1F28 0)',
                   backgroundSize: '8px 8px',
                 })}
@@ -1183,7 +1183,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 title="Custom colour"
                 style={{
                   ...swatchStyle(bgMode === 'custom', {
-                    background: 'conic-gradient(#ef4444,#eab308,#22c55e,#06b6d4,#6366f1,#ec4899,#ef4444)',
+                    background: 'conic-gradient(var(--c-ef4444),var(--c-eab308),var(--c-22c55e),var(--c-06b6d4),var(--c-6366f1),var(--c-ec4899),var(--c-ef4444))',
                   }),
                   position: 'relative',
                   overflow: 'hidden',
@@ -1204,7 +1204,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                   style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}
                 />
               </label>
-              <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#E2E8F0', padding: '3px 7px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.14)', borderRadius: 6 }}>
+              <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--c-e2e8f0)', padding: '3px 7px', background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.14)', borderRadius: 6 }}>
                 {BG_HEX[bgMode] ?? transformOptions.customBgColor.toUpperCase()}
               </span>
               <button
@@ -1213,7 +1213,7 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 aria-expanded={toolsOpen}
                 title="Stage tools: split, BG image, debug overlays, camera frame, flip, setup pose, zoom, snapshot"
                 onClick={() => setToolsOpen((v) => !v)}
-                style={{ flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 24, height: 24, padding: 0, borderRadius: 6, background: toolsOpen ? 'rgba(249,115,22,.2)' : 'transparent', border: 0, color: toolsOpen ? '#FED7AA' : '#94A3B8', cursor: 'pointer' }}
+                style={{ flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 24, height: 24, padding: 0, borderRadius: 6, background: toolsOpen ? 'rgba(var(--acc),.2)' : 'transparent', border: 0, color: toolsOpen ? 'var(--c-fed7aa)' : 'var(--c-94a3b8)', cursor: 'pointer' }}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
               </button>
@@ -1229,9 +1229,9 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
                 style={{
                   aspectRatio: cameraFrame === '9:16' ? '9 / 16' : '16 / 9',
                 }}
-                className="max-w-full max-h-full h-full w-auto border-2 border-dashed border-amber-400/80 rounded-sm relative shadow-[0_0_0_9999px_rgba(0,0,0,0.22)]"
+                className="max-w-full max-h-full h-full w-auto border-2 border-dashed border-[var(--c-fbbf24)]/80 rounded-sm relative shadow-[0_0_0_9999px_rgba(0,0,0,0.22)]"
               >
-                <span className="absolute top-1.5 left-2 px-1.5 py-0.5 rounded bg-black/70 text-[10px] font-mono text-amber-300">
+                <span className="absolute top-1.5 left-2 px-1.5 py-0.5 rounded bg-black/70 text-[10px] font-mono text-[var(--c-fcd34d)]">
                   CAM {cameraFrame}
                 </span>
               </div>
@@ -1240,22 +1240,22 @@ export const SpineStageCanvas = React.forwardRef<SpineStageHandle, SpineStageCan
 
           {/* Setup Pose Active Indicator */}
           {setupPosePreview && (
-            <div style={boardChrome ? { top: 52, left: 14 } : undefined} className="pointer-events-none absolute top-3 left-3 z-20 px-2.5 py-1 rounded bg-amber-500/90 text-[11px] font-semibold text-slate-950">
+            <div style={boardChrome ? { top: 52, left: 14 } : undefined} className="pointer-events-none absolute top-3 left-3 z-20 px-2.5 py-1 rounded bg-[var(--c-f59e0b)]/90 text-[11px] font-semibold text-[var(--c-020617)]">
               SETUP / BIND POSE
             </div>
           )}
 
           {/* Pan hint */}
-          {!boardChrome && <div className="pointer-events-none absolute bottom-3 left-3 z-20 flex items-center gap-1.5 text-[11px] text-slate-300 bg-[#11141B]/80 px-2.5 py-1 rounded border border-white/10">
+          {!boardChrome && <div className="pointer-events-none absolute bottom-3 left-3 z-20 flex items-center gap-1.5 text-[11px] text-[var(--c-cbd5e1)] bg-[var(--c-11141b)]/80 px-2.5 py-1 rounded border border-[rgba(var(--ov),0.1)]">
             <Move className="w-3 h-3" />
             <span>Drag to pan · Scroll to zoom · F Fit · Space Play</span>
           </div>}
 
           {loading && (
-            <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#0B0D11]/80 backdrop-blur-sm">
+            <div className="absolute inset-0 z-30 flex items-center justify-center bg-[var(--c-0b0d11)]/80 backdrop-blur-sm">
               <div className="flex flex-col items-center gap-3">
-                <div className="w-7 h-7 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
-                <p className="text-sm text-slate-300">Decoding & loading skeleton...</p>
+                <div className="w-7 h-7 border-2 border-[var(--c-f97316)] border-t-transparent rounded-full animate-spin" />
+                <p className="text-sm text-[var(--c-cbd5e1)]">Decoding & loading skeleton...</p>
               </div>
             </div>
           )}

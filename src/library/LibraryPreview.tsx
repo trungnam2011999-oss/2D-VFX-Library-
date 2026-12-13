@@ -8,10 +8,10 @@ import { PreviewResizer, usePreviewHeight } from './PreviewResizer';
 import type { LibraryItem } from './types';
 
 const BACKGROUNDS = [
-  { id: 'dark', label: 'Dark', color: '#0b0d11' },
-  { id: 'slate', label: 'Slate', color: '#1e293b' },
-  { id: 'light', label: 'Light', color: '#e2e8f0' },
-  { id: 'green', label: 'Green', color: '#00b140' },
+  { id: 'dark', label: 'Dark', color: '#0B0D11' },
+  { id: 'slate', label: 'Slate', color: 'var(--c-1e293b)' },
+  { id: 'light', label: 'Light', color: 'var(--c-e2e8f0)' },
+  { id: 'green', label: 'Green', color: 'var(--c-00b140)' },
 ] as const;
 
 const SPEEDS = [0.25, 0.5, 1, 1.5, 2];
@@ -301,7 +301,7 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
   };
 
   const selectClass =
-    'bg-[#171B24] border border-white/10 rounded-md px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-orange-500/60 max-w-[10rem]';
+    'bg-[var(--c-171b24)] border border-[rgba(var(--ov),0.1)] rounded-md px-2 py-1 text-xs text-[var(--c-e2e8f0)] focus:outline-none focus:border-[var(--c-f97316)]/60 max-w-[10rem]';
 
   const fmtKb = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
   const isCheckerBg = bgId === 'transparent' || bgId === 'custom';
@@ -320,8 +320,8 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
         padding: 0,
         borderRadius: 6,
         background: bg,
-        border: active ? '2px solid #F97316' : '1px solid rgba(255,255,255,.3)',
-        boxShadow: active ? '0 0 0 2px rgba(249,115,22,.25)' : 'none',
+        border: active ? '2px solid var(--c-f97316)' : '1px solid rgba(var(--ov),.3)',
+        boxShadow: active ? '0 0 0 2px rgba(var(--acc),.25)' : 'none',
         ...extra,
       }}
     />
@@ -329,14 +329,14 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
   const ctl: React.CSSProperties = {
     display: 'flex',
     padding: 7,
-    background: '#171B24',
-    border: '1px solid rgba(255,255,255,.12)',
+    background: 'var(--c-171b24)',
+    border: '1px solid rgba(var(--ov),.12)',
     borderRadius: 8,
-    color: '#E2E8F0',
+    color: 'var(--c-e2e8f0)',
   };
-  const label: React.CSSProperties = { fontSize: 11, color: '#94A3B8' };
+  const label: React.CSSProperties = { fontSize: 11, color: 'var(--c-94a3b8)' };
   const monoVal: React.CSSProperties = { fontFamily: mono, fontSize: 12 };
-  const border = '1px solid rgba(255,255,255,.08)';
+  const border = '1px solid rgba(var(--ov),.08)';
 
   if (stage) {
     return (
@@ -355,22 +355,22 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
           />
         )}
         {item && status === 'loading' && (
-          <div className="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">Loading spine file…</div>
+          <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--c-94a3b8)] pointer-events-none">Loading spine file…</div>
         )}
-        {item && status === 'error' && <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-red-300">{error}</div>}
+        {item && status === 'error' && <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-[var(--c-fca5a5)]">{error}</div>}
       </div>
     );
   }
 
   return (
-    <aside style={{ width: '100%', flex: 'none', boxSizing: 'border-box', background: '#11141B', borderLeft: border, display: 'flex', flexDirection: 'column', minHeight: 0, overflowY: 'auto' }}>
+    <aside style={{ width: '100%', flex: 'none', boxSizing: 'border-box', background: 'var(--c-11141b)', borderLeft: border, display: 'flex', flexDirection: 'column', minHeight: 0, overflowY: 'auto' }}>
       <div style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: border, flex: 'none' }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 16 }} className="truncate">
             {item ? item.label : 'Preview'}
           </div>
           {item && (
-            <div style={{ fontSize: 12, color: '#94A3B8', fontFamily: mono }} className="truncate">
+            <div style={{ fontSize: 12, color: 'var(--c-94a3b8)', fontFamily: mono }} className="truncate">
               {[...item.asset.relPath, item.asset.skeletonFile].join(' / ')}
             </div>
           )}
@@ -379,7 +379,7 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
           <button
             type="button"
             onClick={onOpenJsonPreview}
-            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
           >
             <ExternalLink className="w-3.5 h-3.5" />
             Open JSON Preview
@@ -393,7 +393,7 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
           position: 'relative',
           height: previewH,
           flex: 'none',
-          backgroundColor: '#0B0D11',
+          backgroundColor: 'var(--stage)',
           ...(isCheckerBg
             ? { backgroundImage: 'conic-gradient(#2a2f3a 25%, #3a4050 0 50%, #2a2f3a 0 75%, #3a4050 0)', backgroundSize: '16px 16px' }
             : { backgroundImage: 'linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px)', backgroundSize: '24px 24px' }),
@@ -413,15 +413,15 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
           />
         )}
         {!item && (
-          <div className="absolute inset-0 flex items-center justify-center text-sm text-slate-500 px-6 text-center">
+          <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--c-64748b)] px-6 text-center">
             Select a thumbnail to view the original animation at full resolution.
           </div>
         )}
         {item && status === 'loading' && (
-          <div className="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">Loading spine file…</div>
+          <div className="absolute inset-0 flex items-center justify-center text-sm text-[var(--c-94a3b8)] pointer-events-none">Loading spine file…</div>
         )}
         {item && status === 'error' && (
-          <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-red-300">{error}</div>
+          <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-[var(--c-fca5a5)]">{error}</div>
         )}
         {item && (
           <>
@@ -453,12 +453,12 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
               <button
                 type="button"
                 onClick={() => setLoop((l) => !l)}
-                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', borderRadius: 8, fontSize: 12, fontWeight: 600, background: loop ? 'rgba(249,115,22,.15)' : '#171B24', border: loop ? '1px solid rgba(249,115,22,.5)' : '1px solid rgba(255,255,255,.1)', color: loop ? '#FED7AA' : '#CBD5E1' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', borderRadius: 8, fontSize: 12, fontWeight: 600, background: loop ? 'rgba(var(--acc),.15)' : 'var(--c-171b24)', border: loop ? '1px solid rgba(var(--acc),.5)' : '1px solid rgba(var(--ov),.1)', color: loop ? 'var(--c-fed7aa)' : 'var(--c-cbd5e1)' }}
               >
                 <Repeat className="w-3.5 h-3.5" />
                 Loop
               </button>
-              <label title="Playback speed" className="lib-btn" style={{ position: 'relative', padding: '6px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', fontSize: 12, fontWeight: 600, color: '#CBD5E1', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+              <label title="Playback speed" className="lib-btn" style={{ position: 'relative', padding: '6px 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', fontSize: 12, fontWeight: 600, color: 'var(--c-cbd5e1)', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                 {speed}x ▾
                 <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Speed" style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
                   {SPEEDS.map((sp) => (
@@ -468,14 +468,14 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
               </label>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 8px', borderRadius: 10, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(255,255,255,.12)' }}>
-              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', marginRight: 2 }}>BG</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 8px', borderRadius: 10, background: 'rgba(17,20,27,.94)', border: '1px solid rgba(var(--ov),.12)' }}>
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: 'var(--c-94a3b8)', marginRight: 2 }}>BG</span>
               {BACKGROUNDS.map((b) => swatchBtn(bgId === b.id, b.color, b.label, () => setBgId(b.id)))}
-              <span style={{ width: 1, height: 16, background: 'rgba(255,255,255,.14)', margin: '0 2px' }} />
+              <span style={{ width: 1, height: 16, background: 'rgba(var(--ov),.14)', margin: '0 2px' }} />
               {swatchBtn(bgId === 'transparent', '#1B1F28', 'Transparent', () => setBgId('transparent'), { backgroundImage: 'conic-gradient(#3A4150 25%,#1B1F28 0 50%,#3A4150 0 75%,#1B1F28 0)', backgroundSize: '8px 8px' })}
               <label
                 title="Custom colour"
-                style={{ flex: 'none', width: 22, height: 22, borderRadius: 6, overflow: 'hidden', cursor: 'pointer', background: 'conic-gradient(#ef4444,#eab308,#22c55e,#38bdf8,#8b5cf6,#ef4444)', border: bgId === 'custom' ? '2px solid #F97316' : '1px solid rgba(255,255,255,.3)' }}
+                style={{ flex: 'none', width: 22, height: 22, borderRadius: 6, overflow: 'hidden', cursor: 'pointer', background: 'conic-gradient(var(--c-ef4444),var(--c-eab308),var(--c-22c55e),var(--c-38bdf8),var(--c-8b5cf6),var(--c-ef4444))', border: bgId === 'custom' ? '2px solid var(--c-f97316)' : '1px solid rgba(var(--ov),.3)' }}
               >
                 <input
                   type="color"
@@ -487,7 +487,7 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
                   style={{ opacity: 0, width: '100%', height: '100%', cursor: 'pointer' }}
                 />
               </label>
-              <span style={{ padding: '3px 7px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.14)', borderRadius: 6, fontFamily: mono, fontSize: 11, color: '#E2E8F0' }}>
+              <span style={{ padding: '3px 7px', background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.14)', borderRadius: 6, fontFamily: mono, fontSize: 11, color: 'var(--c-e2e8f0)' }}>
                 {bgId === 'transparent' ? 'Transparent' : bgId === 'custom' ? customBg.toUpperCase() : (BACKGROUNDS.find((b) => b.id === bgId)?.color ?? '').toUpperCase()}
               </span>
               {bgId === 'custom' && (
@@ -496,24 +496,24 @@ export function LibraryPreview({ item, isActive, children, onOpenJsonPreview, st
             </div>
 
             <div style={{ display: 'flex', gap: 8 }}>
-              <div style={{ flex: 1, padding: '7px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)' }}>
+              <div style={{ flex: 1, padding: '7px 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)' }}>
                 <div style={label}>Animation</div>
-                <label style={{ position: 'relative', display: 'block', color: '#F1F5F9', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <label style={{ position: 'relative', display: 'block', color: 'var(--c-f1f5f9)', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {animName || '—'} ▾
                   <select value={animName} aria-label="Animation" onChange={(e) => setAnimName(e.target.value)} disabled={status !== 'ready'} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
                     {animations.map((a) => (
-                      <option key={a.name} value={a.name} style={{ background: '#171B24' }}>{a.name}</option>
+                      <option key={a.name} value={a.name} style={{ background: 'var(--c-171b24)' }}>{a.name}</option>
                     ))}
                   </select>
                 </label>
               </div>
-              <div style={{ flex: 1, padding: '7px 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)' }}>
+              <div style={{ flex: 1, padding: '7px 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)' }}>
                 <div style={label}>Skin</div>
-                <label style={{ position: 'relative', display: 'block', color: '#F1F5F9', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <label style={{ position: 'relative', display: 'block', color: 'var(--c-f1f5f9)', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {skinName} ▾
                   <select value={skinName} aria-label="Skin" onChange={(e) => setSkinName(e.target.value)} disabled={skins.length === 0} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
                     {(skins.length ? skins : ['default']).map((sk) => (
-                      <option key={sk} value={sk} style={{ background: '#171B24' }}>{sk}</option>
+                      <option key={sk} value={sk} style={{ background: 'var(--c-171b24)' }}>{sk}</option>
                     ))}
                   </select>
                 </label>

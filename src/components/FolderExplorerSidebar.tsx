@@ -68,10 +68,10 @@ function headerIconBtn(active: boolean): React.CSSProperties {
   return {
     display: 'flex',
     padding: 5,
-    background: active ? 'rgba(249,115,22,.15)' : 'transparent',
+    background: active ? 'rgba(var(--acc),.15)' : 'transparent',
     border: 0,
     borderRadius: 6,
-    color: active ? '#FDBA74' : '#94A3B8',
+    color: active ? 'var(--c-fdba74)' : 'var(--c-94a3b8)',
     cursor: 'pointer',
   };
 }
@@ -202,7 +202,7 @@ const LazyFileImage: React.FC<{
   if (!src) {
     return (
       <span ref={hostRef} className="w-full h-full flex items-center justify-center">
-        {fallback || <ImageIcon className="w-3.5 h-3.5 text-sky-400/75" />}
+        {fallback || <ImageIcon className="w-3.5 h-3.5 text-[var(--c-38bdf8)]/75" />}
       </span>
     );
   }
@@ -516,11 +516,11 @@ const GroupedSequenceTile: React.FC<{
       title={`${seq.displayName} (${seq.frames.length} frames)`}
       className={`group relative flex flex-col rounded-lg border p-1.5 text-left transition-all cursor-pointer ${
         isSelected
-          ? 'bg-orange-500/15 border-orange-500/80 ring-1 ring-orange-500/40'
-          : 'bg-[#171B24]/80 border-white/[0.08] hover:bg-[#1D222E] hover:border-white/25'
+          ? 'bg-[var(--c-f97316)]/15 border-[var(--c-f97316)]/80 ring-1 ring-[var(--c-f97316)]/40'
+          : 'bg-[var(--c-171b24)]/80 border-[rgba(var(--ov),0.08)] hover:bg-[var(--c-1d222e)] hover:border-[rgba(var(--ov),0.25)]'
       }`}
     >
-      <div className="relative aspect-square w-full rounded-md checkerboard-bg-sm border border-white/[0.06] overflow-hidden flex items-center justify-center">
+      <div className="relative aspect-square w-full rounded-md checkerboard-bg-sm border border-[rgba(var(--ov),0.06)] overflow-hidden flex items-center justify-center">
         {activeUrl ? (
           <img
             src={activeUrl}
@@ -535,21 +535,21 @@ const GroupedSequenceTile: React.FC<{
             file={activeFrame}
             alt={seq.displayName}
             className="w-full h-full object-contain p-1.5"
-            fallback={<Sparkles className="w-6 h-6 text-sky-400/60" />}
+            fallback={<Sparkles className="w-6 h-6 text-[var(--c-38bdf8)]/60" />}
           />
         ) : (
-          <Sparkles className="w-6 h-6 text-sky-400/60" />
+          <Sparkles className="w-6 h-6 text-[var(--c-38bdf8)]/60" />
         )}
 
-        <span className="absolute top-1 left-1 px-1 py-0.5 text-[9px] font-mono leading-none rounded bg-[#0B0D11]/85 text-sky-300 border border-sky-400/25">
+        <span className="absolute top-1 left-1 px-1 py-0.5 text-[9px] font-mono leading-none rounded bg-[var(--c-0b0d11)]/85 text-[var(--c-7dd3fc)] border border-[var(--c-38bdf8)]/25">
           SEQ
         </span>
 
         <span
           className={`absolute top-1 right-1 px-1 py-0.5 text-[9px] font-mono leading-none rounded border ${
             hovering || isSelected
-              ? 'bg-orange-500/30 text-orange-100 border-orange-400/40'
-              : 'bg-[#0B0D11]/80 text-slate-300 border-white/10'
+              ? 'bg-[var(--c-f97316)]/30 text-[var(--c-ffedd5)] border-[var(--c-fb923c)]/40'
+              : 'bg-[var(--c-0b0d11)]/80 text-[var(--c-cbd5e1)] border-[rgba(var(--ov),0.1)]'
           }`}
         >
           {hovering ? `${frameIdx + 1}/${seq.frames.length}` : `${seq.frames.length}f`}
@@ -575,7 +575,7 @@ const GroupedSequenceTile: React.FC<{
               setIsRenaming(false);
             }
           }}
-          className="mt-1.5 w-full min-w-0 px-1.5 py-0.5 text-xs bg-[#0B0D11] border border-orange-500 rounded text-white focus:outline-none select-text"
+          className="mt-1.5 w-full min-w-0 px-1.5 py-0.5 text-xs bg-[var(--c-0b0d11)] border border-[var(--c-f97316)] rounded text-[var(--ink-hi)] focus:outline-none select-text"
         />
       ) : (
         <span
@@ -588,7 +588,7 @@ const GroupedSequenceTile: React.FC<{
           }}
           title={`${seq.displayName} (Double-click name to rename)`}
           className={`mt-1.5 w-full text-[11px] leading-tight font-medium text-center line-clamp-2 break-all px-0.5 cursor-text hover:underline decoration-dotted underline-offset-2 ${
-            isSelected ? 'text-white' : 'text-slate-200'
+            isSelected ? 'text-[var(--ink-hi)]' : 'text-[var(--c-e2e8f0)]'
           }`}
         >
           {seq.displayName}
@@ -639,9 +639,9 @@ const HoveredSequenceCard: React.FC<{
         ),
         left: rect.right + 10,
       }}
-      className="fixed z-50 w-52 rounded-xl border border-white/15 bg-[#11141B]/95 backdrop-blur-md shadow-2xl p-2.5 pointer-events-none"
+      className="fixed z-50 w-52 rounded-xl border border-[rgba(var(--ov),0.15)] bg-[var(--c-11141b)]/95 backdrop-blur-md shadow-2xl p-2.5 pointer-events-none"
     >
-      <div className="relative aspect-square w-full rounded-lg checkerboard-bg-sm border border-white/[0.08] overflow-hidden flex items-center justify-center">
+      <div className="relative aspect-square w-full rounded-lg checkerboard-bg-sm border border-[rgba(var(--ov),0.08)] overflow-hidden flex items-center justify-center">
         {activeUrl && (
           <img
             src={activeUrl}
@@ -649,13 +649,13 @@ const HoveredSequenceCard: React.FC<{
             className="w-full h-full object-contain p-2"
           />
         )}
-        <span className="absolute top-1.5 right-1.5 px-1.5 py-0.5 text-[9px] font-mono bg-[#0B0D11]/85 text-orange-200 rounded border border-orange-500/30">
+        <span className="absolute top-1.5 right-1.5 px-1.5 py-0.5 text-[9px] font-mono bg-[var(--c-0b0d11)]/85 text-[var(--c-fed7aa)] rounded border border-[var(--c-f97316)]/30">
           {frameIdx + 1}/{seq.frames.length}
         </span>
       </div>
       <div className="mt-2 space-y-0.5">
-        <p className="text-xs font-semibold text-white truncate">{seq.displayName}</p>
-        <p className="text-[10px] font-mono text-slate-400 truncate">
+        <p className="text-xs font-semibold text-[var(--ink-hi)] truncate">{seq.displayName}</p>
+        <p className="text-[10px] font-mono text-[var(--c-94a3b8)] truncate">
           PNG Sequence · {seq.frames.length} frames
         </p>
       </div>
@@ -706,15 +706,15 @@ const QuickSequencePreviewDrawer: React.FC<{
   return (
     <div
       onDragStart={(e) => e.preventDefault()}
-      className="border-t border-white/[0.08] bg-[#0D1016] p-3 space-y-2 shrink-0 select-none"
+      className="border-t border-[rgba(var(--ov),0.08)] bg-[var(--c-0d1016)] p-3 space-y-2 shrink-0 select-none"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0 flex items-center gap-1.5">
-          <span className="px-1 py-0.5 text-[9px] font-mono rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 shrink-0">
+          <span className="px-1 py-0.5 text-[9px] font-mono rounded bg-[var(--c-0ea5e9)]/20 text-[var(--c-7dd3fc)] border border-[var(--c-38bdf8)]/30 shrink-0">
             SEQ
           </span>
           <span
-            className="text-[11px] font-medium text-slate-200 truncate"
+            className="text-[11px] font-medium text-[var(--c-e2e8f0)] truncate"
             title={seq.displayName}
           >
             {seq.displayName}
@@ -737,15 +737,15 @@ const QuickSequencePreviewDrawer: React.FC<{
               title={`${bg.label} background`}
               className={`w-3.5 h-3.5 rounded-sm border ${bg.cls} ${
                 drawerBackdrop === bg.id
-                  ? 'border-orange-400 ring-1 ring-orange-400'
-                  : 'border-white/20 hover:border-white/50'
+                  ? 'border-[var(--c-fb923c)] ring-1 ring-[var(--c-fb923c)]'
+                  : 'border-[rgba(var(--ov),0.2)] hover:border-[rgba(var(--ov),0.5)]'
               }`}
             />
           ))}
           <button
             type="button"
             onClick={onClose}
-            className="p-0.5 text-slate-500 hover:text-slate-200 shrink-0 ml-0.5"
+            className="p-0.5 text-[var(--c-64748b)] hover:text-[var(--c-e2e8f0)] shrink-0 ml-0.5"
             aria-label="Close sequence preview"
           >
             <X className="w-3.5 h-3.5" />
@@ -754,15 +754,15 @@ const QuickSequencePreviewDrawer: React.FC<{
       </div>
 
       <div
-        className={`relative rounded border border-white/[0.08] h-36 flex items-center justify-center overflow-hidden p-2 ${
+        className={`relative rounded border border-[rgba(var(--ov),0.08)] h-36 flex items-center justify-center overflow-hidden p-2 ${
           drawerBackdrop === 'black'
-            ? 'bg-[#07080B]'
+            ? 'bg-[var(--c-07080b)]'
             : drawerBackdrop === 'gray'
-              ? 'bg-[#4B5563]'
+              ? 'bg-[var(--c-4b5563)]'
               : drawerBackdrop === 'white'
-                ? 'bg-[#F3F4F6]'
+                ? 'bg-[var(--c-f3f4f6)]'
                 : drawerBackdrop === 'green'
-                  ? 'bg-[#15803D]'
+                  ? 'bg-[var(--c-15803d)]'
                   : 'checkerboard-bg-sm'
         }`}
       >
@@ -780,7 +780,7 @@ const QuickSequencePreviewDrawer: React.FC<{
             className="max-w-full max-h-full object-contain"
           />
         )}
-        <span className="absolute top-1.5 right-1.5 px-1.5 py-0.5 text-[9px] font-mono bg-[#0B0D11]/85 text-slate-200 rounded border border-white/10">
+        <span className="absolute top-1.5 right-1.5 px-1.5 py-0.5 text-[9px] font-mono bg-[var(--c-0b0d11)]/85 text-[var(--c-e2e8f0)] rounded border border-[rgba(var(--ov),0.1)]">
           {seqFrameIdx + 1}/{seq.frames.length}
         </span>
       </div>
@@ -795,7 +795,7 @@ const QuickSequencePreviewDrawer: React.FC<{
             );
           }}
           title="Previous frame"
-          className="p-1 text-slate-300 hover:text-white hover:bg-white/10 rounded"
+          className="p-1 text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.1)] rounded"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
         </button>
@@ -803,7 +803,7 @@ const QuickSequencePreviewDrawer: React.FC<{
           type="button"
           onClick={() => setSeqPlaying((p) => !p)}
           title={seqPlaying ? 'Pause' : 'Play'}
-          className="p-1 bg-orange-500 hover:bg-orange-400 text-white rounded"
+          className="p-1 bg-[var(--c-f97316)] hover:bg-[var(--c-fb923c)] text-white rounded"
         >
           {seqPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
         </button>
@@ -814,7 +814,7 @@ const QuickSequencePreviewDrawer: React.FC<{
             setSeqFrameIdx((i) => (i + 1) % seq.frames.length);
           }}
           title="Next frame"
-          className="p-1 text-slate-300 hover:text-white hover:bg-white/10 rounded"
+          className="p-1 text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.1)] rounded"
         >
           <ChevronRight className="w-3.5 h-3.5" />
         </button>
@@ -835,13 +835,13 @@ const QuickSequencePreviewDrawer: React.FC<{
         <button
           type="button"
           onClick={() => setSeqFps((f) => (f === 24 ? 12 : 24))}
-          className="px-1.5 py-0.5 text-[10px] font-mono bg-[#171B24] border border-white/10 rounded text-slate-300 hover:text-white shrink-0"
+          className="px-1.5 py-0.5 text-[10px] font-mono bg-[var(--c-171b24)] border border-[rgba(var(--ov),0.1)] rounded text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] shrink-0"
         >
           {seqFps}fps
         </button>
       </div>
 
-      <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-slate-400">
+      <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-[var(--c-94a3b8)]">
         <span className="truncate">{activeFrame?.name}</span>
         {previewImgMeta && (
           <span className="shrink-0">
@@ -892,11 +892,11 @@ const QuickFilePreviewDrawer: React.FC<{
   return (
     <div
       onDragStart={(e) => e.preventDefault()}
-      className="border-t border-white/[0.08] bg-[#0D1016] p-3 space-y-2 shrink-0 select-none"
+      className="border-t border-[rgba(var(--ov),0.08)] bg-[var(--c-0d1016)] p-3 space-y-2 shrink-0 select-none"
     >
       <div className="flex items-center justify-between gap-2">
         <span
-          className="text-[11px] font-medium text-slate-200 truncate"
+          className="text-[11px] font-medium text-[var(--c-e2e8f0)] truncate"
           title={file.path}
         >
           {file.name}
@@ -919,15 +919,15 @@ const QuickFilePreviewDrawer: React.FC<{
                 title={`${bg.label} background`}
                 className={`w-3.5 h-3.5 rounded-sm border ${bg.cls} ${
                   drawerBackdrop === bg.id
-                    ? 'border-orange-400 ring-1 ring-orange-400'
-                    : 'border-white/20 hover:border-white/50'
+                    ? 'border-[var(--c-fb923c)] ring-1 ring-[var(--c-fb923c)]'
+                    : 'border-[rgba(var(--ov),0.2)] hover:border-[rgba(var(--ov),0.5)]'
                 }`}
               />
             ))}
           <button
             type="button"
             onClick={onClose}
-            className="p-0.5 text-slate-500 hover:text-slate-200 ml-0.5"
+            className="p-0.5 text-[var(--c-64748b)] hover:text-[var(--c-e2e8f0)] ml-0.5"
             aria-label="Close file preview"
           >
             <X className="w-3.5 h-3.5" />
@@ -938,15 +938,15 @@ const QuickFilePreviewDrawer: React.FC<{
       {file.kind === 'image' && imgUrl && (
         <div className="space-y-1.5">
           <div
-            className={`rounded border border-white/[0.08] h-32 flex items-center justify-center overflow-hidden p-1.5 ${
+            className={`rounded border border-[rgba(var(--ov),0.08)] h-32 flex items-center justify-center overflow-hidden p-1.5 ${
               drawerBackdrop === 'black'
-                ? 'bg-[#07080B]'
+                ? 'bg-[var(--c-07080b)]'
                 : drawerBackdrop === 'gray'
-                  ? 'bg-[#4B5563]'
+                  ? 'bg-[var(--c-4b5563)]'
                   : drawerBackdrop === 'white'
-                    ? 'bg-[#F3F4F6]'
+                    ? 'bg-[var(--c-f3f4f6)]'
                     : drawerBackdrop === 'green'
-                      ? 'bg-[#15803D]'
+                      ? 'bg-[var(--c-15803d)]'
                       : 'checkerboard-bg-sm'
             }`}
           >
@@ -964,7 +964,7 @@ const QuickFilePreviewDrawer: React.FC<{
             />
           </div>
           {previewImgMeta && (
-            <p className="text-[10px] font-mono text-slate-400">
+            <p className="text-[10px] font-mono text-[var(--c-94a3b8)]">
               {previewImgMeta.w} × {previewImgMeta.h} px
             </p>
           )}
@@ -972,7 +972,7 @@ const QuickFilePreviewDrawer: React.FC<{
       )}
 
       {previewText && (
-        <pre className="text-[10px] font-mono text-slate-300 bg-[#080A0E] border border-white/[0.06] rounded p-2 max-h-36 overflow-auto whitespace-pre-wrap break-all leading-relaxed">
+        <pre className="text-[10px] font-mono text-[var(--c-cbd5e1)] bg-[var(--c-080a0e)] border border-[rgba(var(--ov),0.06)] rounded p-2 max-h-36 overflow-auto whitespace-pre-wrap break-all leading-relaxed">
           {previewText}
         </pre>
       )}
@@ -1569,7 +1569,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
           setRenamingTarget(null);
         }
       }}
-      className="w-full min-w-0 px-1.5 py-0.5 text-xs bg-[#0B0D11] border border-orange-500 rounded text-white focus:outline-none select-text"
+      className="w-full min-w-0 px-1.5 py-0.5 text-xs bg-[var(--c-0b0d11)] border border-[var(--c-f97316)] rounded text-[var(--ink-hi)] focus:outline-none select-text"
     />
   );
 
@@ -1612,9 +1612,9 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
               bundleId: file.bundleId,
             });
           }}
-          style={{ paddingLeft: `${padLeft}px`, height: 34, borderRadius: 6, boxSizing: 'border-box', color: isActive ? '#fff' : '#CBD5E1', fontWeight: isActive ? 700 : 500, background: isActive ? 'rgba(249,115,22,.15)' : undefined }}
+          style={{ paddingLeft: `${padLeft}px`, height: 34, borderRadius: 6, boxSizing: 'border-box', color: isActive ? 'var(--ink-hi)' : 'var(--c-cbd5e1)', fontWeight: isActive ? 700 : 500, background: isActive ? 'rgba(var(--acc),.15)' : undefined }}
           className={`group w-full flex items-center justify-between gap-2 pr-2 text-left transition-colors cursor-pointer ${
-            isActive ? '' : 'hover:bg-white/[0.05]'
+            isActive ? '' : 'hover:bg-[rgba(var(--ov),0.05)]'
           }`}
           onClick={() => {
             if (!isRenaming && file.bundleId) onSelectBundle(file.bundleId);
@@ -1622,7 +1622,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
           title={file.path}
         >
           <div className="flex items-center gap-2 min-w-0 flex-1">
-            <span style={{ flex: 'none', width: 22, height: 22, borderRadius: 5, boxSizing: 'border-box', background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+            <span style={{ flex: 'none', width: 22, height: 22, borderRadius: 5, boxSizing: 'border-box', background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               {thumb?.status === 'ready' && thumb.dataUrl ? (
                 <img
                   src={thumb.dataUrl}
@@ -1632,7 +1632,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                   className="w-full h-full object-contain"
                 />
               ) : (
-                <Box className="w-3 h-3 shrink-0 text-orange-400/80" />
+                <Box className="w-3 h-3 shrink-0 text-[var(--c-fb923c)]/80" />
               )}
             </span>
             {isRenaming ? (
@@ -1662,7 +1662,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                     startRename('file', file.path, file.name);
                   }}
                   title="Rename"
-                  className="p-0.5 text-slate-400 hover:text-white rounded"
+                  className="p-0.5 text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)] rounded"
                 >
                   <Pencil className="w-3 h-3" />
                 </button>
@@ -1673,19 +1673,19 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                     onDeleteNode('file', file.path);
                   }}
                   title="Delete"
-                  className="p-0.5 text-slate-400 hover:text-rose-400 rounded"
+                  className="p-0.5 text-[var(--c-94a3b8)] hover:text-[var(--c-fb7185)] rounded"
                 >
                   <Trash2 className="w-3 h-3" />
                 </button>
               </div>
               {file.hasMissingTextures && (
                 <span title="Missing texture image">
-                  <AlertCircle className="w-3 h-3 text-amber-400" />
+                  <AlertCircle className="w-3 h-3 text-[var(--c-fbbf24)]" />
                 </span>
               )}
               <span
                 className="group-hover:hidden"
-                style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8', fontWeight: 400 }}
+                style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--c-94a3b8)', fontWeight: 400 }}
               >
                 {verTag}
               </span>
@@ -1698,21 +1698,21 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
     const icon =
       file.kind === 'image' ? (
         file.url || file.getUrl ? (
-          <div className="w-4 h-4 rounded checkerboard-bg-sm border border-white/10 overflow-hidden shrink-0">
+          <div className="w-4 h-4 rounded checkerboard-bg-sm border border-[rgba(var(--ov),0.1)] overflow-hidden shrink-0">
             <LazyFileImage
               file={file}
               alt=""
               className="w-full h-full object-contain"
-              fallback={<ImageIcon className="w-3 h-3 text-sky-400/75" />}
+              fallback={<ImageIcon className="w-3 h-3 text-[var(--c-38bdf8)]/75" />}
             />
           </div>
         ) : (
-          <ImageIcon className="w-3.5 h-3.5 text-sky-400/75 shrink-0" />
+          <ImageIcon className="w-3.5 h-3.5 text-[var(--c-38bdf8)]/75 shrink-0" />
         )
       ) : file.kind === 'atlas' ? (
-        <FileCode2 className="w-3.5 h-3.5 text-emerald-400/75 shrink-0" />
+        <FileCode2 className="w-3.5 h-3.5 text-[var(--c-34d399)]/75 shrink-0" />
       ) : (
-        <FileText className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+        <FileText className="w-3.5 h-3.5 text-[var(--c-64748b)] shrink-0" />
       );
 
     return (
@@ -1739,8 +1739,8 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
         style={{ paddingLeft: `${padLeft}px`, height: 28, borderRadius: 6, boxSizing: 'border-box' }}
         className={`group w-full flex items-center justify-between gap-1.5 pr-2 text-left transition-colors cursor-pointer ${
           isPreviewing
-            ? 'bg-white/[0.08] text-slate-100'
-            : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.03]'
+            ? 'bg-[rgba(var(--ov),0.08)] text-[var(--c-f1f5f9)]'
+            : 'text-[var(--c-94a3b8)] hover:text-[var(--c-e2e8f0)] hover:bg-[rgba(var(--ov),0.03)]'
         }`}
       >
         <div className="flex items-center gap-1.5 min-w-0 flex-1">
@@ -1771,7 +1771,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                   startRename('file', file.path, file.name);
                 }}
                 title="Rename"
-                className="p-0.5 text-slate-400 hover:text-white rounded"
+                className="p-0.5 text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)] rounded"
               >
                 <Pencil className="w-3 h-3" />
               </button>
@@ -1782,13 +1782,13 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                   onDeleteNode('file', file.path);
                 }}
                 title="Delete"
-                className="p-0.5 text-slate-400 hover:text-rose-400 rounded"
+                className="p-0.5 text-[var(--c-94a3b8)] hover:text-[var(--c-fb7185)] rounded"
               >
                 <Trash2 className="w-3 h-3" />
               </button>
             </div>
             {file.size ? (
-              <span className="text-[10px] font-mono text-slate-600 shrink-0 group-hover:hidden">
+              <span className="text-[10px] font-mono text-[var(--c-475569)] shrink-0 group-hover:hidden">
                 {formatBytes(file.size)}
               </span>
             ) : null}
@@ -1842,11 +1842,11 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
           title={file.path}
           className={`group relative flex flex-col rounded-lg border p-1.5 text-left transition-all cursor-pointer ${
             isActive
-              ? 'bg-orange-500/15 border-orange-500/80 ring-1 ring-orange-500/40'
-              : 'bg-[#171B24]/80 border-white/[0.08] hover:bg-[#1D222E] hover:border-white/25'
+              ? 'bg-[var(--c-f97316)]/15 border-[var(--c-f97316)]/80 ring-1 ring-[var(--c-f97316)]/40'
+              : 'bg-[var(--c-171b24)]/80 border-[rgba(var(--ov),0.08)] hover:bg-[var(--c-1d222e)] hover:border-[rgba(var(--ov),0.25)]'
           }`}
         >
-          <div className="relative aspect-square w-full rounded-md checkerboard-bg-sm border border-white/[0.06] overflow-hidden flex items-center justify-center">
+          <div className="relative aspect-square w-full rounded-md checkerboard-bg-sm border border-[rgba(var(--ov),0.06)] overflow-hidden flex items-center justify-center">
             {thumb?.status === 'ready' && thumb.dataUrl ? (
               <img
                 src={thumb.dataUrl}
@@ -1856,33 +1856,33 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                 className="w-full h-full object-contain p-1.5 transition-transform duration-150 group-hover:scale-105"
               />
             ) : thumb?.status === 'error' ? (
-              <div className="flex flex-col items-center gap-1 text-slate-500">
-                <Box className="w-6 h-6 text-orange-400/50" />
+              <div className="flex flex-col items-center gap-1 text-[var(--c-64748b)]">
+                <Box className="w-6 h-6 text-[var(--c-fb923c)]/50" />
                 <span className="text-[9px] font-mono">No Preview</span>
               </div>
             ) : (
-              <div className="flex flex-col items-center gap-1.5 text-slate-500">
-                <Box className="w-6 h-6 text-orange-400/60 animate-pulse" />
+              <div className="flex flex-col items-center gap-1.5 text-[var(--c-64748b)]">
+                <Box className="w-6 h-6 text-[var(--c-fb923c)]/60 animate-pulse" />
                 <span className="text-[9px] font-mono">Preview</span>
               </div>
             )}
 
-            <span className="absolute top-1 left-1 px-1 py-0.5 text-[9px] font-mono leading-none rounded bg-[#0B0D11]/80 text-slate-300 border border-white/10">
+            <span className="absolute top-1 left-1 px-1 py-0.5 text-[9px] font-mono leading-none rounded bg-[var(--c-0b0d11)]/80 text-[var(--c-cbd5e1)] border border-[rgba(var(--ov),0.1)]">
               {kindTag}
             </span>
 
             <span
               className={`absolute top-1 right-1 px-1 py-0.5 text-[9px] font-mono leading-none rounded border ${
                 isActive
-                  ? 'bg-orange-500/30 text-orange-100 border-orange-400/40'
-                  : 'bg-[#0B0D11]/80 text-slate-300 border-white/10'
+                  ? 'bg-[var(--c-f97316)]/30 text-[var(--c-ffedd5)] border-[var(--c-fb923c)]/40'
+                  : 'bg-[var(--c-0b0d11)]/80 text-[var(--c-cbd5e1)] border-[rgba(var(--ov),0.1)]'
               }`}
             >
               {verTag}
             </span>
 
             {/* Quick hover actions on tile */}
-            <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-1 left-1 flex items-center gap-0.5 bg-[#0B0D11]/85 border border-white/10 rounded px-1 py-0.5">
+            <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-1 left-1 flex items-center gap-0.5 bg-[var(--c-0b0d11)]/85 border border-[rgba(var(--ov),0.1)] rounded px-1 py-0.5">
               <button
                 type="button"
                 onClick={(e) => {
@@ -1890,7 +1890,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                   startRename('file', file.path, file.name);
                 }}
                 title="Rename"
-                className="p-0.5 text-slate-300 hover:text-white"
+                className="p-0.5 text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)]"
               >
                 <Pencil className="w-2.5 h-2.5" />
               </button>
@@ -1901,7 +1901,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                   onDeleteNode('file', file.path);
                 }}
                 title="Delete"
-                className="p-0.5 text-slate-300 hover:text-rose-400"
+                className="p-0.5 text-[var(--c-cbd5e1)] hover:text-[var(--c-fb7185)]"
               >
                 <Trash2 className="w-2.5 h-2.5" />
               </button>
@@ -1909,10 +1909,10 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
 
             {file.hasMissingTextures && (
               <span
-                className="absolute bottom-1 right-1 p-0.5 rounded bg-amber-500/20 border border-amber-400/40"
+                className="absolute bottom-1 right-1 p-0.5 rounded bg-[var(--c-f59e0b)]/20 border border-[var(--c-fbbf24)]/40"
                 title="Missing texture image"
               >
-                <AlertCircle className="w-3 h-3 text-amber-400" />
+                <AlertCircle className="w-3 h-3 text-[var(--c-fbbf24)]" />
               </span>
             )}
           </div>
@@ -1928,14 +1928,14 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
               }}
               title={`${file.name} (Double-click name to rename)`}
               className={`mt-1.5 w-full text-[11px] leading-tight font-medium text-center line-clamp-2 break-all px-0.5 cursor-text hover:underline decoration-dotted underline-offset-2 ${
-                isActive ? 'text-white' : 'text-slate-200'
+                isActive ? 'text-[var(--ink-hi)]' : 'text-[var(--c-e2e8f0)]'
               }`}
             >
               {file.name}
             </span>
           )}
           {showFolderHint && file.folderPath && !isRenaming && (
-            <span className="mt-0.5 w-full text-[9px] font-mono text-slate-500 text-center truncate px-0.5">
+            <span className="mt-0.5 w-full text-[9px] font-mono text-[var(--c-64748b)] text-center truncate px-0.5">
               {file.folderPath}
             </span>
           )}
@@ -1966,37 +1966,37 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
         title={file.path}
         className={`group relative flex flex-col rounded-lg border p-1.5 text-left transition-all cursor-pointer ${
           isPreviewing
-            ? 'bg-white/10 border-white/30'
-            : 'bg-[#171B24]/50 border-white/[0.06] hover:bg-[#1C212C] hover:border-white/15'
+            ? 'bg-[rgba(var(--ov),0.1)] border-[rgba(var(--ov),0.3)]'
+            : 'bg-[var(--c-171b24)]/50 border-[rgba(var(--ov),0.06)] hover:bg-[var(--c-1c212c)] hover:border-[rgba(var(--ov),0.15)]'
         }`}
       >
-        <div className="relative aspect-square w-full rounded-md bg-[#0E1118] border border-white/[0.05] overflow-hidden flex items-center justify-center">
+        <div className="relative aspect-square w-full rounded-md bg-[var(--c-0e1118)] border border-[rgba(var(--ov),0.05)] overflow-hidden flex items-center justify-center">
           {file.kind === 'image' && (file.url || file.getUrl) ? (
             <div className="w-full h-full checkerboard-bg-sm flex items-center justify-center">
               <LazyFileImage
                 file={file}
                 alt={file.name}
                 className="w-full h-full object-contain p-1.5"
-                fallback={<ImageIcon className="w-6 h-6 text-sky-400/60" />}
+                fallback={<ImageIcon className="w-6 h-6 text-[var(--c-38bdf8)]/60" />}
               />
             </div>
           ) : file.kind === 'atlas' ? (
             <div className="flex flex-col items-center gap-1">
-              <FileCode2 className="w-7 h-7 text-emerald-400/80" />
-              <span className="text-[9px] font-mono text-emerald-300/70 uppercase">
+              <FileCode2 className="w-7 h-7 text-[var(--c-34d399)]/80" />
+              <span className="text-[9px] font-mono text-[var(--c-6ee7b7)]/70 uppercase">
                 ATLAS
               </span>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-1">
-              <FileText className="w-7 h-7 text-slate-400/80" />
-              <span className="text-[9px] font-mono text-slate-500 uppercase">
+              <FileText className="w-7 h-7 text-[var(--c-94a3b8)]/80" />
+              <span className="text-[9px] font-mono text-[var(--c-64748b)] uppercase">
                 {file.ext ? file.ext.replace('.', '') : 'FILE'}
               </span>
             </div>
           )}
 
-          <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-1 left-1 flex items-center gap-0.5 bg-[#0B0D11]/85 border border-white/10 rounded px-1 py-0.5">
+          <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-1 left-1 flex items-center gap-0.5 bg-[var(--c-0b0d11)]/85 border border-[rgba(var(--ov),0.1)] rounded px-1 py-0.5">
             <button
               type="button"
               onClick={(e) => {
@@ -2004,7 +2004,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                 startRename('file', file.path, file.name);
               }}
               title="Rename"
-              className="p-0.5 text-slate-300 hover:text-white"
+              className="p-0.5 text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)]"
             >
               <Pencil className="w-2.5 h-2.5" />
             </button>
@@ -2015,7 +2015,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                 onDeleteNode('file', file.path);
               }}
               title="Delete"
-              className="p-0.5 text-slate-300 hover:text-rose-400"
+              className="p-0.5 text-[var(--c-cbd5e1)] hover:text-[var(--c-fb7185)]"
             >
               <Trash2 className="w-2.5 h-2.5" />
             </button>
@@ -2031,7 +2031,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
               startRename('file', file.path, file.name);
             }}
             title={`${file.name} (Double-click name to rename)`}
-            className="mt-1.5 w-full text-[11px] leading-tight text-slate-300 text-center line-clamp-2 break-all px-0.5 cursor-text hover:underline decoration-dotted underline-offset-2"
+            className="mt-1.5 w-full text-[11px] leading-tight text-[var(--c-cbd5e1)] text-center line-clamp-2 break-all px-0.5 cursor-text hover:underline decoration-dotted underline-offset-2"
           >
             {file.name}
           </span>
@@ -2053,7 +2053,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
               [folderKey]: (prev[folderKey] || FOLDER_VISIBLE_CHUNK) + FOLDER_VISIBLE_CHUNK,
             }))
           }
-          className="px-2 py-0.5 rounded bg-[#171B24] hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white font-medium"
+          className="px-2 py-0.5 rounded bg-[var(--c-171b24)] hover:bg-[rgba(var(--ov),0.1)] border border-[rgba(var(--ov),0.1)] text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] font-medium"
         >
           Show {Math.min(FOLDER_VISIBLE_CHUNK, remaining)} more ({remaining} left)
         </button>
@@ -2065,7 +2065,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
               [folderKey]: total,
             }))
           }
-          className="px-2 py-0.5 rounded bg-[#171B24] hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white"
+          className="px-2 py-0.5 rounded bg-[var(--c-171b24)] hover:bg-[rgba(var(--ov),0.1)] border border-[rgba(var(--ov),0.1)] text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]"
         >
           All
         </button>
@@ -2102,7 +2102,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
           if (dropTargetFolder === node.path) setDropTargetFolder(null);
         }}
         onDrop={(e) => handleDropOnFolder(e, node.path)}
-        className={isDropOver ? 'rounded-md bg-orange-500/10 ring-1 ring-orange-400/70' : ''}
+        className={isDropOver ? 'rounded-md bg-[var(--c-f97316)]/10 ring-1 ring-[var(--c-fb923c)]/70' : ''}
       >
         <div
           ref={(el) => {
@@ -2142,16 +2142,16 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
             }
           }}
           title={node.path}
-          style={{ paddingLeft: `${padLeft}px`, height: 32, borderRadius: 6, boxSizing: 'border-box', color: '#CBD5E1', fontWeight: 500, background: isFocused ? 'rgba(255,255,255,.04)' : undefined }}
-          className="group w-full flex items-center justify-between gap-1.5 pr-2 text-left transition-colors cursor-pointer hover:bg-white/[0.05]"
+          style={{ paddingLeft: `${padLeft}px`, height: 32, borderRadius: 6, boxSizing: 'border-box', color: 'var(--c-cbd5e1)', fontWeight: 500, background: isFocused ? 'rgba(var(--ov),.04)' : undefined }}
+          className="group w-full flex items-center justify-between gap-1.5 pr-2 text-left transition-colors cursor-pointer hover:bg-[rgba(var(--ov),0.05)]"
         >
           <div className="flex items-center gap-1.5 min-w-0 flex-1">
             {isExpanded ? (
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <ChevronDown className="w-3.5 h-3.5 text-[var(--c-94a3b8)] shrink-0" />
             ) : (
-              <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <ChevronRight className="w-3.5 h-3.5 text-[var(--c-94a3b8)] shrink-0" />
             )}
-            <Folder className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+            <Folder className="w-3.5 h-3.5 shrink-0 text-[var(--c-94a3b8)]" />
             {isRenaming ? (
               renderInlineRenameInput()
             ) : (
@@ -2181,12 +2181,12 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                 title={isFavorite ? 'Remove from Favorites' : 'Save to Favorites'}
                 className={`p-0.5 rounded transition-opacity ${
                   isFavorite
-                    ? 'text-amber-400 hover:text-amber-300 opacity-100'
-                    : 'hidden group-hover:inline-flex text-slate-400 hover:text-amber-300'
+                    ? 'text-[var(--c-fbbf24)] hover:text-[var(--c-fcd34d)] opacity-100'
+                    : 'hidden group-hover:inline-flex text-[var(--c-94a3b8)] hover:text-[var(--c-fcd34d)]'
                 }`}
               >
                 <Star
-                  className={`w-3 h-3 ${isFavorite ? 'fill-amber-400 text-amber-400' : ''}`}
+                  className={`w-3 h-3 ${isFavorite ? 'fill-[var(--c-fbbf24)] text-[var(--c-fbbf24)]' : ''}`}
                 />
               </button>
               <div className="hidden group-hover:flex items-center gap-0.5">
@@ -2197,7 +2197,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                     handleCreateFolderAndRename(node.path);
                   }}
                   title="New Subfolder"
-                  className="p-0.5 text-slate-400 hover:text-orange-300 rounded"
+                  className="p-0.5 text-[var(--c-94a3b8)] hover:text-[var(--c-fdba74)] rounded"
                 >
                   <FolderPlus className="w-3 h-3" />
                 </button>
@@ -2208,7 +2208,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                     startRename('folder', node.path, node.name);
                   }}
                   title="Rename Folder"
-                  className="p-0.5 text-slate-400 hover:text-white rounded"
+                  className="p-0.5 text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)] rounded"
                 >
                   <Pencil className="w-3 h-3" />
                 </button>
@@ -2224,14 +2224,14 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                     onDeleteNode('folder', node.path);
                   }}
                   title="Delete Folder"
-                  className="p-0.5 text-slate-400 hover:text-rose-400 rounded"
+                  className="p-0.5 text-[var(--c-94a3b8)] hover:text-[var(--c-fb7185)] rounded"
                 >
                   <Trash2 className="w-3 h-3" />
                 </button>
               </div>
               <span
                 className="shrink-0 group-hover:hidden"
-                style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: '#94A3B8', fontWeight: 400 }}
+                style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--c-94a3b8)', fontWeight: 400 }}
                 title={
                   hasSpines
                     ? `${node.skeletonCount} Spine skeletons in folder`
@@ -2328,12 +2328,12 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
       }}
       className={`${
         viewMode === 'large-thumbnails' ? 'w-72 xl:w-80' : 'w-[260px]'
-      } transition-[width] duration-150 border-r border-white/[0.08] bg-[#11141B] flex flex-col shrink-0 min-h-0 relative`}
+      } transition-[width] duration-150 border-r border-[rgba(var(--ov),0.08)] bg-[var(--c-11141b)] flex flex-col shrink-0 min-h-0 relative`}
       style={{ padding: '12px 10px', gap: 10, boxSizing: 'border-box', lineHeight: 'normal' }}
     >
       {/* Header (JsonQueue board: "Folders" + collapse) */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4px', flex: 'none' }}>
-        <span style={{ fontWeight: 700, fontSize: 13, color: '#F1F5F9' }} title={`${tree.skeletonCount} Spine · ${tree.totalFileCount} files`}>Folders</span>
+        <span style={{ fontWeight: 700, fontSize: 13, color: 'var(--c-f1f5f9)' }} title={`${tree.skeletonCount} Spine · ${tree.totalFileCount} files`}>Folders</span>
         <div className="flex items-center" style={{ gap: 2 }}>
           <button
             type="button"
@@ -2387,20 +2387,20 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
 
       {/* Search */}
       <div style={{ position: 'relative', flex: 'none' }}>
-        <svg style={{ position: 'absolute', left: 10, top: 9 }} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <svg style={{ position: 'absolute', left: 10, top: 9 }} width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--c-94a3b8)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={onlySpine ? 'Search skeletons…' : 'Search files, folders…'}
           aria-label="Search skeletons"
-          style={{ width: '100%', boxSizing: 'border-box', height: 30, padding: '0 26px 0 30px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#F1F5F9', fontSize: 12, outline: 'none' }}
+          style={{ width: '100%', boxSizing: 'border-box', height: 30, padding: '0 26px 0 30px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 12, outline: 'none' }}
         />
         {search && (
           <button
             type="button"
             onClick={() => setSearch('')}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200"
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-[var(--c-64748b)] hover:text-[var(--c-e2e8f0)]"
             aria-label="Clear filter"
           >
             <X className="w-3 h-3" />
@@ -2416,35 +2416,35 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
         }}
         onDrop={(e) => handleDropOnFolder(e, '')}
         className={`flex-1 min-h-0 overflow-y-auto transition-colors rounded-md ${
-          dropTargetFolder === '' ? 'bg-orange-500/[0.06] ring-1 ring-inset ring-orange-500/50' : ''
+          dropTargetFolder === '' ? 'bg-[var(--c-f97316)]/[0.06] ring-1 ring-inset ring-[var(--c-f97316)]/50' : ''
         }`}
       >
         {/* Favorite Folders Quick Access (shown once a folder is starred) */}
         {favoriteFolders.length > 0 && (
-        <div className="mb-1.5 pb-1.5 border-b border-white/[0.06]">
+        <div className="mb-1.5 pb-1.5 border-b border-[rgba(var(--ov),0.06)]">
           <button
             type="button"
             onClick={() => setFavoritesSectionOpen((o) => !o)}
-            className="w-full px-3 py-1 flex items-center justify-between text-left hover:bg-white/[0.03] transition-colors"
+            className="w-full px-3 py-1 flex items-center justify-between text-left hover:bg-[rgba(var(--ov),0.03)] transition-colors"
           >
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300">
-              <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--c-fcd34d)]">
+              <Star className="w-3 h-3 fill-[var(--c-fbbf24)] text-[var(--c-fbbf24)]" />
               Favorites
-              <span className="text-[10px] font-mono text-slate-400">
+              <span className="text-[10px] font-mono text-[var(--c-94a3b8)]">
                 ({favoriteFolders.length})
               </span>
             </span>
             {favoritesSectionOpen ? (
-              <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+              <ChevronDown className="w-3.5 h-3.5 text-[var(--c-64748b)]" />
             ) : (
-              <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+              <ChevronRight className="w-3.5 h-3.5 text-[var(--c-64748b)]" />
             )}
           </button>
 
           {favoritesSectionOpen && (
             <div className="mt-0.5 space-y-0.5">
               {favoriteFolders.length === 0 ? (
-                <p className="px-3 py-1 text-[10px] text-slate-500 leading-snug">
+                <p className="px-3 py-1 text-[10px] text-[var(--c-64748b)] leading-snug">
                   Click the star on any folder to pin it here.
                 </p>
               ) : (
@@ -2470,21 +2470,21 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                       className={`group flex items-center justify-between gap-1.5 px-3 py-1 transition-colors ${
                         isAvailable
                           ? isFocused
-                            ? 'bg-amber-500/15 text-amber-100 cursor-pointer'
-                            : 'text-slate-200 hover:bg-white/[0.05] cursor-pointer'
-                          : 'text-slate-500 opacity-70 cursor-default'
+                            ? 'bg-[var(--c-f59e0b)]/15 text-[var(--c-fef3c7)] cursor-pointer'
+                            : 'text-[var(--c-e2e8f0)] hover:bg-[rgba(var(--ov),0.05)] cursor-pointer'
+                          : 'text-[var(--c-64748b)] opacity-70 cursor-default'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 min-w-0 flex-1">
                         <Folder
                           className={`w-3.5 h-3.5 shrink-0 ${
-                            isAvailable ? 'text-amber-400' : 'text-slate-600'
+                            isAvailable ? 'text-[var(--c-fbbf24)]' : 'text-[var(--c-475569)]'
                           }`}
                         />
                         <div className="min-w-0 flex-1">
                           <div className="text-xs font-medium truncate">{fav.name}</div>
                           {parentLabel && (
-                            <div className="text-[10px] font-mono text-slate-500 truncate">
+                            <div className="text-[10px] font-mono text-[var(--c-64748b)] truncate">
                               {parentLabel}
                             </div>
                           )}
@@ -2493,7 +2493,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
 
                       <div className="flex items-center gap-1 shrink-0">
                         {matchedNode && (
-                          <span className="text-[10px] font-mono text-slate-500 group-hover:hidden">
+                          <span className="text-[10px] font-mono text-[var(--c-64748b)] group-hover:hidden">
                             {matchedNode.skeletonCount > 0
                               ? matchedNode.skeletonCount
                               : matchedNode.totalFileCount}
@@ -2508,7 +2508,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                             );
                           }}
                           title="Remove from Favorites"
-                          className="hidden group-hover:inline-flex p-0.5 text-slate-400 hover:text-rose-400 rounded"
+                          className="hidden group-hover:inline-flex p-0.5 text-[var(--c-94a3b8)] hover:text-[var(--c-fb7185)] rounded"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -2535,7 +2535,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                   <button
                     type="button"
                     onClick={() => setSpineFlatLimit((n) => n + FOLDER_VISIBLE_CHUNK)}
-                    className="px-2 py-0.5 rounded bg-[#171B24] hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white font-medium"
+                    className="px-2 py-0.5 rounded bg-[var(--c-171b24)] hover:bg-[rgba(var(--ov),0.1)] border border-[rgba(var(--ov),0.1)] text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] font-medium"
                   >
                     Show {Math.min(FOLDER_VISIBLE_CHUNK, filteredSpineFiles.length - spineFlatLimit)} more (
                     {filteredSpineFiles.length - spineFlatLimit} left)
@@ -2597,7 +2597,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
 
         {displayTree.folders.length === 0 && displayTree.files.length === 0 && (
           <div className="px-4 py-8 text-center space-y-2">
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--c-94a3b8)]">
               {query
                 ? 'No matching files found.'
                 : onlySpine
@@ -2608,7 +2608,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
               <button
                 type="button"
                 onClick={onOpenFolder}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-orange-500/15 hover:bg-orange-500/25 text-orange-200 border border-orange-500/30 rounded-md transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[var(--c-f97316)]/15 hover:bg-[var(--c-f97316)]/25 text-[var(--c-fed7aa)] border border-[var(--c-f97316)]/30 rounded-md transition-colors"
               >
                 <FolderOpen className="w-3.5 h-3.5" />
                 Open Root Folder
@@ -2640,8 +2640,8 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
 
       {/* RECENT (JsonQueue board) */}
       {recentFolders.length > 0 && (
-        <div style={{ borderTop: '1px solid rgba(255,255,255,.08)', paddingTop: 8, flex: 'none' }}>
-          <div style={{ display: 'flex', alignItems: 'center', fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: '#94A3B8', padding: '0 8px 4px' }}>
+        <div style={{ borderTop: '1px solid rgba(var(--ov),.08)', paddingTop: 8, flex: 'none' }}>
+          <div style={{ display: 'flex', alignItems: 'center', fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: 'var(--c-94a3b8)', padding: '0 8px 4px' }}>
             RECENT
             {isGeneratingThumbnails && allSpineFiles.length > 0 && (
               <span style={{ marginLeft: 'auto', fontFamily: "'JetBrains Mono',monospace", fontWeight: 400, letterSpacing: 0 }}>
@@ -2655,10 +2655,10 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
               type="button"
               onClick={() => onOpenRecent?.(r.id)}
               title={`Open ${r.name}${r.isDefault ? ' (default folder)' : ''}`}
-              className="hover:bg-white/[0.05] hover:text-slate-200"
-              style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, height: 28, padding: '0 8px', color: '#94A3B8', fontSize: 12, background: 'transparent', border: 0, borderRadius: 6, cursor: 'pointer', textAlign: 'left' }}
+              className="hover:bg-[rgba(var(--ov),0.05)] hover:text-[var(--c-e2e8f0)]"
+              style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, height: 28, padding: '0 8px', color: 'var(--c-94a3b8)', fontSize: 12, background: 'transparent', border: 0, borderRadius: 6, cursor: 'pointer', textAlign: 'left' }}
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={r.isDefault ? '#FBBF24' : '#64748B'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={r.isDefault ? 'var(--c-fbbf24)' : 'var(--c-64748b)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
               <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontFamily: "'JetBrains Mono',monospace" }}>{r.name}</span>
             </button>
           ))}
@@ -2679,7 +2679,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
             ),
           }}
           onClick={(e) => e.stopPropagation()}
-          className="fixed z-50 w-52 rounded-lg border border-white/15 bg-[#151923] shadow-2xl py-1 text-xs"
+          className="fixed z-50 w-52 rounded-lg border border-[rgba(var(--ov),0.15)] bg-[var(--c-151923)] shadow-2xl py-1 text-xs"
         >
           {onQueueAllAnimations && (() => {
             const ids: string[] = [];
@@ -2703,13 +2703,13 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                     onQueueAllAnimations(ids, contextMenu.targetName);
                   }}
                   title={contextMenu.targetType === 'folder' ? 'Tick every animation of every skeleton in this folder and its subfolders' : 'Tick every animation of this skeleton'}
-                  className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-orange-200 hover:bg-white/[0.08]"
+                  className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-[var(--c-fed7aa)] hover:bg-[rgba(var(--ov),0.08)]"
                 >
-                  <ListChecks className="w-3.5 h-3.5 text-orange-400" />
+                  <ListChecks className="w-3.5 h-3.5 text-[var(--c-fb923c)]" />
                   <span className="flex-1">Queue all animations</span>
-                  {contextMenu.targetType === 'folder' && <span className="font-mono text-[10px] text-slate-500">{ids.length}</span>}
+                  {contextMenu.targetType === 'folder' && <span className="font-mono text-[10px] text-[var(--c-64748b)]">{ids.length}</span>}
                 </button>
-                <div className="my-1 border-t border-white/[0.08]" />
+                <div className="my-1 border-t border-[rgba(var(--ov),0.08)]" />
               </>
             );
           })()}
@@ -2721,13 +2721,13 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                   toggleFavoriteFolder(contextMenu.targetPath, contextMenu.targetName);
                   setContextMenu(null);
                 }}
-                className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-amber-200 hover:bg-white/[0.08]"
+                className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-[var(--c-fde68a)] hover:bg-[rgba(var(--ov),0.08)]"
               >
                 <Star
                   className={`w-3.5 h-3.5 ${
                     favoritePathSet.has(contextMenu.targetPath)
-                      ? 'fill-amber-400 text-amber-400'
-                      : 'text-amber-400'
+                      ? 'fill-[var(--c-fbbf24)] text-[var(--c-fbbf24)]'
+                      : 'text-[var(--c-fbbf24)]'
                   }`}
                 />
                 {favoritePathSet.has(contextMenu.targetPath)
@@ -2737,9 +2737,9 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
               <button
                 type="button"
                 onClick={() => handleCreateFolderAndRename(contextMenu.targetPath)}
-                className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-slate-200 hover:bg-white/[0.08]"
+                className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-[var(--c-e2e8f0)] hover:bg-[rgba(var(--ov),0.08)]"
               >
-                <FolderPlus className="w-3.5 h-3.5 text-orange-400" />
+                <FolderPlus className="w-3.5 h-3.5 text-[var(--c-fb923c)]" />
                 New Subfolder
               </button>
             </>
@@ -2753,9 +2753,9 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                 contextMenu.targetName
               )
             }
-            className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-slate-200 hover:bg-white/[0.08]"
+            className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-[var(--c-e2e8f0)] hover:bg-[rgba(var(--ov),0.08)]"
           >
-            <Pencil className="w-3.5 h-3.5 text-slate-400" />
+            <Pencil className="w-3.5 h-3.5 text-[var(--c-94a3b8)]" />
             Rename
           </button>
           <button
@@ -2772,9 +2772,9 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
               }
               onDeleteNode(targetType, targetPath);
             }}
-            className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-rose-300 hover:bg-rose-500/15"
+            className="w-full flex items-center gap-2 px-3 py-1.5 text-left text-[var(--c-fda4af)] hover:bg-[var(--c-f43f5e)]/15"
           >
-            <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+            <Trash2 className="w-3.5 h-3.5 text-[var(--c-fb7185)]" />
             Delete
           </button>
         </div>
@@ -2793,9 +2793,9 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
             ),
             left: hoveredSpine.rect.right + 10,
           }}
-          className="fixed z-50 w-52 rounded-xl border border-white/15 bg-[#11141B]/95 backdrop-blur-md shadow-2xl p-2.5 pointer-events-none"
+          className="fixed z-50 w-52 rounded-xl border border-[rgba(var(--ov),0.15)] bg-[var(--c-11141b)]/95 backdrop-blur-md shadow-2xl p-2.5 pointer-events-none"
         >
-          <div className="aspect-square w-full rounded-lg checkerboard-bg-sm border border-white/[0.08] overflow-hidden flex items-center justify-center">
+          <div className="aspect-square w-full rounded-lg checkerboard-bg-sm border border-[rgba(var(--ov),0.08)] overflow-hidden flex items-center justify-center">
             {hoveredThumb?.status === 'ready' && hoveredThumb.dataUrl ? (
               <img
                 src={hoveredThumb.dataUrl}
@@ -2803,19 +2803,19 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                 className="w-full h-full object-contain p-2"
               />
             ) : hoveredThumb?.status === 'error' ? (
-              <span className="text-[11px] text-slate-400">Preview unavailable</span>
+              <span className="text-[11px] text-[var(--c-94a3b8)]">Preview unavailable</span>
             ) : (
-              <div className="flex flex-col items-center gap-1.5 text-slate-400">
-                <Box className="w-6 h-6 text-orange-400 animate-pulse" />
+              <div className="flex flex-col items-center gap-1.5 text-[var(--c-94a3b8)]">
+                <Box className="w-6 h-6 text-[var(--c-fb923c)] animate-pulse" />
                 <span className="text-[10px] font-mono">Generating thumbnail...</span>
               </div>
             )}
           </div>
           <div className="mt-2 space-y-0.5">
-            <p className="text-xs font-semibold text-white truncate">
+            <p className="text-xs font-semibold text-[var(--ink-hi)] truncate">
               {hoveredSpine.file.name}
             </p>
-            <p className="text-[10px] font-mono text-slate-400 truncate">
+            <p className="text-[10px] font-mono text-[var(--c-94a3b8)] truncate">
               {hoveredThumb?.status === 'ready'
                 ? `v${hoveredThumb.spineVersion || '?'} · ${hoveredThumb.animationsCount} anims · ${hoveredThumb.bonesCount} bones`
                 : `Spine ${hoveredSpine.file.detectedVersion || 'auto'}`}
@@ -2852,13 +2852,13 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
             ),
             left: spineBtnAnchor.right + 10,
           }}
-          className="fixed z-50 w-72 max-h-[340px] flex flex-col rounded-xl border border-orange-500/35 bg-[#11141B]/95 backdrop-blur-md shadow-2xl overflow-hidden"
+          className="fixed z-50 w-72 max-h-[340px] flex flex-col rounded-xl border border-[var(--c-f97316)]/35 bg-[var(--c-11141b)]/95 backdrop-blur-md shadow-2xl overflow-hidden"
         >
-          <div className="px-3 py-2 border-b border-white/[0.08] flex items-center justify-between bg-[#151923]">
-            <span className="text-[11px] font-semibold text-orange-200">
+          <div className="px-3 py-2 border-b border-[rgba(var(--ov),0.08)] flex items-center justify-between bg-[var(--c-151923)]">
+            <span className="text-[11px] font-semibold text-[var(--c-fed7aa)]">
               Spine Previews ({allSpineFiles.length})
             </span>
-            <span className="text-[10px] font-mono text-slate-400">
+            <span className="text-[10px] font-mono text-[var(--c-94a3b8)]">
               Click to open
             </span>
           </div>
@@ -2881,8 +2881,8 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                   title={file.path}
                   className={`flex flex-col rounded-lg border p-1 transition-colors text-left ${
                     isActive
-                      ? 'bg-orange-500/20 border-orange-500/70'
-                      : 'bg-[#171B24] border-white/[0.08] hover:border-orange-400/50'
+                      ? 'bg-[var(--c-f97316)]/20 border-[var(--c-f97316)]/70'
+                      : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.08)] hover:border-[var(--c-fb923c)]/50'
                   }`}
                 >
                   <div className="aspect-square w-full rounded checkerboard-bg-sm overflow-hidden flex items-center justify-center">
@@ -2895,10 +2895,10 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                         className="w-full h-full object-contain p-1"
                       />
                     ) : (
-                      <Box className="w-4 h-4 text-orange-400/60 animate-pulse" />
+                      <Box className="w-4 h-4 text-[var(--c-fb923c)]/60 animate-pulse" />
                     )}
                   </div>
-                  <span className="mt-1 w-full text-[10px] text-slate-200 truncate text-center">
+                  <span className="mt-1 w-full text-[10px] text-[var(--c-e2e8f0)] truncate text-center">
                     {file.name}
                   </span>
                 </button>
@@ -2906,7 +2906,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
             })}
           </div>
           {allSpineFiles.length > 60 && (
-            <div className="px-3 py-1.5 text-[10px] text-slate-400 border-t border-white/[0.06] bg-[#0D1016] text-center">
+            <div className="px-3 py-1.5 text-[10px] text-[var(--c-94a3b8)] border-t border-[rgba(var(--ov),0.06)] bg-[var(--c-0d1016)] text-center">
               Showing first 60 of {allSpineFiles.length} — use filter to narrow down
             </div>
           )}

@@ -197,14 +197,14 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
       onDragStart={(e) => e.preventDefault()}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 select-none"
     >
-      <div className="w-full max-w-4xl max-h-[90vh] flex flex-col bg-[#11141B] border border-white/10 rounded-xl shadow-2xl overflow-hidden">
+      <div className="w-full max-w-4xl max-h-[90vh] flex flex-col bg-[var(--c-11141b)] border border-[rgba(var(--ov),0.1)] rounded-xl shadow-2xl overflow-hidden">
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-white/[0.08]">
+        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[rgba(var(--ov),0.08)]">
           <div>
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-[var(--ink-hi)]">
               Batch Render Animations
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[var(--c-94a3b8)] mt-0.5">
               {bundle.name} · Skin: {activeSkin || 'default'} · Spine {bundle.detectedVersion || '4.3'}
             </p>
           </div>
@@ -212,7 +212,7 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
             type="button"
             disabled={isRunning}
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-white hover:bg-white/10 disabled:opacity-30 rounded-lg transition-colors"
+            className="p-2 text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.1)] disabled:opacity-30 rounded-lg transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -222,8 +222,8 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
         <div className="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
           {/* Left: Animation Selection */}
           <div className="lg:col-span-5 flex flex-col min-h-[260px] max-h-[540px]">
-            <div className="flex items-center justify-between px-5 py-3 border-b border-white/[0.06]">
-              <span className="text-xs font-semibold text-slate-300">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-[rgba(var(--ov),0.06)]">
+              <span className="text-xs font-semibold text-[var(--c-cbd5e1)]">
                 Animations ({selectedAnims.length}/{animations.length})
               </span>
               <div className="flex items-center gap-2">
@@ -231,16 +231,16 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                   type="button"
                   disabled={isRunning}
                   onClick={() => setSelectedAnims(animations.map((a) => a.name))}
-                  className="text-xs text-orange-400 hover:text-orange-300 disabled:opacity-40"
+                  className="text-xs text-[var(--c-fb923c)] hover:text-[var(--c-fdba74)] disabled:opacity-40"
                 >
                   Select All
                 </button>
-                <span className="text-slate-600">·</span>
+                <span className="text-[var(--c-475569)]">·</span>
                 <button
                   type="button"
                   disabled={isRunning}
                   onClick={() => setSelectedAnims([])}
-                  className="text-xs text-slate-400 hover:text-slate-200 disabled:opacity-40"
+                  className="text-xs text-[var(--c-94a3b8)] hover:text-[var(--c-e2e8f0)] disabled:opacity-40"
                 >
                   Clear
                 </button>
@@ -257,8 +257,8 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                 return (
                   <label
                     key={anim.name}
-                    className={`flex items-center justify-between gap-3 px-5 py-2.5 cursor-pointer hover:bg-white/[0.03] transition-colors ${
-                      checked ? 'text-slate-100' : 'text-slate-500'
+                    className={`flex items-center justify-between gap-3 px-5 py-2.5 cursor-pointer hover:bg-[rgba(var(--ov),0.03)] transition-colors ${
+                      checked ? 'text-[var(--c-f1f5f9)]' : 'text-[var(--c-64748b)]'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -271,7 +271,7 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                       />
                       <span className="text-sm truncate">{anim.name}</span>
                     </div>
-                    <span className="text-xs font-mono text-slate-400 shrink-0">
+                    <span className="text-xs font-mono text-[var(--c-94a3b8)] shrink-0">
                       {anim.duration.toFixed(2)}s · {frames}f
                     </span>
                   </label>
@@ -279,9 +279,9 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
               })}
             </div>
 
-            <div className="px-5 py-3 border-t border-white/[0.06] bg-[#0B0D11]/50 flex items-center justify-between text-xs text-slate-400">
+            <div className="px-5 py-3 border-t border-[rgba(var(--ov),0.06)] bg-[var(--c-0b0d11)]/50 flex items-center justify-between text-xs text-[var(--c-94a3b8)]">
               <span>Estimated total frames</span>
-              <span className="font-mono text-slate-200 font-medium">
+              <span className="font-mono text-[var(--c-e2e8f0)] font-medium">
                 {totalEstimatedFrames} frames
               </span>
             </div>
@@ -291,7 +291,7 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
           <div className="lg:col-span-7 p-5 space-y-5">
             {/* Format Picker */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-2">
+              <label className="block text-xs font-semibold text-[var(--c-cbd5e1)] mb-2">
                 Export Format
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -306,18 +306,18 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                       onClick={() => setFormat(opt.id)}
                       className={`flex items-start gap-3 p-3 text-left rounded-lg border transition-colors ${
                         active
-                          ? 'bg-orange-500/10 border-orange-500 text-white'
-                          : 'bg-[#171B24] border-white/[0.08] text-slate-300 hover:border-white/20'
+                          ? 'bg-[var(--c-f97316)]/10 border-[var(--c-f97316)] text-[var(--ink-hi)]'
+                          : 'bg-[var(--c-171b24)] border-[rgba(var(--ov),0.08)] text-[var(--c-cbd5e1)] hover:border-[rgba(var(--ov),0.2)]'
                       }`}
                     >
                       <Icon
                         className={`w-4 h-4 mt-0.5 shrink-0 ${
-                          active ? 'text-orange-400' : 'text-slate-400'
+                          active ? 'text-[var(--c-fb923c)]' : 'text-[var(--c-94a3b8)]'
                         }`}
                       />
                       <div className="min-w-0">
                         <p className="text-xs font-semibold">{opt.label}</p>
-                        <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
+                        <p className="text-[11px] text-[var(--c-94a3b8)] mt-0.5 leading-snug">
                           {opt.desc}
                         </p>
                       </div>
@@ -330,10 +330,10 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
             {/* FPS + Resolution */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">
+                <label className="block text-xs font-semibold text-[var(--c-cbd5e1)] mb-2">
                   Frame Rate (FPS)
                 </label>
-                <div className="grid grid-cols-4 gap-1 p-1 bg-[#171B24] border border-white/[0.08] rounded-lg">
+                <div className="grid grid-cols-4 gap-1 p-1 bg-[var(--c-171b24)] border border-[rgba(var(--ov),0.08)] rounded-lg">
                   {[15, 24, 30, 60].map((val) => (
                     <button
                       key={val}
@@ -342,8 +342,8 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                       onClick={() => setFps(val)}
                       className={`py-1.5 text-xs font-mono rounded-md transition-colors ${
                         fps === val
-                          ? 'bg-orange-500 text-white font-semibold'
-                          : 'text-slate-400 hover:text-white'
+                          ? 'bg-[var(--c-f97316)] text-white font-semibold'
+                          : 'text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                       }`}
                     >
                       {val}
@@ -353,10 +353,10 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">
+                <label className="block text-xs font-semibold text-[var(--c-cbd5e1)] mb-2">
                   Resolution (px)
                 </label>
-                <div className="grid grid-cols-4 gap-1 p-1 bg-[#171B24] border border-white/[0.08] rounded-lg">
+                <div className="grid grid-cols-4 gap-1 p-1 bg-[var(--c-171b24)] border border-[rgba(var(--ov),0.08)] rounded-lg">
                   {[512, 768, 1024, 2048].map((val) => (
                     <button
                       key={val}
@@ -365,8 +365,8 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                       onClick={() => setResolution(val)}
                       className={`py-1.5 text-xs font-mono rounded-md transition-colors ${
                         resolution === val
-                          ? 'bg-orange-500 text-white font-semibold'
-                          : 'text-slate-400 hover:text-white'
+                          ? 'bg-[var(--c-f97316)] text-white font-semibold'
+                          : 'text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                       }`}
                     >
                       {val}
@@ -379,18 +379,18 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
             {/* Framing & Padding */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">
+                <label className="block text-xs font-semibold text-[var(--c-cbd5e1)] mb-2">
                   Camera Framing
                 </label>
-                <div className="grid grid-cols-2 gap-1 p-1 bg-[#171B24] border border-white/[0.08] rounded-lg">
+                <div className="grid grid-cols-2 gap-1 p-1 bg-[var(--c-171b24)] border border-[rgba(var(--ov),0.08)] rounded-lg">
                   <button
                     type="button"
                     disabled={isRunning}
                     onClick={() => setFramingMode('uniform')}
                     className={`py-1.5 px-2 text-xs rounded-md transition-colors truncate ${
                       framingMode === 'uniform'
-                        ? 'bg-white/15 text-white font-medium'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'bg-[rgba(var(--ov),0.15)] text-[var(--ink-hi)] font-medium'
+                        : 'text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                     }`}
                   >
                     Uniform Bounds
@@ -401,8 +401,8 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                     onClick={() => setFramingMode('per-animation')}
                     className={`py-1.5 px-2 text-xs rounded-md transition-colors truncate ${
                       framingMode === 'per-animation'
-                        ? 'bg-white/15 text-white font-medium'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'bg-[rgba(var(--ov),0.15)] text-[var(--ink-hi)] font-medium'
+                        : 'text-[var(--c-94a3b8)] hover:text-[var(--ink-hi)]'
                     }`}
                   >
                     Per Animation
@@ -413,7 +413,7 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
               <div>
                 <StudioSlider
                   variant="spine"
-                  label={<span className="font-semibold text-slate-300">Margin Padding</span>}
+                  label={<span className="font-semibold text-[var(--c-cbd5e1)]">Margin Padding</span>}
                   value={paddingPercent}
                   min={0}
                   max={40}
@@ -428,7 +428,7 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
             {/* Background Mode */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <div className="flex items-center gap-3">
-                <label className="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-[var(--c-e2e8f0)] cursor-pointer">
                   <input
                     type="checkbox"
                     disabled={isRunning || format === 'webm-zip'}
@@ -439,7 +439,7 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                   <span>Transparent Background (Alpha)</span>
                 </label>
                 {format === 'webm-zip' && (
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-[var(--c-94a3b8)]">
                     (WebM uses a solid background)
                   </span>
                 )}
@@ -447,33 +447,33 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
 
               {(!transparentBg || format === 'webm-zip') && (
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-slate-400">Background:</span>
+                  <span className="text-xs text-[var(--c-94a3b8)]">Background:</span>
                   <input
                     type="color"
                     disabled={isRunning}
                     value={bgColor}
                     onChange={(e) => setBgColor(e.target.value)}
-                    className="w-7 h-7 rounded border border-white/10 bg-transparent cursor-pointer"
+                    className="w-7 h-7 rounded border border-[rgba(var(--ov),0.1)] bg-transparent cursor-pointer"
                   />
-                  <span className="text-xs font-mono text-slate-300">{bgColor}</span>
+                  <span className="text-xs font-mono text-[var(--c-cbd5e1)]">{bgColor}</span>
                 </div>
               )}
             </div>
 
             {/* Live Render Progress or Result */}
             {(progress || resultItem || errorMsg) && (
-              <div className="p-4 rounded-lg bg-[#0B0D11] border border-white/[0.08] space-y-3">
+              <div className="p-4 rounded-lg bg-[var(--c-0b0d11)] border border-[rgba(var(--ov),0.08)] space-y-3">
                 {errorMsg ? (
-                  <p className="text-xs text-red-400">{errorMsg}</p>
+                  <p className="text-xs text-[var(--c-f87171)]">{errorMsg}</p>
                 ) : resultItem ? (
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3 min-w-0">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-5 h-5 text-[var(--c-34d399)] shrink-0" />
                       <div className="min-w-0">
-                        <p className="text-sm font-medium text-white truncate">
+                        <p className="text-sm font-medium text-[var(--ink-hi)] truncate">
                           {resultItem.fileName}
                         </p>
-                        <p className="text-xs font-mono text-slate-400">
+                        <p className="text-xs font-mono text-[var(--c-94a3b8)]">
                           {resultItem.animationCount} animations · {formatBytes(resultItem.fileSizeBytes)}
                         </p>
                       </div>
@@ -481,7 +481,7 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                     <a
                       href={resultItem.downloadUrl}
                       download={resultItem.fileName}
-                      className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors whitespace-nowrap shrink-0"
+                      className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-[var(--c-059669)] hover:bg-[var(--c-10b981)] text-white rounded-lg transition-colors whitespace-nowrap shrink-0"
                     >
                       <Download className="w-3.5 h-3.5" />
                       Download ZIP
@@ -491,7 +491,7 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                   progress && (
                     <div className="flex items-center gap-4">
                       {previewUrl && (
-                        <div className="w-16 h-16 rounded-lg checkerboard-bg-sm border border-white/10 overflow-hidden shrink-0">
+                        <div className="w-16 h-16 rounded-lg checkerboard-bg-sm border border-[rgba(var(--ov),0.1)] overflow-hidden shrink-0">
                           <img
                             src={previewUrl}
                             alt="Rendering frame preview"
@@ -501,14 +501,14 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                       )}
                       <div className="flex-1 min-w-0 space-y-2">
                         <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="text-slate-200 truncate">{progress.message}</span>
-                          <span className="font-mono text-slate-400 shrink-0">
+                          <span className="text-[var(--c-e2e8f0)] truncate">{progress.message}</span>
+                          <span className="font-mono text-[var(--c-94a3b8)] shrink-0">
                             {Math.min(100, Math.round(animProgressRatio))}%
                           </span>
                         </div>
-                        <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div className="w-full h-2 bg-[rgba(var(--ov),0.1)] rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-orange-500 transition-all duration-150"
+                            className="h-full bg-[var(--c-f97316)] transition-all duration-150"
                             style={{ width: `${Math.min(100, animProgressRatio)}%` }}
                           />
                         </div>
@@ -522,8 +522,8 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-4 px-6 py-4 border-t border-white/[0.08] bg-[#0B0D11]/60">
-          <p className="text-xs text-slate-400">
+        <div className="flex items-center justify-between gap-4 px-6 py-4 border-t border-[rgba(var(--ov),0.08)] bg-[var(--c-0b0d11)]/60">
+          <p className="text-xs text-[var(--c-94a3b8)]">
             Processed locally — your files never leave your device.
           </p>
           <div className="flex items-center gap-2.5">
@@ -531,7 +531,7 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
               <button
                 type="button"
                 onClick={handleAbort}
-                className="px-4 py-2 text-xs font-semibold bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-xs font-semibold bg-[var(--c-ef4444)]/20 hover:bg-[var(--c-ef4444)]/30 text-[var(--c-fca5a5)] border border-[var(--c-ef4444)]/30 rounded-lg transition-colors whitespace-nowrap shrink-0"
               >
                 Cancel Render
               </button>
@@ -540,7 +540,7 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="px-4 py-2 text-xs font-medium text-[var(--c-cbd5e1)] hover:text-[var(--ink-hi)] hover:bg-[rgba(var(--ov),0.06)] rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   Close
                 </button>
@@ -548,7 +548,7 @@ export const BatchExportModal: React.FC<BatchExportModalProps> = ({
                   type="button"
                   disabled={selectedAnims.length === 0}
                   onClick={handleStart}
-                  className="flex items-center gap-2 px-5 py-2 text-xs font-semibold bg-orange-500 hover:bg-orange-400 disabled:opacity-40 text-white rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="flex items-center gap-2 px-5 py-2 text-xs font-semibold bg-[var(--c-f97316)] hover:bg-[var(--c-fb923c)] disabled:opacity-40 text-white rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   <Film className="w-4 h-4" />
                   Start Export ({selectedAnims.length})

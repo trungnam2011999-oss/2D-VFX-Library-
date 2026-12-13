@@ -1661,7 +1661,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     if (n > 1) {
       const ghost = document.createElement('div');
       ghost.textContent = `${n} items`;
-      ghost.style.cssText = 'position:fixed;top:-100px;left:0;padding:6px 12px;border-radius:8px;background:#F97316;color:#0B0D11;font:700 13px Plus Jakarta Sans,sans-serif';
+      ghost.style.cssText = 'position:fixed;top:-100px;left:0;padding:6px 12px;border-radius:8px;background:var(--c-f97316);color:var(--c-0b0d11);font:700 13px Plus Jakarta Sans,sans-serif';
       document.body.appendChild(ghost);
       e.dataTransfer.setDragImage(ghost, 10, 10);
       window.setTimeout(() => ghost.remove(), 0);
@@ -1788,13 +1788,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   const sections = useMemo(() => {
     const out: Array<{ id: string; name: string; color: string; items: AnyItem[]; real: boolean; group?: string }> = [];
     for (const { tag, items } of rows.tagged) {
-      out.push({ id: tag.id, name: tag.name, color: tag.color ?? '#94A3B8', items, real: true, group: tag.group ? groupById.get(tag.group)?.name : undefined });
+      out.push({ id: tag.id, name: tag.name, color: tag.color ?? 'var(--c-94a3b8)', items, real: true, group: tag.group ? groupById.get(tag.group)?.name : undefined });
     }
     const showUntagged = sel ? tagFilter.has(UNTAGGED) : true;
     if (showUntagged) {
       const items = visibleItems.filter((it) => !data.items[it.id]?.length);
       if (items.length > 0 || (!sel && data.tags.length === 0)) {
-        out.push({ id: UNTAGGED, name: 'Untagged', color: '#64748B', items, real: false });
+        out.push({ id: UNTAGGED, name: 'Untagged', color: 'var(--c-64748b)', items, real: false });
       }
     }
     return out;
@@ -1846,58 +1846,58 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           if (e.dataTransfer.types.includes('Files')) e.preventDefault();
         }}
         onDrop={(e) => void dropPacks(e)}
-        style={{ flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0E1117', color: '#F1F5F9', fontSize: 13, lineHeight: 'normal', overflow: 'auto', padding: 24 }}>
+        style={{ flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--c-0e1117)', color: 'var(--c-f1f5f9)', fontSize: 13, lineHeight: 'normal', overflow: 'auto', padding: 24 }}>
         <div style={{ width: 700, maxWidth: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, textAlign: 'center' }}>
-          <div style={{ width: 64, height: 64, boxSizing: 'border-box', borderRadius: 16, background: 'rgba(249,115,22,.14)', border: '1px solid rgba(249,115,22,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FB923C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+          <div style={{ width: 64, height: 64, boxSizing: 'border-box', borderRadius: 16, background: 'rgba(var(--acc),.14)', border: '1px solid rgba(var(--acc),.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--c-fb923c)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
           </div>
           {access === 'checking' ? (
-            <p style={{ margin: 0, color: '#94A3B8', fontSize: 14 }}>Checking the saved folder…</p>
+            <p style={{ margin: 0, color: 'var(--c-94a3b8)', fontSize: 14 }}>Checking the saved folder…</p>
           ) : (
             <>
               <div>
                 <h2 style={{ margin: '0 0 8px', fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 26 }}>Set up your {kindLabel} library</h2>
-                <p style={{ margin: 0, color: '#94A3B8', fontSize: 14, lineHeight: 1.55 }}>
+                <p style={{ margin: 0, color: 'var(--c-94a3b8)', fontSize: 14, lineHeight: 1.55 }}>
                   {access === 'needs-permission' ? (
                     <>The saved folder needs read/write permission again after restarting the app. </>
                   ) : null}
-                  Choose your <b style={{ color: '#E2E8F0' }}>Library folder</b> (for example D:\SPINE\Library): every folder in it is a pack, and new packs are added there.
+                  Choose your <b style={{ color: 'var(--c-e2e8f0)' }}>Library folder</b> (for example D:\SPINE\Library): every folder in it is a pack, and new packs are added there.
                   Packs stored somewhere else can be imported as they are.{' '}
-                  Thumbnails are saved next to the source files in <span style={{ fontFamily: monoFont, color: '#CBD5E1' }}>_thumbs</span>, tags are saved in{' '}
-                  <span style={{ fontFamily: monoFont, color: '#CBD5E1' }}>{savedWhere}</span>
+                  Thumbnails are saved next to the source files in <span style={{ fontFamily: monoFont, color: 'var(--c-cbd5e1)' }}>_thumbs</span>, tags are saved in{' '}
+                  <span style={{ fontFamily: monoFont, color: 'var(--c-cbd5e1)' }}>{savedWhere}</span>
                   {savedWhere === '_library/library.json' ? '. Nothing is stored outside this folder.' : ' (one library for every folder) and in _library/vfx-meta.json of each pack.'}
                 </p>
               </div>
               {canPickDirectory() ? (
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
-                  <button type="button" className="lib-btn" onClick={() => void chooseHome()} style={{ padding: '11px 20px', background: '#F97316', border: 0, borderRadius: 10, color: '#0B0D11', fontSize: 14, fontWeight: 700 }}>
+                  <button type="button" className="lib-btn" onClick={() => void chooseHome()} style={{ padding: '11px 20px', background: 'var(--c-f97316)', border: 0, borderRadius: 10, color: '#FFFFFF', fontSize: 14, fontWeight: 700 }}>
                     Choose Library folder…
                   </button>
-                  <button type="button" className="lib-btn" onClick={() => void chooseFolder()} style={{ padding: '11px 20px', background: '#171B24', border: '1px solid rgba(255,255,255,.14)', borderRadius: 10, color: '#E2E8F0', fontSize: 14, fontWeight: 600 }}>
+                  <button type="button" className="lib-btn" onClick={() => void chooseFolder()} style={{ padding: '11px 20px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.14)', borderRadius: 10, color: 'var(--c-e2e8f0)', fontSize: 14, fontWeight: 600 }}>
                     Import packs…
                   </button>
                   {access === 'needs-permission' && root && (
-                    <button type="button" className="lib-btn" onClick={() => void reconnect()} style={{ padding: '11px 20px', background: '#171B24', border: '1px solid rgba(255,255,255,.14)', borderRadius: 10, color: '#E2E8F0', fontSize: 14, fontWeight: 600 }}>
+                    <button type="button" className="lib-btn" onClick={() => void reconnect()} style={{ padding: '11px 20px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.14)', borderRadius: 10, color: 'var(--c-e2e8f0)', fontSize: 14, fontWeight: 600 }}>
                       Reconnect {reconnectName}
                     </button>
                   )}
                 </div>
               ) : (
-                <p style={{ margin: 0, fontSize: 14, color: '#FCD34D' }}>This browser can't pick a writable folder. Use the desktop app or Chrome/Edge.</p>
+                <p style={{ margin: 0, fontSize: 14, color: 'var(--c-fcd34d)' }}>This browser can't pick a writable folder. Use the desktop app or Chrome/Edge.</p>
               )}
               <div style={{ width: '100%', display: 'flex', gap: 12, marginTop: 6 }}>
                 {steps.map((st) => (
-                  <div key={st.n} style={{ flex: 1, boxSizing: 'border-box', padding: 14, borderRadius: 12, background: '#11141B', border: '1px solid rgba(255,255,255,.08)', textAlign: 'left' }}>
-                    <div style={{ width: 24, height: 24, boxSizing: 'border-box', borderRadius: '50%', background: '#171B24', border: '1px solid rgba(249,115,22,.5)', color: '#FDBA74', fontFamily: monoFont, fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>{st.n}</div>
+                  <div key={st.n} style={{ flex: 1, boxSizing: 'border-box', padding: 14, borderRadius: 12, background: 'var(--c-11141b)', border: '1px solid rgba(var(--ov),.08)', textAlign: 'left' }}>
+                    <div style={{ width: 24, height: 24, boxSizing: 'border-box', borderRadius: '50%', background: 'var(--c-171b24)', border: '1px solid rgba(var(--acc),.5)', color: 'var(--c-fdba74)', fontFamily: monoFont, fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 10 }}>{st.n}</div>
                     <div style={{ fontWeight: 700, marginBottom: 4 }}>{st.title}</div>
-                    <div style={{ fontSize: 12, color: '#94A3B8', lineHeight: 1.5 }}>{st.body}</div>
+                    <div style={{ fontSize: 12, color: 'var(--c-94a3b8)', lineHeight: 1.5 }}>{st.body}</div>
                   </div>
                 ))}
               </div>
-              <div style={{ fontSize: 12, color: '#94A3B8' }}>Write access to the folder is required: the browser asks once on the first Render.</div>
+              <div style={{ fontSize: 12, color: 'var(--c-94a3b8)' }}>Write access to the folder is required: the browser asks once on the first Render.</div>
             </>
           )}
-          {error && <p style={{ margin: 0, fontSize: 13, color: '#FCA5A5' }}>{error}</p>}
+          {error && <p style={{ margin: 0, fontSize: 13, color: 'var(--c-fca5a5)' }}>{error}</p>}
         </div>
       </div>
     );
@@ -1905,13 +1905,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
   // ---------- Main layout (matches the Animation Library design) ----------
   const mono = "'JetBrains Mono', monospace";
-  const border = '1px solid rgba(255,255,255,.08)';
+  const border = '1px solid rgba(var(--ov),.08)';
   const panelStyle: React.CSSProperties = {
     boxSizing: 'border-box',
     padding: 6,
     borderRadius: 12,
-    background: '#171B24',
-    border: '1px solid rgba(255,255,255,.16)',
+    background: 'var(--c-171b24)',
+    border: '1px solid rgba(var(--ov),.16)',
     boxShadow: '0 12px 32px rgba(0,0,0,.5)',
   };
   const menuRow = (hl = false, danger = false): React.CSSProperties => ({
@@ -1924,8 +1924,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     padding: '0 10px',
     borderRadius: 8,
     border: 0,
-    background: hl ? 'rgba(249,115,22,.15)' : 'transparent',
-    color: danger ? '#FCA5A5' : hl ? '#FFFFFF' : '#E2E8F0',
+    background: hl ? 'rgba(var(--acc),.15)' : 'transparent',
+    color: danger ? 'var(--c-fca5a5)' : hl ? 'var(--c-ffffff)' : 'var(--c-e2e8f0)',
     fontWeight: 600,
     fontSize: 13,
     textAlign: 'left',
@@ -1938,7 +1938,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   );
   /** Board style inline editor row (new folder and rename). */
   const editRow = (depth: number, value: string, label: string, onChange: (v: string) => void, onCommit: () => void, onCancel: () => void) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 6, height: 32, boxSizing: 'border-box', padding: `0 6px 0 ${8 + depth * 16}px`, borderRadius: 6, background: '#0B0D11', border: '1px solid #F97316' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6, height: 32, boxSizing: 'border-box', padding: `0 6px 0 ${8 + depth * 16}px`, borderRadius: 6, background: 'var(--c-0b0d11)', border: '1px solid var(--c-f97316)' }}>
       <span style={{ width: 14, flex: 'none' }} />
       {folderIcon('#FB923C')}
       <input
@@ -1956,12 +1956,12 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         onBlur={(e) => {
           if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node | null)) onCommit();
         }}
-        style={{ flex: 1, minWidth: 0, height: 22, boxSizing: 'border-box', padding: '0 6px', background: 'transparent', border: 0, color: '#F1F5F9', fontSize: 13, fontWeight: 600, outline: 'none' }}
+        style={{ flex: 1, minWidth: 0, height: 22, boxSizing: 'border-box', padding: '0 6px', background: 'transparent', border: 0, color: 'var(--c-f1f5f9)', fontSize: 13, fontWeight: 600, outline: 'none' }}
       />
-      <button type="button" aria-label="Confirm" onMouseDown={(e) => e.preventDefault()} onClick={onCommit} style={{ display: 'flex', padding: 3, border: 0, background: 'rgba(74,222,128,.15)', borderRadius: 5, color: '#4ADE80' }}>
+      <button type="button" aria-label="Confirm" onMouseDown={(e) => e.preventDefault()} onClick={onCommit} style={{ display: 'flex', padding: 3, border: 0, background: 'rgba(74,222,128,.15)', borderRadius: 5, color: 'var(--c-4ade80)' }}>
         <Check className="w-[13px] h-[13px]" strokeWidth={2.5} />
       </button>
-      <button type="button" aria-label="Cancel" onMouseDown={(e) => e.preventDefault()} onClick={onCancel} style={{ display: 'flex', padding: 3, border: 0, background: 'transparent', borderRadius: 5, color: '#94A3B8' }}>
+      <button type="button" aria-label="Cancel" onMouseDown={(e) => e.preventDefault()} onClick={onCancel} style={{ display: 'flex', padding: 3, border: 0, background: 'transparent', borderRadius: 5, color: 'var(--c-94a3b8)' }}>
         <X className="w-[13px] h-[13px]" />
       </button>
     </div>
@@ -2002,8 +2002,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
               padding: `0 8px 0 ${8 + depth * 16}px`,
               borderRadius: 6,
               cursor: 'pointer',
-              background: active ? 'rgba(249,115,22,.15)' : menuOpen ? 'rgba(255,255,255,.08)' : 'transparent',
-              color: active || menuOpen ? '#FFFFFF' : '#CBD5E1',
+              background: active ? 'rgba(var(--acc),.15)' : menuOpen ? 'rgba(var(--ov),.08)' : 'transparent',
+              color: active || menuOpen ? 'var(--c-ffffff)' : 'var(--c-cbd5e1)',
               fontWeight: active ? 700 : 500,
             }}
             onClick={() => setFolder(node.path)}
@@ -2017,7 +2017,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             <span
               role={hasChildren ? 'button' : undefined}
               aria-label={hasChildren ? (isCollapsed ? 'Expand' : 'Collapse') : undefined}
-              style={{ width: 14, flex: 'none', display: 'flex', color: '#94A3B8' }}
+              style={{ width: 14, flex: 'none', display: 'flex', color: 'var(--c-94a3b8)' }}
               onClick={(e) => {
                 if (!hasChildren) return;
                 e.stopPropagation();
@@ -2035,7 +2035,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={node.path || node.name}>
               {depth === 0 ? node.name || rootName || 'All' : node.name}
             </span>
-            <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8', fontWeight: 400 }}>{node.count}</span>
+            <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-94a3b8)', fontWeight: 400 }}>{node.count}</span>
           </div>
         )}
         {!isCollapsed && newFolder?.parent === node.path &&
@@ -2078,17 +2078,17 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     statusSlot &&
     isActive &&
     createPortal(
-      <div className="lib-root" style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12, color: '#94A3B8' }}>
-        <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#4ADE80' }} />
+      <div className="lib-root" style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12, color: 'var(--c-94a3b8)' }}>
+        <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: 'var(--c-4ade80)' }} />
         <span>Connected</span>
-        <span style={{ fontFamily: mono, color: '#CBD5E1', padding: '5px 10px', background: '#171B24', border, borderRadius: 6 }}>
+        <span style={{ fontFamily: mono, color: 'var(--c-cbd5e1)', padding: '5px 10px', background: 'var(--c-171b24)', border, borderRadius: 6 }}>
           {home ? `${homeAbs || home.name} · ${packs.length} packs` : isMultiRoot(root) ? rootName : absRoot || rootName || 'Library root'}
         </span>
         <button
           type="button"
           onClick={() => void rescanLibrary()}
           disabled={scanning}
-          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 6, color: '#E2E8F0', fontSize: 12, fontWeight: 600 }}
+          style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 6, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600 }}
         >
           <RefreshCw className={`w-3.5 h-3.5 ${scanning ? 'animate-spin' : ''}`} />
           Rescan
@@ -2097,7 +2097,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           type="button"
           onClick={() => setPacksOpen(true)}
           title="Imported packs: import more, show one, or remove"
-          style={{ padding: '6px 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.1)', borderRadius: 6, color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}
+          style={{ padding: '6px 10px', background: 'transparent', border: '1px solid rgba(var(--ov),.1)', borderRadius: 6, color: 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600 }}
         >
           Packs ({packs.length})
         </button>
@@ -2106,7 +2106,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             type="button"
             onClick={() => void linkExplorerPath()}
             title="Link the real path of this folder so Explorer actions work"
-            style={{ padding: '6px 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.1)', borderRadius: 6, color: absRoot ? '#4ADE80' : '#FCD34D', fontSize: 12, fontWeight: 600 }}
+            style={{ padding: '6px 10px', background: 'transparent', border: '1px solid rgba(var(--ov),.1)', borderRadius: 6, color: absRoot ? 'var(--c-4ade80)' : 'var(--c-fcd34d)', fontSize: 12, fontWeight: 600 }}
           >
             {absRoot ? 'Explorer linked' : 'Link Explorer path'}
           </button>
@@ -2115,7 +2115,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           type="button"
           onClick={() => void forgetFolder()}
           title="Remove every pack from the library (files are kept)"
-          style={{ padding: 6, background: 'transparent', border: 0, color: '#64748B' }}
+          style={{ padding: 6, background: 'transparent', border: 0, color: 'var(--c-64748b)' }}
         >
           <X className="w-3.5 h-3.5" />
         </button>
@@ -2130,9 +2130,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     height: 30,
     padding: '0 10px',
     borderRadius: 8,
-    background: '#171B24',
-    border: '1px solid rgba(255,255,255,.14)',
-    color: '#E2E8F0',
+    background: 'var(--c-171b24)',
+    border: '1px solid rgba(var(--ov),.14)',
+    color: 'var(--c-e2e8f0)',
     fontSize: 12,
     fontWeight: 600,
     whiteSpace: 'nowrap',
@@ -2150,8 +2150,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     padding: '4px 9px',
     borderRadius: 6,
     border: 0,
-    background: active ? 'rgba(249,115,22,.2)' : 'transparent',
-    color: active ? '#FED7AA' : '#94A3B8',
+    background: active ? 'rgba(var(--acc),.2)' : 'transparent',
+    color: active ? 'var(--c-fed7aa)' : 'var(--c-94a3b8)',
     fontSize: 12,
     fontWeight: active ? 700 : 600,
     whiteSpace: 'nowrap',
@@ -2173,16 +2173,16 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     <>
             {selectedItem && (
               <div style={withImport ? { padding: '12px 18px', display: 'flex', flexDirection: 'column', gap: 8 } : { padding: '10px 18px', display: 'flex', flexDirection: 'column', gap: 7 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: '#94A3B8' }}>{selectedItem && isSeqItem(selectedItem) ? "THIS PNG SEQ'S TAGS" : "THIS THUMBNAIL'S TAGS"}</div>
+                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.08em', color: 'var(--c-94a3b8)' }}>{selectedItem && isSeqItem(selectedItem) ? "THIS PNG SEQ'S TAGS" : "THIS THUMBNAIL'S TAGS"}</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {currentItemTags.map((tid) => {
                     const t = tagOf(tid);
                     if (!t) return null;
                     return (
-                      <span key={tid} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: withImport ? '4px 6px 4px 9px' : '3px 6px 3px 9px', borderRadius: 14, background: '#171B24', border: '1px solid rgba(255,255,255,.12)', fontSize: 12, fontWeight: 600 }}>
-                        <span style={{ width: 8, height: 8, borderRadius: 2, background: t.color ?? '#94A3B8' }} />
+                      <span key={tid} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: withImport ? '4px 6px 4px 9px' : '3px 6px 3px 9px', borderRadius: 14, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', fontSize: 12, fontWeight: 600 }}>
+                        <span style={{ width: 8, height: 8, borderRadius: 2, background: t.color ?? 'var(--c-94a3b8)' }} />
                         {t.name}
-                        <button type="button" onClick={() => setItemTag(selectedItem.id, tid, false)} style={{ color: '#94A3B8' }} aria-label={`Remove ${t.name}`}>
+                        <button type="button" onClick={() => setItemTag(selectedItem.id, tid, false)} style={{ color: 'var(--c-94a3b8)' }} aria-label={`Remove ${t.name}`}>
                           ×
                         </button>
                       </span>
@@ -2195,7 +2195,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                       setMenu({ x: e.clientX, y: e.clientY, itemId: selectedItem.id });
                       e.stopPropagation();
                     }}
-                    style={{ padding: withImport ? '4px 10px' : '3px 10px', borderRadius: 14, background: 'transparent', border: '1px dashed rgba(255,255,255,.25)', color: '#CBD5E1', fontSize: 12, fontWeight: 600 }}
+                    style={{ padding: withImport ? '4px 10px' : '3px 10px', borderRadius: 14, background: 'transparent', border: '1px dashed rgba(var(--ov),.25)', color: 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600 }}
                   >
                     + Add tag
                   </button>
@@ -2205,12 +2205,12 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 <button
                   type="button"
                   onClick={() => { if (!isSeqItem(selectedItem)) void importToSpine(selectedItem); }}
-                  style={{ marginTop: 8, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 13, fontWeight: 700 }}
+                  style={{ marginTop: 8, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'var(--c-f97316)', border: 0, borderRadius: 8, color: '#FFFFFF', fontSize: 13, fontWeight: 700 }}
                 >
                   <Download className="w-4 h-4" />
                   Import to Spine
                 </button>
-                <div style={{ fontSize: 11, color: '#94A3B8', lineHeight: 1.45 }}>
+                <div style={{ fontSize: 11, color: 'var(--c-94a3b8)', lineHeight: 1.45 }}>
                   Copies the path and reveals the skeleton file so you can drop it into the Spine Editor window.
                 </div>
                   </>
@@ -2221,7 +2221,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   );
 
   return (
-    <div className="lib-root" style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, background: '#0B0D11', color: '#F1F5F9', fontSize: 13, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+    <div className="lib-root" style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, background: 'var(--c-0b0d11)', color: 'var(--c-f1f5f9)', fontSize: 13, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
       {statusBar}
       <div
         className={dragging ? 'lib-dragging' : undefined}
@@ -2235,24 +2235,24 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
       >
         {/* Pane 1: Folders | Tag */}
         {leftRail ? (
-          <aside className="lib-pane lib-fade-in" style={{ width: 56, flex: 'none', boxSizing: 'border-box', background: '#11141B', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '12px 0', gap: 8, minHeight: 0 }}>
-            <button type="button" className="lib-btn" title="Expand sidebar" aria-label="Expand sidebar" onClick={() => { setLeftCollapsed(false); setEditOpen(false); }} style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#171B24', border: '1px solid rgba(255,255,255,.12)', borderRadius: 8, color: '#E2E8F0' }}>
+          <aside className="lib-pane lib-fade-in" style={{ width: 56, flex: 'none', boxSizing: 'border-box', background: 'var(--c-11141b)', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '12px 0', gap: 8, minHeight: 0 }}>
+            <button type="button" className="lib-btn" title="Expand sidebar" aria-label="Expand sidebar" onClick={() => { setLeftCollapsed(false); setEditOpen(false); }} style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.12)', borderRadius: 8, color: 'var(--c-e2e8f0)' }}>
               <ChevronRight className="w-4 h-4" />
             </button>
-            <button type="button" className="lib-btn" title="Folders" aria-label="Folders" onClick={() => { setLeftMode('folders'); setLeftCollapsed(false); setEditOpen(false); }} style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: leftMode === 'folders' ? 'rgba(249,115,22,.18)' : 'transparent', border: 0, borderRadius: 8, color: leftMode === 'folders' ? '#FED7AA' : '#94A3B8' }}>
+            <button type="button" className="lib-btn" title="Folders" aria-label="Folders" onClick={() => { setLeftMode('folders'); setLeftCollapsed(false); setEditOpen(false); }} style={{ width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: leftMode === 'folders' ? 'rgba(var(--acc),.18)' : 'transparent', border: 0, borderRadius: 8, color: leftMode === 'folders' ? 'var(--c-fed7aa)' : 'var(--c-94a3b8)' }}>
               <FolderIcon className="w-4 h-4" />
             </button>
-            <button type="button" className="lib-btn" title="Tags" aria-label="Tags" onClick={() => { setLeftMode('tags'); setLeftCollapsed(false); setEditOpen(false); }} style={{ position: 'relative', width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: leftMode === 'tags' ? 'rgba(249,115,22,.18)' : 'transparent', border: 0, borderRadius: 8, color: leftMode === 'tags' ? '#FED7AA' : '#94A3B8' }}>
+            <button type="button" className="lib-btn" title="Tags" aria-label="Tags" onClick={() => { setLeftMode('tags'); setLeftCollapsed(false); setEditOpen(false); }} style={{ position: 'relative', width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', background: leftMode === 'tags' ? 'rgba(var(--acc),.18)' : 'transparent', border: 0, borderRadius: 8, color: leftMode === 'tags' ? 'var(--c-fed7aa)' : 'var(--c-94a3b8)' }}>
               <TagIcon className="w-4 h-4" />
-              {tagFilter.size > 0 && <span style={{ position: 'absolute', top: 2, right: 2, minWidth: 14, height: 14, borderRadius: 7, background: '#F97316', color: '#0B0D11', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{tagFilter.size}</span>}
+              {tagFilter.size > 0 && <span style={{ position: 'absolute', top: 2, right: 2, minWidth: 14, height: 14, borderRadius: 7, background: 'var(--c-f97316)', color: '#FFFFFF', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{tagFilter.size}</span>}
             </button>
             {[...tagFilter].slice(0, 8).map((id) => (
-              <span key={id} title={tagOf(id)?.name ?? 'Untagged'} style={{ width: 14, height: 14, borderRadius: 4, background: tagOf(id)?.color ?? '#64748B', border: '1px solid rgba(255,255,255,.3)' }} />
+              <span key={id} title={tagOf(id)?.name ?? 'Untagged'} style={{ width: 14, height: 14, borderRadius: 4, background: tagOf(id)?.color ?? 'var(--c-64748b)', border: '1px solid rgba(var(--ov),.3)' }} />
             ))}
           </aside>
         ) : (
-        <aside className="lib-pane" style={{ width: plainEdges ? leftW - 1 : leftW, flex: 'none', boxSizing: 'border-box', background: '#11141B', display: 'flex', flexDirection: 'column', padding: '12px 10px', gap: 10, minHeight: 0 }}>
-          <div style={{ display: 'flex', padding: 3, background: '#0B0D11', border: '1px solid rgba(255,255,255,.1)', borderRadius: 10 }}>
+        <aside className="lib-pane" style={{ width: plainEdges ? leftW - 1 : leftW, flex: 'none', boxSizing: 'border-box', background: 'var(--c-11141b)', display: 'flex', flexDirection: 'column', padding: '12px 10px', gap: 10, minHeight: 0 }}>
+          <div style={{ display: 'flex', padding: 3, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 10 }}>
             {(['folders', 'tags'] as const).map((m) => (
               <button
                 key={m}
@@ -2262,7 +2262,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   if (m === 'tags' && e.dataTransfer.types.includes(DRAG_MIME) && leftMode !== 'tags') setLeftMode('tags');
                 }}
                 title={m === 'tags' ? 'Tags (drag a thumbnail here to open the list, then drop it on a tag)' : undefined}
-                style={{ flex: 1, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, border: 0, borderRadius: 8, fontSize: 13, background: leftMode === m ? 'rgba(249,115,22,.18)' : 'transparent', color: leftMode === m ? '#FED7AA' : '#94A3B8', fontWeight: leftMode === m ? 700 : 600 }}
+                style={{ flex: 1, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, border: 0, borderRadius: 8, fontSize: 13, background: leftMode === m ? 'rgba(var(--acc),.18)' : 'transparent', color: leftMode === m ? 'var(--c-fed7aa)' : 'var(--c-94a3b8)', fontWeight: leftMode === m ? 700 : 600 }}
               >
                 {m === 'folders' ? <FolderIcon className="w-3.5 h-3.5" /> : <TagIcon className="w-3.5 h-3.5" />}
                 {m === 'folders' ? 'Folders' : 'Tag'}
@@ -2277,13 +2277,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             <>
               <div style={{ display: 'flex', gap: 6 }}>
                 <div style={{ position: 'relative', flex: 1 }}>
-                  <Search className="w-[13px] h-[13px]" style={{ position: 'absolute', left: 10, top: 9.5, color: '#94A3B8' }} />
+                  <Search className="w-[13px] h-[13px]" style={{ position: 'absolute', left: 10, top: 9.5, color: 'var(--c-94a3b8)' }} />
                   <input
                     value={folderSearch}
                     onChange={(e) => setFolderSearch(e.target.value)}
                     placeholder="Search folders…"
                     aria-label="Search folders"
-                    style={{ width: '100%', boxSizing: 'border-box', height: 32, padding: '0 10px 0 30px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#F1F5F9', fontSize: 12 }}
+                    style={{ width: '100%', boxSizing: 'border-box', height: 32, padding: '0 10px 0 30px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 12 }}
                   />
                 </div>
                 <button
@@ -2292,7 +2292,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   title={`New folder inside ${folder ? folder.split('/').pop() : rootName || 'the library root'}`}
                   className="lib-btn"
                   onClick={() => doNewSubfolder(folder)}
-                  style={{ height: 32, padding: '0 10px', display: 'flex', alignItems: 'center', gap: 5, background: '#171B24', border: '1px dashed rgba(255,255,255,.25)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600 }}
+                  style={{ height: 32, padding: '0 10px', display: 'flex', alignItems: 'center', gap: 5, background: 'var(--c-171b24)', border: '1px dashed rgba(var(--ov),.25)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600 }}
                 >
                   <Plus className="w-3 h-3" />
                   New
@@ -2306,28 +2306,28 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   syncSnapshot.current = new Set(everyIdsRef.current);
                   void scan(root);
                 }}
-                style={{ display: 'flex', alignItems: 'center', gap: 8, height: 30, boxSizing: 'border-box', padding: '0 10px', borderRadius: 8, background: 'rgba(74,222,128,.08)', border: '1px solid rgba(74,222,128,.3)', fontSize: 12, color: '#BBF7D0', cursor: 'pointer', textAlign: 'left' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 8, height: 30, boxSizing: 'border-box', padding: '0 10px', borderRadius: 8, background: 'rgba(74,222,128,.08)', border: '1px solid rgba(74,222,128,.3)', fontSize: 12, color: 'var(--c-bbf7d0)', cursor: 'pointer', textAlign: 'left' }}
               >
-                <span style={{ width: 8, height: 8, borderRadius: '50%', background: scanning ? '#FCD34D' : '#4ADE80' }} />
+                <span style={{ width: 8, height: 8, borderRadius: '50%', background: scanning ? 'var(--c-fcd34d)' : 'var(--c-4ade80)' }} />
                 <span style={{ flex: 1 }}>Explorer sync</span>
-                <span style={{ color: '#86EFAC' }}>{scanning ? 'scanning…' : syncNew > 0 ? `${syncNew} new` : 'up to date'}</span>
+                <span style={{ color: 'var(--c-86efac)' }}>{scanning ? 'scanning…' : syncNew > 0 ? `${syncNew} new` : 'up to date'}</span>
               </button>
               <div tabIndex={0} onKeyDown={onTreeKey} style={{ flex: 1, minHeight: 0, overflowY: 'auto', outline: 'none' }}>
                 {renderTree(tree, 0)}
               </div>
-              <div style={{ fontSize: 11, lineHeight: 1.5, color: '#94A3B8' }}>
+              <div style={{ fontSize: 11, lineHeight: 1.5, color: 'var(--c-94a3b8)' }}>
                 Rename, delete and create apply directly to the real folders on disk. Changes made in Explorer show up after Rescan.
               </div>
             </>
           ) : (
             <>
               <div style={{ position: 'relative' }}>
-                <Search className="w-3.5 h-3.5" style={{ position: 'absolute', left: 10, top: 8, color: '#94A3B8' }} />
+                <Search className="w-3.5 h-3.5" style={{ position: 'absolute', left: 10, top: 8, color: 'var(--c-94a3b8)' }} />
                 <input
                   value={tagSearch}
                   onChange={(e) => setTagSearch(e.target.value)}
                   placeholder="Search tags…"
-                  style={{ width: '100%', boxSizing: 'border-box', height: 30, padding: '0 10px 0 30px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#F1F5F9', fontSize: 12 }}
+                  style={{ width: '100%', boxSizing: 'border-box', height: 30, padding: '0 10px 0 30px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 12 }}
                 />
               </div>
               <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
@@ -2354,7 +2354,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                           onKeyDown={(e) => e.key === 'Escape' && (setNewTagOpen(false), setNewTagName(''))}
                           onBlur={() => !newTagName.trim() && setNewTagOpen(false)}
                           placeholder={group ? `New tag in ${groupById.get(group)?.name ?? 'folder'}` : 'New tag name'}
-                          style={{ flex: 1, minWidth: 0, height: 32, padding: '0 8px', background: '#0B0D11', border: '1px solid #F97316', borderRadius: 8, color: '#F1F5F9', fontSize: 12 }}
+                          style={{ flex: 1, minWidth: 0, height: 32, padding: '0 8px', background: 'var(--c-0b0d11)', border: '1px solid var(--c-f97316)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 12 }}
                         />
                       </form>
                     ) : null;
@@ -2403,16 +2403,16 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                         }}
                         onDragEnd={() => setDropGroup(null)}
                         title={t.real ? 'Click to filter · drop thumbnails here to tag them · drag onto a folder to move · right-click for more' : undefined}
-                        style={{ display: 'flex', alignItems: 'center', gap: 10, height: 36, boxSizing: 'border-box', padding: `0 8px 0 ${8 + depth * 22}px`, borderRadius: 8, marginBottom: 2, cursor: 'pointer', background: dropTag === t.id ? 'rgba(249,115,22,.18)' : on ? 'rgba(255,255,255,.07)' : 'transparent', outline: dropTag === t.id ? `2px dashed ${t.color}` : 'none', outlineOffset: -2, color: on ? '#FFFFFF' : '#CBD5E1', fontWeight: on ? 700 : 500 }}
+                        style={{ display: 'flex', alignItems: 'center', gap: 10, height: 36, boxSizing: 'border-box', padding: `0 8px 0 ${8 + depth * 22}px`, borderRadius: 8, marginBottom: 2, cursor: 'pointer', background: dropTag === t.id ? 'rgba(var(--acc),.18)' : on ? 'rgba(var(--ov),.07)' : 'transparent', outline: dropTag === t.id ? `2px dashed ${t.color}` : 'none', outlineOffset: -2, color: on ? 'var(--c-ffffff)' : 'var(--c-cbd5e1)', fontWeight: on ? 700 : 500 }}
                       >
-                        <span style={{ flex: 'none', width: 16, height: 16, borderRadius: 4, boxSizing: 'border-box', border: `1.5px solid ${on ? '#F97316' : '#64748B'}`, background: on ? '#F97316' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          {on && <Check className="w-3 h-3" color="#0B0D11" strokeWidth={4} />}
+                        <span style={{ flex: 'none', width: 16, height: 16, borderRadius: 4, boxSizing: 'border-box', border: `1.5px solid ${on ? 'var(--c-f97316)' : 'var(--c-64748b)'}`, background: on ? 'var(--c-f97316)' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          {on && <Check className="w-3 h-3" color="var(--c-0b0d11)" strokeWidth={4} />}
                         </span>
                         <button
                           type="button"
                           aria-label={`Change tag color ${t.name}`}
                           onClick={(e) => (t.real ? openColor(e, t.id, t.color) : e.stopPropagation())}
-                          style={{ flex: 'none', width: 14, height: 14, padding: 0, borderRadius: 4, border: '1px solid rgba(255,255,255,.35)', background: t.color }}
+                          style={{ flex: 'none', width: 14, height: 14, padding: 0, borderRadius: 4, border: '1px solid rgba(var(--ov),.35)', background: t.color }}
                         />
                         {t.real ? (
                           <CardTitle
@@ -2434,7 +2434,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                         ) : (
                           <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</span>
                         )}
-                        <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{tagCount(t.id)}</span>
+                        <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-94a3b8)' }}>{tagCount(t.id)}</span>
                       </div>
                     );
                   };
@@ -2450,7 +2450,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     const all = ids.length > 0 && nOn === ids.length;
                     const insideSet = new Set(ids);
                     const count = shownItems.filter((it) => data.items[it.id]?.some((id) => insideSet.has(id))).length;
-                    const color = g.color ?? '#94A3B8';
+                    const color = g.color ?? 'var(--c-94a3b8)';
                     const toggleOpen = () =>
                       setOpenGroups((cur) => {
                         const next = new Set(cur);
@@ -2497,7 +2497,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                           setOpenGroups((cur) => new Set(cur).add(g.id));
                         }}
                         title="Click to show every tag in this folder · arrow opens it · drop a tag here to move it in · right-click for more"
-                        style={{ display: 'flex', alignItems: 'center', gap: 6, height: 38, boxSizing: 'border-box', padding: '0 6px 0 0', borderRadius: 8, marginBottom: 2, cursor: 'pointer', background: dropGroup === g.id ? 'rgba(249,115,22,.18)' : all ? 'rgba(255,255,255,.07)' : 'transparent', outline: dropGroup === g.id ? `2px dashed ${color}` : 'none', outlineOffset: -2, color: '#F1F5F9', fontWeight: 600 }}
+                        style={{ display: 'flex', alignItems: 'center', gap: 6, height: 38, boxSizing: 'border-box', padding: '0 6px 0 0', borderRadius: 8, marginBottom: 2, cursor: 'pointer', background: dropGroup === g.id ? 'rgba(var(--acc),.18)' : all ? 'rgba(var(--ov),.07)' : 'transparent', outline: dropGroup === g.id ? `2px dashed ${color}` : 'none', outlineOffset: -2, color: 'var(--c-f1f5f9)', fontWeight: 600 }}
                       >
                         <button
                           type="button"
@@ -2507,12 +2507,12 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                             e.stopPropagation();
                             toggleOpen();
                           }}
-                          style={{ flex: 'none', width: 22, height: 26, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 0, color: '#94A3B8' }}
+                          style={{ flex: 'none', width: 22, height: 26, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 0, color: 'var(--c-94a3b8)' }}
                         >
                           {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                         </button>
-                        <span style={{ flex: 'none', width: 16, height: 16, borderRadius: 4, boxSizing: 'border-box', border: `1.5px solid ${nOn ? '#F97316' : '#64748B'}`, background: all ? '#F97316' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          {all ? <Check className="w-3 h-3" color="#0B0D11" strokeWidth={4} /> : nOn > 0 ? <span style={{ width: 8, height: 2, background: '#F97316' }} /> : null}
+                        <span style={{ flex: 'none', width: 16, height: 16, borderRadius: 4, boxSizing: 'border-box', border: `1.5px solid ${nOn ? 'var(--c-f97316)' : 'var(--c-64748b)'}`, background: all ? 'var(--c-f97316)' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          {all ? <Check className="w-3 h-3" color="var(--c-0b0d11)" strokeWidth={4} /> : nOn > 0 ? <span style={{ width: 8, height: 2, background: 'var(--c-f97316)' }} /> : null}
                         </span>
                         <button
                           type="button"
@@ -2553,18 +2553,18 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                             setNewTagName('');
                             setNewTagOpen(true);
                           }}
-                          style={{ flex: 'none', width: 22, height: 22, padding: 0, alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 0, borderRadius: 6, color: '#94A3B8' }}
+                          style={{ flex: 'none', width: 22, height: 22, padding: 0, alignItems: 'center', justifyContent: 'center', background: 'transparent', border: 0, borderRadius: 6, color: 'var(--c-94a3b8)' }}
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
-                        <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8', fontWeight: 500 }}>{count}</span>
+                        <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-94a3b8)', fontWeight: 500 }}>{count}</span>
                       </div>
                     );
                     if (open) {
                       for (const t of shown) out.push(tagRow({ id: t.id, name: t.name, color: t.color ?? color, real: true, group: g.id }, 1));
                       if (open && shown.length === 0 && !(newTagOpen && newTagGroup === g.id)) {
                         out.push(
-                          <div key={`empty-${g.id}`} style={{ padding: '4px 8px 8px 52px', fontSize: 11, color: '#64748B' }}>
+                          <div key={`empty-${g.id}`} style={{ padding: '4px 8px 8px 52px', fontSize: 11, color: 'var(--c-64748b)' }}>
                             No tags yet. Use + or drop a tag here.
                           </div>
                         );
@@ -2589,15 +2589,15 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                           e.preventDefault();
                           moveTag(tagId, null);
                         }}
-                        style={{ margin: '10px 0 4px', padding: '6px 8px', borderRadius: 8, fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#64748B', outline: dropGroup === '' ? '2px dashed #64748B' : 'none', outlineOffset: -2 }}
+                        style={{ margin: '10px 0 4px', padding: '6px 8px', borderRadius: 8, fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--c-64748b)', outline: dropGroup === '' ? '2px dashed var(--c-64748b)' : 'none', outlineOffset: -2 }}
                       >
                         {dropGroup !== null ? 'Drop here: no folder' : 'Other tags'}
                       </div>
                     );
                   }
-                  for (const t of loose) if (match(t.name)) out.push(tagRow({ id: t.id, name: t.name, color: t.color ?? '#94A3B8', real: true }, 0));
+                  for (const t of loose) if (match(t.name)) out.push(tagRow({ id: t.id, name: t.name, color: t.color ?? 'var(--c-94a3b8)', real: true }, 0));
                   out.push(newTagInput(null, 0));
-                  if (match('Untagged')) out.push(tagRow({ id: UNTAGGED, name: 'Untagged', color: '#64748B', real: false }, 0));
+                  if (match('Untagged')) out.push(tagRow({ id: UNTAGGED, name: 'Untagged', color: 'var(--c-64748b)', real: false }, 0));
                   return out;
                 })()}
               </div>
@@ -2622,7 +2622,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                       onKeyDown={(e) => e.key === 'Escape' && (setNewGroupOpen(false), setNewGroupName(''))}
                       onBlur={() => !newGroupName.trim() && setNewGroupOpen(false)}
                       placeholder="New folder name"
-                      style={{ flex: 1, minWidth: 0, height: 34, padding: '0 8px', background: '#0B0D11', border: '1px solid #F97316', borderRadius: 8, color: '#F1F5F9', fontSize: 12 }}
+                      style={{ flex: 1, minWidth: 0, height: 34, padding: '0 8px', background: 'var(--c-0b0d11)', border: '1px solid var(--c-f97316)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 12 }}
                     />
                   </form>
                 ) : (
@@ -2635,7 +2635,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                         setNewTagOpen(true);
                       }}
                       title="New tag outside any folder (use + on a folder to create one inside it)"
-                      style={{ flex: '1 1 40%', height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#171B24', border: '1px dashed rgba(255,255,255,.25)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                      style={{ flex: '1 1 40%', height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: 'var(--c-171b24)', border: '1px dashed rgba(var(--ov),.25)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
                     >
                       <Plus className="w-3.5 h-3.5" />
                       New tag
@@ -2644,7 +2644,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                       type="button"
                       onClick={() => setNewGroupOpen(true)}
                       title="New folder of tags"
-                      style={{ flex: '1 1 40%', height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: '#171B24', border: '1px dashed rgba(255,255,255,.25)', borderRadius: 8, color: '#E2E8F0', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                      style={{ flex: '1 1 40%', height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, background: 'var(--c-171b24)', border: '1px dashed rgba(var(--ov),.25)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
                     >
                       <FolderPlus className="w-3.5 h-3.5" />
                       New folder
@@ -2659,19 +2659,19 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     const all = [...data.tags.map((t) => ({ id: t.id, name: t.name })), { id: UNTAGGED, name: 'Untagged' }].filter((t) => t.name.toLowerCase().includes(q));
                     setTagFilter((cur) => new Set([...cur, ...all.map((t) => t.id)]));
                   }}
-                  style={{ flex: '1 1 40%', height: 34, padding: '0 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                  style={{ flex: '1 1 40%', height: 34, padding: '0 10px', background: 'transparent', border: '1px solid rgba(var(--ov),.14)', borderRadius: 8, color: 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
                 >
                   Select all
                 </button>
                 <button
                   type="button"
                   onClick={() => setTagFilter(new Set())}
-                  style={{ flex: '1 1 40%', height: 34, padding: '0 10px', background: 'transparent', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                  style={{ flex: '1 1 40%', height: 34, padding: '0 10px', background: 'transparent', border: '1px solid rgba(var(--ov),.14)', borderRadius: 8, color: 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
                 >
                   Clear all
                 </button>
               </div>
-              <div style={{ fontSize: 11, lineHeight: 1.5, color: '#94A3B8' }}>
+              <div style={{ fontSize: 11, lineHeight: 1.5, color: 'var(--c-94a3b8)' }}>
                 Folders group tags: click a folder to show all its tags, the arrow opens it. Drag a thumbnail onto a tag to assign it, drag a tag onto a folder to move it. Double-click a name to rename.
               </div>
             </>
@@ -2695,25 +2695,25 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         />
 
         {/* Pane 2: library */}
-        <section style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', background: '#0E1117' }}>
+        <section style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', background: 'var(--c-0e1117)' }}>
           <div style={{ minHeight: 56, boxSizing: 'content-box', flex: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 12, rowGap: 8, padding: '0 20px', borderBottom: border, ...(gridW > 0 && gridW < 520 ? { padding: '10px 20px', minHeight: 36 } : {}) }}>
             <div style={{ position: 'relative', flex: '1 1 160px', minWidth: 120, maxWidth: 250 }}>
-              <Search className="w-3.5 h-3.5" style={{ position: 'absolute', left: 11, top: 9, color: '#94A3B8' }} />
+              <Search className="w-3.5 h-3.5" style={{ position: 'absolute', left: 11, top: 9, color: 'var(--c-94a3b8)' }} />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search name, animation, skin…"
-                style={{ width: '100%', boxSizing: 'border-box', height: 32, padding: '0 10px 0 32px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, color: '#F1F5F9', fontSize: 12 }}
+                style={{ width: '100%', boxSizing: 'border-box', height: 32, padding: '0 10px 0 32px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 12 }}
               />
             </div>
-            <div style={{ display: 'flex', padding: 3, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
+            <div style={{ display: 'flex', padding: 3, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8 }}>
               {(['tag', 'grid'] as const).map((g) => (
                 <button
                   key={g}
                   type="button"
                   onClick={() => setGroupMode(g)}
-                  style={{ padding: '5px 12px', borderRadius: 6, border: 0, background: groupMode === g ? 'rgba(255,255,255,.1)' : 'transparent', color: groupMode === g ? '#fff' : '#94A3B8', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                  style={{ padding: '5px 12px', borderRadius: 6, border: 0, background: groupMode === g ? 'rgba(var(--ov),.1)' : 'transparent', color: groupMode === g ? 'var(--ink-hi)' : 'var(--c-94a3b8)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
                 >
                   {g === 'tag' ? 'Group by tag' : 'Grid'}
                 </button>
@@ -2730,18 +2730,18 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     ? 'Showing every PNG sequence and single image of the folders. Click to show only the tagged ones.'
                     : `Only tagged sequences/images are shown with the thumbnails (${hiddenSeqCount} hidden). Click to show all.`
                 }
-                style={{ display: 'flex', alignItems: 'center', gap: 7, height: 32, padding: '0 11px', borderRadius: 8, background: showAllSeq ? 'rgba(249,115,22,.14)' : '#171B24', border: `1px solid ${showAllSeq ? 'rgba(249,115,22,.55)' : 'rgba(255,255,255,.1)'}`, color: showAllSeq ? '#FDBA74' : '#CBD5E1', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' }}
+                style={{ display: 'flex', alignItems: 'center', gap: 7, height: 32, padding: '0 11px', borderRadius: 8, background: showAllSeq ? 'rgba(var(--acc),.14)' : 'var(--c-171b24)', border: `1px solid ${showAllSeq ? 'rgba(var(--acc),.55)' : 'rgba(var(--ov),.1)'}`, color: showAllSeq ? 'var(--c-fdba74)' : 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' }}
               >
-                <span aria-hidden style={{ width: 14, height: 14, borderRadius: 4, display: 'grid', placeItems: 'center', background: showAllSeq ? '#F97316' : 'transparent', border: showAllSeq ? 0 : '1.5px solid #64748B', color: '#fff', fontSize: 10, lineHeight: 1 }}>
+                <span aria-hidden style={{ width: 14, height: 14, borderRadius: 4, display: 'grid', placeItems: 'center', background: showAllSeq ? 'var(--c-f97316)' : 'transparent', border: showAllSeq ? 0 : '1.5px solid var(--c-64748b)', color: '#fff', fontSize: 10, lineHeight: 1 }}>
                   {showAllSeq ? '✓' : ''}
                 </span>
                 Show all seq
-                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: showAllSeq ? '#FDBA74' : '#64748B' }}>{seqItems.length}</span>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: showAllSeq ? 'var(--c-fdba74)' : 'var(--c-64748b)' }}>{seqItems.length}</span>
               </button>
             )}
             <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', rowGap: 8 }}>
             {gridW > 0 && gridW < 860 ? (
-              <label title="Number of columns (Auto fits as many as the card size allows, up to 5)" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8, fontSize: 12, fontWeight: 600, color: '#CBD5E1', whiteSpace: 'nowrap', cursor: 'pointer' }}>
+              <label title="Number of columns (Auto fits as many as the card size allows, up to 5)" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 4, padding: '6px 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'var(--c-cbd5e1)', whiteSpace: 'nowrap', cursor: 'pointer' }}>
                 Cols {cols === 0 ? `Auto (${colCount})` : cols} ▾
                 <select aria-label="Columns" value={cols} onChange={(e) => setCols(Number(e.target.value))} style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}>
                   {[0, 1, 2, 3, 4, 5].map((n) => (
@@ -2750,8 +2750,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 </select>
               </label>
             ) : (
-            <div role="group" aria-label="Columns" title="Number of columns (Auto fits as many as the card size allows, up to 5)" style={{ display: 'flex', alignItems: 'center', padding: 3, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
-              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#64748B', padding: '0 6px 0 5px' }}>COLS</span>
+            <div role="group" aria-label="Columns" title="Number of columns (Auto fits as many as the card size allows, up to 5)" style={{ display: 'flex', alignItems: 'center', padding: 3, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8 }}>
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: 'var(--c-64748b)', padding: '0 6px 0 5px' }}>COLS</span>
               {[0, 1, 2, 3, 4, 5].map((n) => (
                 <button
                   key={n}
@@ -2759,7 +2759,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   aria-pressed={cols === n}
                   onClick={() => setCols(n)}
                   title={n === 0 ? `Auto (${colCount} now)` : `${n} column${n > 1 ? 's' : ''}`}
-                  style={{ minWidth: 24, padding: '5px 7px', borderRadius: 6, border: 0, background: cols === n ? 'rgba(255,255,255,.1)' : 'transparent', color: cols === n ? '#fff' : '#94A3B8', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' }}
+                  style={{ minWidth: 24, padding: '5px 7px', borderRadius: 6, border: 0, background: cols === n ? 'rgba(var(--ov),.1)' : 'transparent', color: cols === n ? 'var(--ink-hi)' : 'var(--c-94a3b8)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', cursor: 'pointer' }}
                 >
                   {n === 0 ? 'Auto' : n}
                 </button>
@@ -2768,7 +2768,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             )}
             {!editOpen && cols === 0 && !(gridW > 0 && gridW < 420) && (
               <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ fontSize: 12, whiteSpace: 'nowrap', color: '#94A3B8' }}>Card size</span>
+                <span style={{ fontSize: 12, whiteSpace: 'nowrap', color: 'var(--c-94a3b8)' }}>Card size</span>
                 <input
                   type="range"
                   min={120}
@@ -2785,8 +2785,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           </div>
 
           {/* Tag bar: shows only the tags picked in the Tag list on the left (kept in sync), so many tags take no room. */}
-          <div style={{ minHeight: 48, boxSizing: 'content-box', flex: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '0 16px', whiteSpace: 'nowrap', borderBottom: border, background: '#11141B' }}>
-            <span style={{ flex: 'none', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: '#94A3B8', marginRight: 2 }}>TAG</span>
+          <div style={{ minHeight: 48, boxSizing: 'content-box', flex: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '0 16px', whiteSpace: 'nowrap', borderBottom: border, background: 'var(--c-11141b)' }}>
+            <span style={{ flex: 'none', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', color: 'var(--c-94a3b8)', marginRight: 2 }}>TAG</span>
             <div data-tag-bar style={{ flex: '1 1 160px', minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, padding: '8px 0' }}>
             {tagFilter.size === 0 ? (
               <button
@@ -2796,30 +2796,30 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   setLeftMode('tags');
                 }}
                 title="Tick tags in the Tag list on the left: they show up here"
-                style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px', borderRadius: 14, background: 'transparent', border: '1px dashed rgba(255,255,255,.22)', color: '#94A3B8', fontSize: 12, fontWeight: 600 }}
+                style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px', borderRadius: 14, background: 'transparent', border: '1px dashed rgba(var(--ov),.22)', color: 'var(--c-94a3b8)', fontSize: 12, fontWeight: 600 }}
               >
                 <TagIcon className="w-3.5 h-3.5" />
                 Pick tags on the left ({data.tags.length})
               </button>
             ) : (
-              [...data.tags.map((t) => ({ id: t.id, name: t.name, color: t.color ?? '#94A3B8' })), { id: UNTAGGED, name: 'Untagged', color: '#64748B' }]
+              [...data.tags.map((t) => ({ id: t.id, name: t.name, color: t.color ?? 'var(--c-94a3b8)' })), { id: UNTAGGED, name: 'Untagged', color: 'var(--c-64748b)' }]
                 .filter((t) => tagFilter.has(t.id))
                 .map((t) => (
                   <span
                     key={t.id}
                     title={t.name}
                     onContextMenu={(e) => openTagMenu(e, t.id)}
-                    style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 28, padding: '0 4px 0 9px', borderRadius: 14, background: 'rgba(255,255,255,.1)', border: `1px solid ${t.color}`, color: '#FFFFFF', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
+                    style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 28, padding: '0 4px 0 9px', borderRadius: 14, background: 'rgba(var(--ov),.1)', border: `1px solid ${t.color}`, color: 'var(--c-ffffff)', fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap' }}
                   >
                     <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color }} />
                     {t.name}
-                    <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{tagCount(t.id)}</span>
+                    <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-94a3b8)' }}>{tagCount(t.id)}</span>
                     <button
                       type="button"
                       aria-label={`Hide ${t.name}`}
                       title="Untick (also in the Tag list)"
                       onClick={() => toggleTagFilter(t.id)}
-                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, padding: 0, border: 0, borderRadius: 10, background: 'transparent', color: '#94A3B8', cursor: 'pointer' }}
+                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, padding: 0, border: 0, borderRadius: 10, background: 'transparent', color: 'var(--c-94a3b8)', cursor: 'pointer' }}
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -2827,7 +2827,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 ))
             )}
             {tagFilter.size > 0 && (
-              <button type="button" onClick={() => setTagFilter(new Set())} style={{ flex: 'none', height: 28, padding: '0 8px', border: 0, background: 'transparent', color: '#94A3B8', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+              <button type="button" onClick={() => setTagFilter(new Set())} style={{ flex: 'none', height: 28, padding: '0 8px', border: 0, background: 'transparent', color: 'var(--c-94a3b8)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
                 Clear
               </button>
             )}
@@ -2839,7 +2839,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 setLeftMode('tags');
                 setNewTagOpen(true);
               }}
-              style={{ flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 28, height: 28, borderRadius: 14, background: 'transparent', border: '1px dashed rgba(255,255,255,.25)', color: '#CBD5E1' }}
+              style={{ flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 28, height: 28, borderRadius: 14, background: 'transparent', border: '1px dashed rgba(var(--ov),.25)', color: 'var(--c-cbd5e1)' }}
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
@@ -2849,12 +2849,12 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
               onClick={() => setChecked(new Set(orderedIds))}
               disabled={orderedIds.length === 0}
               title="Tick every card shown (Ctrl+A). Ctrl-click or the tick box: one card. Shift-click: a range."
-              style={{ flex: 'none', marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6, height: 30, padding: '0 10px', borderRadius: 8, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', color: '#CBD5E1', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+              style={{ flex: 'none', marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 6, height: 30, padding: '0 10px', borderRadius: 8, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', color: 'var(--c-cbd5e1)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
             >
               <Check className="w-3.5 h-3.5" />
               Select all
             </button>
-            <div style={{ flex: 'none', display: 'flex', padding: 3, background: '#171B24', border: '1px solid rgba(255,255,255,.1)', borderRadius: 8 }}>
+            <div style={{ flex: 'none', display: 'flex', padding: 3, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8 }}>
               <button type="button" title="Show all tags" onClick={() => setTagView('all')} style={pill(tagView === 'all')}>
                 All
               </button>
@@ -2868,10 +2868,10 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           {checked.size > 0 && (() => {
             const pickedSpine = everyItem.filter((it): it is LibraryItem => checked.has(it.id) && !isSeqItem(it));
             return (
-              <div data-selection-bar style={{ flex: 'none', position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, padding: '8px 16px', background: 'rgba(249,115,22,.08)', borderBottom: '1px solid rgba(249,115,22,.35)' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, fontWeight: 700, color: '#FDBA74' }}>
-                  <span style={{ width: 18, height: 18, borderRadius: 5, background: '#F97316', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Check className="w-3 h-3" color="#0B0D11" strokeWidth={4} />
+              <div data-selection-bar style={{ flex: 'none', position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, padding: '8px 16px', background: 'rgba(var(--acc),.08)', borderBottom: '1px solid rgba(var(--acc),.35)' }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, fontWeight: 700, color: 'var(--c-fdba74)' }}>
+                  <span style={{ width: 18, height: 18, borderRadius: 5, background: 'var(--c-f97316)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Check className="w-3 h-3" color="var(--c-0b0d11)" strokeWidth={4} />
                   </span>
                   {checked.size} selected
                 </span>
@@ -2881,7 +2881,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 <button type="button" onClick={clearChecked} style={selBtn()}>
                   Clear
                 </button>
-                <span style={{ width: 1, height: 20, background: 'rgba(255,255,255,.14)' }} />
+                <span style={{ width: 1, height: 20, background: 'rgba(var(--ov),.14)' }} />
                 <button type="button" onClick={() => { setBulkTagOpen((v) => !v); setRemoveTagOpen(false); }} aria-expanded={bulkTagOpen} style={selBtn()}>
                   <TagIcon className="w-3.5 h-3.5" />
                   Assign tag
@@ -2910,7 +2910,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     Re-render ({pickedSpine.length})
                   </button>
                 )}
-                <button type="button" onClick={() => setMoveAsk([...checked])} style={{ ...selBtn(), marginLeft: 'auto', background: '#F97316', border: '1px solid #F97316', color: '#0B0D11' }}>
+                <button type="button" onClick={() => setMoveAsk([...checked])} style={{ ...selBtn(), marginLeft: 'auto', background: 'var(--c-f97316)', border: '1px solid var(--c-f97316)', color: '#FFFFFF' }}>
                   <FolderOpen className="w-3.5 h-3.5" />
                   Move to Library
                 </button>
@@ -2920,31 +2920,31 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     const n = [...checked].filter((id) => data.items[id]?.includes(t.id)).length;
                     return (
                       <button key={t.id} type="button" style={{ ...menuRow(), paddingLeft: indent ? 30 : undefined }} onClick={() => bulkSetTag(t.id)} title={n === checked.size ? 'Click to remove from all selected' : 'Click to add to all selected'}>
-                        <span style={{ width: 12, flex: 'none' }}>{n === checked.size ? <Check className="w-3.5 h-3.5" color="#FB923C" /> : n > 0 ? <span style={{ display: 'block', width: 8, height: 2, background: '#FB923C' }} /> : null}</span>
-                        <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? '#94A3B8', flex: 'none' }} />
+                        <span style={{ width: 12, flex: 'none' }}>{n === checked.size ? <Check className="w-3.5 h-3.5" color="var(--c-fb923c)" /> : n > 0 ? <span style={{ display: 'block', width: 8, height: 2, background: 'var(--c-fb923c)' }} /> : null}</span>
+                        <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? 'var(--c-94a3b8)', flex: 'none' }} />
                         <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.name}</span>
-                        <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{n}/{checked.size}</span>
+                        <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-94a3b8)' }}>{n}/{checked.size}</span>
                       </button>
                     );
                   };
                   const loose = data.tags.filter((t) => !t.group || !groupById.has(t.group));
                   return (
                     <div style={{ ...panelStyle, position: 'absolute', zIndex: 30, left: 150, top: 44, width: 300, maxHeight: 420, overflowY: 'auto' }}>
-                      {data.tags.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: '#94A3B8' }}>No tags yet.</p>}
+                      {data.tags.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: 'var(--c-94a3b8)' }}>No tags yet.</p>}
                       {tagGroups.map((g) => {
                         const inside = data.tags.filter((t) => t.group === g.id);
                         if (inside.length === 0) return null;
                         return (
                           <div key={g.id}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px 4px', fontSize: 12, fontWeight: 700, color: '#E2E8F0' }}>
-                              <FolderIcon className="w-3.5 h-3.5" color={g.color ?? '#94A3B8'} />
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px 4px', fontSize: 12, fontWeight: 700, color: 'var(--c-e2e8f0)' }}>
+                              <FolderIcon className="w-3.5 h-3.5" color={g.color ?? 'var(--c-94a3b8)'} />
                               {g.name}
                             </div>
                             {inside.map((t) => tagBtn(t, true))}
                           </div>
                         );
                       })}
-                      {loose.length > 0 && tagGroups.length > 0 && <div style={{ padding: '8px 10px 4px', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#64748B' }}>Other tags</div>}
+                      {loose.length > 0 && tagGroups.length > 0 && <div style={{ padding: '8px 10px 4px', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--c-64748b)' }}>Other tags</div>}
                       {loose.map((t) => tagBtn(t, false))}
                     </div>
                   );
@@ -2955,16 +2955,16 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     .filter((x) => x.n > 0);
                   return (
                     <div style={{ ...panelStyle, position: 'absolute', zIndex: 30, left: 415, top: 44, width: 300, maxHeight: 420, overflowY: 'auto' }}>
-                      {present.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: '#94A3B8' }}>The selected items have no tags.</p>}
+                      {present.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: 'var(--c-94a3b8)' }}>The selected items have no tags.</p>}
                       {present.map(({ t, n }) => (
                         <button key={t.id} type="button" style={menuRow()} onClick={() => bulkRemoveTag(t.id)} title={`Remove ${n} selected item${n === 1 ? '' : 's'} from ${t.name}`}>
-                          <X className="w-3.5 h-3.5" color="#F87171" />
-                          <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? '#94A3B8', flex: 'none' }} />
+                          <X className="w-3.5 h-3.5" color="var(--c-f87171)" />
+                          <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? 'var(--c-94a3b8)', flex: 'none' }} />
                           <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            {t.group && groupById.get(t.group) && <span style={{ color: '#64748B' }}>{groupById.get(t.group)!.name} / </span>}
+                            {t.group && groupById.get(t.group) && <span style={{ color: 'var(--c-64748b)' }}>{groupById.get(t.group)!.name} / </span>}
                             {t.name}
                           </span>
-                          <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8' }}>{n}/{checked.size}</span>
+                          <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-94a3b8)' }}>{n}/{checked.size}</span>
                         </button>
                       ))}
                     </div>
@@ -2974,9 +2974,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             );
           })()}
           {error && (
-            <div className="px-4 py-2 text-xs text-red-300 bg-red-500/10 border-b border-red-500/20 flex items-center gap-2">
+            <div className="px-4 py-2 text-xs text-[var(--c-fca5a5)] bg-[var(--c-ef4444)]/10 border-b border-[var(--c-ef4444)]/20 flex items-center gap-2">
               <span className="flex-1">{error}</span>
-              <button type="button" onClick={() => setError(null)} className="text-red-300/70 hover:text-red-200">
+              <button type="button" onClick={() => setError(null)} className="text-[var(--c-fca5a5)]/70 hover:text-[var(--c-fecaca)]">
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -2985,14 +2985,14 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           <div ref={gridBoxRef} className={checked.size > 0 ? 'lib-selecting' : undefined} style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', scrollbarGutter: 'stable', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
             {shownItems.length === 0 && scanning && (
               <div className="lib-fade-in" role="status" aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#CBD5E1', fontSize: 13 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: 'var(--c-cbd5e1)', fontSize: 13 }}>
                   <span className="lib-spinner" aria-hidden="true" />
                   <span>{scanMsg || 'Scanning the library…'}</span>
-                  {packs.length > 1 && <span style={{ color: '#64748B' }}>· {packs.length} packs</span>}
+                  {packs.length > 1 && <span style={{ color: 'var(--c-64748b)' }}>· {packs.length} packs</span>}
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.max(1, colCount)}, ${cardW}px)`, gap: GRID_GAP }}>
                   {Array.from({ length: Math.max(1, colCount) * 2 }, (_, i) => (
-                    <div key={i} style={{ borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(255,255,255,.06)', background: '#11141B', animationDelay: `${i * 60}ms` }}>
+                    <div key={i} style={{ borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(var(--ov),.06)', background: 'var(--c-11141b)', animationDelay: `${i * 60}ms` }}>
                       <div className="lib-shimmer" style={{ aspectRatio: '4 / 3' }} />
                       <div style={{ padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
                         <div className="lib-shimmer" style={{ height: 10, width: '62%', borderRadius: 4 }} />
@@ -3005,8 +3005,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             )}
             {shownItems.length === 0 && !scanning && (
               <div className="max-w-lg mx-auto text-center py-16 space-y-2">
-                <p className="text-sm text-slate-300">No thumbnails in this folder yet.</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-sm text-[var(--c-cbd5e1)]">No thumbnails in this folder yet.</p>
+                <p className="text-xs text-[var(--c-64748b)]">
                   Open a file in JSON Preview, tick the checkbox next to the animations you want, then open the Render Queue and press
                   Render. Thumbnails are written to a <code>_thumbs</code> folder next to the spine file; press Rescan afterwards.
                 </p>
@@ -3070,7 +3070,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
               <Splitter side="right" label="Edit" width={editW} min={360} max={600} collapsed={false} onResize={setEditW} onDragging={setDragging} onToggle={() => setEditOpen(false)} />
             )}
             {editOpen && (
-              <div className="lib-pane lib-fade-in" style={{ width: editW, flex: 'none', display: 'flex', minHeight: 0, background: '#11141B' }}>
+              <div className="lib-pane lib-fade-in" style={{ width: editW, flex: 'none', display: 'flex', minHeight: 0, background: 'var(--c-11141b)' }}>
                 <SeqEditor
                   key={activeSeq.id}
                   seq={activeSeq}
@@ -3122,31 +3122,31 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         const label = isSeqItem(split.item) ? split.item.label : split.item.asset.skeletonFile.replace(/\.(json|skel)$/i, '');
         const folder = (isSeqItem(split.item) ? split.item.relPath : split.item.asset.relPath).join(' / ');
         return (
-          <div data-split-drawer style={{ flex: 'none', display: 'flex', flexDirection: 'column', background: '#0E1117', borderTop: '1px solid rgba(255,255,255,.14)', boxShadow: '0 -8px 24px rgba(0,0,0,.3)' }}>
+          <div data-split-drawer style={{ flex: 'none', display: 'flex', flexDirection: 'column', background: 'var(--c-0e1117)', borderTop: '1px solid rgba(var(--ov),.14)', boxShadow: '0 -8px 24px rgba(0,0,0,.3)' }}>
             <div style={{ height: 44, flex: 'none', display: 'flex', alignItems: 'center', gap: 10, padding: '0 16px', fontSize: 12, minWidth: 0 }}>
-              <button type="button" className="lib-btn" onClick={() => setDrawerOpen((o) => !o)} aria-expanded={drawerOpen} style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 30, padding: '0 10px', background: '#171B24', border: '1px solid rgba(255,255,255,.14)', borderRadius: 8, color: '#E2E8F0', fontWeight: 600 }}>
+              <button type="button" className="lib-btn" onClick={() => setDrawerOpen((o) => !o)} aria-expanded={drawerOpen} style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 6, height: 30, padding: '0 10px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.14)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontWeight: 600 }}>
                 {drawerOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" style={{ transform: 'rotate(-90deg)' }} />}
                 {drawerOpen ? 'Hide' : 'Show'}
               </button>
               <span style={{ flex: 'none', fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 15 }}>Images folder</span>
-              <span title={folder} style={{ minWidth: 0, flex: '0 1 auto', fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: '#CBD5E1', padding: '3px 8px', background: '#171B24', border: '1px solid rgba(255,255,255,.08)', borderRadius: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <span title={folder} style={{ minWidth: 0, flex: '0 1 auto', fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: 'var(--c-cbd5e1)', padding: '3px 8px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.08)', borderRadius: 6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {label} · {folder || '/'}
               </span>
               {(['all', 'seq', 'single'] as const).map((v) => (
-                <button key={v} type="button" onClick={() => setSplitFilter(v)} style={{ flex: 'none', height: 26, padding: '0 10px', borderRadius: 13, fontSize: 12, fontWeight: 600, background: splitFilter === v ? 'rgba(255,255,255,.1)' : 'transparent', border: `1px solid ${splitFilter === v ? '#CBD5E1' : 'rgba(255,255,255,.14)'}`, color: splitFilter === v ? '#fff' : '#CBD5E1' }}>
+                <button key={v} type="button" onClick={() => setSplitFilter(v)} style={{ flex: 'none', height: 26, padding: '0 10px', borderRadius: 13, fontSize: 12, fontWeight: 600, background: splitFilter === v ? 'rgba(var(--ov),.1)' : 'transparent', border: `1px solid ${splitFilter === v ? 'var(--c-cbd5e1)' : 'rgba(var(--ov),.14)'}`, color: splitFilter === v ? 'var(--ink-hi)' : 'var(--c-cbd5e1)' }}>
                   {v === 'all' ? 'All' : v === 'seq' ? 'Sequence' : 'Singles'} {counts[v]}
                 </button>
               ))}
-              <span style={{ marginLeft: 'auto', color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>
+              <span style={{ marginLeft: 'auto', color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>
                 Click an image to preview it · numbered files play as a sequence
               </span>
-              <button type="button" onClick={() => setSplit(null)} title="Close" aria-label="Close images folder" style={{ flex: 'none', display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: '#94A3B8', cursor: 'pointer' }}>
+              <button type="button" onClick={() => setSplit(null)} title="Close" aria-label="Close images folder" style={{ flex: 'none', display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: 'var(--c-94a3b8)', cursor: 'pointer' }}>
                 <X className="w-4 h-4" />
               </button>
             </div>
             {drawerOpen && (
               <div style={{ display: 'flex', gap: 12, overflowX: 'auto', overflowY: 'hidden', padding: '2px 16px 14px', scrollbarGutter: 'stable' }}>
-                {shown.length === 0 && <p style={{ fontSize: 12, color: '#64748B', padding: '16px 0' }}>No images found in this folder.</p>}
+                {shown.length === 0 && <p style={{ fontSize: 12, color: 'var(--c-64748b)', padding: '16px 0' }}>No images found in this folder.</p>}
                 {shown.map((q) => (
                   <SeqCard
                     key={q.id}
@@ -3167,19 +3167,19 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
         );
       })()}
 
-      <footer style={{ height: 28, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', background: '#0E1117', borderTop: border, fontSize: 12, color: '#94A3B8' }}>
+      <footer style={{ height: 28, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px', background: 'var(--c-0e1117)', borderTop: border, fontSize: 12, color: 'var(--c-94a3b8)' }}>
         <span>
           {allItems.length} thumbnails · {shownSeqItems.length} images{hiddenSeqCount > 0 ? ` (${hiddenSeqCount} hidden)` : ''} · {folderCount} folders
           {staleIds.size > 0 && (
             <>
               {' · '}
-              <span style={{ color: '#FCD34D' }}>{staleIds.size} need re-render</span>
+              <span style={{ color: 'var(--c-fcd34d)' }}>{staleIds.size} need re-render</span>
             </>
           )}
           {scanning || scanMsg ? ` · ${scanMsg || 'scanning…'}` : ''}
         </span>
         <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <Check className="w-3.5 h-3.5" color="#4ADE80" />
+          <Check className="w-3.5 h-3.5" color="var(--c-4ade80)" />
           {lastSaved ? `Tags saved at ${lastSaved} · ` : 'Tags stored in '}
           <span style={{ fontFamily: mono }} title={savedWhere}>{savedWhere.split(/[\\/]/).slice(-2).join('/')}</span>
         </span>
@@ -3199,7 +3199,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-              <span style={{ width: 10, height: 10, borderRadius: 3, background: t.color ?? '#94A3B8' }} />
+              <span style={{ width: 10, height: 10, borderRadius: 3, background: t.color ?? 'var(--c-94a3b8)' }} />
               <span style={{ fontWeight: 700 }}>{gid ? 'Folder' : 'Tag'} color · {t.name}</span>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6,1fr)', gap: 8 }}>
@@ -3212,16 +3212,16 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     setHexDraft(c);
                     setTagColor(t.id, c);
                   }}
-                  style={{ width: 28, height: 28, borderRadius: 8, background: c, padding: 0, border: (t.color ?? '').toLowerCase() === c.toLowerCase() ? '2px solid #FFFFFF' : '1px solid rgba(255,255,255,.2)' }}
+                  style={{ width: 28, height: 28, borderRadius: 8, background: c, padding: 0, border: (t.color ?? '').toLowerCase() === c.toLowerCase() ? '2px solid var(--c-ffffff)' : '1px solid rgba(var(--ov),.2)' }}
                 />
               ))}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 10 }}>
-              <span style={{ fontSize: 12, color: '#94A3B8' }}>HEX</span>
+              <span style={{ fontSize: 12, color: 'var(--c-94a3b8)' }}>HEX</span>
               <input
                 value={hexDraft}
                 onChange={(e) => setHexDraft(e.target.value)}
-                style={{ flex: 1, minWidth: 0, height: 28, boxSizing: 'border-box', padding: '0 8px', background: '#0B0D11', border: '1px solid rgba(255,255,255,.14)', borderRadius: 6, color: '#F1F5F9', fontFamily: mono, fontSize: 12 }}
+                style={{ flex: 1, minWidth: 0, height: 28, boxSizing: 'border-box', padding: '0 8px', background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.14)', borderRadius: 6, color: 'var(--c-f1f5f9)', fontFamily: mono, fontSize: 12 }}
               />
               <button
                 type="button"
@@ -3229,7 +3229,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   if (/^#[0-9a-fA-F]{6}$/.test(hexDraft.trim())) setTagColor(t.id, hexDraft.trim());
                   setColorPop(null);
                 }}
-                style={{ height: 28, padding: '0 12px', background: '#F97316', border: 0, borderRadius: 6, color: '#0B0D11', fontSize: 12, fontWeight: 700 }}
+                style={{ height: 28, padding: '0 12px', background: 'var(--c-f97316)', border: 0, borderRadius: 6, color: '#FFFFFF', fontSize: 12, fontWeight: 700 }}
               >
                 Save
               </button>
@@ -3247,11 +3247,11 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           {!isSeqItem(menuItem) && (
             <>
               <button type="button" style={menuRow(true)} onClick={() => void openSplit(menuItem)}>
-                <LayoutGrid className="w-4 h-4" color="#FB923C" />
+                <LayoutGrid className="w-4 h-4" color="var(--c-fb923c)" />
                 <span style={{ flex: 1 }}>Split images</span>
               </button>
               <button type="button" style={menuRow()} onClick={() => { setMenu(null); void importToSpine(menuItem); }}>
-                <Download className="w-4 h-4" color="#94A3B8" />
+                <Download className="w-4 h-4" color="var(--c-94a3b8)" />
                 <span style={{ flex: 1 }}>Import to Spine</span>
               </button>
             </>
@@ -3263,19 +3263,19 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
               void revealItemFolder(isSeqItem(menuItem) ? menuItem.relPath : menuItem.asset.relPath)
             }
           >
-            <FolderOpen className="w-4 h-4" color="#94A3B8" />
+            <FolderOpen className="w-4 h-4" color="var(--c-94a3b8)" />
             <span style={{ flex: 1 }}>Open in Explorer</span>
           </button>
           <button type="button" style={{ ...menuRow(menuSub), marginTop: 6 }} onClick={() => setMenuSub((v) => !v)}>
-            <TagIcon className="w-4 h-4" color="#94A3B8" />
+            <TagIcon className="w-4 h-4" color="var(--c-94a3b8)" />
             <span style={{ flex: 1 }}>Assign tag</span>
-            <span style={{ fontSize: 11, color: '#94A3B8' }}>▸</span>
+            <span style={{ fontSize: 11, color: 'var(--c-94a3b8)' }}>▸</span>
           </button>
           {!isSeqItem(menuItem) && (
             <button type="button" style={menuRow()} disabled={!!rerendering} onClick={() => void rerenderThumbnail(menuItem)}>
-              <RotateCw className="w-4 h-4" color="#94A3B8" />
+              <RotateCw className="w-4 h-4" color="var(--c-94a3b8)" />
               <span style={{ flex: 1 }}>Re-render thumbnail</span>
-              {staleIds.has(menuItem.id) && <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#FCD34D' }} />}
+              {staleIds.has(menuItem.id) && <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--c-fcd34d)' }} />}
             </button>
           )}
           {menu.tagId && (
@@ -3307,13 +3307,13 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           )}
           {menuSub && (
             <div style={{ ...panelStyle, position: 'absolute', left: 238, top: 0, width: 200, maxHeight: 260, overflowY: 'auto' }}>
-              {data.tags.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: '#94A3B8' }}>No tags yet.</p>}
+              {data.tags.length === 0 && <p style={{ padding: '6px 10px', fontSize: 12, color: 'var(--c-94a3b8)' }}>No tags yet.</p>}
               {data.tags.map((t) => {
                 const on = data.items[menuItem.id]?.includes(t.id) ?? false;
                 return (
                   <button key={t.id} type="button" style={menuRow()} onClick={() => setItemTag(menuItem.id, t.id, !on)}>
-                    <span style={{ width: 12, flex: 'none' }}>{on && <Check className="w-3.5 h-3.5" color="#FB923C" />}</span>
-                    <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? '#94A3B8', flex: 'none' }} />
+                    <span style={{ width: 12, flex: 'none' }}>{on && <Check className="w-3.5 h-3.5" color="var(--c-fb923c)" />}</span>
+                    <span style={{ width: 9, height: 9, borderRadius: 3, background: t.color ?? 'var(--c-94a3b8)', flex: 'none' }} />
                     <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.name}</span>
                   </button>
                 );
@@ -3340,9 +3340,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
             .filter(([, , , , show]) => show)
             .map(([lbl, icon, key, fn]) => (
               <button key={lbl} type="button" style={menuRow()} onClick={() => { fn(); setFolderMenu(null); }}>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}>{icon}</svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--c-94a3b8)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}>{icon}</svg>
                 <span style={{ flex: 1 }}>{lbl}</span>
-                <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8', fontWeight: 400 }}>{key}</span>
+                <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-94a3b8)', fontWeight: 400 }}>{key}</span>
               </button>
             ))}
           {folderMenu.path && (
@@ -3354,9 +3354,9 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 setFolderMenu(null);
               }}
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}><path d="M3 6h18M8 6V4h8v2m-10 0 1 14h10l1-14" /></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--c-fca5a5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: 'none' }}><path d="M3 6h18M8 6V4h8v2m-10 0 1 14h10l1-14" /></svg>
               <span style={{ flex: 1 }}>Delete…</span>
-              <span style={{ fontFamily: mono, fontSize: 11, color: '#94A3B8', fontWeight: 400 }}>Del</span>
+              <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-94a3b8)', fontWeight: 400 }}>Del</span>
             </button>
           )}
         </div>
@@ -3434,8 +3434,8 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           if (node) countDesc(node);
           const recycle = !!(native && absOf(rel));
           const stat = (label: string, value: string) => (
-            <div style={{ padding: '8px 10px', borderRadius: 8, background: '#0B0D11', border: '1px solid rgba(255,255,255,.08)' }}>
-              <div style={{ fontSize: 11, color: '#94A3B8' }}>{label}</div>
+            <div style={{ padding: '8px 10px', borderRadius: 8, background: 'var(--c-0b0d11)', border: '1px solid rgba(var(--ov),.08)' }}>
+              <div style={{ fontSize: 11, color: 'var(--c-94a3b8)' }}>{label}</div>
               <div style={{ fontFamily: mono, fontSize: 13 }}>{value}</div>
             </div>
           );
@@ -3446,20 +3446,20 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                 aria-label={`Delete folder ${name}`}
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => e.key === 'Escape' && setDeletingFolder(null)}
-                style={{ width: 520, boxSizing: 'border-box', padding: 22, borderRadius: 16, background: '#171B24', border: '1px solid rgba(255,255,255,.16)', boxShadow: '0 24px 64px rgba(0,0,0,.6)', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 13, color: '#F1F5F9' }}
+                style={{ width: 520, boxSizing: 'border-box', padding: 22, borderRadius: 16, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.16)', boxShadow: '0 24px 64px rgba(0,0,0,.6)', display: 'flex', flexDirection: 'column', gap: 14, fontSize: 13, color: 'var(--c-f1f5f9)' }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <span style={{ flex: 'none', width: 40, height: 40, boxSizing: 'border-box', borderRadius: 10, background: 'rgba(239,68,68,.15)', border: '1px solid rgba(239,68,68,.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-10 0 1 14h10l1-14" /></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--c-fca5a5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-10 0 1 14h10l1-14" /></svg>
                   </span>
                   <div style={{ minWidth: 0 }}>
                     <div style={{ fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 18 }}>Delete folder "{name}"?</div>
-                    <div style={{ fontFamily: mono, fontSize: 12, color: '#94A3B8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <div style={{ fontFamily: mono, fontSize: 12, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {absOf(rel) ?? [rootName, ...rel].join('/')}
                     </div>
                   </div>
                 </div>
-                <div style={{ fontSize: 13, lineHeight: 1.55, color: '#CBD5E1' }}>
+                <div style={{ fontSize: 13, lineHeight: 1.55, color: 'var(--c-cbd5e1)' }}>
                   {recycle ? (
                     <>The folder is moved to the <b>Windows Recycle Bin</b>, and you can restore it from Explorer.</>
                   ) : (
@@ -3471,18 +3471,18 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                   {stat('Spine files / PNG seq', `${spineFiles} / ${seqCount}`)}
                   {stat('Subfolders', String(subfolders))}
                 </div>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: '#CBD5E1', cursor: 'pointer' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--c-cbd5e1)', cursor: 'pointer' }}>
                   <input type="checkbox" checked={deleteRemoveTags} onChange={(e) => setDeleteRemoveTags(e.target.checked)} style={{ position: 'absolute', opacity: 0, width: 0, height: 0 }} />
-                  <span style={{ flex: 'none', width: 16, height: 16, boxSizing: 'border-box', borderRadius: 4, background: deleteRemoveTags ? '#F97316' : 'transparent', border: deleteRemoveTags ? 0 : '1.5px solid #64748B', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    {deleteRemoveTags && <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0B0D11" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>}
+                  <span style={{ flex: 'none', width: 16, height: 16, boxSizing: 'border-box', borderRadius: 4, background: deleteRemoveTags ? 'var(--c-f97316)' : 'transparent', border: deleteRemoveTags ? 0 : '1.5px solid var(--c-64748b)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    {deleteRemoveTags && <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--c-0b0d11)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7" /></svg>}
                   </span>
                   {items.length === 1 ? 'Remove tags assigned to this item from the library' : `Remove tags assigned to these ${items.length} items from the library`}
                 </label>
                 <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 4 }}>
-                  <button type="button" className="lib-btn" onClick={() => setDeletingFolder(null)} style={{ height: 36, padding: '0 18px', background: 'transparent', border: '1px solid rgba(255,255,255,.2)', borderRadius: 8, color: '#E2E8F0', fontSize: 13, fontWeight: 600 }}>
+                  <button type="button" className="lib-btn" onClick={() => setDeletingFolder(null)} style={{ height: 36, padding: '0 18px', background: 'transparent', border: '1px solid rgba(var(--ov),.2)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 13, fontWeight: 600 }}>
                     Cancel
                   </button>
-                  <button type="button" autoFocus onClick={() => void doDeleteFolder(deletingFolder)} style={{ height: 36, padding: '0 18px', background: '#DC2626', border: 0, borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700 }}>
+                  <button type="button" autoFocus onClick={() => void doDeleteFolder(deletingFolder)} style={{ height: 36, padding: '0 18px', background: 'var(--c-dc2626)', border: 0, borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700 }}>
                     {recycle ? 'Move to Recycle Bin' : 'Delete permanently'}
                   </button>
                 </div>
@@ -3500,41 +3500,41 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           <button type="button" disabled={opts.disabled} style={{ ...menuRow(false, opts.danger), opacity: opts.disabled ? 0.45 : 1 }} onClick={onClick}>
             {icon}
             <span style={{ flex: 1 }}>{label}</span>
-            {opts.hint && <span style={{ fontFamily: mono, fontSize: 11, color: '#64748B' }}>{opts.hint}</span>}
+            {opts.hint && <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-64748b)' }}>{opts.hint}</span>}
           </button>
         );
         return (
           <div role="menu" aria-label={`Tag ${name}`} onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, position: 'fixed', zIndex: 60, width: 236, left: tagMenu.x, top: tagMenu.y, maxHeight: `calc(100vh - ${tagMenu.y + 8}px)`, overflowY: 'auto' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 10px 8px', fontSize: 12, color: '#94A3B8', borderBottom: '1px solid rgba(255,255,255,.08)', marginBottom: 4 }}>
-              <span style={{ width: 9, height: 9, borderRadius: 3, background: t?.color ?? '#64748B' }} />
-              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 700, color: '#E2E8F0' }}>{name}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 10px 8px', fontSize: 12, color: 'var(--c-94a3b8)', borderBottom: '1px solid rgba(var(--ov),.08)', marginBottom: 4 }}>
+              <span style={{ width: 9, height: 9, borderRadius: 3, background: t?.color ?? 'var(--c-64748b)' }} />
+              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 700, color: 'var(--c-e2e8f0)' }}>{name}</span>
               <span style={{ fontFamily: mono }}>{ids.length}</span>
             </div>
-            {real && row('Rename', <Pencil className="w-4 h-4" color="#94A3B8" />, () => { setTagMenu(null); setLeftCollapsed(false); setLeftMode('tags'); setRenamingTag(tagMenu.id); }, { hint: 'dbl-click' })}
-            {real && row('Change color', <span style={{ width: 16, height: 16, borderRadius: 5, background: t!.color ?? '#94A3B8', border: '1px solid rgba(255,255,255,.35)', flex: 'none' }} />, (e) => { setTagMenu(null); openColor(e, tagMenu.id, t!.color ?? '#94A3B8'); })}
-            {row('Show only this tag', <TagIcon className="w-4 h-4" color="#94A3B8" />, () => { setTagMenu(null); setTagFilter(new Set([tagMenu.id])); setTagView('selected'); })}
-            {row(`Select its items`, <Check className="w-4 h-4" color="#94A3B8" />, () => { setTagMenu(null); setChecked(new Set(ids)); }, { disabled: ids.length === 0, hint: String(ids.length) })}
-            {row('Move its items to Library', <FolderOpen className="w-4 h-4" color="#94A3B8" />, () => { setTagMenu(null); setMoveAsk(ids); }, { disabled: ids.length === 0 })}
+            {real && row('Rename', <Pencil className="w-4 h-4" color="var(--c-94a3b8)" />, () => { setTagMenu(null); setLeftCollapsed(false); setLeftMode('tags'); setRenamingTag(tagMenu.id); }, { hint: 'dbl-click' })}
+            {real && row('Change color', <span style={{ width: 16, height: 16, borderRadius: 5, background: t!.color ?? 'var(--c-94a3b8)', border: '1px solid rgba(var(--ov),.35)', flex: 'none' }} />, (e) => { setTagMenu(null); openColor(e, tagMenu.id, t!.color ?? 'var(--c-94a3b8)'); })}
+            {row('Show only this tag', <TagIcon className="w-4 h-4" color="var(--c-94a3b8)" />, () => { setTagMenu(null); setTagFilter(new Set([tagMenu.id])); setTagView('selected'); })}
+            {row(`Select its items`, <Check className="w-4 h-4" color="var(--c-94a3b8)" />, () => { setTagMenu(null); setChecked(new Set(ids)); }, { disabled: ids.length === 0, hint: String(ids.length) })}
+            {row('Move its items to Library', <FolderOpen className="w-4 h-4" color="var(--c-94a3b8)" />, () => { setTagMenu(null); setMoveAsk(ids); }, { disabled: ids.length === 0 })}
             {real && (tagGroups.length > 0) && (
               <>
-                <div style={{ height: 1, background: 'rgba(255,255,255,.08)', margin: '4px 0' }} />
-                <div style={{ padding: '4px 10px 2px', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: '#64748B' }}>Move to folder</div>
+                <div style={{ height: 1, background: 'rgba(var(--ov),.08)', margin: '4px 0' }} />
+                <div style={{ padding: '4px 10px 2px', fontSize: 11, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: 'var(--c-64748b)' }}>Move to folder</div>
                 <div>
-                  {[...tagGroups.map((g) => ({ id: g.id as string | null, name: g.name, color: g.color ?? '#94A3B8' })), { id: null, name: 'No folder', color: '#64748B' }].map((g) => {
+                  {[...tagGroups.map((g) => ({ id: g.id as string | null, name: g.name, color: g.color ?? 'var(--c-94a3b8)' })), { id: null, name: 'No folder', color: 'var(--c-64748b)' }].map((g) => {
                     const here = (t!.group ?? null) === g.id;
                     return (
                       <button key={g.id ?? 'none'} type="button" disabled={here} style={{ ...menuRow(), opacity: here ? 0.5 : 1 }} onClick={() => { setTagMenu(null); moveTag(t!.id, g.id); if (g.id) setOpenGroups((cur) => new Set(cur).add(g.id!)); showToast(`Tag “${t!.name}” moved to ${g.id ? g.name : 'no folder'}.`); }}>
-                        {g.id ? <FolderIcon className="w-4 h-4" color={g.color} /> : <X className="w-4 h-4" color="#64748B" />}
+                        {g.id ? <FolderIcon className="w-4 h-4" color={g.color} /> : <X className="w-4 h-4" color="var(--c-64748b)" />}
                         <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{g.name}</span>
-                        {here && <Check className="w-3.5 h-3.5" color="#94A3B8" />}
+                        {here && <Check className="w-3.5 h-3.5" color="var(--c-94a3b8)" />}
                       </button>
                     );
                   })}
                 </div>
               </>
             )}
-            {real && <div style={{ height: 1, background: 'rgba(255,255,255,.08)', margin: '4px 0' }} />}
-            {real && row('Delete tag', <Trash2 className="w-4 h-4" color="#FCA5A5" />, () => { setTagMenu(null); setDeletingTag(tagMenu.id); }, { danger: true })}
+            {real && <div style={{ height: 1, background: 'rgba(var(--ov),.08)', margin: '4px 0' }} />}
+            {real && row('Delete tag', <Trash2 className="w-4 h-4" color="var(--c-fca5a5)" />, () => { setTagMenu(null); setDeletingTag(tagMenu.id); }, { danger: true })}
           </div>
         );
       })()}
@@ -3559,25 +3559,25 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           <button type="button" disabled={opts.disabled} style={{ ...menuRow(false, opts.danger), opacity: opts.disabled ? 0.45 : 1 }} onClick={onClick}>
             {icon}
             <span style={{ flex: 1 }}>{label}</span>
-            {opts.hint && <span style={{ fontFamily: mono, fontSize: 11, color: '#64748B' }}>{opts.hint}</span>}
+            {opts.hint && <span style={{ fontFamily: mono, fontSize: 11, color: 'var(--c-64748b)' }}>{opts.hint}</span>}
           </button>
         );
         return (
           <div role="menu" aria-label={`Folder ${g.name}`} onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, position: 'fixed', zIndex: 60, width: 236, left: groupMenu.x, top: groupMenu.y, maxHeight: `calc(100vh - ${groupMenu.y + 8}px)`, overflowY: 'auto' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 10px 8px', fontSize: 12, color: '#94A3B8', borderBottom: '1px solid rgba(255,255,255,.08)', marginBottom: 4 }}>
-              <FolderIcon className="w-3.5 h-3.5" color={g.color ?? '#94A3B8'} />
-              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 700, color: '#E2E8F0' }}>{g.name}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 10px 8px', fontSize: 12, color: 'var(--c-94a3b8)', borderBottom: '1px solid rgba(var(--ov),.08)', marginBottom: 4 }}>
+              <FolderIcon className="w-3.5 h-3.5" color={g.color ?? 'var(--c-94a3b8)'} />
+              <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 700, color: 'var(--c-e2e8f0)' }}>{g.name}</span>
               <span style={{ fontFamily: mono }}>{inside.length} tags</span>
             </div>
-            {row('New tag in this folder', <Plus className="w-4 h-4" color="#94A3B8" />, () => { setGroupMenu(null); setLeftCollapsed(false); setLeftMode('tags'); setOpenGroups((cur) => new Set(cur).add(g.id)); setNewTagGroup(g.id); setNewTagName(''); setNewTagOpen(true); })}
-            {row('Rename', <Pencil className="w-4 h-4" color="#94A3B8" />, () => { setGroupMenu(null); setLeftCollapsed(false); setLeftMode('tags'); setRenamingGroup(g.id); }, { hint: 'dbl-click' })}
-            {row('Change color', <span style={{ width: 16, height: 16, borderRadius: 5, background: g.color ?? '#94A3B8', border: '1px solid rgba(255,255,255,.35)', flex: 'none' }} />, (e) => { setGroupMenu(null); openColor(e, `group:${g.id}`, g.color ?? '#94A3B8'); })}
-            {row('Move up', <ChevronDown className="w-4 h-4" color="#94A3B8" style={{ transform: 'rotate(180deg)' }} />, () => moveGroup(-1), { disabled: idx <= 0 })}
-            {row('Move down', <ChevronDown className="w-4 h-4" color="#94A3B8" />, () => moveGroup(1), { disabled: idx < 0 || idx >= tagGroups.length - 1 })}
-            {row('Show only this folder', <TagIcon className="w-4 h-4" color="#94A3B8" />, () => { setGroupMenu(null); setTagFilter(new Set(inside.map((t) => t.id))); setTagView('selected'); }, { disabled: inside.length === 0 })}
-            {row('Select its items', <Check className="w-4 h-4" color="#94A3B8" />, () => { setGroupMenu(null); setChecked(new Set(ids)); }, { disabled: ids.length === 0, hint: String(ids.length) })}
-            <div style={{ height: 1, background: 'rgba(255,255,255,.08)', margin: '4px 0' }} />
-            {row('Delete folder', <Trash2 className="w-4 h-4" color="#FCA5A5" />, () => { setGroupMenu(null); setDeletingGroup(g.id); }, { danger: true })}
+            {row('New tag in this folder', <Plus className="w-4 h-4" color="var(--c-94a3b8)" />, () => { setGroupMenu(null); setLeftCollapsed(false); setLeftMode('tags'); setOpenGroups((cur) => new Set(cur).add(g.id)); setNewTagGroup(g.id); setNewTagName(''); setNewTagOpen(true); })}
+            {row('Rename', <Pencil className="w-4 h-4" color="var(--c-94a3b8)" />, () => { setGroupMenu(null); setLeftCollapsed(false); setLeftMode('tags'); setRenamingGroup(g.id); }, { hint: 'dbl-click' })}
+            {row('Change color', <span style={{ width: 16, height: 16, borderRadius: 5, background: g.color ?? 'var(--c-94a3b8)', border: '1px solid rgba(var(--ov),.35)', flex: 'none' }} />, (e) => { setGroupMenu(null); openColor(e, `group:${g.id}`, g.color ?? 'var(--c-94a3b8)'); })}
+            {row('Move up', <ChevronDown className="w-4 h-4" color="var(--c-94a3b8)" style={{ transform: 'rotate(180deg)' }} />, () => moveGroup(-1), { disabled: idx <= 0 })}
+            {row('Move down', <ChevronDown className="w-4 h-4" color="var(--c-94a3b8)" />, () => moveGroup(1), { disabled: idx < 0 || idx >= tagGroups.length - 1 })}
+            {row('Show only this folder', <TagIcon className="w-4 h-4" color="var(--c-94a3b8)" />, () => { setGroupMenu(null); setTagFilter(new Set(inside.map((t) => t.id))); setTagView('selected'); }, { disabled: inside.length === 0 })}
+            {row('Select its items', <Check className="w-4 h-4" color="var(--c-94a3b8)" />, () => { setGroupMenu(null); setChecked(new Set(ids)); }, { disabled: ids.length === 0, hint: String(ids.length) })}
+            <div style={{ height: 1, background: 'rgba(var(--ov),.08)', margin: '4px 0' }} />
+            {row('Delete folder', <Trash2 className="w-4 h-4" color="var(--c-fca5a5)" />, () => { setGroupMenu(null); setDeletingGroup(g.id); }, { danger: true })}
           </div>
         );
       })()}
@@ -3599,17 +3599,17 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           <div onClick={() => setDeletingGroup(null)} style={{ position: 'fixed', inset: 0, zIndex: 70, background: 'rgba(0,0,0,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div role="dialog" aria-label="Delete folder" onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, width: 440, padding: 20 }}>
               <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 17, fontWeight: 600, marginBottom: 8 }}>Delete folder “{g.name}”?</div>
-              <p style={{ fontSize: 13, color: '#CBD5E1', lineHeight: 1.5 }}>
+              <p style={{ fontSize: 13, color: 'var(--c-cbd5e1)', lineHeight: 1.5 }}>
                 It holds {inside.length} tag{inside.length === 1 ? '' : 's'} used by {n} item{n === 1 ? '' : 's'}. Keep the tags (they move out of the folder) or delete them too. No file is deleted.
               </p>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18 }}>
-                <button type="button" onClick={() => setDeletingGroup(null)} style={{ ...btn, background: 'transparent', border: '1px solid rgba(255,255,255,.2)', color: '#E2E8F0' }}>
+                <button type="button" onClick={() => setDeletingGroup(null)} style={{ ...btn, background: 'transparent', border: '1px solid rgba(var(--ov),.2)', color: 'var(--c-e2e8f0)' }}>
                   Cancel
                 </button>
-                <button type="button" autoFocus onClick={() => done(false)} style={{ ...btn, background: '#171B24', border: '1px solid rgba(255,255,255,.2)', color: '#F1F5F9' }}>
+                <button type="button" autoFocus onClick={() => done(false)} style={{ ...btn, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.2)', color: 'var(--c-f1f5f9)' }}>
                   Keep tags
                 </button>
-                <button type="button" onClick={() => done(true)} style={{ ...btn, background: '#DC2626', border: 0, color: '#fff', fontWeight: 700 }}>
+                <button type="button" onClick={() => done(true)} style={{ ...btn, background: 'var(--c-dc2626)', border: 0, color: '#fff', fontWeight: 700 }}>
                   Delete tags too
                 </button>
               </div>
@@ -3626,11 +3626,11 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           <div onClick={() => setDeletingTag(null)} style={{ position: 'fixed', inset: 0, zIndex: 70, background: 'rgba(0,0,0,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div role="dialog" aria-label="Delete tag" onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, width: 400, padding: 20 }}>
               <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 17, fontWeight: 600, marginBottom: 8 }}>Delete tag “{t.name}”?</div>
-              <p style={{ fontSize: 13, color: '#CBD5E1', lineHeight: 1.5 }}>
+              <p style={{ fontSize: 13, color: 'var(--c-cbd5e1)', lineHeight: 1.5 }}>
                 {n === 0 ? 'No item uses this tag.' : `${n} item${n > 1 ? 's' : ''} lose${n > 1 ? '' : 's'} this tag.`} No file is deleted.
               </p>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18 }}>
-                <button type="button" onClick={() => setDeletingTag(null)} style={{ height: 34, padding: '0 16px', background: 'transparent', border: '1px solid rgba(255,255,255,.2)', borderRadius: 8, color: '#E2E8F0', fontSize: 13, fontWeight: 600 }}>
+                <button type="button" onClick={() => setDeletingTag(null)} style={{ height: 34, padding: '0 16px', background: 'transparent', border: '1px solid rgba(var(--ov),.2)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 13, fontWeight: 600 }}>
                   Cancel
                 </button>
                 <button
@@ -3646,7 +3646,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
                     setDeletingTag(null);
                     showToast(`Tag “${t.name}” deleted.`);
                   }}
-                  style={{ height: 34, padding: '0 16px', background: '#DC2626', border: 0, borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700 }}
+                  style={{ height: 34, padding: '0 16px', background: 'var(--c-dc2626)', border: 0, borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700 }}
                 >
                   Delete tag
                 </button>
@@ -3670,31 +3670,31 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           <div onClick={() => setMoveAsk(null)} style={{ position: 'fixed', inset: 0, zIndex: 70, background: 'rgba(0,0,0,.55)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <div role="dialog" aria-label="Move to Library" onClick={(e) => e.stopPropagation()} style={{ ...panelStyle, width: 460, padding: 20 }}>
               <div style={{ fontFamily: "'Outfit', sans-serif", fontSize: 17, fontWeight: 600, marginBottom: 6 }}>Move to Library</div>
-              <p style={{ fontSize: 13, color: '#CBD5E1', lineHeight: 1.5, marginBottom: 10 }}>
+              <p style={{ fontSize: 13, color: 'var(--c-cbd5e1)', lineHeight: 1.5, marginBottom: 10 }}>
                 {total === 0
                   ? 'Nothing to move: the selected items are already sorted.'
                   : <>Moves the files on disk into <code>{rootName}/Library/&lt;tag&gt;/</code> (first tag of each item). Tags and names are kept.</>}
               </p>
               {total > 0 && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 180, overflowY: 'auto', padding: 10, background: '#0E1117', border: '1px solid rgba(255,255,255,.08)', borderRadius: 8, fontSize: 12 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 180, overflowY: 'auto', padding: 10, background: 'var(--c-0e1117)', border: '1px solid rgba(var(--ov),.08)', borderRadius: 8, fontSize: 12 }}>
                   {[...byDest.entries()].map(([k, n]) => (
                     <div key={k} style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
-                      <span style={{ fontFamily: mono, color: '#E2E8F0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{k}/</span>
-                      <span style={{ color: '#94A3B8', flex: 'none' }}>{n} item{n > 1 ? 's' : ''}</span>
+                      <span style={{ fontFamily: mono, color: 'var(--c-e2e8f0)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{k}/</span>
+                      <span style={{ color: 'var(--c-94a3b8)', flex: 'none' }}>{n} item{n > 1 ? 's' : ''}</span>
                     </div>
                   ))}
                 </div>
               )}
-              <ul style={{ margin: '10px 0 0', paddingLeft: 18, fontSize: 12, color: '#94A3B8', lineHeight: 1.6 }}>
+              <ul style={{ margin: '10px 0 0', paddingLeft: 18, fontSize: 12, color: 'var(--c-94a3b8)', lineHeight: 1.6 }}>
                 {plan.folders.length > 0 && <li>{plan.folders.length} skeleton folder{plan.folders.length > 1 ? 's move' : ' moves'} whole (all animations and <code>_thumbs</code>){extra > 0 ? `: ${extra} other animation${extra > 1 ? 's come' : ' comes'} along` : ''}.</li>}
                 {plan.seqs.some((q) => q.item.seq.frames.length > 1) && <li>Each sequence gets its own folder named after it.</li>}
                 {plan.skipped.length > 0 && <li title={plan.skipped.join('\n')}>{plan.skipped.length} skipped (already sorted or not movable).</li>}
               </ul>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18 }}>
-                <button type="button" onClick={() => setMoveAsk(null)} style={{ height: 34, padding: '0 16px', background: 'transparent', border: '1px solid rgba(255,255,255,.2)', borderRadius: 8, color: '#E2E8F0', fontSize: 13, fontWeight: 600 }}>
+                <button type="button" onClick={() => setMoveAsk(null)} style={{ height: 34, padding: '0 16px', background: 'transparent', border: '1px solid rgba(var(--ov),.2)', borderRadius: 8, color: 'var(--c-e2e8f0)', fontSize: 13, fontWeight: 600 }}>
                   Cancel
                 </button>
-                <button type="button" autoFocus disabled={total === 0} onClick={() => void doMove(moveAsk)} style={{ height: 34, padding: '0 16px', background: total === 0 ? '#475569' : '#F97316', border: 0, borderRadius: 8, color: '#0B0D11', fontSize: 13, fontWeight: 700 }}>
+                <button type="button" autoFocus disabled={total === 0} onClick={() => void doMove(moveAsk)} style={{ height: 34, padding: '0 16px', background: total === 0 ? 'var(--c-475569)' : 'var(--c-f97316)', border: 0, borderRadius: 8, color: 'var(--c-0b0d11)', fontSize: 13, fontWeight: 700 }}>
                   Move {total} to Library
                 </button>
               </div>
@@ -3705,7 +3705,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
 
       {moving && (
         <div role="status" style={{ ...panelStyle, position: 'fixed', bottom: 44, right: 24, zIndex: 65, padding: '10px 14px', fontSize: 12, display: 'flex', alignItems: 'center', gap: 10, maxWidth: 420 }}>
-          <RefreshCw className="w-3.5 h-3.5 animate-spin" color="#FB923C" />
+          <RefreshCw className="w-3.5 h-3.5 animate-spin" color="var(--c-fb923c)" />
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{moving}</span>
         </div>
       )}
@@ -3740,7 +3740,7 @@ function Section({ title, group, color, items, real, expanded, onToggleExpanded,
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [dragOver, setDragOver] = useState(false);
-  const iconBtn: React.CSSProperties = { display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: '#94A3B8' };
+  const iconBtn: React.CSSProperties = { display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: 'var(--c-94a3b8)' };
 
   return (
     <div
@@ -3759,11 +3759,11 @@ function Section({ title, group, color, items, real, expanded, onToggleExpanded,
           onDropItem(id);
         }
       }}
-      style={{ borderRadius: 12, outline: dragOver ? '2px dashed #F97316' : 'none', outlineOffset: 4 }}
+      style={{ borderRadius: 12, outline: dragOver ? '2px dashed var(--c-f97316)' : 'none', outlineOffset: 4 }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 30, marginBottom: 8 }}>
         <span style={{ width: 10, height: 10, borderRadius: 3, background: color }} />
-        {group && <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500, color: '#64748B', whiteSpace: 'nowrap' }}>{group} /</span>}
+        {group && <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 14, fontWeight: 500, color: 'var(--c-64748b)', whiteSpace: 'nowrap' }}>{group} /</span>}
         {real ? (
           <CardTitle
             value={title}
@@ -3785,7 +3785,7 @@ function Section({ title, group, color, items, real, expanded, onToggleExpanded,
         ) : (
           <h3 style={{ margin: 0, fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: 16 }}>{title}</h3>
         )}
-        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: '#94A3B8', padding: '2px 7px', background: '#171B24', borderRadius: 10 }}>{items.length}</span>
+        <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: 'var(--c-94a3b8)', padding: '2px 7px', background: 'var(--c-171b24)', borderRadius: 10 }}>{items.length}</span>
         {real && !editing && !confirming && (
           <>
             <button type="button" aria-label="Rename tag" style={iconBtn} onClick={() => setEditing(true)}>
@@ -3797,21 +3797,21 @@ function Section({ title, group, color, items, real, expanded, onToggleExpanded,
           </>
         )}
         {confirming && (
-          <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#CBD5E1' }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--c-cbd5e1)' }}>
             Delete this tag? Files are kept.
-            <button type="button" onClick={() => { setConfirming(false); onDelete(); }} style={{ padding: '2px 8px', borderRadius: 6, background: 'rgba(239,68,68,.2)', color: '#FCA5A5', border: 0 }}>Delete</button>
-            <button type="button" onClick={() => setConfirming(false)} style={{ padding: '2px 8px', borderRadius: 6, border: '1px solid rgba(255,255,255,.14)', background: 'transparent', color: '#CBD5E1' }}>Cancel</button>
+            <button type="button" onClick={() => { setConfirming(false); onDelete(); }} style={{ padding: '2px 8px', borderRadius: 6, background: 'rgba(239,68,68,.2)', color: 'var(--c-fca5a5)', border: 0 }}>Delete</button>
+            <button type="button" onClick={() => setConfirming(false)} style={{ padding: '2px 8px', borderRadius: 6, border: '1px solid rgba(var(--ov),.14)', background: 'transparent', color: 'var(--c-cbd5e1)' }}>Cancel</button>
           </span>
         )}
         {items.length > cols && (
-          <button type="button" onClick={onToggleExpanded} style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', background: 'transparent', border: 0, borderRadius: 6, color: '#FB923C', fontSize: 12, fontWeight: 600 }}>
+          <button type="button" onClick={onToggleExpanded} style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px', background: 'transparent', border: 0, borderRadius: 6, color: 'var(--c-fb923c)', fontSize: 12, fontWeight: 600 }}>
             {expanded ? 'Collapse' : `View all (${items.length})`}
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         )}
       </div>
       {items.length === 0 ? (
-        <p style={{ fontSize: 12, color: '#64748B', padding: '8px 0' }}>{real ? 'Drag thumbnails here, or right-click a thumbnail to assign this tag.' : 'Empty.'}</p>
+        <p style={{ fontSize: 12, color: 'var(--c-64748b)', padding: '8px 0' }}>{real ? 'Drag thumbnails here, or right-click a thumbnail to assign this tag.' : 'Empty.'}</p>
       ) : (
         // One full row when collapsed, every item when expanded; cards are sized to the columns so none is cut off.
         <div style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, ${cardW}px)`, gap: 12 }}>

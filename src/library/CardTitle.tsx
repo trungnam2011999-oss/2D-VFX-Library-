@@ -92,19 +92,19 @@ export function CardTitle({ value, editing, onStart, onCommit, onCancel, fontSiz
           boxSizing: 'border-box',
           height,
           padding: height > 24 ? '0 8px' : '0 6px',
-          background: '#0B0D11',
-          border: `1px solid ${err ? '#EF4444' : '#F97316'}`,
+          background: 'var(--c-0b0d11)',
+          border: `1px solid ${err ? 'var(--c-ef4444)' : 'var(--c-f97316)'}`,
           borderRadius: 6,
-          color: '#F1F5F9',
+          color: 'var(--c-f1f5f9)',
           fontFamily: fontFamily ?? 'inherit',
           fontSize,
           fontWeight,
           outline: 'none',
-          boxShadow: `0 0 0 3px ${err ? 'rgba(239,68,68,.22)' : 'rgba(249,115,22,.22)'}`,
+          boxShadow: `0 0 0 3px ${err ? 'rgba(239,68,68,.22)' : 'rgba(var(--acc),.22)'}`,
         }}
       />
       {err && (
-        <div style={floatingError ? { position: 'absolute', left: 0, top: '100%', marginTop: 2, fontSize: 11, color: '#FCA5A5', whiteSpace: 'nowrap', zIndex: 2, fontFamily: 'inherit', fontWeight: 500 } : { marginTop: 3, fontSize: 11, color: '#FCA5A5' }}>
+        <div style={floatingError ? { position: 'absolute', left: 0, top: '100%', marginTop: 2, fontSize: 11, color: 'var(--c-fca5a5)', whiteSpace: 'nowrap', zIndex: 2, fontFamily: 'inherit', fontWeight: 500 } : { marginTop: 3, fontSize: 11, color: 'var(--c-fca5a5)' }}>
           {err}
         </div>
       )}

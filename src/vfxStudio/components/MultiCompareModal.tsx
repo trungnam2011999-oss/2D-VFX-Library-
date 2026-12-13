@@ -93,11 +93,11 @@ const CompareTile: React.FC<CompareTileProps> = ({
   }, [entry, backdrop, blendMode]);
 
   return (
-    <div className="rounded-xl border border-[#232A38] bg-[#12161F] overflow-hidden flex flex-col">
-      <div className="px-3 py-2 border-b border-[#1F242E] flex items-center justify-between gap-2">
+    <div className="rounded-xl border border-[var(--c-232a38)] bg-[var(--c-12161f)] overflow-hidden flex flex-col">
+      <div className="px-3 py-2 border-b border-[var(--c-1f242e)] flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <div className="text-xs font-semibold text-[#F3F6FC] truncate">{sequence.name}</div>
-          <div className="text-[10px] font-mono tabular-nums text-[#7E8799]">
+          <div className="text-xs font-semibold text-[var(--c-f3f6fc)] truncate">{sequence.name}</div>
+          <div className="text-[10px] font-mono tabular-nums text-[var(--c-7e8799)]">
             {sequence.groupName} · {idx + 1}/{count}f
             {entry ? ` · ${entry.width}×${entry.height}` : ''}
           </div>
@@ -106,7 +106,7 @@ const CompareTile: React.FC<CompareTileProps> = ({
           type="button"
           onClick={onRemove}
           title="Remove from compare"
-          className="p-1 rounded text-[#7E8799] hover:text-rose-400 hover:bg-rose-500/10"
+          className="p-1 rounded text-[var(--c-7e8799)] hover:text-[var(--c-fb7185)] hover:bg-[var(--c-f43f5e)]/10"
         >
           <X className="w-3.5 h-3.5" />
         </button>
@@ -152,11 +152,11 @@ export const MultiCompareModal: React.FC<MultiCompareModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-[2px] p-4">
-      <div className="w-full max-w-5xl max-h-[90vh] rounded-xl border border-[#262C38] bg-[#0F1218] shadow-2xl flex flex-col overflow-hidden">
-        <div className="shrink-0 px-5 py-3 border-b border-[#1F242E] flex items-center justify-between gap-3">
+      <div className="w-full max-w-5xl max-h-[90vh] rounded-xl border border-[var(--c-262c38)] bg-[var(--c-0f1218)] shadow-2xl flex flex-col overflow-hidden">
+        <div className="shrink-0 px-5 py-3 border-b border-[var(--c-1f242e)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Columns2 className="w-4 h-4 text-[#60A5FA]" />
-            <h2 className="text-sm font-semibold text-[#F3F6FC]">
+            <Columns2 className="w-4 h-4 text-[var(--c-60a5fa)]" />
+            <h2 className="text-sm font-semibold text-[var(--c-f3f6fc)]">
               Synced Multi-FX Compare ({sequences.length})
             </h2>
           </div>
@@ -172,8 +172,8 @@ export const MultiCompareModal: React.FC<MultiCompareModalProps> = ({
                   title={`Backdrop: ${b}`}
                   className={`px-2 py-0.5 rounded text-[10px] capitalize border ${
                     backdrop === b
-                      ? 'bg-[#252B37] border-[#3B82F6] text-white'
-                      : 'bg-[#141821] border-[#232938] text-[#8A94A6]'
+                      ? 'bg-[var(--c-252b37)] border-[var(--c-3b82f6)] text-[var(--ink-hi)]'
+                      : 'bg-[var(--c-141821)] border-[var(--c-232938)] text-[var(--c-8a94a6)]'
                   }`}
                 >
                   {b}
@@ -182,14 +182,14 @@ export const MultiCompareModal: React.FC<MultiCompareModalProps> = ({
             </div>
 
             {/* Blend Mode */}
-            <div className="flex items-center p-0.5 rounded bg-[#141821] border border-[#232938]">
+            <div className="flex items-center p-0.5 rounded bg-[var(--c-141821)] border border-[var(--c-232938)]">
               {(['normal', 'additive', 'screen'] as const).map((bm) => (
                 <button
                   key={bm}
                   type="button"
                   onClick={() => setBlendMode(bm)}
                   className={`px-2 py-0.5 rounded text-[10px] capitalize ${
-                    blendMode === bm ? 'bg-[#3B82F6] text-white' : 'text-[#8A94A6] hover:text-white'
+                    blendMode === bm ? 'bg-[var(--c-3b82f6)] text-white' : 'text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)]'
                   }`}
                 >
                   {bm}
@@ -200,7 +200,7 @@ export const MultiCompareModal: React.FC<MultiCompareModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded text-[#7E8799] hover:text-white hover:bg-[#1D222D]"
+              className="p-1.5 rounded text-[var(--c-7e8799)] hover:text-[var(--ink-hi)] hover:bg-[var(--c-1d222d)]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -224,7 +224,7 @@ export const MultiCompareModal: React.FC<MultiCompareModalProps> = ({
         {/* Synced Transport Bar */}
         <div
           onDragStart={(e) => e.preventDefault()}
-          className="shrink-0 px-5 py-3 border-t border-[#1F242E] bg-[#12161F] flex items-center justify-between gap-4 select-none"
+          className="shrink-0 px-5 py-3 border-t border-[var(--c-1f242e)] bg-[var(--c-12161f)] flex items-center justify-between gap-4 select-none"
         >
           <div className="flex items-center gap-2">
             <button
@@ -233,14 +233,14 @@ export const MultiCompareModal: React.FC<MultiCompareModalProps> = ({
                 setIsPlaying(false);
                 setGlobalFrame((f) => (f - 1 + maxFrames) % maxFrames);
               }}
-              className="w-8 h-8 rounded bg-[#181C26] border border-[#262D3B] flex items-center justify-center text-[#C8D0DF] hover:text-white"
+              className="w-8 h-8 rounded bg-[var(--c-181c26)] border border-[var(--c-262d3b)] flex items-center justify-center text-[var(--c-c8d0df)] hover:text-[var(--ink-hi)]"
             >
               <SkipBack className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
               onClick={() => setIsPlaying((p) => !p)}
-              className="w-9 h-8 rounded bg-[#3B82F6] hover:bg-[#2563EB] flex items-center justify-center text-white"
+              className="w-9 h-8 rounded bg-[var(--c-3b82f6)] hover:bg-[var(--c-2563eb)] flex items-center justify-center text-white"
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
             </button>
@@ -250,7 +250,7 @@ export const MultiCompareModal: React.FC<MultiCompareModalProps> = ({
                 setIsPlaying(false);
                 setGlobalFrame((f) => (f + 1) % maxFrames);
               }}
-              className="w-8 h-8 rounded bg-[#181C26] border border-[#262D3B] flex items-center justify-center text-[#C8D0DF] hover:text-white"
+              className="w-8 h-8 rounded bg-[var(--c-181c26)] border border-[var(--c-262d3b)] flex items-center justify-center text-[var(--c-c8d0df)] hover:text-[var(--ink-hi)]"
             >
               <SkipForward className="w-3.5 h-3.5" />
             </button>
@@ -263,7 +263,7 @@ export const MultiCompareModal: React.FC<MultiCompareModalProps> = ({
             max={Math.max(1, maxFrames)}
             inputWidthClass="w-11"
             suffixLabel={
-              <span className="font-mono text-[10px] text-[#7E8799] select-none">
+              <span className="font-mono text-[10px] text-[var(--c-7e8799)] select-none">
                 /{maxFrames}f
               </span>
             }
@@ -282,14 +282,14 @@ export const MultiCompareModal: React.FC<MultiCompareModalProps> = ({
                 onClick={() => setFps(val)}
                 className={`min-w-[30px] px-2 h-7 rounded text-[11px] font-mono tabular-nums whitespace-nowrap ${
                   fps === val
-                    ? 'bg-[#252B37] text-white font-semibold'
-                    : 'bg-[#161A22] text-[#8A94A6] hover:text-white'
+                    ? 'bg-[var(--c-252b37)] text-[var(--ink-hi)] font-semibold'
+                    : 'bg-[var(--c-161a22)] text-[var(--c-8a94a6)] hover:text-[var(--ink-hi)]'
                 }`}
               >
                 {val}
               </button>
             ))}
-            <span className="text-[11px] font-mono text-[#7E8799] ml-1">fps</span>
+            <span className="text-[11px] font-mono text-[var(--c-7e8799)] ml-1">fps</span>
           </div>
         </div>
       </div>

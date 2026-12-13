@@ -6,11 +6,11 @@
 }
 .lib-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(var(--ov),0.28) !important;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 .lib-card[data-selected='true']:hover {
-  border-color: #f97316 !important;
+  border-color: var(--c-f97316) !important;
 }
 .lib-card:active {
   transform: translateY(-1px) scale(0.99);
@@ -19,7 +19,7 @@
   transition: background-color 0.12s ease, color 0.12s ease;
 }
 .lib-row:not([data-active='true']):hover {
-  background-color: rgba(255, 255, 255, 0.06) !important;
+  background-color: rgba(var(--ov),0.06) !important;
   color: #fff !important;
 }
 .lib-btn {
@@ -27,20 +27,20 @@
 }
 .lib-btn:hover:not(:disabled) {
   filter: brightness(1.25);
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  border-color: rgba(var(--ov),0.3) !important;
 }
 .lib-btn:active:not(:disabled) {
   transform: scale(0.96);
 }
 .lib-btn-primary:hover:not(:disabled) {
   filter: brightness(1.1);
-  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+  box-shadow: 0 4px 14px rgba(var(--acc),0.35);
 }
 .lib-pill {
   transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
 }
 .lib-pill:hover {
-  border-color: rgba(255, 255, 255, 0.4) !important;
+  border-color: rgba(var(--ov),0.4) !important;
   transform: translateY(-1px);
 }
 .lib-swatch {
@@ -60,13 +60,13 @@
 }
 .lib-splitter:hover .lib-grip,
 .lib-dragging .lib-splitter .lib-grip {
-  background-color: #f97316 !important;
+  background-color: var(--c-f97316) !important;
 }
 .lib-splitter .lib-line {
   transition: background-color 0.12s ease;
 }
 .lib-splitter:hover .lib-line {
-  background-color: rgba(249, 115, 22, 0.6) !important;
+  background-color: rgba(var(--acc),0.6) !important;
 }
 .lib-fade-in {
   animation: lib-fade 0.18s ease both;
@@ -82,7 +82,7 @@
   }
 }
 .lib-shimmer {
-  background: linear-gradient(90deg, #11141b 0%, #1b2030 50%, #11141b 100%);
+  background: linear-gradient(90deg, var(--c-11141b) 0%, var(--c-1b2030) 50%, var(--c-11141b) 100%);
   background-size: 200% 100%;
   animation: lib-shimmer 1.2s linear infinite;
 }
@@ -92,7 +92,7 @@
   }
 }
 .lib-title:hover {
-  text-decoration: underline dotted rgba(255, 255, 255, 0.4);
+  text-decoration: underline dotted rgba(var(--ov),0.4);
   text-underline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -107,16 +107,16 @@
   transition: color 0.12s ease, border-color 0.12s ease;
 }
 .lib-tab[aria-selected='false']:hover {
-  color: #e2e8f0 !important;
-  border-bottom-color: rgba(255, 255, 255, 0.2) !important;
+  color: var(--c-e2e8f0) !important;
+  border-bottom-color: rgba(var(--ov),0.2) !important;
 }
 .lib-split-btn {
   transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 .lib-split-btn:hover {
-  background-color: #f97316 !important;
-  border-color: #f97316 !important;
-  color: #0b0d11 !important;
+  background-color: var(--c-f97316) !important;
+  border-color: var(--c-f97316) !important;
+  color: var(--c-0b0d11) !important;
 }
 .lib-splitter-subtle .lib-grip,
 .lib-splitter-subtle .lib-split-btn {
@@ -130,8 +130,8 @@
   opacity: 1;
 }
 .lib-folder-row[data-active='false'][data-menu='false']:hover {
-  background: rgba(255, 255, 255, 0.05) !important;
-  color: #ffffff !important;
+  background: rgba(var(--ov),0.05) !important;
+  color: var(--c-ffffff) !important;
 }
 
 /* JSON Preview render queue: the per-row Render button shows on hover only. */
@@ -147,26 +147,26 @@
   transition: background-color 0.12s ease;
 }
 .anim-row:not([data-active='true']):hover {
-  background-color: rgba(255, 255, 255, 0.05) !important;
+  background-color: rgba(var(--ov),0.05) !important;
 }
 
 /* Grip under the library preview stage (drag to resize its height). */
 .lib-preview-resizer .lib-preview-grip {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(var(--ov),0.22);
   transition: background-color 0.12s ease, width 0.12s ease;
 }
 .lib-preview-resizer:hover .lib-preview-grip,
 .lib-preview-resizer:focus-visible .lib-preview-grip,
 .lib-preview-resizer[data-active='true'] .lib-preview-grip {
-  background: #f97316;
+  background: var(--c-f97316);
   width: 64px !important;
 }
 .lib-edit-cta {
   transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
 }
 .lib-edit-cta:hover {
-  background: rgba(249, 115, 22, 0.16) !important;
-  border-color: #f97316 !important;
+  background: rgba(var(--acc),0.16) !important;
+  border-color: var(--c-f97316) !important;
 }
 .lib-edit-cta:active {
   transform: scale(0.99);
@@ -186,13 +186,13 @@
   transform: scale(1.08);
 }
 .lib-card[data-checked='true'] {
-  border-color: #f97316 !important;
-  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.55) !important;
+  border-color: var(--c-f97316) !important;
+  box-shadow: 0 0 0 2px rgba(var(--acc),0.55) !important;
 }
 
 /* Tag folders in the Tag column: the "+ new tag" button shows on hover. */
 .lib-tag-group:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--ov),0.05);
 }
 .lib-tag-group .lib-tag-group-add {
   display: none;
@@ -202,8 +202,8 @@
   display: flex;
 }
 .lib-tag-group .lib-tag-group-add:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #f1f5f9;
+  background: rgba(var(--ov),0.1);
+  color: var(--c-f1f5f9);
 }
 
 /* small inline spinner (Import to Spine, loading states) */
@@ -213,8 +213,8 @@
   height: 12px;
   box-sizing: border-box;
   border-radius: 50%;
-  border: 2px solid rgba(249, 115, 22, 0.25);
-  border-top-color: #fb923c;
+  border: 2px solid rgba(var(--acc),0.25);
+  border-top-color: var(--c-fb923c);
   animation: lib-spin 0.8s linear infinite;
   vertical-align: -2px;
 }
@@ -229,7 +229,7 @@
   cursor: pointer;
 }
 .lib-choice:hover {
-  border-color: rgba(249, 115, 22, 0.45) !important;
+  border-color: rgba(var(--acc),0.45) !important;
   transform: translateY(-1px);
 }
 
@@ -239,7 +239,7 @@
   transition: filter 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease, border-color 0.12s ease;
 }
 .lib-root button:not([class]):hover:not(:disabled) {
-  box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 999px rgba(var(--ov),0.06);
   filter: brightness(1.15);
 }
 .lib-root button:not([class]):active:not(:disabled) {
@@ -254,7 +254,7 @@
 .lib-root select:hover:not(:disabled),
 .lib-root input[type='text']:hover:not(:disabled),
 .lib-root input:not([type]):hover:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.28) !important;
+  border-color: rgba(var(--ov),0.28) !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .lib-root button:not([class]),
