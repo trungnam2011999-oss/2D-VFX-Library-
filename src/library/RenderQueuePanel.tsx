@@ -1,3 +1,4 @@
+import { isImageThumb } from './thumbFormat';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SpineBundleFiles, SpineVersionTag } from '../types/spine';
 import { renderThumbnailWebM } from './thumbRenderer';
@@ -113,7 +114,8 @@ function Thumb({ file }: { file: File | null }) {
   }, [url]);
   return (
     <div style={{ width: 52, height: 30, flex: 'none', borderRadius: 6, background: 'var(--c-0b0d11)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-      {url && <video src={url} muted loop autoPlay playsInline style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
+      {url && file && isImageThumb(file.name) && <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
+      {url && file && !isImageThumb(file.name) && <video src={url} muted loop autoPlay playsInline style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { canvasToPng, canvasToWebpChunks, getThumbFormat, muxAnimatedWebp, type ThumbFormat } from './thumbFormat';
 /**
  * Renders one (animation + skin) of a spine bundle to a looping WebM thumbnail.
  *
@@ -34,6 +35,7 @@ export interface RenderedThumb {
   height: number;
   fps: number;
   durationSec: number;
+  format?: ThumbFormat;
 }
 
 /** Rounds DOWN to an even number so the 499px cap can never be pushed up to 500. */
@@ -200,9 +202,12 @@ export async function renderThumbnailWebM(
     isCancelled?: () => boolean;
     /** 0..1 while frames are recorded. */
     onProgress?: (fraction: number) => void;
+    /** File format; default: the one picked in Render settings. */
+    format?: ThumbFormat;
   }
 ): Promise<RenderedThumb> {
-  if (typeof MediaRecorder === 'undefined') {
+  const format = options.format ?? getThumbFormat();
+  if (format === 'webm' && typeof MediaRecorder === 'undefined') {
     throw new Error('MediaRecorder is not available in this environment.');
   }
   const fps = options.fps ?? THUMB_FPS;
@@ -248,6 +253,34 @@ export async function renderThumbnailWebM(
     cam.viewportWidth = size.width;
     cam.viewportHeight = size.height;
     cam.update();
+
+    // PNG still: one frame (40% into the animation). Animated WebP: every frame, muxed here.
+    if (format !== 'webm') {
+      const out = document.createElement('canvas');
+      out.width = size.width;
+      out.height = size.height;
+      const octx = out.getContext('2d');
+      if (!octx) throw new Error('2D canvas unavailable.');
+      const drawAt = (f: number) => {
+        instance.seek(animInfo.name, f / fps, false);
+        instance.draw(THUMB_BG);
+        octx.clearRect(0, 0, out.width, out.height);
+        octx.drawImage(glCanvas, 0, 0);
+      };
+      if (format === 'png') {
+        drawAt(Math.floor(totalFrames * 0.4));
+        options.onProgress?.(1);
+        return { blob: await canvasToPng(out), width: size.width, height: size.height, fps, durationSec, format };
+      }
+      const frames: Uint8Array[] = [];
+      for (let f = 0; f < totalFrames; f++) {
+        if (options.isCancelled?.()) throw new DOMException('Cancelled', 'AbortError');
+        drawAt(f);
+        frames.push(await canvasToWebpChunks(out));
+        options.onProgress?.((f + 1) / totalFrames);
+      }
+      return { blob: muxAnimatedWebp(frames, size.width, size.height, 1000 / fps), width: size.width, height: size.height, fps, durationSec, format };
+    }
 
     // 3. Record. A separate 2D canvas gives MediaRecorder clean opaque frames.
     const recCanvas = document.createElement('canvas');
@@ -330,7 +363,7 @@ export async function renderThumbnailWebM(
       if (blob.size >= 1024) break;
     }
     if (blob.size < 1024) throw new Error(`Recorded video is empty (${blob.size} bytes; ${diag}).`);
-    return { blob, width: size.width, height: size.height, fps, durationSec };
+    return { blob, width: size.width, height: size.height, fps, durationSec, format: 'webm' };
   } finally {
     try {
       instance.dispose();

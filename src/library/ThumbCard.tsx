@@ -1,3 +1,4 @@
+import { isImageThumb } from './thumbFormat';
 import { memo, useEffect, useRef, useState } from 'react';
 import { CardCheck } from './CardCheck';
 import { CardTitle } from './CardTitle';
@@ -122,6 +123,8 @@ function ThumbCardImpl({ item, label, selected, tabActive, width = 168, editing,
       <div ref={boxRef} className="fx2-tile">
         {previewMode === 'off' ? (
           <span className="fx2-thumb-off">Preview off</span>
+        ) : url && isImageThumb(item.entry.file) ? (
+          <img src={url} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }} />
         ) : url ? (
           <video
             ref={videoRef}

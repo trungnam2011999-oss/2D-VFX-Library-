@@ -94,12 +94,12 @@ function shortHash(text: string): string {
   return (h >>> 0).toString(16).padStart(8, '0').slice(0, 6);
 }
 
-export function thumbFileName(skeletonFile: string, animation: string, skin: string): string {
+export function thumbFileName(skeletonFile: string, animation: string, skin: string, ext = 'webm'): string {
   const base = skeletonFile.replace(/\.[^.]+$/, '');
   const raw = `${base}__${animation}__${skin}`;
   const safe = sanitize(raw);
   // Add a hash only when sanitizing changed the name, so different names can never collide.
-  return safe === raw ? `${safe}.webm` : `${safe}-${shortHash(raw)}.webm`;
+  return safe === raw ? `${safe}.${ext}` : `${safe}-${shortHash(raw)}.${ext}`;
 }
 
 export async function readJson<T>(dir: FileSystemDirectoryHandle, fileName: string): Promise<T | null> {
@@ -193,8 +193,10 @@ export async function saveThumbnail(
 
   // Re-render overwrites the thumbnail's existing file (the one meta.json points to), so no second copy is left behind.
   const previous = asset.thumbs.find((t) => t.animation === input.animation && t.skin === input.skin);
-  const keep = previous && /^[^\\/:*?"<>|]+\.webm$/i.test(previous.file) ? previous.file : null;
-  const file = keep ?? thumbFileName(input.skeletonFile, input.animation, input.skin);
+  const ext = input.blob.type === 'image/png' ? 'png' : input.blob.type === 'image/webp' ? 'webp' : 'webm';
+  // Same format as before: the existing file is reused. Another format: a new file, the old one is removed below.
+  const keep = previous && new RegExp(`^[^\\\\/:*?"<>|]+\\.${ext}$`, 'i').test(previous.file) ? previous.file : null;
+  const file = keep ?? thumbFileName(input.skeletonFile, input.animation, input.skin, ext);
   await writeBlob(thumbsDir, file, input.blob);
   if (previous && previous.file !== file) {
     try {
@@ -232,7 +234,10 @@ async function removeUnusedThumbs(thumbsDir: FileSystemDirectoryHandle, meta: Th
   const used = new Set(meta.assets.flatMap((a) => a.thumbs.map((t) => t.file.toLowerCase())));
   const unused: string[] = [];
   for await (const entry of iterate(thumbsDir)) {
-    if (entry.kind === 'file' && entry.name.toLowerCase().endsWith('.webm') && !used.has(entry.name.toLowerCase())) unused.push(entry.name);
+    const n = entry.name.toLowerCase();
+    // .webm as before; .webp / .png only when they carry the thumbnail name pattern (<skeleton>__<anim>__<skin>).
+    const ours = n.endsWith('.webm') || ((n.endsWith('.webp') || n.endsWith('.png')) && n.includes('__'));
+    if (entry.kind === 'file' && ours && !used.has(n)) unused.push(entry.name);
   }
   for (const name of unused) {
     try {

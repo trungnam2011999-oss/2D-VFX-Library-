@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { getThumbFormat, setThumbFormat, type ThumbFormat } from '../library/thumbFormat';
 import { readSkeletonInfo, preferredSkin, type SkeletonInfo } from '../library/skeletonInfo';
 import { getBundleKey, makeMarkKey, type RenderMark } from '../library/types';
 import type { ExportFormat, FramingMode, SpineBundleFiles, SpineVersionTag } from '../types/spine';
@@ -45,8 +46,8 @@ const SEQ_FORMATS: Array<[ExportFormat, string, string]> = [
 ];
 const THUMB_FORMATS: Array<[string, string, string, boolean]> = [
   ['webm', 'WebM loop', 'Short looping video, exactly what the grid plays.', true],
-  ['webp', 'Animated WebP', 'Lighter for slow machines. Not available yet.', false],
-  ['png', 'PNG still', 'One frame, the lightest. Not available yet.', false],
+  ['webp', 'Animated WebP', 'Lighter for slow machines.', true],
+  ['png', 'PNG still', 'One frame, the lightest.', true],
 ];
 
 const selKey = (bundleId: string, anim: string) => `${bundleId}\u0000${anim}`;
@@ -69,6 +70,7 @@ export function RenderSettingsDialog({
   onAddSeqJobs,
 }: Props) {
   const [tab, setTab] = useState<RenderTab>(initialTab);
+  const [thumbFmt, setThumbFmt] = useState<ThumbFormat>(() => getThumbFormat());
   const [fileIds, setFileIds] = useState<string[]>([]);
   const [infos, setInfos] = useState<Record<string, SkeletonInfo | 'error'>>({});
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
@@ -241,6 +243,7 @@ export function RenderSettingsDialog({
           marks.push({ key, bundleKey, bundleName: b.name, folderPath: b.folderPath ?? '', skeletonFileName: b.skeletonFileName, animation: a.name, skin });
         }
       }
+      setThumbFormat(thumbFmt);
       onAddThumbJobs(marks, durations);
       // Queued animations are unticked (spec 7.4).
       setSelThumb(new Set());
@@ -424,7 +427,7 @@ export function RenderSettingsDialog({
                 <div className="fx2-label">Format</div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
                   {THUMB_FORMATS.map(([id, label, desc, ok]) => (
-                    <button key={id} type="button" className={`fx2-fmt${id === 'webm' ? ' on' : ''}`} disabled={!ok}>
+                    <button key={id} type="button" className={`fx2-fmt${id === thumbFmt ? ' on' : ''}`} disabled={!ok} aria-pressed={id === thumbFmt} onClick={() => setThumbFmt(id as ThumbFormat)}>
                       <b>{label}</b>
                       <span>{desc}</span>
                     </button>
