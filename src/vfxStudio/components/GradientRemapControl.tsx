@@ -16,6 +16,11 @@ interface GradientRemapControlProps {
   eyedropperActive?: boolean;
   onToggleEyedropper?: () => void;
   pickedHexFromCanvas?: { hex: string; nonce: number } | null;
+  /**
+   * Inside a section that has its own on/off switch (spec 9): no second title or ON/OFF button,
+   * and any change turns the remap on.
+   */
+  embedded?: boolean;
 }
 
 const CHANNEL_OPTIONS: { id: GradientChannel; label: string }[] = [
@@ -28,11 +33,13 @@ const CHANNEL_OPTIONS: { id: GradientChannel; label: string }[] = [
 
 export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
   value,
-  onChange,
+  onChange: onChangeRaw,
   eyedropperActive = false,
   onToggleEyedropper,
   pickedHexFromCanvas,
+  embedded = false,
 }) => {
+  const onChange = embedded ? (next: GradientMapSettings) => onChangeRaw({ ...next, enabled: true }) : onChangeRaw;
   const barRef = useRef<HTMLDivElement>(null);
   const [selectedStopId, setSelectedStopId] = useState<string>(value.stops[0]?.id ?? '');
   const [draggingStopId, setDraggingStopId] = useState<string | null>(null);
@@ -195,9 +202,10 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
   });
 
   return (
-    <div style={{ borderTop: '1px solid rgba(var(--ov),.08)', paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <div style={{ borderTop: embedded ? 0 : '1px solid rgba(var(--ov),.08)', paddingTop: embedded ? 0 : 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
       {/* Header Row */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        {embedded ? <span style={{ fontSize: 12, color: 'var(--d-ink2, var(--c-94a3b8))' }}>Colours by brightness, edit the stops below</span> : (
         <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 13 }}>
           Gradient Remap
           <button
@@ -214,6 +222,7 @@ export const GradientRemapControl: React.FC<GradientRemapControlProps> = ({
             {value.enabled ? 'ON' : 'OFF'}
           </button>
         </span>
+        )}
         <span style={{ display: 'flex', gap: 6 }}>
           {onToggleEyedropper && (
             <button

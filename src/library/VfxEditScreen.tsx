@@ -418,7 +418,7 @@ export function VfxEditScreen({ item, folderAssets, kindLabel, isActive, images,
                   <button type="button" className="fx2-link" style={{ marginTop: 6 }} onClick={() => setFx((f) => ({ ...f, color: { ...defaultColor(), gradientMap: f.color.gradientMap } }))}>Reset colour</button>
                 </Section>
                 <Section title="Gradient Remap" on={fx.gradientOn} onToggle={(v) => setFx((f) => ({ ...f, gradientOn: v }))}>
-                  <GradientRemapControl value={c.gradientMap} onChange={(gm) => setColor({ gradientMap: gm })} />
+                  <GradientRemapControl embedded value={c.gradientMap} onChange={(gm) => setColor({ gradientMap: gm })} />
                 </Section>
               </>
             )}

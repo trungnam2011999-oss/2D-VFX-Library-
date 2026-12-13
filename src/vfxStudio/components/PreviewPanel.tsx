@@ -2551,6 +2551,7 @@ export const PreviewPanel: React.FC<PreviewPanelProps> = ({
                 eyedropperActive={eyedropperActive}
                 onToggleEyedropper={() => setEyedropperActive((v) => !v)}
                 pickedHexFromCanvas={pickedHex}
+                embedded
               />
               </div>
             </>
