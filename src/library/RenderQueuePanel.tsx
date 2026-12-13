@@ -1,4 +1,5 @@
-import { isImageThumb } from './thumbFormat';
+import { getThumbFormat, isImageThumb } from './thumbFormat';
+const THUMB_FMT_LABEL = { webm: 'WebM loop', webp: 'Animated WebP', png: 'PNG still' } as const;
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SpineBundleFiles, SpineVersionTag } from '../types/spine';
 import { renderThumbnailWebM } from './thumbRenderer';
@@ -79,19 +80,19 @@ const X_ICON = (
 function statusView(info: StatusInfo): { label: string; color: string; bar: string; width: number } {
   switch (info.status) {
     case 'done':
-      return { label: 'Done', color: 'var(--c-4ade80)', bar: 'var(--c-4ade80)', width: 100 };
+      return { label: 'Done', color: 'var(--d-green)', bar: 'var(--d-green)', width: 100 };
     case 'rendering': {
       const pct = Math.round((info.progress ?? 0) * 100);
-      return { label: `Rendering ${pct}%`, color: 'var(--c-fdba74)', bar: 'var(--c-f97316)', width: pct };
+      return { label: `Rendering ${pct}%`, color: 'var(--d-blue)', bar: 'var(--d-blue)', width: pct };
     }
     case 'stale':
-      return { label: 'Needs re-render', color: 'var(--c-fbbf24)', bar: 'var(--c-fbbf24)', width: 100 };
+      return { label: 'Needs re-render', color: 'var(--d-yellow)', bar: 'var(--d-yellow)', width: 100 };
     case 'error':
-      return { label: 'Error', color: 'var(--c-f87171)', bar: 'var(--c-f87171)', width: 100 };
+      return { label: 'Error', color: 'var(--d-red)', bar: 'var(--d-red)', width: 100 };
     case 'unavailable':
-      return { label: 'File not loaded', color: 'var(--c-64748b)', bar: 'var(--c-475569)', width: 0 };
+      return { label: 'File not loaded', color: 'var(--d-ink3)', bar: 'var(--d-ink3)', width: 0 };
     default:
-      return { label: 'Queued', color: 'var(--c-94a3b8)', bar: 'var(--c-475569)', width: 0 };
+      return { label: 'Queued', color: 'var(--d-ink2)', bar: 'var(--d-ink3)', width: 0 };
   }
 }
 
@@ -117,7 +118,7 @@ function Thumb({ file }: { file: File | null }) {
     if (url) URL.revokeObjectURL(url);
   }, [url]);
   return (
-    <div style={{ width: 52, height: 30, flex: 'none', borderRadius: 6, background: 'var(--c-0b0d11)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+    <div style={{ width: 52, height: 30, flex: 'none', borderRadius: 6, background: 'var(--d-stage)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
       {url && file && isImageThumb(file.name) && <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
       {url && file && !isImageThumb(file.name) && <video src={url} muted loop autoPlay playsInline style={{ width: '100%', height: '100%', objectFit: 'contain' }} />}
     </div>
@@ -338,7 +339,6 @@ export function RenderQueuePanel({
     return () => window.clearTimeout(t);
   }, [autoStart]);
 
-  const multiSkeleton = useMemo(() => new Set(marks.map((x) => x.bundleKey)).size > 1, [marks]);
 
   const toRender = marks.filter((m) => {
     const s = statuses[m.key]?.status ?? 'pending';
@@ -499,24 +499,26 @@ export function RenderQueuePanel({
             const info = statuses[m.key] ?? { status: 'pending' as RenderStatus };
             const v = statusView(info);
             const canRender = !running && (info.status === 'pending' || info.status === 'stale' || info.status === 'error');
-            const size = info.status === 'done' && info.entry ? `${info.entry.width}×${info.entry.height}` : '–';
+            const size = info.status === 'done' && info.entry ? `${Math.max(1, Math.round(info.entry.bytes / 1024))} KB` : '–';
             return (
               <div
                 key={m.key}
                 className="rq-row"
                 title={info.message ?? `${m.bundleName} · ${m.animation}`}
-                style={{ height: 44, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 14, padding: '0 14px', borderRadius: 10, background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.08)', marginBottom: 6 }}
+                style={{ height: 46, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 14, padding: '0 14px', borderRadius: 8, background: 'var(--d-surface)', border: '1px solid var(--d-line)', marginBottom: 6, fontFamily: "'Outfit', sans-serif", color: 'var(--d-ink)' }}
               >
                 <Thumb file={files[m.key] ?? null} />
-                <div style={{ width: 180, flex: 'none', minWidth: 0 }}>
-                  <div style={{ fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.animation}</div>
-                  <div style={{ fontSize: 11, color: 'var(--c-94a3b8)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    skin {m.skin}
-                    {multiSkeleton ? ` · ${m.bundleName}` : ''}
+                <div style={{ width: 220, flex: 'none', minWidth: 0 }}>
+                  <div style={{ fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {m.bundleName.replace(/\.(json|skel(\.bytes)?)$/i, '')} · {m.animation}
+                  </div>
+                  <div style={{ fontSize: 11, color: 'var(--d-ink3)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    Thumbnail · {THUMB_FMT_LABEL[getThumbFormat()]}
+                    {m.skin !== 'default' ? ` · skin ${m.skin}` : ''}
                   </div>
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ height: 6, borderRadius: 3, background: 'var(--c-2a3040)', overflow: 'hidden' }}>
+                  <div style={{ height: 6, borderRadius: 3, background: 'var(--d-line)', overflow: 'hidden' }}>
                     <div style={{ width: `${v.width}%`, height: 6, background: v.bar, transition: 'width .15s linear' }} />
                   </div>
                 </div>
@@ -524,7 +526,7 @@ export function RenderQueuePanel({
                   <span style={{ width: 7, height: 7, borderRadius: '50%', background: v.color, flex: 'none' }} />
                   {v.label}
                 </span>
-                <span style={{ width: 70, flex: 'none', textAlign: 'right', fontFamily: MONO, fontSize: 11, color: 'var(--c-94a3b8)' }}>{size}</span>
+                <span style={{ width: 70, flex: 'none', textAlign: 'right', fontFamily: MONO, fontSize: 11, color: 'var(--d-ink2)' }}>{size}</span>
                 <button
                   type="button"
                   aria-label="Render this item"
@@ -532,7 +534,7 @@ export function RenderQueuePanel({
                   disabled={!canRender}
                   onClick={() => void renderMarks([m])}
                   className="rq-hover"
-                  style={{ display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: 'var(--c-fb923c)', cursor: 'pointer', visibility: canRender ? undefined : 'hidden' }}
+                  style={{ display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: 'var(--d-blue)', cursor: 'pointer', visibility: canRender ? undefined : 'hidden' }}
                 >
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
                 </button>
@@ -542,7 +544,7 @@ export function RenderQueuePanel({
                   title="Remove from queue"
                   disabled={running}
                   onClick={() => onRemove(m.key)}
-                  style={{ display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: 'var(--c-94a3b8)', cursor: 'pointer', opacity: running ? 0.4 : 1 }}
+                  style={{ display: 'flex', padding: 5, background: 'transparent', border: 0, borderRadius: 6, color: 'var(--d-ink2)', cursor: 'pointer', opacity: running ? 0.4 : 1 }}
                 >
                   {X_ICON}
                 </button>

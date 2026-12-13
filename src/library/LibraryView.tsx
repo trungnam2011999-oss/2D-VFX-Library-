@@ -317,7 +317,7 @@ export function LibraryView({ kind, isActive, headerSlot, kinds, onSwitchKind, o
     }
   };
   const [leftW, setLeftW] = useState(() => readW('leftW', 280));
-  const [rightW, setRightW] = useState(() => readW('rightW', 440));
+  const [rightW, setRightW] = useState(() => readW('rightW', 360));
   // The PNG sequence preview pane is a little wider in the boards (460 vs 440).
   const [seqW, setSeqW] = useState(() => readW('seqW', 460));
   const [leftCollapsed, setLeftCollapsed] = useState(false);
