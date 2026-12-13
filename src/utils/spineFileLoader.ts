@@ -345,11 +345,116 @@ interface IndexedImageEntry {
   file: RawVirtualFile;
 }
 
+/** Folder tree of every file. Skeleton files get their bundle when it is known (bundleByPath). */
+async function buildFileTree(
+  vFiles: RawVirtualFile[],
+  validJsonPathSet: Set<string>,
+  bundleByPath: Map<string, SpineBundleFiles>
+): Promise<WorkspaceFolderNode> {
+  const rootTree: WorkspaceFolderNode = {
+    id: 'workspace-root',
+    name: 'Project Root',
+    path: '',
+    folders: [],
+    files: [],
+    skeletonCount: 0,
+    totalFileCount: 0,
+  };
+  const folderLookup = new Map<string, WorkspaceFolderNode>();
+  folderLookup.set('', rootTree);
+
+  const ensureFolder = (folderPath: string): WorkspaceFolderNode => {
+    if (!folderPath) return rootTree;
+    const existing = folderLookup.get(folderPath);
+    if (existing) return existing;
+
+    const parts = folderPath.split('/').filter(Boolean);
+    let currentPath = '';
+    let parent = rootTree;
+    for (const part of parts) {
+      currentPath = currentPath ? `${currentPath}/${part}` : part;
+      let node = folderLookup.get(currentPath);
+      if (!node) {
+        node = {
+          id: `dir-${currentPath}`,
+          name: part,
+          path: currentPath,
+          folders: [],
+          files: [],
+          skeletonCount: 0,
+          totalFileCount: 0,
+        };
+        folderLookup.set(currentPath, node);
+        parent.folders.push(node);
+      }
+      parent = node;
+    }
+    return parent;
+  };
+
+  for (let i = 0; i < vFiles.length; i += 1) {
+    const vf = vFiles[i];
+    const baseLower = vf.name.toLowerCase();
+    if (baseLower === '.ds_store' || baseLower === 'thumbs.db') continue;
+
+    const folderPath = getDir(vf.path);
+    const parentNode = ensureFolder(folderPath);
+    const matchedBundle = bundleByPath.get(vf.path);
+
+    let kind: WorkspaceFileKind = 'other';
+    if (vf.ext === '.skel' || vf.ext === '.skel.bytes') {
+      kind = 'spine-binary';
+    } else if (validJsonPathSet.has(vf.path)) {
+      kind = 'spine-json';
+    } else if (vf.ext === '.atlas' || vf.ext === '.atlas.txt') {
+      kind = 'atlas';
+    } else if (IMAGE_EXTS.has(vf.ext)) {
+      kind = 'image';
+    }
+
+    const canPreviewText =
+      kind === 'atlas' ||
+      kind === 'spine-json' ||
+      vf.ext === '.json' ||
+      vf.ext === '.txt' ||
+      vf.ext === '.manifest' ||
+      vf.ext === '.md';
+
+    parentNode.files.push({
+      id: `file-${vf.path}`,
+      name: vf.name,
+      path: vf.path,
+      folderPath,
+      ext: vf.ext,
+      kind,
+      size: vf.size,
+      bundleId: matchedBundle?.id,
+      detectedVersion: matchedBundle?.detectedVersion,
+      hasMissingTextures: matchedBundle ? matchedBundle.missingPages.length > 0 : false,
+      getUrl: kind === 'image' ? vf.getBlobUrl : undefined,
+      getBlob: vf.getBlob,
+      getTextPreview: canPreviewText ? vf.getText : undefined,
+    });
+
+    if (i > 0 && i % 1500 === 0) {
+      await yieldToMain();
+    }
+  }
+
+  sortTreeRecursive(rootTree);
+  return rootTree;
+}
+
 export interface ParseProgressOptions {
   /** Skeleton files checked so far / to check, and the one being read. */
   onProgress?: (done: number, total: number, current: string) => void;
   /** Return true to stop reading more skeletons; what was read so far is kept. */
   shouldStop?: () => boolean;
+  /**
+   * Called once the files are listed, before the (slow) skeleton reading: a tree of every folder,
+   * image and PNG sequence, without skeletons yet, so the explorer can show them right away.
+   */
+  onPreviewTree?: (tree: WorkspaceFolderNode) => void;
 }
 
 export async function parseSpineFilesInput(inputFiles: File[], opts: ParseProgressOptions = {}): Promise<{
@@ -375,6 +480,10 @@ export async function parseSpineFilesInput(inputFiles: File[], opts: ParseProgre
     } else if (IMAGE_EXTS.has(vf.ext)) {
       imageFiles.push(vf);
     }
+  }
+
+  if (opts.onPreviewTree && jsonFiles.length > 0) {
+    opts.onPreviewTree(await buildFileTree(vFiles, new Set(), new Map()));
   }
 
   // Concurrent batched JSON skeleton detection (avoids serial await freeze)
@@ -674,98 +783,7 @@ export async function parseSpineFilesInput(inputFiles: File[], opts: ParseProgre
     NAME_COLLATOR.compare(a.sourcePath || a.name, b.sourcePath || b.name)
   );
 
-  // Build hierarchical folder tree across all files in vFiles
-  const rootTree: WorkspaceFolderNode = {
-    id: 'workspace-root',
-    name: 'Project Root',
-    path: '',
-    folders: [],
-    files: [],
-    skeletonCount: 0,
-    totalFileCount: 0,
-  };
-  const folderLookup = new Map<string, WorkspaceFolderNode>();
-  folderLookup.set('', rootTree);
-
-  const ensureFolder = (folderPath: string): WorkspaceFolderNode => {
-    if (!folderPath) return rootTree;
-    const existing = folderLookup.get(folderPath);
-    if (existing) return existing;
-
-    const parts = folderPath.split('/').filter(Boolean);
-    let currentPath = '';
-    let parent = rootTree;
-    for (const part of parts) {
-      currentPath = currentPath ? `${currentPath}/${part}` : part;
-      let node = folderLookup.get(currentPath);
-      if (!node) {
-        node = {
-          id: `dir-${currentPath}`,
-          name: part,
-          path: currentPath,
-          folders: [],
-          files: [],
-          skeletonCount: 0,
-          totalFileCount: 0,
-        };
-        folderLookup.set(currentPath, node);
-        parent.folders.push(node);
-      }
-      parent = node;
-    }
-    return parent;
-  };
-
-  for (let i = 0; i < vFiles.length; i += 1) {
-    const vf = vFiles[i];
-    const baseLower = vf.name.toLowerCase();
-    if (baseLower === '.ds_store' || baseLower === 'thumbs.db') continue;
-
-    const folderPath = getDir(vf.path);
-    const parentNode = ensureFolder(folderPath);
-    const matchedBundle = bundleByPath.get(vf.path);
-
-    let kind: WorkspaceFileKind = 'other';
-    if (vf.ext === '.skel' || vf.ext === '.skel.bytes') {
-      kind = 'spine-binary';
-    } else if (validJsonPathSet.has(vf.path)) {
-      kind = 'spine-json';
-    } else if (vf.ext === '.atlas' || vf.ext === '.atlas.txt') {
-      kind = 'atlas';
-    } else if (IMAGE_EXTS.has(vf.ext)) {
-      kind = 'image';
-    }
-
-    const canPreviewText =
-      kind === 'atlas' ||
-      kind === 'spine-json' ||
-      vf.ext === '.json' ||
-      vf.ext === '.txt' ||
-      vf.ext === '.manifest' ||
-      vf.ext === '.md';
-
-    parentNode.files.push({
-      id: `file-${vf.path}`,
-      name: vf.name,
-      path: vf.path,
-      folderPath,
-      ext: vf.ext,
-      kind,
-      size: vf.size,
-      bundleId: matchedBundle?.id,
-      detectedVersion: matchedBundle?.detectedVersion,
-      hasMissingTextures: matchedBundle ? matchedBundle.missingPages.length > 0 : false,
-      getUrl: kind === 'image' ? vf.getBlobUrl : undefined,
-      getBlob: vf.getBlob,
-      getTextPreview: canPreviewText ? vf.getText : undefined,
-    });
-
-    if (i > 0 && i % 1500 === 0) {
-      await yieldToMain();
-    }
-  }
-
-  sortTreeRecursive(rootTree);
+  const rootTree = await buildFileTree(vFiles, validJsonPathSet, bundleByPath);
 
   if (bundles.length === 0 && warnings.length === 0) {
     if (atlasFiles.length === 0 && (skelBinaryFiles.length > 0 || validJsonSkeletons.length > 0)) {

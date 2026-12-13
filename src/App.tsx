@@ -551,10 +551,21 @@ export default function App() {
     setFolderScanStatus(`Indexing ${files.length.toLocaleString()} files...`);
     await new Promise((r) => setTimeout(r, 0));
 
+    // The tree shown before the import, put back if the import fails after the preview tree replaced it.
+    let treeBefore: WorkspaceFolderNode | null = null;
     try {
       let lastUi = 0;
       const { bundles: parsed, tree, warnings } = await parseSpineFilesInput(files, {
         shouldStop: () => importCancelRef.current,
+        // Folders, images and PNG sequences show while the skeletons are still being read (spec 4).
+        onPreviewTree: (preview) => {
+          if (preview.totalFileCount === 0) return;
+          setWorkspaceTree((prev) => {
+            treeBefore ??= prev;
+            return preview;
+          });
+          setExplorerOpen(true);
+        },
         onProgress: (done, total, current) => {
           const now = performance.now();
           if (done < total && now - lastUi < 120) return;
@@ -583,6 +594,12 @@ export default function App() {
         setImportNotice(`Import cancelled · ${parsed.length.toLocaleString()} skeletons of ${files.length.toLocaleString()} files were added`);
       }
       return { skeletonCount: parsed.length, totalFileCount: tree.totalFileCount };
+    } catch (err) {
+      if (treeBefore) {
+        const back = treeBefore;
+        setWorkspaceTree(back);
+      }
+      throw err;
     } finally {
       setFolderScanStatus(null);
       if (own) {
