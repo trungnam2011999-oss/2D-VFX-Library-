@@ -1,0 +1,84 @@
+# HANDOVER: FXStack redesign (read this first in a new chat)
+
+Updated after every step. If you are a new Claude session: read this file, `CLAUDE.md`, and
+`design/spec/FXStack_spec.md`, then continue at "Next step". Reply to the user in Vietnamese.
+
+## The task (user, 2026-12-13)
+"Điều chỉnh code lại cho phù hợp với design của tôi. Những phần code tính năng hiện tại của app
+cũng đang rất tốt thế nên bạn đừng làm lỗi nó."
+- Spec: `design/spec/FXStack_spec.md` (copy of the user's `C:\Users\imglo\Downloads\FXStack_spec.md`).
+- Design source of truth: `design/spec/prototype-v2.html` (the user's latest prototype, artifact
+  https://claude.ai/artifact/28TanfLXKUXsVNdZEJ4xRo, slug 0923ba24-a55a-42b3-9481-045a8095f502,
+  version 1797163418-4708). Open it in a browser; `#library`, `#json`, `#seq`, `#split` (= VFX edit),
+  `#empty`, `#boot` switch screens. Media in `design/spec/media/`.
+- Keep ALL existing logic (scan, tags, library save, render queue, Import to Spine, packs).
+  Only change the UI layer and add the new features. Never remove a feature without a new home for it.
+
+## Rules (from the user, still in force)
+- Reply in Vietnamese; app UI text in English.
+- No installers. After each change give the changed file paths; user runs `Run-SpineStage-from-source.cmd`
+  (or `Run-FXStack-in-browser.cmd`).
+- Commit each finished step: `git -c user.name=Claude -c user.email=noreply@anthropic.com commit`,
+  message ends with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and
+  `Claude-Session: https://claude.ai/code/session_01P9U6VUgRFqxGh4AjqTsdTK`. Do not push. Do not change git config.
+- Never commit: package-lock.json, release/, fx_sort/*, pycache, render logs, design/prototype, design/redesign.
+- Do not edit design/boards/Artboard-igoc.dc.html. Do not delete files outside the repo.
+- Only stop processes you started. A vite preview on port 4173 (PID 24268) and a dev server on 3001
+  belong to someone else: leave them. Use `npx vite preview --port 4180 --strictPort --bypass-lock`.
+- Progress page: https://claude.ai/artifact/51tcbCoR1Ce5YnXsjCwHaQ (slug 20845cd7-572c-4311-a8f0-878c3ab168b1,
+  source `progress-board/index.html`, last version 1797159389-51ec). Add a row per finished phase.
+- Never repeat the Spine licence name/email that appears in Spine CLI output.
+
+## How to check a screen
+1. `npx tsc --noEmit` and `npx vite build` clean.
+2. Serve: `npx vite preview --port 4180 --strictPort --bypass-lock` (background).
+3. Screenshot the app with a seeded library: scratchpad harness `apphar.py` (`open_seeded(p, theme, tab)`)
+   seeds the browser private file system with 8 real FX from `D:\SPINE\Library\Pack_01` + the tag file +
+   2 generated PNG sequences. If the scratchpad is gone, the same code is in `tools/shot*.py` style:
+   write files to OPFS with `navigator.storage.getDirectory()` and store the root handle in IndexedDB
+   `spinestage_library_roots_v1` / store `roots` / `{kind:'vfx', handle}`. URL `?tab=library` or `?tab=spine`.
+4. Screenshot the prototype (`file:///D:/SPINE/2D-VFX-Library-/design/spec/prototype-v2.html#library`,
+   element `#pscale`, viewport 1712x900) and compare side by side.
+
+## Plan (4 phases, commit each)
+1. **Header + Library** (spec §1, §5, §11, §14 labels, §15 Settings Performance)
+   - Header: centred tabs "JSON Preview" | "Library"; right: Packs (n), Rescan, theme, Settings.
+     Header is in `src/App.tsx` (~line 1378). Library-specific buttons today are portalled into
+     `statusSlot` by `src/library/LibraryView.tsx` (~line 2077) inside `AnimationLibraryApp.tsx`'s 48px
+     sub-bar (VFX | Animation sub-tabs, Connected, Library root, Rescan, Packs, Link Explorer, X).
+     Plan: move Packs + Rescan into the App header (portal slot in header), drop the sub-bar;
+     keep VFX/Animation switch + Link Explorer + forget-library reachable (e.g. breadcrumb "Library ▾" menu).
+     "New Window" / "Export All" / "…" in the JSON header must keep a home (Settings menu / JSON toolbar "Render…").
+   - Sidebar: Folders | Tags seg; Folders = tree + "PNG sequences" filter row; Tags list only in Tags tab;
+     footer "Thumbnails 92%" + "N FX chưa có thumbnail · Render".
+   - Path bar: breadcrumb, Group by tag | Grid, preview mode Live/On hover/Off, Date added sort, grid size.
+   - Search box moved into the grid area (40px, Ctrl+F). Hide groups with no match; "No FX match “…”".
+   - Grid 6 cols, JSON + PNG seq cards together (SEQ badge).
+   - Preview pane 360px: name + mono path, stage with chips, Pause/Restart/Loop/speed, BG bar with Image
+     upload, Animation/Skin dropdowns, info grid, tags, "Edit VFX" + "Import to Spine", caption.
+     Remove Open JSON Preview / Open in Split / Show in Explorer buttons from the pane (keep in context menu).
+   - Import to Spine dialog seg labels: "Current Project" | "Choose Another Project".
+2. **JSON Preview** (§6, §7): folder column toolbar (Show types, List/Tree, Import folder, Collapse/Expand,
+   Hide), tree lists all files with JSON/IMG/SEQ badges, bottom "Render" panel with 2 queues,
+   "Render settings" dialog (Thumbnail render / Seq render). Existing code: `src/components/FolderExplorerSidebar.tsx`,
+   `src/library/RenderQueuePanel.tsx`, `src/components/BatchExportModal.tsx`, `src/vfxStudio/components/PreviewPanel.tsx`.
+3. **VFX edit + PNG seq edit** (§8–§13): replace Split (`src/library/SplitScreen.tsx`) with VFX edit,
+   effect on/off switches, Compare slider, Saved presets / Save preset / Apply to folder, VFX export dialog.
+   Seq edit: `SeqPreviewPane.tsx`, `SeqEditor.tsx`.
+4. **Boot + workspace + Importing bar** (§2–§4), Settings → Performance → Thumbnail previews.
+
+## Status
+- [ ] Phase 1 — started 2026-12-13: read LibraryView.tsx lines 2070–2850 (status portal, sidebar, toolbar,
+  tag bar). Nothing edited yet.
+- [ ] Phase 2
+- [ ] Phase 3
+- [ ] Phase 4
+
+## Next step
+Phase 1: edit App.tsx header + AnimationLibraryApp + LibraryView toolbar/sidebar/preview as planned above,
+build, screenshot, compare with `prototype-v2.html#library`, commit.
+
+## Earlier commits on this branch (already done, keep working)
+- 1275ea2 light/dark theme + FXStack branding (colour vars in `src/theme.css`, `src/brand.css`, `src/theme.ts`).
+- 7b48c60 Import to Spine: note after B (delete old skeleton, rename copy).
+- c701d99 Import to Spine: Import with unsaved Spine changes shakes the dialog, save line turns red.
