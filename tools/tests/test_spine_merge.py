@@ -525,7 +525,7 @@ class SpineCliTests(unittest.TestCase):
         self.assertEqual(self.result_of(out)['version'], '4.2.43')
 
     def test_mode_skeleton_adds_a_38_fx_to_a_41_project(self):
-        """Option A: the FX becomes one more skeleton; the project's skeletons stay; images go to images/<name>/."""
+        """Option A: the FX becomes one more skeleton; the project's skeletons stay; images go to the project's images folder."""
         work = self.tmp / 'modeA'
         shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
         target = self.two_skeleton_project(work)
@@ -541,7 +541,8 @@ class SpineCliTests(unittest.TestCase):
         info = sm.project_info(SPINE, out_spine)
         self.assertEqual(info['skeletons'], ['events', 'second', src.stem])
         self.assertGreater(r['images'], 0)
-        self.assertTrue(any((work / 'images' / src.stem).rglob('*.png')))
+        self.assertTrue(any((work / 'images').rglob('*.png')))
+        self.assertEqual(self.images_ok(out_spine, src.stem, work), (work / 'images').resolve())
         d = work / 'exportA'
         code, log = cli('-u', '4.1.24', '-i', str(out_spine), '-o', str(d), '-e', 'json')
         self.assertEqual(code, 0, log[-800:])
@@ -598,6 +599,77 @@ class SpineCliTests(unittest.TestCase):
         r = self.result_of(out)
         self.assertFalse(r['ok']); self.assertIn('không hạ version', r['error'])
         self.assertFalse((work / 'x.spine').exists())
+
+
+    # ------------------------------------------------ images go into the folder the project uses
+
+    def images_ok(self, project, skel, work):
+        """The skeleton's images path (from an export) and every image of its attachments found there."""
+        d = work / ('exp_' + skel)
+        shutil.rmtree(d, ignore_errors=True)
+        code, out = cli('-u', '4.1.24', '-i', str(project), '-o', str(d), '-e', 'json')
+        self.assertEqual(code, 0, out[-800:])
+        self.assertNotIn('Images path not found', out)
+        data = json.loads((d / f'{skel}.json').read_text(encoding='utf-8'))
+        rel = data['skeleton'].get('images')
+        self.assertTrue(rel, 'no images path')
+        # the export writes the images path relative to the .spine project
+        folder = (Path(rel) if Path(rel).is_absolute() else Path(project).parent / rel).resolve()
+        missing = [r for r, seq in sm.attachment_images(data) if not sm._find_image(folder, sm._sequence_names(r, seq)[0])]
+        self.assertEqual(missing, [], f'missing images in {folder}')
+        return folder
+
+    def empty_project(self, work):
+        j = work / 'skeleton.json'
+        j.write_text(json.dumps({'skeleton': {'spine': '4.1.24'}, 'bones': [{'name': 'root'}], 'slots': [],
+                                 'skins': [{'name': 'default', 'attachments': {}}], 'animations': {'idle': {}}}), encoding='utf-8')
+        target = work / 'proj' / 'game.spine'
+        target.parent.mkdir(parents=True)
+        code, out = cli('-u', '4.1.24', '-i', str(j), '-o', str(target), '-r', 'skeleton')
+        self.assertEqual(code, 0, out[-800:])
+        return target
+
+    def test_images_into_project_without_images_folder(self):
+        """The user's case: a project with an empty skeleton and no images folder, FX lrsc45 (A and B)."""
+        src = find('4000+ FX/4000+ FX/1/lrsc45/lrsc45.json')
+        if not src:
+            self.skipTest('lrsc45 not found')
+        for mode in ('skeleton', 'merge'):
+            work = self.tmp / f'img_{mode}'
+            shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+            target = self.empty_project(work)
+            out_spine = target.parent / 'result.spine'
+            extra = ['--keep-target', '--target-skeleton', 'skeleton'] if mode == 'merge' else []
+            code, out = self.run_script('--source', src, '--target', target, '--output', out_spine, '--mode', mode,
+                                        '--spine-version', '4.1.24', '--result-json', *extra)
+            self.assertEqual(code, 0, out[-2000:])
+            skel = self.result_of(out)['skeleton']
+            folder = self.images_ok(out_spine, skel, work)
+            self.assertEqual(folder, (target.parent / 'images').resolve())
+
+    def test_images_into_the_folder_the_project_uses(self):
+        """The project's skeleton has its images elsewhere (art/): the FX images go there too."""
+        work = self.tmp / 'img_custom'
+        shutil.rmtree(work, ignore_errors=True); work.mkdir(parents=True)
+        p, data = self.load('events')
+        art = work / 'art'
+        shutil.copytree(find(SAMPLES['events']).parent / 'images', art)
+        data['skeleton']['images'] = str(art).replace('\\', '/') + '/'
+        j = work / 'hero.json'
+        j.write_text(json.dumps(data), encoding='utf-8')
+        target = work / 'proj' / 'hero.spine'
+        target.parent.mkdir(parents=True)
+        code, out = cli('-u', '4.1.24', '-i', str(j), '-o', str(target), '-r', 'hero')
+        self.assertEqual(code, 0, out[-800:])
+        src = find(SAMPLES['weighted'])
+        for mode in ('skeleton', 'merge'):
+            out_spine = target.parent / f'r_{mode}.spine'
+            extra = ['--keep-target', '--target-skeleton', 'hero'] if mode == 'merge' else []
+            code, out = self.run_script('--source', src, '--target', target, '--output', out_spine, '--mode', mode,
+                                        '--spine-version', '4.1.24', '--result-json', *extra)
+            self.assertEqual(code, 0, out[-2000:])
+            skel = self.result_of(out)['skeleton']
+            self.assertEqual(self.images_ok(out_spine, skel, work), art.resolve())
 
 
 if __name__ == '__main__':

@@ -551,18 +551,75 @@ def export_to_json(spine_exe: str, path: Path, version: str, work: Path, name: s
     return files[0]
 
 
-def images_dir_of(data: dict, json_path: Path, original: Path) -> Optional[Path]:
-    """Thư mục ảnh của skeleton: đường dẫn "images" (tương đối với file JSON) hoặc images/ cạnh file gốc."""
+def _inside(p: Path, root: Optional[Path]) -> bool:
+    if not root:
+        return False
+    try:
+        p.resolve().relative_to(root.resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def _dir_has_images(d: Path, data: dict) -> bool:
+    """Thư mục có chứa ảnh của skeleton không (skeleton không có ảnh: luôn đúng)."""
+    imgs = attachment_images(data)
+    if not imgs:
+        return True
+    for rel, seq in imgs[:40]:
+        names = _sequence_names(rel, seq)
+        if names and _find_image(d, names[0]):
+            return True
+    return False
+
+
+def images_dir_of(data: dict, json_path: Path, original: Path, avoid: Optional[Path] = None) -> Optional[Path]:
+    """Thư mục ảnh của skeleton: đường dẫn "images" (tương đối với file JSON) hoặc images/ cạnh file gốc.
+    Chỉ nhận thư mục thật sự chứa ảnh của skeleton, và không nằm trong thư mục tạm `avoid`."""
     rel = data.get("skeleton", {}).get("images")
     cands = []
     if rel:
         p = Path(rel)
         cands += [p] if p.is_absolute() else [json_path.parent / p, original.parent / p]
     cands.append(original.parent / "images")
+    cands.append(original.parent)
     for c in cands:
-        if c.is_dir():
+        if c.is_dir() and not _inside(c, avoid) and _dir_has_images(c, data):
             return c.resolve()
     return None
+
+
+def project_images_dir(json_dir: Path, tgt_path: Path, prefer: Optional[str], avoid: Optional[Path]) -> Path:
+    """Thư mục ảnh mà dự án đích đang dùng: của skeleton `prefer`, rồi của các skeleton khác; không có thì
+    images/ cạnh file .spine (được tạo khi chưa có)."""
+    files = sorted(json_dir.glob("*.json"), key=lambda f: (f.stem != prefer, f.stem))
+    for f in files:
+        try:
+            with open(f, "r", encoding="utf-8") as fh:
+                d = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        rel = d.get("skeleton", {}).get("images")
+        if not rel:
+            continue
+        p = Path(rel)
+        # Spine ghi đường dẫn ảnh tương đối với file .spine của dự án (không phải với file JSON xuất ra)
+        for c in ([p] if p.is_absolute() else [tgt_path.parent / p, f.parent / p]):
+            if c.is_dir() and not _inside(c, avoid) and attachment_images(d) and _dir_has_images(c, d):
+                return c.resolve()
+    d = tgt_path.parent / "images"
+    d.mkdir(parents=True, exist_ok=True)
+    return d.resolve()
+
+
+def set_attachment_path(data: dict, old: str, new: str) -> None:
+    """Đổi path ảnh của mọi attachment đang dùng `old` (sau khi ảnh được đặt vào thư mục con vì trùng tên)."""
+    skins, _ = normalize_skins_to_list(data.get("skins", []))
+    for sk in skins:
+        for atts in sk.get("attachments", {}).values():
+            for att_name, att in atts.items():
+                if att.get("type", "region") in ("region", "mesh", "linkedmesh") and (att.get("path") or att.get("name") or att_name) == old:
+                    att["path"] = new
 
 
 def attachment_images(data: dict) -> List[Tuple[str, Optional[dict]]]:
@@ -606,15 +663,24 @@ def add_as_skeleton(args, src_path: Path, tgt_path: Path, out_path: Path) -> dic
         src_json = export_to_json(args.spine_exe, src_path, version, tmp_dir / "src", "source")
         with open(src_json, "r", encoding="utf-8") as f:
             data = json.load(f)
-        src_images = Path(args.src_images).resolve() if args.src_images else images_dir_of(data, src_json, src_path)
+        src_images = Path(args.src_images).resolve() if args.src_images else images_dir_of(data, src_json, src_path, tmp_dir)
         copied = 0
         if src_images and not args.no_images:
-            # ảnh của FX vào thư mục riêng cạnh dự án: images/<tên skeleton>/
-            dst_images = Path(args.dst_images).resolve() if args.dst_images else tgt_path.parent / "images" / name
+            # ảnh của FX vào thư mục ảnh mà dự án đang dùng (ảnh trùng tên mà khác nội dung: vào <tên skeleton>/)
+            if args.dst_images:
+                dst_images = Path(args.dst_images).resolve()
+            else:
+                tgt_json = export_to_json(args.spine_exe, tgt_path, version, tmp_dir / "tgt", "target")
+                dst_images = project_images_dir(tgt_json.parent, tgt_path, None, tmp_dir)
             log: Dict[str, str] = {}
             for rel, seq in attachment_images(data):
-                if copy_image_if_needed(rel, src_images, dst_images, log, name, seq):
+                if rel in log:
+                    continue
+                final = copy_image_if_needed(rel, src_images, dst_images, log, name, seq)
+                if final:
                     copied += 1
+                    if final != rel:
+                        set_attachment_path(data, rel, final)
             data.setdefault("skeleton", {})["images"] = str(dst_images).replace("\\", "/") + "/"
             print(f"Ảnh: {copied} ảnh -> {dst_images}")
         elif src_images:
@@ -656,8 +722,11 @@ def merge_into(args, src_path: Path, tgt_path: Path, out_path: Path) -> dict:
         with open(tgt_json, "r", encoding="utf-8") as f:
             target_data = json.load(f)
 
-        src_images = Path(args.src_images).resolve() if args.src_images else images_dir_of(source_data, src_json, src_path)
-        dst_images = Path(args.dst_images).resolve() if args.dst_images else images_dir_of(target_data, tgt_json, tgt_path)
+        src_images = Path(args.src_images).resolve() if args.src_images else images_dir_of(source_data, src_json, src_path, tmp_dir)
+        # thư mục ảnh mà dự án đích đang dùng (của skeleton đích trước), tạo images/ cạnh dự án khi chưa có
+        dst_images = Path(args.dst_images).resolve() if args.dst_images else (
+            project_images_dir(tgt_json.parent, tgt_path, tgt_json.stem, tmp_dir) if tgt_path.suffix.lower() == ".spine"
+            else images_dir_of(target_data, tgt_json, tgt_path, tmp_dir))
         if args.no_images or not (src_images and dst_images) or src_images == dst_images:
             if not args.no_images and not (src_images and dst_images):
                 print("Ảnh: không tìm thấy thư mục ảnh nguồn/đích, bỏ qua copy ảnh (dùng --src-images/--dst-images).")
@@ -675,7 +744,7 @@ def merge_into(args, src_path: Path, tgt_path: Path, out_path: Path) -> dict:
             image_prefix=re.sub(r"[^A-Za-z0-9_-]+", "_", src_path.stem) or "imported",
         )
         # đường dẫn ảnh tuyệt đối: file JSON tạm nằm ở thư mục khác dự án
-        img = dst_images or images_dir_of(target_data, tgt_json, tgt_path)
+        img = dst_images or images_dir_of(target_data, tgt_json, tgt_path, tmp_dir)
         if img:
             merged_data.setdefault("skeleton", {})["images"] = str(img).replace("\\", "/") + "/"
         merged_data.setdefault("skeleton", {})["spine"] = version

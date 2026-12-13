@@ -462,14 +462,14 @@ export function SpineImportDialog(props: {
             {target && where === 'open' && (
               <div style={{ fontSize: 12, color: '#94A3B8' }}>
                 {mode === 'skeleton'
-                  ? `Adds the skeleton ${safe(fxName)} to ${baseName(target)}, FX images in images/${safe(fxName)}/.`
-                  : `Adds ${targetSkel || 'the skeleton'}_${stem(source)} (the merged skeleton) to ${baseName(target)}; ${targetSkel || 'the skeleton'} itself is not changed: Spine cannot replace a skeleton from outside.`}
+                  ? `Adds the skeleton ${safe(fxName)} to ${baseName(target)}. The FX images are copied into the images folder the project uses.`
+                  : `Adds ${targetSkel || 'the skeleton'}_${stem(source)} (the merged skeleton) to ${baseName(target)}; ${targetSkel || 'the skeleton'} itself is not changed: Spine cannot replace a skeleton from outside. The FX images are copied into the images folder the project uses.`}
               </div>
             )}
             {target && where === 'file' && (
               <div style={{ fontSize: 12, color: '#94A3B8' }}>
                 Saved as <span style={{ fontFamily: mono, color: '#CBD5E1' }}>{baseName(output)}</span> next to the project
-                {mode === 'skeleton' ? ', FX images in images/' + safe(fxName) + '/' : ''}. Your project file is not changed.
+                . The FX images are copied into the images folder the project uses. Your project file is not changed.
               </div>
             )}
             {missing && (
