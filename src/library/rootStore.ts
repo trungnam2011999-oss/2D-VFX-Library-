@@ -9,7 +9,10 @@ const STORE = 'roots';
 
 interface RootRecord {
   kind: LibraryKind;
-  handle: FileSystemDirectoryHandle;
+  /** the one folder saved by older builds (kept as the first pack) */
+  handle?: FileSystemDirectoryHandle;
+  /** imported pack folders, in the order they were added */
+  packs?: FileSystemDirectoryHandle[];
 }
 
 function openDb(): Promise<IDBDatabase> {
@@ -34,11 +37,46 @@ export async function loadLibraryRoot(kind: LibraryKind): Promise<FileSystemDire
     const db = await openDb();
     return await new Promise((resolve) => {
       const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(kind);
-      req.onsuccess = () => resolve((req.result as RootRecord | undefined)?.handle ?? null);
+      req.onsuccess = () => {
+        const r = req.result as RootRecord | undefined;
+        resolve(r?.packs?.[0] ?? r?.handle ?? null);
+      };
       req.onerror = () => resolve(null);
     });
   } catch {
     return null;
+  }
+}
+
+/** Every imported pack folder (an older single saved folder counts as one pack). */
+export async function loadLibraryPacks(kind: LibraryKind): Promise<FileSystemDirectoryHandle[]> {
+  try {
+    const db = await openDb();
+    return await new Promise((resolve) => {
+      const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(kind);
+      req.onsuccess = () => {
+        const r = req.result as RootRecord | undefined;
+        resolve(r?.packs ?? (r?.handle ? [r.handle] : []));
+      };
+      req.onerror = () => resolve([]);
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function saveLibraryPacks(kind: LibraryKind, packs: FileSystemDirectoryHandle[]): Promise<void> {
+  try {
+    const db = await openDb();
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      if (packs.length) tx.objectStore(STORE).put({ kind, packs } satisfies RootRecord);
+      else tx.objectStore(STORE).delete(kind);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch {
+    // best effort
   }
 }
 

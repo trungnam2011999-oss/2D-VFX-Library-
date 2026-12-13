@@ -12,6 +12,7 @@
  * `seq::@<packId>/<path in pack>::<name>::<ext>`. In memory the app keeps root-relative ids, as before.
  */
 import { getNative } from './native';
+import { isMultiRoot } from './packSet';
 import { LIBRARY_DIR, LIBRARY_FILE, readJson, writeBlob } from './thumbFs';
 import type { LibraryData, LibraryKind, LibraryTag, LibraryTagGroup } from './types';
 import { TAG_COLORS } from './types';
@@ -281,7 +282,7 @@ export class SharedLibrary {
   private idToShared(id: string): string {
     if (!isSeq(id) || id.startsWith('seq::@')) return id;
     const folder = seqFolder(id);
-    const p = this.packOf(folder) ?? this.newPack();
+    const p = this.packOf(folder) ?? this.newPack(folder);
     const inner = this.localToPack(p, id).split('::');
     inner[1] = `@${p.meta.packId}${inner[1] ? `/${inner[1]}` : ''}`;
     return inner.join('::');
@@ -289,20 +290,28 @@ export class SharedLibrary {
 
   /**
    * The opened folder becomes a pack when items are outside every pack (never a skeleton folder inside it:
-   * opening a part of a bigger pack must not leave a meta in each of its folders).
+   * opening a part of a bigger pack must not leave a meta in each of its folders). With several imported
+   * packs the opened root is not a real folder: the imported pack (top-level folder) holding the item does.
    */
-  private newPack(): Pack {
-    const have = this.packs.find((x) => x.rel === '');
+  private newPack(folder: string): Pack {
+    const rel = isMultiRoot(this.root) ? (folder.split('/')[0] ?? '') : '';
+    const have = this.packs.find((x) => x.rel === rel);
     if (have) return have;
+    const name = rel ? rel : this.root.name;
     const p: Pack = {
-      rel: '',
+      rel,
       dir: this.root,
-      meta: { version: 1, packId: crypto.randomUUID(), name: this.root.name, items: {}, labels: {} },
+      meta: { version: 1, packId: crypto.randomUUID(), name, items: {}, labels: {} },
       written: '',
       isNew: true,
     };
     this.packs.push(p);
     return p;
+  }
+
+  /** Packs found under the opened root (path from the root, pack name, tagged items in its meta). */
+  packList(): Array<{ rel: string; name: string; packId: string }> {
+    return this.packs.map((p) => ({ rel: p.rel, name: p.meta.name ?? p.dir.name, packId: p.meta.packId }));
   }
 
   private mapIds(data: LibraryData, f: (id: string) => string): LibraryData {
@@ -328,7 +337,7 @@ export class SharedLibrary {
     // spine items found by the scan that are outside every pack get one too
     for (const id of Object.keys(data.items)) {
       const f = isSeq(id) ? null : locate.folderOf(id);
-      if (f !== null && !this.packOf(f)) this.newPack();
+      if (f !== null && !this.packOf(f)) this.newPack(f);
     }
     await this.backend.write(this.kind, JSON.stringify(this.toShared(data), null, 1));
     for (const p of this.packs) {
