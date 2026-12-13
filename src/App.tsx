@@ -1470,17 +1470,6 @@ export default function App() {
       {/* Workspace File Toolbar */}
       <div style={{ height: 48, boxSizing: 'content-box', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '0 24px', background: 'var(--c-0e1117)', borderBottom: '1px solid rgba(var(--ov),.08)', lineHeight: 'normal', minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, overflow: 'hidden' }}>
-          {!explorerOpen && (
-            <button
-              type="button"
-              onClick={() => setExplorerOpen(true)}
-              title="Show left folder explorer"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-[var(--c-171b24)] hover:bg-[rgba(var(--ov),0.1)] text-[var(--c-fdba74)] border border-[var(--c-f97316)]/30 rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <PanelLeftOpen className="w-3.5 h-3.5" />
-              Folders
-            </button>
-          )}
           <button
             type="button"
             onClick={() => void handleOpenRootFolder()}
@@ -1883,6 +1872,13 @@ export default function App() {
 
       {/* Main Content Area with Left Folder Explorer */}
       <div className="flex-1 flex min-h-0 overflow-hidden">
+        {!explorerOpen && (
+          <aside className="fx2" style={{ width: 48, flex: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 12, background: 'var(--d-surface)', borderRight: '1px solid var(--d-line)' }}>
+            <button type="button" className="fx2-tbtn" onClick={() => setExplorerOpen(true)} title="Show folders" aria-label="Show folders">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18" /></svg>
+            </button>
+          </aside>
+        )}
         {explorerOpen && (
           <FolderExplorerSidebar
             tree={workspaceTree}

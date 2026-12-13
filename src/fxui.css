@@ -163,3 +163,13 @@
 .fx2-over button { width: 28px; height: 28px; border-radius: 5px; background: rgba(255,255,255,.95); color: #1B2230; display: grid; place-items: center; border: 0; cursor: pointer; padding: 0; }
 .fx2-over button:hover { background: #fff; color: var(--d-blue); }
 .fx2-over svg { width: 15px; height: 15px; }
+
+/* folder column toolbar + file type badges */
+.fx2-tbtn { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 5px; border: 0; background: transparent; color: var(--d-ink2); cursor: pointer; padding: 0; }
+.fx2-tbtn:hover { background: var(--d-hover); color: var(--d-ink); }
+.fx2-tbtn.on { background: var(--d-blue50); color: var(--d-blue); }
+.fx2-tbtn svg { width: 16px; height: 16px; }
+.fx2-ftk { display: inline-block; font: 600 10px 'JetBrains Mono', monospace; padding: 1px 5px; border-radius: 4px; white-space: nowrap; flex: none; letter-spacing: .02em; }
+.fx2-ftk.json { color: var(--d-blue); background: var(--d-blue50); }
+.fx2-ftk.img { color: var(--d-teal); background: color-mix(in srgb, var(--d-teal) 14%, transparent); }
+.fx2-ftk.seq { color: var(--d-green); background: color-mix(in srgb, var(--d-green) 15%, transparent); }

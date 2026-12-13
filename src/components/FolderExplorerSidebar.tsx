@@ -310,6 +310,78 @@ function findAncestorPathsForBundle(
   return null;
 }
 
+/** File types the folder column can show (the "Show" popover). */
+export type ExplorerFileType = 'json' | 'img' | 'seq';
+const ALL_TYPES: ExplorerFileType[] = ['json', 'img', 'seq'];
+const SEQ_RE = /^(.*?)(\d{2,})\.(png|webp|jpe?g)$/i;
+/** Frame count of a PNG-sequence row (one row stands for every numbered frame of the sequence). */
+const seqFrameCount = new WeakMap<WorkspaceFileItem, number>();
+const fileTypeCache = new WeakMap<WorkspaceFileItem, ExplorerFileType>();
+
+/** Files of one folder as rows: skeletons (JSON), PNG sequences collapsed to one row (SEQ), single images (IMG). */
+function folderRows(files: WorkspaceFileItem[]): Array<{ file: WorkspaceFileItem; type: ExplorerFileType }> {
+  const groups = new Map<string, WorkspaceFileItem[]>();
+  for (const f of files) {
+    if (f.bundleId || f.kind !== 'image') continue;
+    const m = SEQ_RE.exec(f.name);
+    if (!m) continue;
+    const key = `${m[1]}|${m[2].length}|${m[3].toLowerCase()}`;
+    const g = groups.get(key);
+    if (g) g.push(f);
+    else groups.set(key, [f]);
+  }
+  const out: Array<{ file: WorkspaceFileItem; type: ExplorerFileType }> = [];
+  const done = new Set<string>();
+  for (const f of files) {
+    if (f.bundleId) {
+      out.push({ file: f, type: 'json' });
+      continue;
+    }
+    if (f.kind !== 'image') continue;
+    const m = SEQ_RE.exec(f.name);
+    const key = m ? `${m[1]}|${m[2].length}|${m[3].toLowerCase()}` : '';
+    const g = key ? groups.get(key) : undefined;
+    if (g && g.length >= 2) {
+      if (done.has(key)) continue;
+      done.add(key);
+      const first = [...g].sort((a, b) => a.name.localeCompare(b.name))[0];
+      const row: WorkspaceFileItem = { ...first, id: `${first.id}#seq`, name: `${m![1]}${'#'.repeat(m![2].length)}.${m![3]}` };
+      seqFrameCount.set(row, g.length);
+      fileTypeCache.set(row, 'seq');
+      out.push({ file: row, type: 'seq' });
+    } else {
+      fileTypeCache.set(f, 'img');
+      out.push({ file: f, type: 'img' });
+    }
+  }
+  return out;
+}
+
+/** Tree with only the ticked file types and the search; folders show how many rows match, empty ones are hidden. */
+function filterByTypes(node: WorkspaceFolderNode, query: string, types: Set<ExplorerFileType>, counts?: Record<ExplorerFileType, number>): WorkspaceFolderNode | null {
+  const folderNameMatches = query ? node.name.toLowerCase().includes(query) : false;
+  const rows = folderRows(node.files);
+  if (counts) for (const r of rows) counts[r.type]++;
+  const files = rows
+    .filter((r) => types.has(r.type))
+    .filter((r) => !query || folderNameMatches || r.file.name.toLowerCase().includes(query) || r.file.path.toLowerCase().includes(query))
+    .map((r) => r.file);
+  const folders: WorkspaceFolderNode[] = [];
+  for (const sub of node.folders) {
+    const f = filterByTypes(sub, folderNameMatches ? '' : query, types, counts);
+    if (f) folders.push(f);
+  }
+  const total = files.length + folders.reduce((n, f) => n + f.totalFileCount, 0);
+  if (total === 0 && node.path) return null;
+  return { ...node, files, folders, totalFileCount: total };
+}
+
+function collectRows(node: WorkspaceFolderNode, out: WorkspaceFileItem[] = []): WorkspaceFileItem[] {
+  out.push(...node.files);
+  for (const f of node.folders) collectRows(f, out);
+  return out;
+}
+
 function filterNode(
   node: WorkspaceFolderNode,
   query: string,
@@ -1016,6 +1088,30 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
     localStorage.setItem('spinestage_explorer_filter', filterMode);
   }, [filterMode]);
   const [viewMode, setViewMode] = useState<ExplorerViewMode>('list');
+  const [types, setTypes] = useState<Set<ExplorerFileType>>(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem('fxstack_explorer_types') || 'null');
+      if (Array.isArray(v)) return new Set(v.filter((t): t is ExplorerFileType => ALL_TYPES.includes(t)));
+    } catch {
+      /* default */
+    }
+    return new Set(ALL_TYPES);
+  });
+  useEffect(() => {
+    localStorage.setItem('fxstack_explorer_types', JSON.stringify([...types]));
+  }, [types]);
+  const [flatList, setFlatList] = useState(() => localStorage.getItem('fxstack_explorer_flat') === '1');
+  useEffect(() => {
+    localStorage.setItem('fxstack_explorer_flat', flatList ? '1' : '0');
+  }, [flatList]);
+  const [showPop, setShowPop] = useState(false);
+  const showPopRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!showPop) return;
+    const onDown = (e: MouseEvent) => { if (!showPopRef.current?.contains(e.target as Node)) setShowPop(false); };
+    window.addEventListener('mousedown', onDown);
+    return () => window.removeEventListener('mousedown', onDown);
+  }, [showPop]);
   const [expandedMap, setExpandedMap] = useState<Record<string, boolean>>({});
   const [folderVisibleLimits, setFolderVisibleLimits] = useState<Record<string, number>>({});
   const [spineFlatLimit, setSpineFlatLimit] = useState<number>(FOLDER_VISIBLE_CHUNK);
@@ -1148,18 +1244,18 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
   }, [tree, activeBundleId]);
 
   const query = deferredSearch.trim().toLowerCase();
-  const onlySpine = filterMode === 'spine-only';
-
-  const displayTree = useMemo(() => {
-    if (!query && !onlySpine) return tree;
-    return (
-      filterNode(tree, query, onlySpine) || {
-        ...tree,
-        folders: [],
-        files: [],
-      }
-    );
-  }, [tree, query, onlySpine]);
+  void filterMode;
+  void filterNode;
+  const onlySpine = types.size === 1 && types.has('json');
+  const typeCounts = useMemo(() => {
+    const c: Record<ExplorerFileType, number> = { json: 0, img: 0, seq: 0 };
+    filterByTypes(tree, '', new Set(ALL_TYPES), c);
+    return c;
+  }, [tree]);
+  const displayTree = useMemo(
+    () => filterByTypes(tree, query, types) || { ...tree, folders: [], files: [], totalFileCount: 0 },
+    [tree, query, types]
+  );
 
   const allSpineFiles = useMemo(() => collectSpineFiles(tree), [tree]);
   const filteredSpineFiles = useMemo(
@@ -1648,7 +1744,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                 className="truncate cursor-text"
                 style={{ fontSize: 13 }}
               >
-                {file.name.replace(/\.(json|skel|skel\.bytes)$/i, '')}
+                {file.name}
               </span>
             )}
           </div>
@@ -1687,7 +1783,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                 className="group-hover:hidden"
                 style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: 'var(--c-94a3b8)', fontWeight: 400 }}
               >
-                {verTag}
+                <span className="fx2-ftk json" title={verTag}>JSON</span>
               </span>
             </div>
           )}
@@ -1787,7 +1883,11 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                 <Trash2 className="w-3 h-3" />
               </button>
             </div>
-            {file.size ? (
+            {fileTypeCache.get(file) === 'seq' ? (
+              <span className="fx2-ftk seq group-hover:hidden" title={`${seqFrameCount.get(file) ?? 0} frames`}>SEQ {seqFrameCount.get(file)}f</span>
+            ) : file.kind === 'image' ? (
+              <span className="fx2-ftk img group-hover:hidden" title={formatBytes(file.size)}>IMG</span>
+            ) : file.size ? (
               <span className="text-[10px] font-mono text-[var(--c-475569)] shrink-0 group-hover:hidden">
                 {formatBytes(file.size)}
               </span>
@@ -2151,7 +2251,10 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
             ) : (
               <ChevronRight className="w-3.5 h-3.5 text-[var(--c-94a3b8)] shrink-0" />
             )}
-            <Folder className="w-3.5 h-3.5 shrink-0 text-[var(--c-94a3b8)]" />
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" style={{ flex: 'none' }}>
+              <path d="M3 7.5a2 2 0 0 1 2-2h4.2l2 2.2H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#FFC22E" />
+              <path d="M3 9.5h18V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#FFB020" />
+            </svg>
             {isRenaming ? (
               renderInlineRenameInput()
             ) : (
@@ -2238,7 +2341,7 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
                     : `${node.totalFileCount} files`
                 }
               >
-                {hasSpines ? node.skeletonCount : node.totalFileCount}
+                {node.totalFileCount}
               </span>
             </div>
           )}
@@ -2331,57 +2434,71 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
       } transition-[width] duration-150 border-r border-[rgba(var(--ov),0.08)] bg-[var(--c-11141b)] flex flex-col shrink-0 min-h-0 relative`}
       style={{ padding: '12px 10px', gap: 10, boxSizing: 'border-box', lineHeight: 'normal' }}
     >
-      {/* Header (JsonQueue board: "Folders" + collapse) */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4px', flex: 'none' }}>
-        <span style={{ fontWeight: 700, fontSize: 13, color: 'var(--c-f1f5f9)' }} title={`${tree.skeletonCount} Spine · ${tree.totalFileCount} files`}>Folders</span>
-        <div className="flex items-center" style={{ gap: 2 }}>
+      {/* Header: Folders + Show / List / Import folder / Collapse-Expand / Hide */}
+      <div className="fx2" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4px', flex: 'none', position: 'relative' }}>
+        <span style={{ fontWeight: 500, fontSize: 15, color: 'var(--d-ink)' }} title={`${tree.skeletonCount} Spine · ${tree.totalFileCount} files`}>Folders</span>
+        <div ref={showPopRef} className="flex items-center" style={{ gap: 2 }}>
           <button
             type="button"
-            onClick={() => setFilterMode(onlySpine ? 'all' : 'spine-only')}
-            onMouseEnter={(e) => openSpineBtnPreview(e.currentTarget)}
-            onMouseLeave={scheduleCloseSpineBtnPreview}
-            aria-pressed={!onlySpine}
-            title={onlySpine ? `Showing ${tree.skeletonCount} skeletons only. Click to show all files (atlas, png…)` : 'Showing all files. Click to show skeletons only'}
-            style={headerIconBtn(!onlySpine)}
+            className={`fx2-tbtn${showPop || types.size < 3 ? ' on' : ''}`}
+            onClick={() => setShowPop((o) => !o)}
+            aria-expanded={showPop}
+            title="Show file types"
+            aria-label="Show file types"
           >
-            <FileText className="w-[15px] h-[15px]" />
+            <FileText />
           </button>
-          <button
-            type="button"
-            onClick={() => setViewMode(viewMode === 'list' ? 'large-thumbnails' : 'list')}
-            aria-pressed={viewMode === 'large-thumbnails'}
-            title={viewMode === 'list' ? 'Large Thumbnails (Windows style)' : 'List View'}
-            style={headerIconBtn(viewMode === 'large-thumbnails')}
-          >
-            {viewMode === 'list' ? <LayoutGrid className="w-[15px] h-[15px]" /> : <List className="w-[15px] h-[15px]" />}
+          <button type="button" className={`fx2-tbtn${!flatList ? ' on' : ''}`} onClick={() => setFlatList((v) => !v)} title={flatList ? 'List: every file, no folders. Click for the tree' : 'Tree. Click for a flat list'} aria-label="List or tree" aria-pressed={!flatList}>
+            <List />
           </button>
-          <button
-            type="button"
-            onClick={() => handleCreateFolderAndRename('')}
-            title="New folder at root"
-            style={headerIconBtn(false)}
-          >
-            <FolderPlus className="w-[15px] h-[15px]" />
+          <button type="button" className="fx2-tbtn" onClick={onOpenFolder} title="Import folder" aria-label="Import folder">
+            <FolderPlus />
           </button>
           {allPaths.length > 0 && (
-            <button
-              type="button"
-              onClick={handleToggleAll}
-              title={isAllExpanded ? 'Collapse all' : 'Expand all'}
-              style={headerIconBtn(false)}
-            >
-              {isAllExpanded ? <ChevronsDownUp className="w-[15px] h-[15px]" /> : <ChevronsUpDown className="w-[15px] h-[15px]" />}
+            <button type="button" className="fx2-tbtn" onClick={handleToggleAll} title={isAllExpanded ? 'Collapse all' : 'Expand all'} aria-label={isAllExpanded ? 'Collapse all' : 'Expand all'}>
+              {isAllExpanded ? <ChevronsDownUp /> : <ChevronsUpDown />}
             </button>
           )}
-          <button
-            type="button"
-            onClick={onCollapse}
-            aria-label="Collapse folder column"
-            title="Hide folder sidebar"
-            style={headerIconBtn(false)}
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18" /></svg>
+          <button type="button" className="fx2-tbtn" onClick={onCollapse} aria-label="Hide panel" title="Hide panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18" /></svg>
           </button>
+          {showPop && (
+            <div className="fx2-pop" style={{ left: 0, top: 'calc(100% + 6px)', width: 250 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+                <h5 style={{ margin: 0 }}>Show file types</h5>
+                <button type="button" className="fx2-link" style={{ fontSize: 12 }} onClick={() => setTypes(new Set(ALL_TYPES))}>Show all</button>
+              </div>
+              {([['json', 'JSON', 'Skeleton .json'], ['img', 'IMG', 'Image .png .jpg'], ['seq', 'SEQ', 'PNG sequence']] as const).map(([t, tag, label]) => (
+                <label key={t} className="fx2-menuitem" style={{ cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={types.has(t)}
+                    onChange={() =>
+                      setTypes((cur) => {
+                        const next = new Set(cur);
+                        if (next.has(t)) next.delete(t);
+                        else next.add(t);
+                        return next;
+                      })
+                    }
+                  />
+                  <span className={`fx2-ftk ${t}`}>{tag}</span>
+                  <span style={{ flex: 1 }}>{label}</span>
+                  <span className="fx2-cnt">{typeCounts[t]}</span>
+                </label>
+              ))}
+              <div className="hint">Default: all ticked.</div>
+              <div className="fx2-sep" style={{ margin: '10px 0 6px' }} />
+              <label className="fx2-menuitem" style={{ cursor: 'pointer' }} title="Large thumbnails of the skeletons (when only JSON is shown)">
+                <input type="checkbox" checked={viewMode === 'large-thumbnails'} onChange={() => setViewMode(viewMode === 'list' ? 'large-thumbnails' : 'list')} />
+                Large thumbnails
+              </label>
+              <button type="button" className="fx2-menuitem" onClick={() => { setShowPop(false); handleCreateFolderAndRename(''); }}>
+                <FolderPlus />
+                New folder at root
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -2392,9 +2509,9 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder={onlySpine ? 'Search skeletons…' : 'Search files, folders…'}
-          aria-label="Search skeletons"
-          style={{ width: '100%', boxSizing: 'border-box', height: 30, padding: '0 26px 0 30px', background: 'var(--c-171b24)', border: '1px solid rgba(var(--ov),.1)', borderRadius: 8, color: 'var(--c-f1f5f9)', fontSize: 12, outline: 'none' }}
+          placeholder="Search files…"
+          aria-label="Search files"
+          style={{ width: '100%', boxSizing: 'border-box', height: 34, padding: '0 26px 0 32px', background: 'var(--d-surface)', border: '1px solid var(--d-line)', borderRadius: 6, color: 'var(--d-ink)', fontSize: 13, outline: 'none', fontFamily: 'Outfit, system-ui, sans-serif' }}
         />
         {search && (
           <button
@@ -2522,7 +2639,11 @@ export const FolderExplorerSidebar: React.FC<FolderExplorerSidebarProps> = ({
         </div>
         )}
 
-        {viewMode === 'large-thumbnails' && onlySpine ? (
+        {flatList ? (
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            {collectRows(displayTree).slice(0, 2000).map((f) => renderFileRow(f, -1))}
+          </div>
+        ) : viewMode === 'large-thumbnails' && onlySpine ? (
           filteredSpineFiles.length > 0 && (
             <>
               <div className="grid grid-cols-2 gap-2 px-2.5 py-1.5">
