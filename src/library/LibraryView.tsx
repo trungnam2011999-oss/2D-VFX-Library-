@@ -1841,6 +1841,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     const reconnectName = home ? home.name : isMultiRoot(root) ? `${packs.length} packs` : absRoot || root?.name || '';
     return (
       <div
+        className="lib-root"
         onDragOver={(e) => {
           if (e.dataTransfer.types.includes('Files')) e.preventDefault();
         }}
@@ -2077,7 +2078,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
     statusSlot &&
     isActive &&
     createPortal(
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12, color: '#94A3B8' }}>
+      <div className="lib-root" style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12, color: '#94A3B8' }}>
         <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#4ADE80' }} />
         <span>Connected</span>
         <span style={{ fontFamily: mono, color: '#CBD5E1', padding: '5px 10px', background: '#171B24', border, borderRadius: 6 }}>
@@ -2220,7 +2221,7 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
   );
 
   return (
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, background: '#0B0D11', color: '#F1F5F9', fontSize: 13, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+    <div className="lib-root" style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, minHeight: 0, background: '#0B0D11', color: '#F1F5F9', fontSize: 13, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
       {statusBar}
       <div
         className={dragging ? 'lib-dragging' : undefined}
@@ -2982,6 +2983,26 @@ export function LibraryView({ kind, isActive, statusSlot, onCount, onOpenJsonPre
           )}
 
           <div ref={gridBoxRef} className={checked.size > 0 ? 'lib-selecting' : undefined} style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden', scrollbarGutter: 'stable', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 18 }}>
+            {shownItems.length === 0 && scanning && (
+              <div className="lib-fade-in" role="status" aria-live="polite" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#CBD5E1', fontSize: 13 }}>
+                  <span className="lib-spinner" aria-hidden="true" />
+                  <span>{scanMsg || 'Scanning the library…'}</span>
+                  {packs.length > 1 && <span style={{ color: '#64748B' }}>· {packs.length} packs</span>}
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.max(1, colCount)}, ${cardW}px)`, gap: GRID_GAP }}>
+                  {Array.from({ length: Math.max(1, colCount) * 2 }, (_, i) => (
+                    <div key={i} style={{ borderRadius: 12, overflow: 'hidden', border: '1px solid rgba(255,255,255,.06)', background: '#11141B', animationDelay: `${i * 60}ms` }}>
+                      <div className="lib-shimmer" style={{ aspectRatio: '4 / 3' }} />
+                      <div style={{ padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                        <div className="lib-shimmer" style={{ height: 10, width: '62%', borderRadius: 4 }} />
+                        <div className="lib-shimmer" style={{ height: 8, width: '40%', borderRadius: 4 }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             {shownItems.length === 0 && !scanning && (
               <div className="max-w-lg mx-auto text-center py-16 space-y-2">
                 <p className="text-sm text-slate-300">No thumbnails in this folder yet.</p>

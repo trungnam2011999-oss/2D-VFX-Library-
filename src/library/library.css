@@ -232,3 +232,35 @@
   border-color: rgba(249, 115, 22, 0.45) !important;
   transform: translateY(-1px);
 }
+
+/* Hover for every plain button of the library (the ones without their own hover class): a light overlay that does
+   not fight the inline background, brighter text, and a press effect. */
+.lib-root button:not([class]) {
+  transition: filter 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease, border-color 0.12s ease;
+}
+.lib-root button:not([class]):hover:not(:disabled) {
+  box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.06);
+  filter: brightness(1.15);
+}
+.lib-root button:not([class]):active:not(:disabled) {
+  transform: scale(0.97);
+}
+.lib-root button:not([class]):focus-visible,
+.lib-root .lib-btn:focus-visible,
+.lib-root .lib-choice:focus-visible {
+  outline: 2px solid rgba(251, 146, 60, 0.8);
+  outline-offset: 2px;
+}
+.lib-root select:hover:not(:disabled),
+.lib-root input[type='text']:hover:not(:disabled),
+.lib-root input:not([type]):hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lib-root button:not([class]),
+  .lib-choice,
+  .lib-spinner {
+    transition: none;
+    animation-duration: 2s;
+  }
+}
