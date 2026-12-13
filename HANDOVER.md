@@ -121,3 +121,11 @@ sequences stay hidden in the grouped grid (old behaviour, there is a toggle).
 Also matched afterwards: underlined Color / Optimize / Size / Export tabs and the yellow
 "Edited" chip in both edit panels, icons on Overwrite / Save as New, Spine version
 ("3.8") on library card sublines.
+
+## Dialogs vs prototype (2026-12-13)
+- Add pack (spec 15): drop zone + Choose…, source summary, Pack name, Move / Copy (default) /
+  Use it where it is, "Render missing thumbnails after adding" (packOps.countSkeletons returns
+  missingDirs; App.renderMissingThumbs opens the pack in JSON Preview, queues those skeletons
+  and auto-starts the thumbnail queue). New IPC: library:inspect-source, preload pathForFile.
+  Verified in the browser with a mocked bridge; the real copy/move and drop path need Electron.
+- Delete folder, Settings (theme cards), rename error: restyled. Logic unchanged.
