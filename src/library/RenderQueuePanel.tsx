@@ -26,6 +26,10 @@ export interface SeqJob {
   progress: number;
   message: string;
   fileName?: string;
+  /** The finished ZIP (object URL) and its size, for "Download ZIP". */
+  downloadUrl?: string;
+  bytes?: number;
+  downloadName?: string;
 }
 
 const SEQ_FMT_LABEL: Record<string, string> = { 'png-zip': 'PNG seq', 'spritesheet-zip': 'Sprite sheet', 'gif-zip': 'GIF', 'webm-zip': 'WebM' };
@@ -148,6 +152,13 @@ export function RenderQueuePanel({
   const [files, setFiles] = useState<Record<string, File | null>>({});
   const [running, setRunning] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  /** "Thumbnail render finished" for a few seconds after a run (spec 6.5). */
+  const [finished, setFinished] = useState<string | null>(null);
+  useEffect(() => {
+    if (!finished) return;
+    const t = window.setTimeout(() => setFinished(null), 5000);
+    return () => window.clearTimeout(t);
+  }, [finished]);
   const cancelRef = useRef(false);
 
   const bundleByKey = useMemo(() => {
@@ -247,6 +258,9 @@ export function RenderQueuePanel({
       setNotice(null);
       setRunning(true);
       cancelRef.current = false;
+      setFinished(null);
+      let nDone = 0;
+      let nFail = 0;
       try {
         for (const mark of targets) {
           if (cancelRef.current) break;
@@ -286,6 +300,7 @@ export function RenderQueuePanel({
               (t) => t.animation === mark.animation && t.skin === mark.skin
             );
             setStatus(mark.key, { status: 'done', entry });
+            nDone++;
             void loadThumb(mark, entry);
             onRendered?.();
           } catch (err) {
@@ -297,8 +312,10 @@ export function RenderQueuePanel({
               status: 'error',
               message: err instanceof Error ? err.message : String(err),
             });
+            nFail++;
           }
         }
+        if (!cancelRef.current && nDone + nFail > 0) setFinished(`Thumbnail render finished · ${nDone} done${nFail ? ` · ${nFail} failed` : ''}`);
       } finally {
         setRunning(false);
       }
@@ -363,6 +380,11 @@ export function RenderQueuePanel({
           Seq render <span className="fx2-cnt" style={{ marginLeft: 4 }}>{seqJobs.filter((j) => j.status === 'pending' || j.status === 'running').length}</span>
         </button>
       </div>
+      {tab === 'thumb' && finished && !notice && (
+        <span role="status" style={{ fontSize: 12, color: 'var(--d-green)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, flex: '0 1 auto' }}>
+          ✓ {finished}
+        </span>
+      )}
       {tab === 'thumb' && notice && (
         <span title={notice} style={{ fontSize: 11, color: 'var(--d-yellow)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0, flex: '0 1 auto' }}>
           {notice}
@@ -452,6 +474,11 @@ export function RenderQueuePanel({
                 )}
                 {(j.status === 'error' || j.status === 'cancelled') && onRetrySeqJob && (
                   <button type="button" className="fx2-btn" onClick={() => onRetrySeqJob(j.id)}>Retry</button>
+                )}
+                {j.status === 'done' && j.downloadUrl && (
+                  <a className="fx2-btn" href={j.downloadUrl} download={j.downloadName ?? j.fileName} title={j.bytes ? `${(j.bytes / 1048576).toFixed(1)} MB` : undefined} style={{ textDecoration: 'none' }}>
+                    Download ZIP{j.bytes ? <span className="n">{(j.bytes / 1048576).toFixed(1)} MB</span> : null}
+                  </a>
                 )}
                 {j.status !== 'running' && onRemoveSeqJob && (
                   <button type="button" className="fx2-btn icon" aria-label="Remove job" onClick={() => onRemoveSeqJob(j.id)}>{X_ICON}</button>

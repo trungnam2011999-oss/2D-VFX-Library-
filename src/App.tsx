@@ -1438,6 +1438,20 @@ export default function App() {
   const [thumbAutoStart, setThumbAutoStart] = useState<{ keys: string[]; n: number } | null>(null);
   const seqAbortRef = useRef<{ id: string; ctrl: AbortController } | null>(null);
   const seqRunning = seqJobs.some((j) => j.status === 'running');
+  const seqWasBusy = useRef(false);
+  useEffect(() => {
+    const busy = seqJobs.some((j) => j.status === 'pending' || j.status === 'running');
+    if (busy) {
+      seqWasBusy.current = true;
+      return;
+    }
+    if (!seqWasBusy.current) return;
+    seqWasBusy.current = false;
+    const done = seqJobs.filter((j) => j.status === 'done').length;
+    const failed = seqJobs.filter((j) => j.status === 'error').length;
+    setBulkStatus(`Seq render finished · ${done} done${failed ? ` · ${failed} failed` : ''}`);
+    window.setTimeout(() => setBulkStatus(null), 5000);
+  }, [seqJobs]);
   const seqBatchBlobs = useRef(new Map<string, { name: string; fileName: string; blob: Blob }>());
   const seqBatchDone = useRef(new Set<string>());
   // "One ZIP for all": when no job of a batch is pending or running, merge its ZIPs into one.
@@ -1468,7 +1482,8 @@ export default function App() {
         await saveSeqOutput(blob, name, first.outDir);
         for (const j of jobs) seqBatchBlobs.current.delete(j.id);
         const where = first.outDir ? `folder ${first.outDirName}` : 'Downloads';
-        setSeqJobs((list) => list.map((j) => (j.batchId === id && j.status === 'done' ? { ...j, message: `in ${name} · saved to ${where}` } : j)));
+        const url = URL.createObjectURL(blob);
+        setSeqJobs((list) => list.map((j) => (j.batchId === id && j.status === 'done' ? { ...j, message: `in ${name} · saved to ${where}`, downloadUrl: url, bytes: blob.size, downloadName: name } : j)));
       })().catch((err) => {
         setSeqJobs((list) => list.map((j) => (j.batchId === id && j.status === 'done' ? { ...j, status: 'error', message: `Batch ZIP failed: ${err instanceof Error ? err.message : String(err)}` } : j)));
       });
@@ -1479,7 +1494,7 @@ export default function App() {
     const job = seqJobs.find((j) => j.status === 'pending');
     if (!job) return;
     const bundle = bundles.find((b) => b.id === job.bundleId);
-    const patch = (p: Partial<Pick<SeqJob, 'status' | 'progress' | 'message' | 'fileName'>>) => setSeqJobs((list) => list.map((j) => (j.id === job.id ? { ...j, ...p } : j)));
+    const patch = (p: Partial<Pick<SeqJob, 'status' | 'progress' | 'message' | 'fileName' | 'downloadUrl' | 'bytes' | 'downloadName'>>) => setSeqJobs((list) => list.map((j) => (j.id === job.id ? { ...j, ...p } : j)));
     if (!bundle) {
       patch({ status: 'error', message: 'Skeleton is no longer loaded' });
       return;
@@ -1515,11 +1530,13 @@ export default function App() {
         try {
           if (job.output === 'all') {
             // Kept until the batch ends, then merged into one ZIP (see finishSeqBatch).
-            seqBatchBlobs.current.set(job.id, { name: job.bundleName, fileName: item.fileName, blob: await (await fetch(item.downloadUrl)).blob() });
+            const blob = await (await fetch(item.downloadUrl)).blob();
+            seqBatchBlobs.current.set(job.id, { name: job.bundleName, fileName: item.fileName, blob });
             patch({ status: 'done', progress: 1, message: `${item.fileName} · waiting for the batch ZIP`, fileName: item.fileName });
           } else {
-            await saveSeqOutput(await (await fetch(item.downloadUrl)).blob(), item.fileName, job.outDir);
-            patch({ status: 'done', progress: 1, message: `${item.fileName} · saved to ${where}`, fileName: item.fileName });
+            const blob = await (await fetch(item.downloadUrl)).blob();
+            await saveSeqOutput(blob, item.fileName, job.outDir);
+            patch({ status: 'done', progress: 1, message: `${item.fileName} · saved to ${where}`, fileName: item.fileName, downloadUrl: item.downloadUrl, bytes: blob.size, downloadName: item.fileName });
           }
         } catch (err) {
           patch({ status: 'error', message: `Could not save ${item.fileName}: ${err instanceof Error ? err.message : String(err)}` });
