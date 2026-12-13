@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LibraryView } from './LibraryView';
 import type { LibraryKind } from './types';
 
@@ -16,7 +16,13 @@ export default function AnimationLibraryApp({
   isActive,
   headerSlot,
   onOpenJsonPreview,
+  setupRequest,
+  onSummary,
 }: {
+  /** Boot screen "New workspace" for the Library. */
+  setupRequest?: number;
+  /** Number of VFX cards, for the boot screen. */
+  onSummary?: (vfx: number) => void;
   isActive: boolean;
   /** Packs + Rescan of the visible library go into the app header. */
   headerSlot?: HTMLElement | null;
@@ -24,6 +30,7 @@ export default function AnimationLibraryApp({
 }) {
   const [kind, setKind] = useState<LibraryKind>('vfx');
   const [counts, setCounts] = useState<Record<LibraryKind, number>>({ vfx: 0, animation: 0 });
+  useEffect(() => onSummary?.(counts.vfx), [counts.vfx, onSummary]);
 
   return (
     <div className="flex-1 flex flex-col min-w-0 min-h-0" style={{ lineHeight: 'normal' }}>
@@ -37,6 +44,7 @@ export default function AnimationLibraryApp({
             onSwitchKind={setKind}
             onCount={(n) => setCounts((c) => (c[t.kind] === n ? c : { ...c, [t.kind]: n }))}
             onOpenJsonPreview={onOpenJsonPreview}
+            setupRequest={kind === t.kind ? setupRequest : undefined}
           />
         </div>
       ))}

@@ -234,3 +234,60 @@
 .fx2-radio b { display: block; font-weight: 600; }
 .fx2-radio span { font-size: 12.5px; color: var(--d-ink2); }
 .fx2-radio input[type=radio] { margin-top: 3px; accent-color: var(--d-blue); }
+
+/* empty states (spec 3) */
+.fx2-empty { flex: 1; display: grid; place-items: center; padding: 32px; background: var(--d-bg); }
+.fx2-empty-card { max-width: 520px; width: 100%; text-align: center; padding: 44px 36px; border: 1px dashed var(--d-line); border-radius: 14px; background: var(--d-surface); color: var(--d-ink); font: 400 13px Outfit, system-ui, sans-serif; }
+.fx2-empty-ic { width: 52px; height: 52px; margin: 0 auto 16px; border-radius: 12px; display: grid; place-items: center; background: var(--d-blue50); color: var(--d-blue); }
+.fx2-empty-ic svg { width: 24px; height: 24px; }
+.fx2-empty-card h2 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+.fx2-empty-card p { margin: 0 auto 20px; max-width: 420px; color: var(--d-ink2); line-height: 1.55; font-size: 13.5px; }
+.fx2-empty-card small { display: block; margin-top: 14px; color: var(--d-ink3); font-size: 12px; }
+
+/* boot screen (spec 2) */
+.fx2-boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--d-bg); color: var(--d-ink); font: 400 13px Outfit, system-ui, sans-serif; }
+.fx2-boot-in { width: 640px; max-width: calc(100vw - 40px); }
+.fx2-boot-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
+.fx2-boot-logo b { font-size: 24px; font-weight: 600; }
+.fx2-boot-steps { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.fx2-boot-steps li { display: flex; align-items: center; gap: 10px; color: var(--d-ink3); font-size: 14px; }
+.fx2-boot-steps li.on { color: var(--d-ink); }
+.fx2-boot-steps small { color: var(--d-ink2); font: 400 12px 'JetBrains Mono', monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.fx2-boot-dot { width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2px solid var(--d-line); box-sizing: border-box; display: grid; place-items: center; }
+.fx2-boot-dot.run { border-color: var(--d-blue); border-right-color: transparent; animation: fx2-spin .8s linear infinite; }
+.fx2-boot-dot.done { border: 0; background: var(--d-green); color: #fff; }
+.fx2-boot-dot.done svg { width: 10px; height: 10px; }
+@keyframes fx2-spin { to { transform: rotate(360deg); } }
+.fx2-boot-bar { height: 6px; border-radius: 3px; background: var(--d-line); overflow: hidden; }
+.fx2-boot-bar i { display: block; height: 6px; background: var(--d-blue); transition: width .2s ease; }
+.fx2-boot-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; animation: fx2-in .22s ease-out; }
+.fx2-boot-card { border: 1px solid var(--d-line); border-radius: 12px; background: var(--d-surface); overflow: hidden; }
+.fx2-boot-card.open { grid-column: 1 / -1; border-color: var(--d-blue); box-shadow: 0 0 0 1px var(--d-blue) inset; }
+.fx2-boot-cardhd { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; padding: 18px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.fx2-boot-cardhd b { font-size: 17px; font-weight: 600; }
+.fx2-boot-cardhd > span { color: var(--d-ink2); line-height: 1.5; }
+.fx2-boot-card:not(.open):hover { border-color: var(--d-blue); }
+.fx2-boot-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 18px 18px; }
+.fx2-boot-opts button { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border-radius: 8px; border: 1px solid var(--d-line); background: var(--d-bg); color: var(--d-ink); font: inherit; text-align: left; cursor: pointer; }
+.fx2-boot-opts button:hover, .fx2-boot-opts button:focus-visible { border-color: var(--d-blue); background: var(--d-blue50); outline: none; }
+.fx2-boot-opts b { font-weight: 600; font-size: 14px; }
+.fx2-boot-opts span { font: 400 12px 'JetBrains Mono', monospace; color: var(--d-ink2); }
+.fx2-chipline { font: 500 11.5px 'JetBrains Mono', monospace; padding: 2px 8px; border-radius: 999px; background: var(--d-hover); color: var(--d-ink2); }
+
+/* Importing bar (spec 4) */
+.fx2-importbar { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; z-index: 70; display: flex; align-items: center; gap: 12px; padding: 0 20px;
+  background: var(--d-surface); border-top: 1px solid var(--d-line); box-shadow: 0 -6px 20px rgba(0,0,0,.08); color: var(--d-ink); font: 400 13px Outfit, system-ui, sans-serif;
+  animation: fx2-slideup .26s ease-out; }
+@keyframes fx2-slideup { from { transform: translateY(100%); } to { transform: none; } }
+.fx2-importbar b { font-weight: 600; }
+.fx2-imp-name { color: var(--d-ink2); white-space: nowrap; }
+.fx2-imp-ic { width: 18px; height: 18px; flex: none; border-radius: 50%; box-sizing: border-box; display: grid; place-items: center; }
+.fx2-imp-ic.run { border: 2px solid var(--d-blue); border-right-color: transparent; animation: fx2-spin .8s linear infinite; }
+.fx2-imp-ic.ok { background: var(--d-green); color: #fff; }
+.fx2-imp-ic.ok svg { width: 11px; height: 11px; }
+.fx2-imp-bar { width: 220px; height: 6px; border-radius: 3px; background: var(--d-line); overflow: hidden; position: relative; flex: none; }
+.fx2-imp-bar i { position: absolute; top: 0; bottom: 0; width: 35%; background: var(--d-blue); border-radius: 3px; animation: fx2-indet 1.1s ease-in-out infinite; }
+.fx2-importbar.done .fx2-imp-bar i { left: 0; width: 100%; background: var(--d-green); animation: none; }
+@keyframes fx2-indet { from { left: -35%; } to { left: 100%; } }
+.fx2-imp-cur { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--d-ink3); font-size: 12px; }
+.fx2-importbar .mono { font-size: 12px; }

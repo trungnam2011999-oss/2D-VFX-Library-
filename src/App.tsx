@@ -37,6 +37,8 @@ import { runBatchAnimationExport } from './engine/batchRenderer';
 import type { SeqJob } from './library/RenderQueuePanel';
 import { SpineStageCanvas, type SpineStageHandle } from './components/SpineStageCanvas';
 import { FxStackMark, SettingsButton, ThemeToggle } from './components/Brand';
+import { BootScreen, type Workspace } from './components/BootScreen';
+import { ImportBar } from './components/ImportBar';
 import AnimationLibraryApp from './library/AnimationLibraryApp';
 import { RenderQueuePanel } from './library/RenderQueuePanel';
 import { getSourceModified, readAssetThumbs, resolveFolderHandle } from './library/thumbFs';
@@ -125,6 +127,15 @@ export default function App() {
     }
     return 'spine';
   });
+  // Boot screen (spec 2): skipped for links that already say where to go (?tab=, ?testRoot=, ?noboot).
+  const [boot, setBoot] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const q = new URLSearchParams(window.location.search);
+    return !q.has('tab') && !q.has('testRoot') && !q.has('noboot');
+  });
+  const [startupDone, setStartupDone] = useState(false);
+  const [libraryCount, setLibraryCount] = useState(0);
+  const [librarySetupReq, setLibrarySetupReq] = useState(0);
   const [bundles, setBundles] = useState<SpineBundleFiles[]>([]);
   const [workspaceTree, setWorkspaceTree] = useState<WorkspaceFolderNode>(() =>
     createEmptyWorkspaceTree()
@@ -574,6 +585,13 @@ export default function App() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      try {
+        await autoLoad();
+      } finally {
+        if (!cancelled) setStartupDone(true);
+      }
+    })();
+    async function autoLoad() {
       const [recentList, record] = await Promise.all([
         listSpineRecentFolders(),
         loadDefaultFolderRecord(),
@@ -628,7 +646,7 @@ export default function App() {
       if (effectiveHandle && !cancelled) {
         setDefaultFolderNeedsSync(true);
       }
-    })();
+    }
     return () => {
       cancelled = true;
     };
@@ -1440,6 +1458,32 @@ export default function App() {
   return (
     <div className="h-screen w-screen flex flex-col bg-[var(--c-0b0d11)] text-[var(--c-f1f5f9)] overflow-hidden select-none">
       {/* Top Bar (3-zone contract: Wordmark — 2 App Switching Tabs — Primary Action) */}
+      {mainApp === 'spine' && !boot && <ImportBar status={folderScanStatus} name={currentRootName} />}
+      {boot && (
+        <BootScreen
+          dataReady={startupDone}
+          dataLabel={
+            startupDone
+              ? [currentRootName && `${currentRootName} · ${bundles.length.toLocaleString()} skeletons`, `${libraryCount.toLocaleString()} FX in the Library`].filter(Boolean).join(' · ')
+              : 'default folder, tags, thumbnails'
+          }
+          libraryCount={libraryCount}
+          previewLast={currentRootName ? `${currentRootName} · ${bundles.length.toLocaleString()} skeletons${activeBundle ? ` · ${activeBundle.skeletonFileName} selected` : ''}` : 'Nothing was open last time'}
+          libraryLast={libraryCount > 0 ? `${libraryCount.toLocaleString()} FX · as you left it` : 'No library set up yet'}
+          onChoose={(ws: Workspace, mode) => {
+            if (ws === 'spine' && mode === 'new') {
+              setBundles([]);
+              setWorkspaceTree(createEmptyWorkspaceTree());
+              setActiveBundleId('');
+              setCurrentRootName('');
+              setCurrentRootHandle(null);
+            }
+            if (ws === 'library' && mode === 'new') setLibrarySetupReq((n) => n + 1);
+            setMainApp(ws);
+            setBoot(false);
+          }}
+        />
+      )}
       <header className="fx2-hd fx2">
         <a
           href="#top"
@@ -1698,12 +1742,6 @@ export default function App() {
             )}
           </div>
 
-          {folderScanStatus && (
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--c-f97316)]/15 border border-[var(--c-f97316)]/30 text-[11px] font-mono text-[var(--c-fed7aa)] whitespace-nowrap shrink-0">
-              <Loader2 className="w-3 h-3 animate-spin text-[var(--c-fb923c)]" />
-              <span>{folderScanStatus}</span>
-            </div>
-          )}
 
           {defaultFolder ? (
             <div className="flex items-center overflow-hidden shrink-0" style={{ borderRadius: 999, background: 'var(--d-blue50)', border: '1px solid var(--d-blue)', height: 32 }}>
@@ -1972,59 +2010,29 @@ export default function App() {
         )}
 
         {!activeBundle && (
-          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[var(--c-0b0d11)]">
-            <div className="max-w-md w-full border border-dashed border-[rgba(var(--ov),0.15)] rounded-2xl bg-[var(--c-11141b)]/70 px-8 py-12 space-y-5">
-              <div className="w-12 h-12 rounded-xl bg-[var(--c-f97316)]/15 border border-[var(--c-f97316)]/30 flex items-center justify-center mx-auto">
-                <FolderOpen className="w-6 h-6 text-[var(--c-fb923c)]" />
+          <div className="fx2 fx2-empty">
+            <div className="fx2-empty-card">
+              <div className="fx2-empty-ic">
+                <FolderOpen />
               </div>
-              <div className="space-y-2">
-                <h2 className="text-lg font-semibold text-[var(--ink-hi)]">
-                  Open a Spine 2D Folder or File
-                </h2>
-                <p className="text-xs text-[var(--c-94a3b8)] leading-relaxed">
-                  Select a root project folder, set a Default Folder for automatic loading on startup, or open .zip / individual Spine files.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                {defaultFolder ? (
-                  <button
-                    type="button"
-                    onClick={() => void handleReloadDefaultFolder()}
-                    className="flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[var(--c-f59e0b)] hover:bg-[var(--c-fbbf24)] text-[var(--c-020617)] rounded-lg transition-colors"
-                  >
-                    <Pin className="w-4 h-4" />
-                    Load Default: {defaultFolder.folderName}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => void handleChooseDefaultFolder()}
-                    className="flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[var(--c-f59e0b)]/20 hover:bg-[var(--c-f59e0b)]/30 text-[var(--c-fde68a)] border border-[var(--c-f59e0b)]/40 rounded-lg transition-colors"
-                  >
-                    <Pin className="w-4 h-4 text-[var(--c-fbbf24)]" />
-                    Set Default Folder
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => void handleOpenRootFolder()}
-                  className="flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[var(--c-f97316)] hover:bg-[var(--c-fb923c)] text-white rounded-lg transition-colors"
-                >
-                  <FolderOpen className="w-4 h-4" />
-                  Open Root Folder
+              <h2>Open VFX to preview</h2>
+              <p>Open a folder, or pick JSON, PNG sequence and image files. Every file inside a folder is listed, and shows up as it loads.</p>
+              <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+                <button type="button" className="fx2-btn primary" style={{ height: 40, padding: '0 18px' }} onClick={() => void handleOpenRootFolder()}>
+                  <FolderOpen />
+                  Open Folder…
                 </button>
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[var(--c-171b24)] hover:bg-[rgba(var(--ov),0.1)] text-[var(--c-f1f5f9)] border border-[rgba(var(--ov),0.1)] rounded-lg transition-colors"
-                >
-                  <Upload className="w-4 h-4 text-[var(--c-fb923c)]" />
-                  Open Files / ZIP
+                <button type="button" className="fx2-btn" style={{ height: 40, padding: '0 18px' }} onClick={() => fileInputRef.current?.click()}>
+                  <Upload />
+                  Open Files…
                 </button>
               </div>
-              <p className="text-[11px] text-[var(--c-64748b)]">
-                Or drag and drop a folder or Spine bundle anywhere in the window
-              </p>
+              {defaultFolder && (
+                <button type="button" className="fx2-link" style={{ marginTop: 14 }} onClick={() => void handleReloadDefaultFolder()}>
+                  Load default folder: {defaultFolder.folderName}
+                </button>
+              )}
+              <small>or drag files and folders here</small>
             </div>
           </div>
         )}
@@ -2856,7 +2864,13 @@ export default function App() {
             : 'hidden'
         }
       >
-        <AnimationLibraryApp isActive={mainApp === 'library'} headerSlot={headerSlot} onOpenJsonPreview={() => setMainApp('spine')} />
+        <AnimationLibraryApp
+          isActive={mainApp === 'library' && !boot}
+          headerSlot={headerSlot}
+          onOpenJsonPreview={() => setMainApp('spine')}
+          setupRequest={librarySetupReq}
+          onSummary={setLibraryCount}
+        />
       </div>
 
       {/* Global Drag & Drop Overlay (SpineStage Tab) */}
