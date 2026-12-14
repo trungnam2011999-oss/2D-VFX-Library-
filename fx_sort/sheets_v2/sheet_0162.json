@@ -1,0 +1,28 @@
+{
+ "cells": {
+  "1": "a61dff49-2cb9-4156-a83a-595109dbd600::default::skill1",
+  "2": "de49bca0-0bf4-40c8-98c8-d4a29a919161::default::skill1",
+  "3": "2286b0fc-2eca-4e27-9bbc-8ca4e58d0669::default::skill1",
+  "4": "97862e14-1623-4c03-aaad-96277c030b56::default::skill1",
+  "5": "620b6b8a-0e13-491c-8416-7f723a38797f::default::skill1",
+  "6": "620b6b8a-0e13-491c-8416-7f723a38797f::default::skill2",
+  "7": "6f4885b6-c109-46ba-933a-9a6c56d3b38f::default::skill2_1",
+  "8": "6f4885b6-c109-46ba-933a-9a6c56d3b38f::default::skill2_2",
+  "9": "620b6b8a-0e13-491c-8416-7f723a38797f::default::style",
+  "10": "620b6b8a-0e13-491c-8416-7f723a38797f::default::win",
+  "11": "5d237f1c-df3d-446b-8a74-1ff10c053280::default::appear",
+  "12": "5d237f1c-df3d-446b-8a74-1ff10c053280::default::dead",
+  "13": "2e5683cf-13a4-413e-9183-b2dbf012891e::default::hit01",
+  "14": "5ae0d0d0-6490-4345-92b1-2512f44e27b1::default::hit02",
+  "15": "05629928-5f6f-4a44-89d7-4c28ca36f8e1::default::hit02",
+  "16": "5d237f1c-df3d-446b-8a74-1ff10c053280::default::hit1",
+  "17": "5d237f1c-df3d-446b-8a74-1ff10c053280::default::hit2",
+  "18": "5d237f1c-df3d-446b-8a74-1ff10c053280::default::hit3",
+  "19": "5d237f1c-df3d-446b-8a74-1ff10c053280::default::ready",
+  "20": "5d237f1c-df3d-446b-8a74-1ff10c053280::default::run",
+  "21": "161c1475-902d-40dc-ac36-e5702e892c4f::default::skill0",
+  "22": "5d237f1c-df3d-446b-8a74-1ff10c053280::default::skill0",
+  "23": "5d237f1c-df3d-446b-8a74-1ff10c053280::default::skill0_gong",
+  "24": "909346e7-51ed-4c9a-a563-608b8ac35edd::default::skill0_hit"
+ }
+}

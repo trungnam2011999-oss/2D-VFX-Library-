@@ -1,0 +1,28 @@
+{
+ "cells": {
+  "1": "4310049c-37b8-482b-9ac8-a53c0eac596c::default::skill1_lianjie",
+  "2": "bd616e38-6a2b-42fa-b056-2fb4c01b4303::default::bianshen_buff",
+  "3": "7341e118-027e-4793-a6bb-fcebf361f94e::default::ready",
+  "4": "d5c0541b-8cef-4697-8efe-0c04a85fdd86::default::skill4+",
+  "5": "1699914f-dffa-401b-ac1d-0724d755d667::default::2skill_bianshen2",
+  "6": "1699914f-dffa-401b-ac1d-0724d755d667::default::3skill1",
+  "7": "1699914f-dffa-401b-ac1d-0724d755d667::default::3skill3",
+  "8": "1699914f-dffa-401b-ac1d-0724d755d667::default::skill4+",
+  "9": "1699914f-dffa-401b-ac1d-0724d755d667::default::skill_bianshen1",
+  "10": "00879b39-fe22-4922-a133-8f545bc96ae6::default::skill2_buff",
+  "11": "8f605623-909b-4512-9f41-c1497d528668::default::skill3",
+  "12": "8f605623-909b-4512-9f41-c1497d528668::default::skill4",
+  "13": "5117ffb3-9520-4247-a67b-7b016746ce1b::default::3skill1_hit",
+  "14": "21d788a7-df01-4932-ace7-7ff7808487da::default::skill3",
+  "15": "21d788a7-df01-4932-ace7-7ff7808487da::default::skill4",
+  "16": "2ed822af-a879-45c4-8003-a323862fae8f::default::effect_zhuzi2",
+  "17": "944cf0a9-b46d-4cea-8eff-f11c7eab11bc::default::skill1",
+  "18": "944cf0a9-b46d-4cea-8eff-f11c7eab11bc::default::skill2",
+  "19": "944cf0a9-b46d-4cea-8eff-f11c7eab11bc::default::skill3",
+  "20": "f922aead-75a9-4cf8-8933-33cea9231383::default::skill1",
+  "21": "736663dd-edea-4612-ac4a-9ec10d500a2d::default::skill2",
+  "22": "54506da7-1833-4aff-8299-136c6530dc7f::default::skill1_buff",
+  "23": "b50be83b-5a08-43cb-96ae-7869b0ccfe3c::default::skill1",
+  "24": "69778bc7-46bf-46fd-abfb-965410bf6c48::default::skill0_fly"
+ }
+}

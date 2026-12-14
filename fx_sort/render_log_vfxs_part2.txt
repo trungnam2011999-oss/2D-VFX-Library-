@@ -1,0 +1,647 @@
+5591 skeleton folders under C:/Users/imglo/Downloads/VFXs
+[w0] 1675 skeleton folders to render
+[w1] 1676 skeleton folders to render
+[w2] 1674 skeleton folders to render
+[w1] 10/1676 folders, 10 animations in 29s, 2 errors
+[w2] 10/1674 folders, 10 animations in 35s, 1 errors
+[w0] 10/1675 folders, 10 animations in 37s, 1 errors
+[w1] 20/1676 folders, 11 animations in 37s, 0 errors
+[w2] 20/1674 folders, 10 animations in 39s, 0 errors
+[w0] 20/1675 folders, 10 animations in 37s, 0 errors
+[w1] 30/1676 folders, 10 animations in 41s, 0 errors
+[w2] 30/1674 folders, 10 animations in 39s, 0 errors
+[w0] 30/1675 folders, 10 animations in 43s, 0 errors
+[w1] 40/1676 folders, 10 animations in 34s, 1 errors
+[w2] 40/1674 folders, 10 animations in 37s, 0 errors
+[w0] 40/1675 folders, 10 animations in 43s, 0 errors
+[w1] 50/1676 folders, 10 animations in 31s, 1 errors
+[w2] 50/1674 folders, 10 animations in 35s, 0 errors
+[w0] 50/1675 folders, 10 animations in 35s, 0 errors
+[w1] 60/1676 folders, 10 animations in 37s, 0 errors
+[w2] 60/1674 folders, 10 animations in 41s, 0 errors
+[w0] 60/1675 folders, 10 animations in 35s, 0 errors
+[w2] 70/1674 folders, 16 animations in 57s, 1 errors
+[w1] 70/1676 folders, 21 animations in 92s, 0 errors
+[w0] 70/1675 folders, 20 animations in 84s, 0 errors
+[w2] 80/1674 folders, 13 animations in 51s, 0 errors
+[w1] 80/1676 folders, 15 animations in 53s, 0 errors
+[w0] 80/1675 folders, 10 animations in 41s, 0 errors
+[w2] 90/1674 folders, 19 animations in 65s, 0 errors
+[w1] 90/1676 folders, 20 animations in 65s, 0 errors
+[w2] 100/1674 folders, 10 animations in 32s, 0 errors
+[w0] 90/1675 folders, 23 animations in 84s, 0 errors
+[w1] 100/1676 folders, 13 animations in 44s, 0 errors
+[w2] 110/1674 folders, 10 animations in 34s, 0 errors
+[w0] 100/1675 folders, 11 animations in 37s, 0 errors
+[w2] 120/1674 folders, 10 animations in 38s, 0 errors
+[w1] 110/1676 folders, 11 animations in 42s, 0 errors
+[w0] 110/1675 folders, 11 animations in 40s, 0 errors
+[w1] 120/1676 folders, 10 animations in 37s, 0 errors
+[w2] 130/1674 folders, 16 animations in 49s, 0 errors
+[w0] 120/1675 folders, 10 animations in 36s, 0 errors
+[w1] 130/1676 folders, 11 animations in 46s, 0 errors
+[w2] 140/1674 folders, 11 animations in 38s, 0 errors
+[w0] 130/1675 folders, 20 animations in 61s, 0 errors
+[w2] 150/1674 folders, 11 animations in 45s, 0 errors
+[w1] 140/1676 folders, 11 animations in 50s, 0 errors
+[w0] 140/1675 folders, 10 animations in 42s, 0 errors
+[w1] 150/1676 folders, 10 animations in 40s, 0 errors
+[w0] 150/1675 folders, 11 animations in 38s, 0 errors
+[w2] 160/1674 folders, 17 animations in 63s, 0 errors
+[w0] 160/1675 folders, 10 animations in 38s, 0 errors
+[w2] 170/1674 folders, 12 animations in 40s, 0 errors
+[w1] 160/1676 folders, 12 animations in 63s, 0 errors
+[w0] 170/1675 folders, 10 animations in 36s, 0 errors
+[w1] 170/1676 folders, 12 animations in 49s, 0 errors
+[w2] 180/1674 folders, 12 animations in 53s, 0 errors
+[w0] 180/1675 folders, 10 animations in 38s, 0 errors
+[w1] 180/1676 folders, 10 animations in 36s, 0 errors
+[w0] 190/1675 folders, 10 animations in 43s, 0 errors
+[w2] 190/1674 folders, 11 animations in 71s, 0 errors
+[w1] 190/1676 folders, 10 animations in 44s, 0 errors
+[w0] 200/1675 folders, 13 animations in 50s, 0 errors
+[w2] 200/1674 folders, 12 animations in 40s, 1 errors
+[w1] 200/1676 folders, 11 animations in 43s, 0 errors
+[w2] 210/1674 folders, 11 animations in 43s, 1 errors
+[w0] 210/1675 folders, 11 animations in 47s, 0 errors
+[w1] 210/1676 folders, 10 animations in 40s, 0 errors
+[w2] 220/1674 folders, 11 animations in 42s, 0 errors
+[w0] 220/1675 folders, 11 animations in 44s, 0 errors
+[w1] 220/1676 folders, 10 animations in 44s, 0 errors
+[w0] 230/1675 folders, 12 animations in 38s, 0 errors
+[w2] 230/1674 folders, 13 animations in 47s, 0 errors
+[w1] 230/1676 folders, 12 animations in 43s, 0 errors
+[w0] 240/1675 folders, 10 animations in 34s, 1 errors
+[w2] 240/1674 folders, 10 animations in 38s, 0 errors
+[w1] 240/1676 folders, 10 animations in 40s, 0 errors
+[w0] 250/1675 folders, 21 animations in 63s, 0 errors
+[w2] 250/1674 folders, 19 animations in 56s, 0 errors
+[w1] 250/1676 folders, 19 animations in 61s, 0 errors
+[w2] 260/1674 folders, 11 animations in 42s, 0 errors
+[w0] 260/1675 folders, 13 animations in 51s, 0 errors
+[w1] 260/1676 folders, 12 animations in 42s, 0 errors
+[w2] 270/1674 folders, 12 animations in 48s, 0 errors
+[w0] 270/1675 folders, 13 animations in 46s, 0 errors
+[w1] 270/1676 folders, 15 animations in 55s, 0 errors
+[w2] 280/1674 folders, 11 animations in 43s, 0 errors
+[w0] 280/1675 folders, 10 animations in 39s, 0 errors
+[w1] 280/1676 folders, 11 animations in 52s, 1 errors
+[w0] 290/1675 folders, 10 animations in 34s, 0 errors
+[w2] 290/1674 folders, 10 animations in 38s, 0 errors
+[w1] 290/1676 folders, 11 animations in 38s, 0 errors
+[w0] 300/1675 folders, 10 animations in 38s, 0 errors
+[w2] 300/1674 folders, 10 animations in 39s, 0 errors
+[w1] 300/1676 folders, 11 animations in 44s, 0 errors
+[w0] 310/1675 folders, 11 animations in 40s, 0 errors
+[w2] 310/1674 folders, 15 animations in 61s, 0 errors
+[w1] 310/1676 folders, 10 animations in 41s, 0 errors
+[w0] 320/1675 folders, 14 animations in 57s, 0 errors
+[w2] 320/1674 folders, 11 animations in 46s, 0 errors
+[w1] 320/1676 folders, 12 animations in 45s, 0 errors
+[w0] 330/1675 folders, 10 animations in 38s, 0 errors
+[w2] 330/1674 folders, 12 animations in 43s, 0 errors
+[w1] 330/1676 folders, 11 animations in 42s, 0 errors
+[w0] 340/1675 folders, 10 animations in 34s, 0 errors
+[w2] 340/1674 folders, 12 animations in 46s, 0 errors
+[w0] 350/1675 folders, 11 animations in 40s, 0 errors
+[w1] 340/1676 folders, 11 animations in 50s, 0 errors
+[w2] 350/1674 folders, 11 animations in 45s, 0 errors
+[w0] 360/1675 folders, 10 animations in 43s, 0 errors
+[w1] 350/1676 folders, 11 animations in 38s, 0 errors
+[w2] 360/1674 folders, 12 animations in 47s, 0 errors
+[w1] 360/1676 folders, 14 animations in 52s, 0 errors
+[w0] 370/1675 folders, 12 animations in 54s, 0 errors
+[w2] 370/1674 folders, 11 animations in 51s, 0 errors
+[w0] 380/1675 folders, 12 animations in 42s, 0 errors
+[w1] 370/1676 folders, 13 animations in 63s, 0 errors
+[w0] 390/1675 folders, 11 animations in 44s, 0 errors
+[w1] 380/1676 folders, 11 animations in 38s, 0 errors
+[w2] 380/1674 folders, 21 animations in 67s, 0 errors
+[w0] 400/1675 folders, 11 animations in 42s, 0 errors
+[w1] 390/1676 folders, 12 animations in 57s, 0 errors
+[w2] 390/1674 folders, 13 animations in 55s, 0 errors
+[w0] 410/1675 folders, 10 animations in 53s, 0 errors
+[w2] 400/1674 folders, 13 animations in 48s, 0 errors
+[w0] 420/1675 folders, 10 animations in 40s, 0 errors
+[w1] 400/1676 folders, 24 animations in 71s, 0 errors
+[w2] 410/1674 folders, 11 animations in 58s, 0 errors
+[w0] 430/1675 folders, 10 animations in 45s, 0 errors
+[w1] 410/1676 folders, 14 animations in 73s, 0 errors
+[w0] 440/1675 folders, 12 animations in 45s, 0 errors
+[w2] 420/1674 folders, 11 animations in 51s, 0 errors
+[w1] 420/1676 folders, 11 animations in 38s, 0 errors
+[w0] 450/1675 folders, 10 animations in 43s, 0 errors
+[w2] 430/1674 folders, 11 animations in 44s, 0 errors
+[w1] 430/1676 folders, 12 animations in 42s, 0 errors
+[w2] 440/1674 folders, 11 animations in 40s, 0 errors
+[w0] 460/1675 folders, 11 animations in 47s, 0 errors
+[w1] 440/1676 folders, 12 animations in 48s, 0 errors
+[w2] 450/1674 folders, 10 animations in 42s, 0 errors
+[w1] 450/1676 folders, 10 animations in 34s, 0 errors
+[w0] 470/1675 folders, 21 animations in 78s, 0 errors
+[w2] 460/1674 folders, 11 animations in 40s, 0 errors
+[w1] 460/1676 folders, 11 animations in 37s, 0 errors
+[w0] 480/1675 folders, 6 animations in 35s, 0 errors
+[w2] 470/1674 folders, 11 animations in 38s, 1 errors
+[w1] 470/1676 folders, 11 animations in 36s, 0 errors
+[w2] 480/1674 folders, 5 animations in 27s, 0 errors
+[w0] batch failed: nothing queued
+[w1] 480/1676 folders, 7 animations in 37s, 0 errors
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] 590/1675 folders, 8 animations in 31s, 0 errors
+[w1] batch failed: nothing queued
+[w0] 600/1675 folders, 8 animations in 27s, 0 errors
+[w2] 590/1674 folders, 12 animations in 38s, 0 errors
+[w1] 590/1676 folders, 7 animations in 29s, 0 errors
+[w2] 600/1674 folders, 6 animations in 25s, 0 errors
+[w0] batch failed: nothing queued
+[w1] 600/1676 folders, 5 animations in 21s, 0 errors
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] 630/1675 folders, 3 animations in 19s, 0 errors
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] 640/1675 folders, 8 animations in 26s, 0 errors
+[w2] 630/1674 folders, 3 animations in 18s, 0 errors
+[w1] 630/1676 folders, 1 animations in 10s, 0 errors
+[w0] 650/1675 folders, 2 animations in 14s, 0 errors
+[w2] 640/1674 folders, 4 animations in 18s, 0 errors
+[w1] 640/1676 folders, 6 animations in 27s, 0 errors
+[w2] 650/1674 folders, 10 animations in 39s, 0 errors
+[w1] batch failed: nothing queued
+[w0] 660/1675 folders, 50 animations in 149s, 5 errors
+[w1] 660/1676 folders, 46 animations in 149s, 0 errors
+[w2] 660/1674 folders, 49 animations in 170s, 0 errors
+[w0] 670/1675 folders, 31 animations in 94s, 5 errors
+[w0] 680/1675 folders, 10 animations in 43s, 0 errors
+[w1] 670/1676 folders, 36 animations in 118s, 0 errors
+[w2] 670/1674 folders, 28 animations in 120s, 0 errors
+[w0] 690/1675 folders, 17 animations in 57s, 0 errors
+[w1] 680/1676 folders, 10 animations in 42s, 0 errors
+[w2] 680/1674 folders, 12 animations in 43s, 0 errors
+[w0] 700/1675 folders, 10 animations in 39s, 0 errors
+[w0] 710/1675 folders, 4 animations in 18s, 0 errors
+[w1] 690/1676 folders, 10 animations in 43s, 0 errors
+[w2] 690/1674 folders, 11 animations in 43s, 0 errors
+[w0] batch failed: nothing queued
+[w1] 700/1676 folders, 10 animations in 35s, 1 errors
+[w2] 700/1674 folders, 10 animations in 38s, 0 errors
+[w1] 710/1676 folders, 4 animations in 20s, 0 errors
+[w0] batch failed: nothing queued
+[w2] 710/1674 folders, 3 animations in 16s, 0 errors
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] 890/1675 folders, 20 animations in 118s, 0 errors
+[w1] 890/1676 folders, 15 animations in 80s, 0 errors
+[w0] 900/1675 folders, 14 animations in 44s, 0 errors
+[w2] 890/1674 folders, 17 animations in 89s, 0 errors
+[w1] 900/1676 folders, 20 animations in 66s, 0 errors
+[w0] 910/1675 folders, 16 animations in 50s, 0 errors
+[w2] 900/1674 folders, 14 animations in 50s, 0 errors
+[w1] 910/1676 folders, 13 animations in 46s, 0 errors
+[w2] 910/1674 folders, 16 animations in 54s, 0 errors
+[w0] 920/1675 folders, 29 animations in 102s, 0 errors
+[w1] 920/1676 folders, 29 animations in 91s, 0 errors
+[w2] 920/1674 folders, 34 animations in 109s, 0 errors
+[w0] 930/1675 folders, 35 animations in 121s, 0 errors
+[w1] 930/1676 folders, 46 animations in 142s, 0 errors
+[w2] 930/1674 folders, 43 animations in 142s, 0 errors
+[w0] 940/1675 folders, 35 animations in 115s, 0 errors
+[w1] 940/1676 folders, 22 animations in 82s, 0 errors
+[w2] 940/1674 folders, 25 animations in 90s, 0 errors
+[w0] 950/1675 folders, 30 animations in 103s, 0 errors
+[w1] 950/1676 folders, 31 animations in 112s, 0 errors
+[w2] 950/1674 folders, 28 animations in 99s, 0 errors
+[w0] 960/1675 folders, 24 animations in 99s, 0 errors
+[w1] 960/1676 folders, 22 animations in 76s, 0 errors
+[w2] 960/1674 folders, 23 animations in 110s, 0 errors
+[w1] 970/1676 folders, 40 animations in 75s, 20 errors
+[w0] 970/1675 folders, 40 animations in 99s, 15 errors
+[w1] batch failed: BrowserContext.close: Target page, context or browser has been closed
+Browser logs:
+
+<launching> C:\Users\imglo\AppData\Local\ms-playwright\chromium_headless_shell-1259\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\imglo\AppData\Local\Temp\playwright_chromiumdev_profile-Dyqv0m --remote-debugging-pipe --no-startup-window
+<launched> pid=1504
+[pid=1504][err] [1212/105046.162:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x50c0060e200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=1504][err] [1212/105046.177:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x50c037bd800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=1504][err] [1212/105046.184:INFO:CONSOLE:0] "[.WebGL-0x50c037bd800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: http://localhost:4173/?tab=spine&testRoot=VFX (0)
+[pid=1504][err] [1212/105046.185:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x50c037bd800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=1504][err] [1212/105046.188:INFO:CONSOLE:0] "[.WebGL-0x50c037bd800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: http://localhost:4173/?tab=spine&testRoot=VFX (0)
+[pid=1504][err] [1212/105046.188:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x50c037bd800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[pid=1504][err] [1212/105046.191:INFO:CONSOLE:0] "[.WebGL-0x50c037bd800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)", source: http://localhost:4173/?tab=spine&testRoot=VFX (0)
+[pid=1504][err] [1212/105046.219:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=1504][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=1504][err] [1212/105046.220:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=1504][err]     at Object.seek (http://localhost:4173/assets/index-CFBZyHDq.js:1248:454674)
+[pid=1504][err]     at kS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:17875)
+[pid=1504][err]     at async AS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:19235)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105046.220:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105208.174:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=1504][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=1504][err] [1212/105208.174:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=1504][err]     at Tx (http://localhost:4173/assets/index-CFBZyHDq.js:1248:453574)
+[pid=1504][err]     at async kS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:17474)
+[pid=1504][err]     at async AS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:19235)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105208.174:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105312.476:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=1504][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=1504][err] [1212/105312.476:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=1504][err]     at Object.seek (http://localhost:4173/assets/index-CFBZyHDq.js:1248:454674)
+[pid=1504][err]     at kS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:17875)
+[pid=1504][err]     at async AS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:19235)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105312.476:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105358.985:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=1504][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=1504][err] [1212/105358.985:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=1504][err]     at Tx (http://localhost:4173/assets/index-CFBZyHDq.js:1248:453574)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105358.985:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105531.292:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=1504][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=1504][err] [1212/105531.292:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=1504][err]     at Object.seek (http://localhost:4173/assets/index-CFBZyHDq.js:1248:454674)
+[pid=1504][err]     at kS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:17875)
+[pid=1504][err]     at async AS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:19235)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105531.292:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105752.604:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=1504][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=1504][err] [1212/105752.604:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=1504][err]     at Tx (http://localhost:4173/assets/index-CFBZyHDq.js:1248:453574)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105752.604:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105913.779:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=1504][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=1504][err] [1212/105913.779:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=1504][err]     at Tx (http://localhost:4173/assets/index-CFBZyHDq.js:1248:453574)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/105913.779:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/110105.846:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=1504][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=1504][err] [1212/110105.846:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=1504][err]     at Tx (http://localhost:4173/assets/index-CFBZyHDq.js:1248:453574)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/110105.846:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/110224.266:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=1504][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=1504][err] [1212/110224.266:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29883)
+[pid=1504][err]     at Tx (http://localhost:4173/assets/index-CFBZyHDq.js:1248:453574)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/110224.266:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=1504][err] [1212/110402.265:ERROR:net\server\http_connection.cc:44] Too large read data is pending: capacity=104857600, max_buffer_size=104857600, read=104857600
+[pid=1504][err] [1212/110402.265:ERROR:content\browser\devtools\devtools_pipe_handler.cc:324] Connection closed, not enough capacity
+[w0] batch failed: BrowserContext.close: Target page, context or browser has been closed
+Browser logs:
+
+<launching> C:\Users\imglo\AppData\Local\ms-playwright\chromium_headless_shell-1259\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\imglo\AppData\Local\Temp\playwright_chromiumdev_profile-OiXtcx --remote-debugging-pipe --no-startup-window
+<launched> pid=18152
+[pid=18152][err] [1212/104942.610:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x5f74036a8000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=18152][err] [1212/104942.625:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x5f74036a8000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=18152][err] [1212/104942.633:INFO:CONSOLE:0] "[.WebGL-0x5f74036a8000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: http://localhost:4173/?tab=spine&testRoot=VFX (0)
+[pid=18152][err] [1212/104942.639:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x5f74036a8000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=18152][err] [1212/104942.641:INFO:CONSOLE:0] "[.WebGL-0x5f74036a8000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: http://localhost:4173/?tab=spine&testRoot=VFX (0)
+[pid=18152][err] [1212/104942.656:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x5f74036a8000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[pid=18152][err] [1212/104942.658:INFO:CONSOLE:0] "[.WebGL-0x5f74036a8000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)", source: http://localhost:4173/?tab=spine&testRoot=VFX (0)
+[pid=18152][err] [1212/104942.672:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=18152][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=18152][err] [1212/104942.672:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=18152][err]     at Object.seek (http://localhost:4173/assets/index-CFBZyHDq.js:1248:454674)
+[pid=18152][err]     at kS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:17875)
+[pid=18152][err]     at async AS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:19235)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/104942.672:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105141.243:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=18152][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=18152][err] [1212/105141.243:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=18152][err]     at Tx (http://localhost:4173/assets/index-CFBZyHDq.js:1248:453574)
+[pid=18152][err]     at async kS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:17474)
+[pid=18152][err]     at async AS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:19235)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105141.243:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105225.118:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=18152][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=18152][err] [1212/105225.118:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=18152][err]     at Tx (http://localhost:4173/assets/index-CFBZyHDq.js:1248:453574)
+[pid=18152][err]     at async kS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:17474)
+[pid=18152][err]     at async AS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:19235)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105225.118:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105315.185:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=18152][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=18152][err] [1212/105315.185:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=18152][err]     at Tx (http://localhost:4173/assets/index-CFBZyHDq.js:1248:453574)
+[pid=18152][err]     at async kS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:17474)
+[pid=18152][err]     at async AS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:19235)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105315.185:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105458.110:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=18152][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=18152][err] [1212/105458.110:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=18152][err]     at Object.seek (http://localhost:4173/assets/index-CFBZyHDq.js:1248:454674)
+[pid=18152][err]     at kS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:17875)
+[pid=18152][err]     at async AS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:19235)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105458.110:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105607.804:INFO:CONSOLE:1252] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source: http://localhost:4173/assets/index-CFBZyHDq.js (1252)
+[pid=18152][err] [1212/105658.567:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=18152][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=18152][err] [1212/105658.567:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=18152][err]     at Object.seek (http://localhost:4173/assets/index-CFBZyHDq.js:1248:454674)
+[pid=18152][err]     at kS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:17875)
+[pid=18152][err]     at async AS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:19235)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105658.567:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105853.083:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=18152][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=18152][err] [1212/105853.083:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=18152][err]     at Object.seek (http://localhost:4173/assets/index-CFBZyHDq.js:1248:454674)
+[pid=18152][err]     at kS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:17875)
+[pid=18152][err]     at async AS (http://localhost:4173/assets/index-CFBZyHDq.js:1253:19235)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/105853.083:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/110036.092:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=18152][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=18152][err] [1212/110036.092:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29080)
+[pid=18152][err]     at Tx (http://localhost:4173/assets/index-CFBZyHDq.js:1248:453574)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/110036.092:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/110218.711:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=18152][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-CFBZyHDq.js (18)
+[pid=18152][err] [1212/110218.712:INFO:CONSOLE:19] "    at j4.update (http://localhost:4173/assets/index-CFBZyHDq.js:564:29883)
+[pid=18152][err]     at Tx (http://localhost:4173/assets/index-CFBZyHDq.js:1248:453574)", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/110218.712:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-CFBZyHDq.js (19)
+[pid=18152][err] [1212/110438.821:ERROR:net\server\http_connection.cc:44] Too large read data is pending: capacity=104857600, max_buffer_size=104857600, read=104857600
+[pid=18152][err] [1212/110438.822:ERROR:content\browser\devtools\devtools_pipe_handler.cc:324] Connection closed, not enough capacity
+[w1] 990/1676 folders, 23 animations in 127s, 0 errors
+[w2] 970/1674 folders, 54 animations in 168s, 20 errors
+[w1] batch failed: nothing queued
+[w0] 990/1675 folders, 25 animations in 141s, 0 errors
+[w1] 1010/1676 folders, 7 animations in 22s, 0 errors
+[w0] batch failed: nothing queued
+[w0] 1010/1675 folders, 7 animations in 26s, 0 errors
+[w1] 1020/1676 folders, 39 animations in 135s, 5 errors
+[w0] 1020/1675 folders, 36 animations in 110s, 0 errors
+[w2] 980/1674 folders, 65 animations in 294s, 0 errors
+[w2] 990/1674 folders, 10 animations in 55s, 0 errors
+[w2] batch failed: nothing queued
+[w2] 1010/1674 folders, 9 animations in 28s, 0 errors
+[w1] 1030/1676 folders, 85 animations in 314s, 0 errors
+[w0] 1030/1675 folders, 92 animations in 311s, 3 errors
+[w2] 1020/1674 folders, 42 animations in 135s, 0 errors
+[w0] 1040/1675 folders, 60 animations in 181s, 0 errors
+[w0] batch failed: nothing queued
+[w1] 1040/1676 folders, 85 animations in 248s, 0 errors
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] 1030/1674 folders, 84 animations in 260s, 0 errors
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] 1040/1674 folders, 69 animations in 202s, 0 errors
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] 1210/1675 folders, 12 animations in 66s, 0 errors
+[w2] batch failed: nothing queued
+[w0] 1220/1675 folders, 10 animations in 50s, 0 errors
+[w1] 1210/1676 folders, 14 animations in 75s, 0 errors
+[w2] batch failed: nothing queued
+[w0] 1230/1675 folders, 10 animations in 36s, 0 errors
+[w2] batch failed: nothing queued
+[w1] 1220/1676 folders, 10 animations in 41s, 0 errors
+[w2] batch failed: nothing queued
+[w1] 1230/1676 folders, 10 animations in 37s, 0 errors
+[w0] 1240/1675 folders, 10 animations in 44s, 0 errors
+[w2] batch failed: nothing queued
+[w0] 1250/1675 folders, 10 animations in 36s, 0 errors
+[w1] 1240/1676 folders, 9 animations in 40s, 0 errors
+[w0] 1260/1675 folders, 10 animations in 31s, 0 errors
+[w2] batch failed: nothing queued
+[w1] 1250/1676 folders, 10 animations in 37s, 0 errors
+[w0] 1270/1675 folders, 10 animations in 31s, 0 errors
+[w2] batch failed: nothing queued
+[w1] 1260/1676 folders, 10 animations in 29s, 0 errors
+[w0] 1280/1675 folders, 10 animations in 36s, 0 errors
+[w1] 1270/1676 folders, 10 animations in 31s, 0 errors
+[w0] 1290/1675 folders, 10 animations in 38s, 0 errors
+[w1] 1280/1676 folders, 10 animations in 38s, 0 errors
+[w2] 1210/1674 folders, 15 animations in 84s, 0 errors
+[w0] 1300/1675 folders, 10 animations in 34s, 0 errors
+[w1] 1290/1676 folders, 10 animations in 39s, 0 errors
+[w2] 1220/1674 folders, 10 animations in 51s, 0 errors
+[w1] 1300/1676 folders, 9 animations in 31s, 0 errors
+[w0] 1310/1675 folders, 10 animations in 41s, 0 errors
+[w2] 1230/1674 folders, 10 animations in 41s, 0 errors
+[w1] 1310/1676 folders, 10 animations in 42s, 0 errors
+[w0] 1320/1675 folders, 10 animations in 45s, 0 errors
+[w2] 1240/1674 folders, 10 animations in 41s, 0 errors
+[w1] 1320/1676 folders, 10 animations in 46s, 0 errors
+[w0] 1330/1675 folders, 10 animations in 44s, 0 errors
+[w2] 1250/1674 folders, 10 animations in 38s, 0 errors
+[w1] 1330/1676 folders, 10 animations in 49s, 0 errors
+[w0] 1340/1675 folders, 10 animations in 47s, 0 errors
+[w2] 1260/1674 folders, 10 animations in 33s, 0 errors
+[w2] 1270/1674 folders, 10 animations in 31s, 0 errors
+[w1] 1340/1676 folders, 10 animations in 46s, 0 errors
+[w0] 1350/1675 folders, 10 animations in 49s, 0 errors
+[w2] 1280/1674 folders, 10 animations in 35s, 0 errors
+[w1] 1350/1676 folders, 10 animations in 44s, 0 errors
+[w0] 1360/1675 folders, 10 animations in 42s, 0 errors
+[w2] 1290/1674 folders, 10 animations in 35s, 0 errors
+[w1] 1360/1676 folders, 10 animations in 37s, 0 errors
+[w0] 1370/1675 folders, 10 animations in 45s, 0 errors
+[w2] 1300/1674 folders, 9 animations in 32s, 0 errors
+[w0] 1380/1675 folders, 8 animations in 35s, 0 errors
+[w1] 1370/1676 folders, 10 animations in 47s, 0 errors
+[w2] 1310/1674 folders, 10 animations in 43s, 0 errors
+[w1] 1380/1676 folders, 9 animations in 36s, 0 errors
+[w0] 1390/1675 folders, 10 animations in 45s, 0 errors
+[w2] 1320/1674 folders, 10 animations in 41s, 0 errors
+[w1] 1390/1676 folders, 10 animations in 42s, 0 errors
+[w0] 1400/1675 folders, 11 animations in 51s, 0 errors
+[w2] 1330/1674 folders, 10 animations in 45s, 0 errors
+[w1] 1400/1676 folders, 10 animations in 43s, 0 errors
+[w2] 1340/1674 folders, 10 animations in 45s, 0 errors
+[w0] 1410/1675 folders, 11 animations in 50s, 0 errors
+[w1] 1410/1676 folders, 10 animations in 45s, 0 errors
+[w2] 1350/1674 folders, 10 animations in 49s, 0 errors
+[w1] 1420/1676 folders, 12 animations in 45s, 0 errors
+[w0] 1420/1675 folders, 15 animations in 71s, 0 errors
+[w2] 1360/1674 folders, 10 animations in 40s, 0 errors
+[w1] 1430/1676 folders, 14 animations in 49s, 0 errors
+[w0] 1430/1675 folders, 14 animations in 47s, 0 errors
+[w2] 1370/1674 folders, 10 animations in 45s, 0 errors
+[w2] 1380/1674 folders, 9 animations in 45s, 0 errors
+[w1] 1440/1676 folders, 18 animations in 67s, 0 errors
+[w0] 1440/1675 folders, 20 animations in 77s, 0 errors
+[w2] 1390/1674 folders, 10 animations in 49s, 0 errors
+[w0] 1450/1675 folders, 14 animations in 78s, 0 errors
+[w1] 1450/1676 folders, 16 animations in 92s, 0 errors
+[w2] 1400/1674 folders, 10 animations in 51s, 0 errors
+[w0] 1460/1675 folders, 10 animations in 41s, 0 errors
+[w1] 1460/1676 folders, 10 animations in 50s, 0 errors
+[w2] 1410/1674 folders, 11 animations in 56s, 0 errors
+[w0] 1470/1675 folders, 10 animations in 38s, 0 errors
+[w1] 1470/1676 folders, 10 animations in 40s, 0 errors
+[w2] 1420/1674 folders, 12 animations in 47s, 0 errors
+[w0] 1480/1675 folders, 9 animations in 32s, 0 errors
+[w1] 1480/1676 folders, 10 animations in 36s, 0 errors
+[w0] 1490/1675 folders, 10 animations in 35s, 0 errors
+[w2] 1430/1674 folders, 11 animations in 46s, 0 errors
+[w1] 1490/1676 folders, 10 animations in 39s, 0 errors
+[w0] 1500/1675 folders, 10 animations in 31s, 0 errors
+[w1] 1500/1676 folders, 10 animations in 33s, 0 errors
+[w0] 1510/1675 folders, 10 animations in 33s, 0 errors
+[w2] 1440/1674 folders, 16 animations in 66s, 0 errors
+[w1] 1510/1676 folders, 10 animations in 34s, 0 errors
+[w0] 1520/1675 folders, 10 animations in 41s, 0 errors
+[w1] 1520/1676 folders, 10 animations in 36s, 0 errors
+[w0] 1530/1675 folders, 10 animations in 37s, 0 errors
+[w2] 1450/1674 folders, 14 animations in 74s, 0 errors
+[w1] 1530/1676 folders, 10 animations in 35s, 0 errors
+[w0] 1540/1675 folders, 9 animations in 32s, 0 errors
+[w2] 1460/1674 folders, 10 animations in 40s, 0 errors
+[w1] 1540/1676 folders, 9 animations in 31s, 0 errors
+[w0] 1550/1675 folders, 10 animations in 44s, 0 errors
+[w2] 1470/1674 folders, 10 animations in 38s, 0 errors
+[w1] 1550/1676 folders, 10 animations in 44s, 0 errors
+[w2] 1480/1674 folders, 10 animations in 39s, 0 errors
+[w0] 1560/1675 folders, 10 animations in 45s, 0 errors
+[w1] 1560/1676 folders, 10 animations in 43s, 0 errors
+[w2] 1490/1674 folders, 10 animations in 36s, 0 errors
+[w0] 1570/1675 folders, 10 animations in 46s, 0 errors
+[w1] 1570/1676 folders, 10 animations in 45s, 0 errors
+[w2] 1500/1674 folders, 10 animations in 31s, 0 errors
+[w0] 1580/1675 folders, 10 animations in 47s, 0 errors
+[w2] 1510/1674 folders, 10 animations in 33s, 0 errors
+[w1] 1580/1676 folders, 10 animations in 47s, 0 errors
+[w2] 1520/1674 folders, 10 animations in 36s, 0 errors
+[w0] 1590/1675 folders, 10 animations in 43s, 0 errors
+[w1] 1590/1676 folders, 10 animations in 43s, 0 errors
+[w2] 1530/1674 folders, 10 animations in 35s, 0 errors
+[w0] 1600/1675 folders, 10 animations in 40s, 0 errors
+[w1] 1600/1676 folders, 10 animations in 42s, 0 errors
+[w2] 1540/1674 folders, 10 animations in 38s, 0 errors
+[w0] 1610/1675 folders, 9 animations in 40s, 0 errors
+[w1] 1610/1676 folders, 10 animations in 43s, 0 errors
+[w2] 1550/1674 folders, 10 animations in 46s, 0 errors
+[w0] 1620/1675 folders, 10 animations in 43s, 0 errors
+[w1] 1620/1676 folders, 9 animations in 46s, 0 errors
+[w2] 1560/1674 folders, 10 animations in 41s, 0 errors
+[w0] 1630/1675 folders, 10 animations in 40s, 0 errors
+[w1] 1630/1676 folders, 10 animations in 48s, 0 errors
+[w2] 1570/1674 folders, 10 animations in 46s, 0 errors
+[w0] 1640/1675 folders, 10 animations in 48s, 0 errors
+[w1] 1640/1676 folders, 10 animations in 44s, 0 errors
+[w2] 1580/1674 folders, 10 animations in 51s, 0 errors
+[w0] 1650/1675 folders, 12 animations in 45s, 0 errors
+[w1] 1650/1676 folders, 13 animations in 59s, 0 errors
+[w0] 1660/1675 folders, 10 animations in 40s, 0 errors
+[w2] 1590/1674 folders, 10 animations in 42s, 0 errors
+[w1] 1660/1676 folders, 10 animations in 43s, 0 errors
+[w2] 1600/1674 folders, 10 animations in 45s, 0 errors
+[w0] 1670/1675 folders, 20 animations in 63s, 0 errors
+[w2] 1610/1674 folders, 8 animations in 34s, 0 errors
+[w0] 1675/1675 folders, 3 animations in 19s, 0 errors
+[w1] 1670/1676 folders, 13 animations in 49s, 0 errors
+[w1] 1676/1676 folders, 8 animations in 33s, 0 errors
+[w2] 1620/1674 folders, 10 animations in 44s, 0 errors
+[w2] 1630/1674 folders, 10 animations in 43s, 0 errors
+[w2] 1640/1674 folders, 11 animations in 51s, 0 errors
+[w2] 1650/1674 folders, 16 animations in 74s, 0 errors
+[w2] 1660/1674 folders, 10 animations in 42s, 0 errors
+[w2] 1670/1674 folders, 20 animations in 59s, 0 errors
+[w2] 1674/1674 folders, 2 animations in 14s, 0 errors

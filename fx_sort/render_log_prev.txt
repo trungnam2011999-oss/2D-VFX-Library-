@@ -1,0 +1,24 @@
+2707 skeleton folders under C:/Users/imglo/Downloads/4000+ FX/4000+ FX
+[w0] 900 skeleton folders to render
+[w1] 902 skeleton folders to render
+[w2] 902 skeleton folders to render
+[w2] 40/902 folders, 72 animations in 233s, 0 errors
+[w1] 40/902 folders, 74 animations in 253s, 0 errors
+[w0] 40/900 folders, 79 animations in 257s, 0 errors
+[w0] 80/900 folders, 70 animations in 269s, 0 errors
+[w1] 80/902 folders, 71 animations in 276s, 0 errors
+[w2] 80/902 folders, 71 animations in 359s, 0 errors
+[w0] 120/900 folders, 68 animations in 326s, 0 errors
+[w2] 120/902 folders, 66 animations in 267s, 0 errors
+[w1] 120/902 folders, 75 animations in 351s, 0 errors
+[w0] 160/900 folders, 58 animations in 177s, 0 errors
+[w1] 160/902 folders, 60 animations in 180s, 0 errors
+[w2] 160/902 folders, 65 animations in 263s, 0 errors
+[w0] 200/900 folders, 56 animations in 183s, 0 errors
+[w1] 200/902 folders, 54 animations in 180s, 0 errors
+[w2] 200/902 folders, 57 animations in 191s, 0 errors
+[w0] 240/900 folders, 51 animations in 151s, 0 errors
+[w1] 240/902 folders, 54 animations in 156s, 0 errors
+[w2] 240/902 folders, 43 animations in 135s, 0 errors
+[w0] 280/900 folders, 48 animations in 134s, 0 errors
+[w1] 280/902 folders, 63 animations in 185s, 0 errors

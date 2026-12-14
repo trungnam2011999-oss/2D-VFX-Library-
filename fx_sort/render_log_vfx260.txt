@@ -1,0 +1,36 @@
+257 skeleton folders under C:/Users/imglo/Downloads/260+ VFX/260+ VFX
+[w0] 129 skeleton folders to render
+[w1] 128 skeleton folders to render
+[w1] 8/128 folders, 19 animations in 83s, 0 errors
+[w0] 8/129 folders, 42 animations in 123s, 0 errors
+[w1] 16/128 folders, 29 animations in 105s, 0 errors
+[w0] 16/129 folders, 21 animations in 69s, 0 errors
+[w0] 24/129 folders, 14 animations in 64s, 0 errors
+[w1] 24/128 folders, 28 animations in 99s, 0 errors
+[w0] 32/129 folders, 20 animations in 69s, 0 errors
+[w1] 32/128 folders, 29 animations in 97s, 0 errors
+[w0] 40/129 folders, 34 animations in 127s, 0 errors
+[w1] 40/128 folders, 38 animations in 133s, 0 errors
+[w0] 48/129 folders, 39 animations in 152s, 0 errors
+[w1] 48/128 folders, 36 animations in 130s, 0 errors
+[w0] 56/129 folders, 41 animations in 149s, 0 errors
+[w1] 56/128 folders, 38 animations in 124s, 0 errors
+[w0] 64/129 folders, 38 animations in 135s, 0 errors
+[w1] 64/128 folders, 51 animations in 156s, 0 errors
+[w0] 72/129 folders, 37 animations in 123s, 0 errors
+[w1] 72/128 folders, 24 animations in 91s, 0 errors
+[w0] 80/129 folders, 13 animations in 51s, 0 errors
+[w1] 80/128 folders, 11 animations in 48s, 0 errors
+[w1] 88/128 folders, 8 animations in 64s, 0 errors
+[w0] 88/129 folders, 13 animations in 83s, 0 errors
+[w1] 96/128 folders, 8 animations in 70s, 0 errors
+[w0] 96/129 folders, 9 animations in 60s, 0 errors
+[w1] 104/128 folders, 32 animations in 118s, 0 errors
+[w0] 104/129 folders, 45 animations in 136s, 0 errors
+[w1] 112/128 folders, 47 animations in 141s, 0 errors
+[w0] 112/129 folders, 40 animations in 141s, 0 errors
+[w1] 120/128 folders, 21 animations in 67s, 0 errors
+[w0] 120/129 folders, 31 animations in 103s, 0 errors
+[w1] 128/128 folders, 21 animations in 84s, 0 errors
+[w0] 128/129 folders, 15 animations in 49s, 0 errors
+[w0] 129/129 folders, 2 animations in 12s, 0 errors

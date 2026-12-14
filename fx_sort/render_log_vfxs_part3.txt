@@ -1,0 +1,294 @@
+5591 skeleton folders under C:/Users/imglo/Downloads/VFXs
+[w0] 543 skeleton folders to render
+[w1] 547 skeleton folders to render
+[w2] 537 skeleton folders to render
+[w1] 10/547 folders, 93 animations in 364s, 5 errors
+[w2] 10/537 folders, 96 animations in 369s, 5 errors
+[w0] 10/543 folders, 183 animations in 691s, 2 errors
+[w2] 20/537 folders, 205 animations in 734s, 0 errors
+[w1] 20/547 folders, 216 animations in 810s, 0 errors
+[w0] 20/543 folders, 270 animations in 1050s, 0 errors
+[w2] 30/537 folders, 217 animations in 759s, 0 errors
+[w1] 30/547 folders, 271 animations in 940s, 0 errors
+[w0] 30/543 folders, 231 animations in 795s, 0 errors
+[w2] 40/537 folders, 200 animations in 712s, 0 errors
+[w1] 40/547 folders, 174 animations in 593s, 0 errors
+[w2] 50/537 folders, 177 animations in 626s, 0 errors
+[w0] 40/543 folders, 194 animations in 704s, 0 errors
+[w1] 50/547 folders, 203 animations in 704s, 0 errors
+[w2] 60/537 folders, 214 animations in 662s, 0 errors
+[w0] 50/543 folders, 188 animations in 652s, 0 errors
+[w1] 60/547 folders, 195 animations in 623s, 0 errors
+[w0] 60/543 folders, 209 animations in 697s, 0 errors
+[w2] 70/537 folders, 279 animations in 971s, 0 errors
+[w1] 70/547 folders, 243 animations in 867s, 0 errors
+[w0] 70/543 folders, 180 animations in 570s, 0 errors
+[w1] 80/547 folders, 202 animations in 678s, 0 errors
+[w2] 80/537 folders, 296 animations in 1052s, 0 errors
+[w0] 80/543 folders, 309 animations in 1106s, 0 errors
+[w1] 90/547 folders, 238 animations in 781s, 0 errors
+[w2] 90/537 folders, 174 animations in 552s, 0 errors
+[w0] 90/543 folders, 152 animations in 459s, 0 errors
+[w1] 100/547 folders, 174 animations in 546s, 0 errors
+[w2] 100/537 folders, 170 animations in 489s, 0 errors
+[w0] 100/543 folders, 156 animations in 467s, 0 errors
+[w1] 110/547 folders, 133 animations in 443s, 0 errors
+[w2] 110/537 folders, 147 animations in 477s, 0 errors
+[w1] 120/547 folders, 24 animations in 84s, 0 errors
+[w2] 120/537 folders, 12 animations in 45s, 0 errors
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] 110/543 folders, 108 animations in 377s, 0 errors
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w1] 170/547 folders, 12 animations in 38s, 1 errors
+[w0] batch failed: nothing queued
+[w2] 170/537 folders, 18 animations in 63s, 0 errors
+[w1] 180/547 folders, 11 animations in 55s, 0 errors
+[w0] batch failed: nothing queued
+[w2] 180/537 folders, 12 animations in 51s, 0 errors
+[w0] batch failed: nothing queued
+[w0] 160/543 folders, 11 animations in 10s, 10 errors
+[w1] 190/547 folders, 15 animations in 75s, 0 errors
+[w2] 190/537 folders, 10 animations in 53s, 0 errors
+[w0] 170/543 folders, 13 animations in 41s, 0 errors
+[w1] 200/547 folders, 13 animations in 55s, 0 errors
+[w0] 180/543 folders, 10 animations in 42s, 0 errors
+[w2] 200/537 folders, 12 animations in 47s, 0 errors
+[w1] 210/547 folders, 12 animations in 53s, 0 errors
+[w2] 210/537 folders, 14 animations in 57s, 0 errors
+[w0] 190/543 folders, 13 animations in 59s, 0 errors
+[w1] 220/547 folders, 12 animations in 36s, 0 errors
+[w0] 200/543 folders, 11 animations in 51s, 0 errors
+[w2] 220/537 folders, 17 animations in 75s, 0 errors
+[w1] 230/547 folders, 15 animations in 59s, 0 errors
+[w0] 210/543 folders, 13 animations in 55s, 0 errors
+[w2] 230/537 folders, 12 animations in 57s, 0 errors
+[w1] 240/547 folders, 12 animations in 53s, 0 errors
+[w0] 220/543 folders, 13 animations in 49s, 0 errors
+[w2] 240/537 folders, 11 animations in 51s, 0 errors
+[w1] 250/547 folders, 11 animations in 51s, 0 errors
+[w0] 230/543 folders, 10 animations in 40s, 0 errors
+[w2] 250/537 folders, 10 animations in 43s, 0 errors
+[w0] 240/543 folders, 10 animations in 45s, 0 errors
+[w1] 260/547 folders, 14 animations in 57s, 0 errors
+[w2] 260/537 folders, 11 animations in 45s, 0 errors
+[w0] 250/543 folders, 10 animations in 47s, 0 errors
+[w1] 270/547 folders, 15 animations in 51s, 0 errors
+[w2] 270/537 folders, 10 animations in 41s, 0 errors
+[w1] 280/547 folders, 10 animations in 45s, 0 errors
+[w0] 260/543 folders, 17 animations in 59s, 0 errors
+[w2] 280/537 folders, 13 animations in 50s, 0 errors
+[w1] 290/547 folders, 10 animations in 45s, 0 errors
+[w0] 270/543 folders, 10 animations in 46s, 0 errors
+[w2] 290/537 folders, 15 animations in 69s, 0 errors
+[w0] 280/543 folders, 13 animations in 53s, 0 errors
+[w1] 300/547 folders, 17 animations in 65s, 0 errors
+[w2] 300/537 folders, 14 animations in 63s, 0 errors
+[w1] 310/547 folders, 16 animations in 53s, 0 errors
+[w1] 320/547 folders, 10 animations in 42s, 0 errors
+[w2] 310/537 folders, 15 animations in 57s, 0 errors
+[w0] 290/543 folders, 25 animations in 127s, 0 errors
+[w2] 320/537 folders, 10 animations in 34s, 0 errors
+[w1] 330/547 folders, 11 animations in 38s, 0 errors
+[w2] 330/537 folders, 10 animations in 41s, 0 errors
+[w0] 300/543 folders, 19 animations in 79s, 0 errors
+[w2] 340/537 folders, 10 animations in 42s, 0 errors
+[w1] 340/547 folders, 21 animations in 81s, 0 errors
+[w0] 310/543 folders, 11 animations in 39s, 0 errors
+[w0] 320/543 folders, 11 animations in 45s, 0 errors
+[w1] 350/547 folders, 41 animations in 75s, 20 errors
+[w0] 330/543 folders, 11 animations in 42s, 0 errors
+[w0] 340/543 folders, 24 animations in 37s, 15 errors
+[w2] 350/537 folders, 62 animations in 149s, 20 errors
+[w0] batch failed: BrowserContext.close: Target page, context or browser has been closed
+Browser logs:
+
+<launching> C:\Users\imglo\AppData\Local\ms-playwright\chromium_headless_shell-1259\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\imglo\AppData\Local\Temp\playwright_chromiumdev_profile-EV4m0x --remote-debugging-pipe --no-startup-window
+<launched> pid=30556
+[pid=30556][err] [1212/160918.996:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/160918.996:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)
+[pid=30556][err]     at async AS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:17632)
+[pid=30556][err]     at async jS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:19393)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/160918.996:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/160919.010:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x9d403381200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=30556][err] [1212/160924.324:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x9d403384200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=30556][err] [1212/160924.344:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x9d403384200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[pid=30556][err] [1212/160924.346:ERROR:gpu\command_buffer\service\gl_utils.cc:488] [.WebGL-0x9d403384200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[pid=30556][err] [1212/160924.417:INFO:CONSOLE:0] "[.WebGL-0x9d403384200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: http://localhost:4173/?tab=spine&testRoot=VFX (0)
+[pid=30556][err] [1212/160924.417:INFO:CONSOLE:0] "[.WebGL-0x9d403384200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: http://localhost:4173/?tab=spine&testRoot=VFX (0)
+[pid=30556][err] [1212/160924.417:INFO:CONSOLE:0] "[.WebGL-0x9d403384200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)", source: http://localhost:4173/?tab=spine&testRoot=VFX (0)
+[pid=30556][err] [1212/160928.867:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/160928.867:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)
+[pid=30556][err]     at async AS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:17632)
+[pid=30556][err]     at async jS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:19393)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/160928.867:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161009.369:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161009.369:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161009.369:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161051.896:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161051.896:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)
+[pid=30556][err]     at async AS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:17632)
+[pid=30556][err]     at async jS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:19393)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161051.896:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161150.721:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161150.721:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)
+[pid=30556][err]     at async AS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:17632)
+[pid=30556][err]     at async jS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:19393)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161150.721:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161241.342:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161241.342:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Object.seek (http://localhost:4173/assets/index-_zNn3v3b.js:1248:454714)
+[pid=30556][err]     at AS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:18033)
+[pid=30556][err]     at async jS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:19393)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161241.342:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161336.423:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161336.423:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161336.423:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161424.917:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161424.917:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161424.917:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161505.383:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161505.383:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29883)
+[pid=30556][err]     at Object.seek (http://localhost:4173/assets/index-_zNn3v3b.js:1248:454714)
+[pid=30556][err]     at AS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:18033)
+[pid=30556][err]     at async jS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:19393)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161505.383:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161550.177:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161550.177:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Object.seek (http://localhost:4173/assets/index-_zNn3v3b.js:1248:454714)
+[pid=30556][err]     at AS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:18033)
+[pid=30556][err]     at async jS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:19393)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161550.177:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161636.629:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161636.629:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161636.629:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161735.578:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161735.578:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161735.578:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161821.956:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161821.956:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)
+[pid=30556][err]     at async AS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:17632)
+[pid=30556][err]     at async jS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:19393)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161821.957:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161915.040:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/161915.040:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/161915.040:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/162121.423:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/162121.423:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/162121.423:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/162240.399:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/162240.399:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/162240.399:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/162319.023:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/162319.023:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/162319.023:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/162403.677:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/162403.677:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/162403.677:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/162446.796:INFO:CONSOLE:18] "%cPixiJS Deprecation Warning: %c%s color:#614108;background:#fffbe6 font-weight:normal;color:#614108;background:#fffbe6 utils.rgb2hex is deprecated, use Color#toNumber instead
+[pid=30556][err] Deprecated since v7.2.0", source: http://localhost:4173/assets/index-_zNn3v3b.js (18)
+[pid=30556][err] [1212/162446.796:INFO:CONSOLE:19] "    at i2.update (http://localhost:4173/assets/index-_zNn3v3b.js:564:29080)
+[pid=30556][err]     at Tx (http://localhost:4173/assets/index-_zNn3v3b.js:1248:453614)
+[pid=30556][err]     at async AS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:17632)
+[pid=30556][err]     at async jS (http://localhost:4173/assets/index-_zNn3v3b.js:1253:19393)", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/162446.796:INFO:CONSOLE:19] "console.groupEnd", source: http://localhost:4173/assets/index-_zNn3v3b.js (19)
+[pid=30556][err] [1212/162551.951:ERROR:net\server\http_connection.cc:44] Too large read data is pending: capacity=104857600, max_buffer_size=104857600, read=104857600
+[pid=30556][err] [1212/162551.951:ERROR:content\browser\devtools\devtools_pipe_handler.cc:324] Connection closed, not enough capacity
+[w1] 360/547 folders, 71 animations in 283s, 0 errors
+[w2] 360/537 folders, 76 animations in 254s, 0 errors
+[w0] 360/543 folders, 76 animations in 296s, 0 errors
+[w2] 370/537 folders, 21 animations in 70s, 0 errors
+[w2] 380/537 folders, 11 animations in 40s, 0 errors
+[w2] 390/537 folders, 10 animations in 35s, 0 errors
+[w1] 370/547 folders, 50 animations in 203s, 0 errors
+[w2] 400/537 folders, 10 animations in 36s, 0 errors
+[w2] 410/537 folders, 10 animations in 32s, 0 errors
+[w0] 370/543 folders, 62 animations in 165s, 3 errors
+[w2] 420/537 folders, 15 animations in 53s, 0 errors
+[w0] 380/543 folders, 11 animations in 38s, 0 errors
+[w1] 380/547 folders, 43 animations in 132s, 0 errors
+[w0] 390/543 folders, 10 animations in 38s, 0 errors
+[w2] 430/537 folders, 14 animations in 48s, 0 errors
+[w1] 390/547 folders, 12 animations in 38s, 0 errors
+[w0] 400/543 folders, 12 animations in 39s, 0 errors
+[w1] 400/547 folders, 10 animations in 37s, 0 errors
+[w2] 440/537 folders, 16 animations in 63s, 0 errors
+[w0] 410/543 folders, 11 animations in 36s, 0 errors
+[w1] 410/547 folders, 12 animations in 36s, 0 errors
+[w0] 420/543 folders, 10 animations in 37s, 0 errors
+[w2] 450/537 folders, 16 animations in 53s, 0 errors
+[w1] 420/547 folders, 10 animations in 34s, 0 errors
+[w0] 430/543 folders, 12 animations in 40s, 0 errors
+[w1] 430/547 folders, 12 animations in 38s, 0 errors
+[w2] 460/537 folders, 14 animations in 46s, 0 errors
+[w0] 440/543 folders, 11 animations in 42s, 0 errors
+[w1] 440/547 folders, 10 animations in 32s, 0 errors
+[w1] 450/547 folders, 11 animations in 43s, 0 errors
+[w0] 450/543 folders, 17 animations in 53s, 0 errors
+[w2] 470/537 folders, 17 animations in 85s, 0 errors
+[w1] 460/547 folders, 10 animations in 32s, 0 errors
+[w0] 460/543 folders, 11 animations in 36s, 0 errors
+[w2] 480/537 folders, 10 animations in 38s, 0 errors
+[w1] 470/547 folders, 12 animations in 36s, 0 errors
+[w0] 470/543 folders, 10 animations in 38s, 0 errors
+[w2] 490/537 folders, 14 animations in 49s, 0 errors
+[w0] 480/543 folders, 15 animations in 53s, 0 errors
+[w2] 500/537 folders, 15 animations in 45s, 0 errors
+[w1] 480/547 folders, 17 animations in 91s, 0 errors
+[w0] 490/543 folders, 10 animations in 44s, 0 errors
+[w2] 510/537 folders, 13 animations in 41s, 0 errors
+[w1] 490/547 folders, 13 animations in 49s, 0 errors
+[w0] 500/543 folders, 10 animations in 32s, 0 errors
+[w1] 500/547 folders, 11 animations in 32s, 0 errors
+[w0] 510/543 folders, 10 animations in 32s, 0 errors
+[w2] 520/537 folders, 20 animations in 73s, 0 errors
+[w1] 510/547 folders, 10 animations in 37s, 0 errors
+[w0] 520/543 folders, 13 animations in 51s, 0 errors
+[w1] 520/547 folders, 15 animations in 50s, 0 errors
+[w2] 530/537 folders, 25 animations in 84s, 0 errors
+[w2] 537/537 folders, 2 animations in 13s, 0 errors
+[w0] 530/543 folders, 30 animations in 104s, 0 errors
+[w1] 530/547 folders, 25 animations in 81s, 0 errors
+[w0] 540/543 folders, 7 animations in 27s, 0 errors
+[w0] 543/543 folders, 2 animations in 14s, 0 errors
+[w1] 540/547 folders, 31 animations in 102s, 0 errors
+[w1] 547/547 folders, 1 animations in 11s, 0 errors

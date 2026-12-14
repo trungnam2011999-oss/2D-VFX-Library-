@@ -1,0 +1,20 @@
+5591 skeleton folders under C:/Users/imglo/Downloads/VFXs
+[w0] 543 skeleton folders to render
+[w1] 547 skeleton folders to render
+[w2] 537 skeleton folders to render
+[w2] 3/537 folders, 3 animations in 8s, 3 errors
+[w1] 3/547 folders, 3 animations in 8s, 3 errors
+[w0] 3/543 folders, 2 animations in 8s, 2 errors
+[w2] 6/537 folders, 2 animations in 8s, 2 errors
+[w1] 6/547 folders, 2 animations in 8s, 2 errors
+[w0] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued
+[w1] batch failed: nothing queued
+[w0] batch failed: nothing queued
+[w2] batch failed: nothing queued

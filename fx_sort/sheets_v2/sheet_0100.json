@@ -1,0 +1,28 @@
+{
+ "cells": {
+  "1": "081086eb-b0ac-4026-a5d6-55b6ecec79ef::default::animation",
+  "2": "60d540e6-67d0-4a15-a7ba-c90e4c942db9::default::animation",
+  "3": "84af9340-748d-4eba-aad1-3b30aafb3134::default::animation",
+  "4": "2d575316-e210-4af7-90c7-82e514206067::default::animation",
+  "5": "3d194ddc-f391-49ca-b890-eeafcf8cc5b6::default::animation",
+  "6": "9820c9ef-8cfb-4591-8f35-7d37e4c48745::default::animation",
+  "7": "bb264877-ef94-447e-9aa7-a2b3b0b2903d::default::animation",
+  "8": "f97299b1-88d3-48db-8049-cf6c06811b6d::default::skill1",
+  "9": "532f9f47-08dd-4af0-9fd6-13533af993f4::default::animation",
+  "10": "ac3293d2-86cd-45a3-a582-1d0f12d01dcc::default::animation",
+  "11": "a6e78016-ede1-4668-a95f-285fe3096c4a::default::animation",
+  "12": "cb0de77b-f650-494f-b724-0fc92c51ec70::default::animation",
+  "13": "f4e1693d-5037-4909-ad33-3bb48d531e65::default::Animation",
+  "14": "d44d4bb2-e2b1-4702-905e-df0025a74b85::default::Animation",
+  "15": "457e4b45-7f5b-4a2c-87f8-bfc2c06c272d::default::animation",
+  "16": "ba85f1f7-ad97-4a89-add9-8b71907ebcdd::default::animation",
+  "17": "fe31da91-5a0a-40ba-a7af-6f0ad443658f::default::animation",
+  "18": "4ead3499-ae43-42c1-a1c8-8d152974731d::default::animation",
+  "19": "5d43ee54-2b5d-43d2-83dd-7fdf452fd040::default::animation",
+  "20": "6dabcd43-e1dd-4d78-989a-b59de66ca7ca::default::animation",
+  "21": "a1f195c6-a762-474e-a92c-e836d8b1650f::default::animation",
+  "22": "895846e7-f795-4401-a609-900e2db5c5d5::default::animation",
+  "23": "38b41187-29b4-4024-aa67-122281d2ac9e::default::animation",
+  "24": "07b58040-5195-4811-9f00-66a41ed1ede3::default::animation"
+ }
+}

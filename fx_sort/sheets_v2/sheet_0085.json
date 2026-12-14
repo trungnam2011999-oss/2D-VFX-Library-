@@ -1,0 +1,28 @@
+{
+ "cells": {
+  "1": "22d7e8ac-9f01-49d0-b64b-2e3c1c8acfed::default::skill1",
+  "2": "bbb39880-1fe1-40a2-a24c-77befd1e7942::default::skill1",
+  "3": "26c205c0-bc3c-43ce-80f7-e7e011c10610::default::skill1",
+  "4": "3f2a2af7-6bd4-4aac-8942-f8c5996ec9b2::default::wujianban_skill4",
+  "5": "c8bd7954-f103-4ecb-a09c-09209929f84c::default::skill2_back",
+  "6": "5201a5cc-cf97-49a1-9672-0723e7f53044::default::bai_back",
+  "7": "5201a5cc-cf97-49a1-9672-0723e7f53044::default::bai_fore",
+  "8": "5201a5cc-cf97-49a1-9672-0723e7f53044::default::hei_back",
+  "9": "5201a5cc-cf97-49a1-9672-0723e7f53044::default::hei_fore",
+  "10": "5201a5cc-cf97-49a1-9672-0723e7f53044::default::yinyang_back",
+  "11": "5201a5cc-cf97-49a1-9672-0723e7f53044::default::yinyang_fore",
+  "12": "a4a10c9d-5aad-4035-ab59-074d287b9eee::default::skill2_fore_b",
+  "13": "a4a10c9d-5aad-4035-ab59-074d287b9eee::default::skill2_fore_c",
+  "14": "e421b2cf-aa8b-4dd5-a489-c4eefd388d8d::default::yang",
+  "15": "e421b2cf-aa8b-4dd5-a489-c4eefd388d8d::default::yin",
+  "16": "91f3596e-f0d4-4585-9492-6ded6b393095::default::skill0",
+  "17": "ae0c5e31-1067-4e06-bc92-a8db2685084b::default::skill1_fore",
+  "18": "881bea4b-cc0c-418d-aeaf-0022eacc9a93::default::skill2_fore",
+  "19": "a8d42eb2-a924-463d-a0ec-9d6e2f657d48::default::skill0_lizi_yang",
+  "20": "840d9018-6bfe-44d9-9c2c-d03b19c403e6::default::skill2_fore",
+  "21": "06a80be6-52be-4e03-a53d-96a005345a49::default::skill1_shifa_yang",
+  "22": "99025bc8-d69b-4b76-9d0e-1cf24bbf645d::default::skill1_shifa",
+  "23": "02b48b89-d3c5-4fba-9f25-00b05d3e59e5::default::skill1_shifa_yin",
+  "24": "9efa2cf0-4a16-40cd-b8ac-49c8ea003caa::default::skill1_back_yang"
+ }
+}

@@ -1,0 +1,63 @@
+/* ---------- prototype shell ---------- */
+html,body.proto-body{height:100%}
+body.proto-body{overflow:hidden;background:var(--page)}
+.pv{position:fixed;inset:0 var(--navw,272px) 0 0;overflow:hidden}
+.pscale{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform-origin:center;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(20,40,90,.25);background:var(--bg)}
+[data-theme=dark] .pscale{box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.screen{position:absolute;inset:0;display:none}
+.screen.on{display:block}
+.screen>.app{position:absolute;inset:0}
+.gal{position:absolute;inset:0;overflow:auto;padding:30px 36px;background:var(--bg)}
+.gal h2{font-size:24px;margin:0 0 6px}.gal .lead{margin:0 0 18px}
+.gal h3{margin:24px 0 12px}
+.bootfull{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(60% 70% at 50% 40%,var(--surface) 0%,var(--bg) 70%)}
+.bootfull .bar{width:240px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bootfull .bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:4px;animation:pfill 2.4s ease-in-out forwards}
+@keyframes pfill{to{width:100%}}
+.bootfull small{color:var(--ink2);font-size:14px}
+/* overlays live inside the 1440x900 frame so they scale with it */
+.ov{position:absolute;inset:0;z-index:30;background:rgba(10,16,30,.42);display:none;place-items:center;padding:40px}
+.ov.on{display:grid;animation:pfade .22s ease-out}
+.ov>div{display:none;max-height:820px;overflow:auto;border-radius:10px}
+.ov>div.on{display:block;animation:ppop .22s cubic-bezier(.2,.8,.2,1)}
+.ov .dlg{width:560px;max-width:none}
+.ov #packs{width:680px}
+.ov #rename{width:620px}
+.ov #queue{width:520px}
+.ov .appear{width:520px}
+@keyframes pfade{from{opacity:0}}
+@keyframes ppop{from{opacity:0;transform:scale(.96) translateY(6px)}}
+.tz{position:absolute;right:24px;bottom:24px;z-index:40;display:flex;flex-direction:column;gap:10px;width:380px;pointer-events:none}
+.tz .toast{animation:ptoast .26s ease-out;pointer-events:auto}
+@keyframes ptoast{from{opacity:0;transform:translateY(12px)}}
+/* clickable things get a hand cursor */
+.pscale :is(button,.btn,.card,.row,.ftree,.arow,.tchip,.seg span,.tabs span,.choice,.mode label,.ri,.fab,.itile,.gchip,.acts span,.dh>span:last-child,.chip){cursor:pointer}
+.pscale .row:hover:not(.on),.pscale .ftree:hover:not(.on),.pscale .arow:hover:not(.on){background:var(--soft)}
+.pscale .card:hover{border-color:var(--blue100)}
+/* navigator */
+.navp{position:fixed;top:0;right:0;bottom:0;width:var(--navw,272px);background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:50;font-size:14px}
+.navp header{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+.navp header b{font-weight:600;font-size:16px}.navp header small{display:block;color:var(--ink3);font-size:12px;font-weight:400}
+.navp .grp2{padding:10px 10px 4px;overflow:auto;flex:1}
+.navp h4{margin:12px 8px 6px;font-size:12px;font-weight:500;color:var(--ink3)}
+.navp button.it{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 10px;border:0;border-radius:7px;background:none;color:var(--ink2);font:inherit;text-align:left;cursor:pointer}
+.navp button.it:hover{background:var(--soft);color:var(--ink)}
+.navp button.it[aria-current=true]{background:var(--blue50);color:var(--blue);font-weight:500}
+.navp button.it svg{width:17px;height:17px;flex:none}
+.navp button:focus-visible,.pscale button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.navp .navft{border-top:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.navp .seg{margin:0}.navp .seg span{padding:8px 0;cursor:pointer}
+.navp .hint{font-size:12px;color:var(--ink3);line-height:1.45}
+.navtoggle{display:none}
+@media(max-width:820px){
+  .pv{inset:0 0 52px 0}
+  .navp{top:auto;left:0;width:auto;height:52px;flex-direction:row;align-items:center;border-left:0;border-top:1px solid var(--line)}
+  .navp header,.navp .navft .hint{display:none}
+  .navp .grp2{display:none}
+  .navp.open{height:min(78vh,620px);flex-direction:column;align-items:stretch}
+  .navp.open .grp2{display:block}
+  .navp .navft{flex-direction:row;align-items:center;border-top:0;flex:1}
+  .navp.open .ft{flex:none;border-top:1px solid var(--line)}
+  .navtoggle{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 14px Outfit;cursor:pointer;white-space:nowrap}
+  .navp .navft .seg{width:150px}
+}

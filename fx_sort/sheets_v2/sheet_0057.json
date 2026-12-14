@@ -1,0 +1,28 @@
+{
+ "cells": {
+  "1": "2b6eb87f-3793-43a6-a56c-20e27db6d0b0::default::loop",
+  "2": "f32f98a8-9c2e-4d46-97b9-066d77944da6::default::loop",
+  "3": "ed938627-bff5-41d3-972c-207b8c82c2df::default::loop",
+  "4": "9ebba3ed-25fc-467f-b1d2-eb897523fc21::default::loop",
+  "5": "7bccb75c-2119-4bcb-9715-19f0f93430de::default::in",
+  "6": "7bccb75c-2119-4bcb-9715-19f0f93430de::default::loop",
+  "7": "f740f2b5-c8ee-4805-9ae0-60ec50622544::default::in",
+  "8": "f740f2b5-c8ee-4805-9ae0-60ec50622544::default::loop",
+  "9": "fbd2393f-5c00-4299-b692-ca6952fcd504::default::loop",
+  "10": "458f4d9f-ced5-42fa-bba7-56547ddb61af::default::loop",
+  "11": "f6656490-1d8b-4c28-b0db-979f5ed6fef0::default::in",
+  "12": "5cf16042-e05c-4ced-acdf-202d980a5989::default::Play",
+  "13": "d50e7600-6840-4afa-9c93-b7ff997bf150::default::D_BUFF",
+  "14": "1b59ea75-4100-4dad-b23b-67ce7e9fe177::default::Play",
+  "15": "e1720dda-e9a0-4ff4-8d2c-63e9cbc77a91::default::hit",
+  "16": "9c11a958-643f-4d3d-967e-0bd25c90c813::default::hit",
+  "17": "ea53f8d5-1f1c-4248-bfd2-1483cc59a6e3::default::hit",
+  "18": "7d18b3dd-e899-41ad-b67d-b0dc4c448a75::default::hit",
+  "19": "687ecb2c-e3a5-48b4-9637-635cb2a97888::default::Play",
+  "20": "72c75bae-7194-4c1d-94eb-f51e393d4649::default::in",
+  "21": "72c75bae-7194-4c1d-94eb-f51e393d4649::default::in1",
+  "22": "72c75bae-7194-4c1d-94eb-f51e393d4649::default::loop",
+  "23": "0b5f89ea-93cf-43b9-b7b6-1bf85556f089::default::animation",
+  "24": "8311fdba-e00e-4bae-98a0-cdc1d44f2110::default::animation"
+ }
+}

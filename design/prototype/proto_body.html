@@ -1,0 +1,56 @@
+<div class="pv" id="pv">
+  <div class="pscale" id="pscale">
+    <div class="screen" data-s="boot"><div class="bootfull">
+      <svg class="mark anim" width="120" height="120"><use href="#mark"/></svg>
+      <div class="word" style="font-size:32px"><span>FX<em>Stack</em></span></div>
+      <div class="bar"><i></i></div>
+      <small>Opening your library · Pack_01 · <span class="mono">1,828</span> FX</small>
+    </div></div>
+    <div class="screen" data-s="library"><div class="app" id="lib-app"></div></div>
+    <div class="screen" data-s="json"><div class="app" id="json-app"></div></div>
+    <div class="screen" data-s="seq"><div class="app" id="seq-app"></div></div>
+    <div class="screen" data-s="split"><div class="app" id="split-app"></div></div>
+    <div class="screen" data-s="empty"><div class="app" id="empty-app" style="grid-template-rows:58px 1fr"><div id="empty-hd"></div><div style="display:grid;place-items:center;padding:40px"><div class="panel" style="padding:14px;width:620px"><div class="empty" id="empty"></div></div></div></div></div>
+    <div class="screen" data-s="icons"><div class="gal">
+      <h2>Bộ icon</h2><p class="lead">Nét 1.7 px, khung 24. Di chuột vào ô ở dưới để xem icon động.</p>
+      <div class="icons" id="iconset"></div>
+      <div class="ftypes" id="ftypes"></div>
+      <h3>Icon động</h3><div class="ani" id="anis"></div>
+      <h3>Logo động</h3><div class="frames" id="frames"></div>
+    </div></div>
+    <div class="screen" data-s="states"><div class="gal">
+      <h2>Thẻ thumbnail</h2><div class="states" id="states"></div>
+      <h3>Màn lỗi</h3><div class="grid3" id="errgrid"></div>
+      <h3>Thông báo nhỏ</h3><div class="grid3" id="toasts"></div>
+    </div></div>
+    <div class="screen" data-s="tabs"><div class="gal">
+      <h2>Edit: Optimize, Size, Export</h2><p class="lead">Bấm các tab ngay trong màn PNG sequence cũng mở được các bảng này.</p>
+      <div class="grid3" id="edit-tabs-grid"></div>
+    </div></div>
+    <div class="ov" id="ov">
+      <div class="panel dlg" data-d="import" id="dlg"></div>
+      <div class="panel dlg" data-d="addpack" id="addpack"></div>
+      <div class="panel dlg" data-d="packs" id="packs"></div>
+      <div class="panel" data-d="rename" id="rename" style="padding:20px"></div>
+      <div class="panel dlg" data-d="delete" id="delete"></div>
+      <div class="panel q" data-d="queue" id="queue"></div>
+      <div class="appear" data-d="appear" id="appear"></div>
+    </div>
+    <div class="tz" id="tz" aria-live="polite"></div>
+  </div>
+</div>
+
+<nav class="navp" id="navp" aria-label="Màn hình">
+  <header><svg width="30" height="30"><use href="#mark"/></svg><div><b>FX<span style="color:var(--blue2)">Stack</span></b><small>Prototype giao diện · không phải app thật</small></div></header>
+  <div class="grp2" id="navlist"></div>
+  <div class="navft">
+    <button type="button" class="navtoggle" id="navtoggle" aria-expanded="false">Màn hình ▴</button>
+    <div class="seg" role="group" aria-label="Giao diện"><span data-set="light">Sáng</span><span data-set="dark">Tối</span></div>
+    <p class="hint">Bấm thẳng vào nút, thẻ, tab trong cửa sổ để đi tiếp. Esc đóng hộp thoại.</p>
+  </div>
+</nav>
+
+<div hidden>
+  <div id="hero-app"></div><div id="swatches"></div><div id="dark-app"></div><div id="swatches-dark"></div>
+  <table id="motion-table"></table><div id="demo"></div><div id="split-collapsed"></div><div id="cards"></div>
+</div>

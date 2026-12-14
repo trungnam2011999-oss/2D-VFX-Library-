@@ -1,0 +1,28 @@
+{
+ "cells": {
+  "1": "91ca7d16-891f-4eb0-a4fc-b94c946629ba::default::effect",
+  "2": "91ca7d16-891f-4eb0-a4fc-b94c946629ba::default::state",
+  "3": "47a8770d-375b-4266-8d7c-6d4e86ec2f53::default::effect",
+  "4": "396abd4e-c7fe-4edb-9e1b-52979e06248f::default::effect",
+  "5": "5e662d6a-41cb-4fd3-be1f-bdefe7063cfb::default::effect",
+  "6": "707df7c6-70a1-43af-b43a-ae53f5b7c23b::default::effect",
+  "7": "e6ca3a09-0bee-4984-bf73-97b0882cfa64::default::effect",
+  "8": "e6ca3a09-0bee-4984-bf73-97b0882cfa64::default::effect_2",
+  "9": "21804c64-9baa-404f-90ae-661a5d716186::default::effect",
+  "10": "67cbc18e-90a8-4878-b670-4a4ce684a843::default::effect",
+  "11": "1f29737d-3597-455c-85bd-357a86c570dd::default::break",
+  "12": "1f29737d-3597-455c-85bd-357a86c570dd::default::effect",
+  "13": "ec566f37-477c-452a-91fe-5514eb402356::default::effect",
+  "14": "fb377938-60b3-4e0f-9148-e3049718de15::default::effect",
+  "15": "c952ed30-e7e4-4e06-b78c-c2490c69b5ce::default::effect",
+  "16": "1dc940f4-da5e-4370-b016-a25cd366d09c::default::effect",
+  "17": "1dc940f4-da5e-4370-b016-a25cd366d09c::default::open",
+  "18": "7d842cda-7c38-45bf-89ab-1ce583b3cdf2::default::effect",
+  "19": "f4b745c8-e201-42c9-9939-4e7fe005a18c::default::effect",
+  "20": "ad22b35c-690b-4ddb-811f-c46c694d6f35::default::effect",
+  "21": "696cc4b5-3b0d-4da6-9f6f-e1cd3997192e::default::break",
+  "22": "696cc4b5-3b0d-4da6-9f6f-e1cd3997192e::default::effect",
+  "23": "55130c36-43e5-47be-ad77-73fd9dc1968a::default::effect",
+  "24": "f982ed79-3150-46b3-b9b2-52c9c88f7229::default::effect"
+ }
+}

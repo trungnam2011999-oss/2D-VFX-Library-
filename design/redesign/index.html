@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FXStack – thiết kế lại</title>
+<meta name="claude:search" content="Bản thiết kế lại giao diện FXStack theo phong cách sáng, thoáng: bộ màu và chữ, logo, icon app, màn hình loading và logo động, bộ icon và icon động, màn thư viện VFX, trạng thái thẻ thumbnail, hộp thoại Import to Spine, hàng đợi render và màn trống. Giống một bảng trình bày UI kit kèm mockup màn hình.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#F2F5F9;--surface:#FFFFFF;--line:#E3E8EF;--line2:#EEF2F6;--soft:#F5F7FA;--hover:#EEF2F7;
+  --ink:#1B2230;--ink2:#5E6A7A;--ink3:#97A1AF;
+  --blue:#1557FF;--blue2:#4C7DFF;--blue50:#EAF0FF;--blue100:#D6E2FF;
+  --yellow:#FFC22E;--orange:#FF8A3D;--green:#2DB868;--red:#EF4A40;--stage:#121827;--stage2:#1B2335;
+  --r:6px;--shadow:0 18px 44px rgba(28,58,120,.10);--shadow-s:0 2px 6px rgba(28,58,120,.06);
+  --page:#D9E4F5;--lead:#3F4B5E;--sep:rgba(255,255,255,.55);--ill:#EAF0F8;--checkA:#E6EBF2;--checkB:#F6F8FB}
+[data-theme=dark]{color-scheme:dark;--page:#080B11;--lead:#A6B1C2;--sep:rgba(255,255,255,.06);--ill:#1D2534;
+  --bg:#0F141C;--surface:#161C26;--line:#262F3D;--line2:#1F2732;--soft:#1C2330;--hover:#232C3A;
+  --ink:#E6EBF3;--ink2:#9CA8BA;--ink3:#6D798C;--blue:#2E6AFF;--blue2:#6A94FF;--blue50:rgba(46,106,255,.16);--blue100:rgba(46,106,255,.42);
+  --stage:#0A0E15;--stage2:#141B28;--checkA:#191F2A;--checkB:#212835;
+  --shadow:0 18px 44px rgba(0,0,0,.5);--shadow-s:0 1px 3px rgba(0,0,0,.45)}
+[data-theme]{color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);transition:background .2s;color:var(--ink);font:15px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.1}
+h2{font-size:28px;margin-bottom:18px}
+h2+.lead{margin-top:-10px}h3{font-size:17px}
+p{margin:0}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{padding:40px 0 34px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.01em}
+.hero p{color:var(--lead);font-size:17px;margin-top:12px;max-width:56ch}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--surface);color:var(--ink2);font-size:13px;box-shadow:var(--shadow-s)}
+.pill b{color:var(--blue);font-weight:600}
+section{padding:38px 0}
+section+section{border-top:1px solid var(--sep)}
+.lead{color:var(--lead);margin:8px 0 22px;max-width:70ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cap{font-size:13px;color:var(--ink2);margin-top:10px}
+.tag-now{font-size:12px;font-weight:600;color:var(--blue);background:var(--blue50);padding:3px 9px;border-radius:999px;margin-left:10px;vertical-align:middle}
+@media(max-width:900px){.hero,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+
+/* tokens */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.sw div{border-radius:8px;border:1px solid var(--line);overflow:hidden;background:var(--surface);font-size:12px}
+.sw i{display:block;height:56px}
+.sw span{display:block;padding:7px 9px;color:var(--ink2)}
+.sw b{display:block;color:var(--ink);font-weight:500}
+.type div{display:flex;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.type small{width:110px;flex:none;color:var(--ink3);font-size:12px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.specs div{background:var(--surface);border:1px solid var(--line);padding:14px;font-size:13px;color:var(--ink2)}
+.specs b{display:block;color:var(--ink);font-weight:500;margin-bottom:6px}
+
+/* logo */
+.logo-stage{display:flex;align-items:center;justify-content:center;min-height:260px}
+.word{display:flex;align-items:center;gap:12px;font-weight:600;font-size:30px;letter-spacing:-.01em}
+.word em{font-style:normal;color:var(--blue)}
+.dark{background:var(--stage);border-color:var(--stage)}
+.dark .word{color:#fff}.dark .word em{color:#8FB0FF}
+.sizes{display:flex;align-items:flex-end;gap:22px;justify-content:center;padding:26px}
+.appicon{border-radius:22%;background:linear-gradient(145deg,#2A6BFF,#0E3FD1);display:grid;place-items:center;box-shadow:0 10px 24px rgba(21,87,255,.35)}
+
+/* loading */
+.window{background:var(--bg);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.titlebar{height:34px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 12px;gap:8px;font-size:12px;color:var(--ink2)}
+.titlebar .sp{flex:1}
+.titlebar i{width:10px;height:10px;border-radius:2px;border:1.5px solid var(--ink3)}
+.boot{height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(60% 70% at 50% 40%,var(--surface) 0%,var(--bg) 70%)}
+.boot .bar{width:220px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.boot .bar i{display:block;height:100%;width:62%;background:var(--blue);border-radius:4px;animation:fill 2.4s ease-in-out infinite}
+.boot small{color:var(--ink2);font-size:13px}
+@keyframes fill{0%{width:6%}70%{width:86%}100%{width:100%}}
+.frames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.frames figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 10px 10px;text-align:center;font-size:12px;color:var(--ink2)}
+.frames figcaption{margin-top:8px}
+
+/* logo mark animation */
+.mark .f1,.mark .f2,.mark .f3{transform-box:fill-box}
+.anim .f1{animation:slide 2.8s cubic-bezier(.2,.8,.2,1) infinite}
+.anim .f2{animation:slide 2.8s .12s cubic-bezier(.2,.8,.2,1) infinite}
+.anim .f3{animation:slide 2.8s .24s cubic-bezier(.2,.8,.2,1) infinite}
+.anim .spark{transform-box:fill-box;transform-origin:center;animation:pop 2.8s .5s cubic-bezier(.3,1.6,.5,1) infinite}
+.anim .dot{transform-box:fill-box;transform-origin:center;animation:blink 2.8s .8s ease-out infinite}
+@keyframes slide{0%{transform:translate(18px,-10px);opacity:0}22%,86%{transform:none;opacity:1}100%{transform:none;opacity:1}}
+@keyframes pop{0%,10%{transform:scale(0) rotate(-45deg)}30%{transform:scale(1.15) rotate(8deg)}40%,100%{transform:scale(1) rotate(0)}}
+@keyframes blink{0%,20%{transform:scale(0)}35%{transform:scale(1.4)}50%,100%{transform:scale(1)}}
+
+/* icons */
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.icons div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 6px 10px;text-align:center;font-size:11px;color:var(--ink2)}
+.icons svg{width:24px;height:24px;color:var(--ink);display:block;margin:0 auto 8px}
+.ftypes{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+.ft{width:76px;text-align:center;font-size:12px;color:var(--ink2)}
+.ani{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ani button{font:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 8px 12px;cursor:pointer;color:var(--ink2);font-size:12px;min-height:44px}
+.ani button:hover,.ani button:focus-visible{border-color:var(--blue2);color:var(--ink);outline:none}
+.ani svg{width:30px;height:30px;color:var(--blue);display:block;margin:0 auto 8px;overflow:visible}
+.ani svg *{transform-box:fill-box;transform-origin:center}
+.check .tick{stroke-dasharray:24}
+.render .ring{stroke-dasharray:57;transform:rotate(-90deg)}
+.lid .top{transform-origin:right bottom}
+.opened .flap{transform-origin:left bottom}
+.ani button:is(:hover,:focus-visible,.play).spin .rot{animation:spin 1s linear infinite}
+.ani button:is(:hover,:focus-visible,.play).drop .arrow{animation:drop 1.1s ease-in-out infinite}
+.ani button:is(:hover,:focus-visible,.play).lid .top{animation:lid 1s ease-in-out infinite}
+.ani button:is(:hover,:focus-visible,.play).twinkle .s1{animation:tw 1.2s ease-in-out infinite}
+.ani button:is(:hover,:focus-visible,.play).twinkle .s2{animation:tw 1.2s .4s ease-in-out infinite}
+.ani button:is(:hover,:focus-visible,.play).plus .rot{animation:quarter .6s cubic-bezier(.3,1.4,.5,1) infinite alternate}
+.ani button:is(:hover,:focus-visible,.play).render .ring{animation:ring 1.4s ease-in-out infinite}
+.ani button:is(:hover,:focus-visible,.play).opened .flap{animation:flap 1.2s ease-in-out infinite alternate}
+.ani button:is(:hover,:focus-visible,.play).sync .d1{animation:bob .9s ease-in-out infinite}
+.ani button:is(:hover,:focus-visible,.play).sync .d2{animation:bob .9s .15s ease-in-out infinite}
+.ani button:is(:hover,:focus-visible,.play).sync .d3{animation:bob .9s .3s ease-in-out infinite}
+.ani button:is(:hover,:focus-visible,.play).check .tick{animation:draw .9s ease-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drop{0%{transform:translateY(-6px);opacity:0}35%{opacity:1}70%{transform:translateY(1.5px)}100%{transform:none;opacity:1}}
+@keyframes lid{0%,100%{transform:none}50%{transform:rotate(18deg) translate(1px,-2px)}}
+@keyframes tw{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+@keyframes quarter{to{transform:rotate(90deg)}}
+@keyframes ring{0%{stroke-dashoffset:57}80%,100%{stroke-dashoffset:0}}
+.render .ring{stroke-dashoffset:14}
+@keyframes flap{to{transform:skewX(-14deg) scaleY(.82)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes draw{0%{stroke-dashoffset:24}60%,100%{stroke-dashoffset:0}}
+
+/* app mock */
+.scaler{position:relative;width:100%;overflow:hidden;border-radius:12px;box-shadow:var(--shadow)}
+.scaler>.app{position:absolute;left:0;top:0;transform-origin:0 0}
+.app{width:1440px;height:900px;background:var(--bg);display:grid;grid-template-rows:58px 1fr;font-size:13px;color:var(--ink)}
+.hd{background:var(--surface);border-bottom:1px solid var(--line);display:grid;grid-template-columns:260px 1fr auto;align-items:center;padding:0 22px;gap:24px}
+.hd .search{height:36px;width:440px;background:var(--soft);border-radius:6px;display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--ink3)}
+.kbd{font-size:11px;color:var(--ink2);border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:1px 6px}
+.hd .right{display:flex;align-items:center;gap:10px}
+.btn{white-space:nowrap;height:32px;padding:0 14px;border-radius:5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 13px Outfit;display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.icon{width:32px;padding:0;justify-content:center}
+.btn svg{width:16px;height:16px}
+.body{display:grid;grid-template-columns:260px minmax(0,1fr) 360px;min-height:0}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:16px 14px;display:flex;flex-direction:column;gap:4px}
+.seg{display:flex;background:var(--soft);border-radius:6px;padding:3px;gap:2px;margin-bottom:10px}
+.seg span{flex:1;text-align:center;white-space:nowrap;padding:6px 0;border-radius:4px;color:var(--ink2);font-weight:500}
+.seg .on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-s)}
+.row{display:flex;align-items:center;gap:9px;height:34px;padding:0 10px;border-radius:5px;color:var(--ink2)}
+.row.on{background:var(--hover);color:var(--ink);font-weight:500}
+.row .n{margin-left:auto;font-size:11px;min-width:22px;height:18px;padding:0 6px;border-radius:9px;background:var(--line2);color:var(--ink2);display:grid;place-items:center}
+.row.sub{padding-left:28px}
+.dotc{width:8px;height:8px;border-radius:50%;flex:none}
+.side h4{margin:14px 10px 4px;font-size:11px;font-weight:500;color:var(--ink3);text-transform:none}
+.side .foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.meter{height:4px;background:var(--line2);border-radius:4px;overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.main{display:flex;flex-direction:column;min-height:0}
+.crumbs{height:48px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 22px;background:var(--surface);color:var(--ink2)}
+.crumbs .sp{flex:1}
+.crumbs b{font-weight:500;color:var(--ink)}
+.content{padding:20px 22px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.sec{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
+.sec small{font-size:11px;color:var(--ink2);background:var(--line2);border-radius:9px;padding:1px 8px;font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px;transition:box-shadow .15s,border-color .15s,transform .15s}
+.card .tile{aspect-ratio:4/3;border-radius:4px;background:radial-gradient(70% 70% at 50% 45%,var(--stage2),var(--stage));overflow:hidden;position:relative;display:grid;place-items:center}
+.card video{width:100%;height:100%;object-fit:contain;display:block}
+.card .nm{font-weight:500;margin:8px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .mt{font-size:11px;color:var(--ink3);margin:1px 4px 4px;display:flex;gap:6px}
+.card.hov{box-shadow:var(--shadow);border-color:var(--blue100);transform:translateY(-2px)}
+.card.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue100)}
+.badge{position:absolute;left:6px;top:6px;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.92);color:#1B2230}
+.chk{position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:5px;background:var(--blue);display:grid;place-items:center}
+.over{position:absolute;inset:auto 6px 6px 6px;display:flex;gap:6px;justify-content:flex-end}
+.over span{width:28px;height:28px;border-radius:5px;background:rgba(255,255,255,.95);color:#1B2230;display:grid;place-items:center}
+.over svg{width:15px;height:15px}
+.prev{background:var(--surface);border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px}
+.prev .big{aspect-ratio:1/1;border-radius:8px;background:radial-gradient(70% 70% at 50% 45%,var(--stage2),var(--stage));overflow:hidden}
+.prev video{width:100%;height:100%;object-fit:contain}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 10px;font-size:12px}.kv span{color:var(--ink3)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:11px;color:var(--ink2)}
+.fab{position:absolute;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 8px 20px rgba(21,87,255,.4)}
+
+/* states */
+.states{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.states .card{font-size:13px}
+.states p{font-size:12px;color:var(--ink2);margin-top:8px;text-align:center}
+
+/* dialog */
+.dlg{width:100%;max-width:560px;margin:0 auto;font-size:13px}
+.dlg .dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.dlg .db{padding:18px 22px;display:flex;flex-direction:column;gap:14px}
+.dlg .df{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;background:var(--soft);border-radius:0 0 10px 10px}
+.field{background:var(--soft);border-radius:5px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.choice{flex:1;border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.choice.on{border-color:var(--blue);background:var(--blue50)}
+.choice b{font-weight:500;display:flex;align-items:center;gap:8px}
+.choice span{color:var(--ink2);font-size:12px}
+.radio{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink3);flex:none}
+.choice.on .radio{border:5px solid var(--blue)}
+.note{font-size:12px;color:var(--ink2);display:flex;gap:8px;align-items:flex-start}
+.ok{color:var(--green)}
+
+/* queue */
+.q{max-width:520px}
+.qh{padding:16px 18px 12px;display:flex;align-items:center;gap:10px}
+.qh b{font-size:17px;font-weight:500;flex:1}
+.qitem{margin:0 14px 10px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center}
+.qitem .th{width:40px;height:34px;border-radius:4px;background:var(--stage);overflow:hidden}
+.qitem .th video{width:100%;height:100%;object-fit:contain}
+.qitem small{color:var(--ink3);font-size:11px}
+.prog{height:3px;background:var(--line2);border-radius:3px;margin-top:6px;overflow:hidden}.prog i{display:block;height:100%;border-radius:3px}
+.circ{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+
+/* empty */
+.empty{border:1.5px dashed #C9D3E2;border-radius:8px;padding:40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ill{width:150px;height:150px;border-radius:50%;background:var(--ill);display:grid;place-items:center}
+.empty h3{font-weight:500;font-size:20px}
+.empty p{color:var(--ink2)}
+
+footer{padding:30px 0 50px;color:var(--lead);font-size:13px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* theme switch */
+.theme{position:fixed;top:14px;right:14px;z-index:20;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.theme button{font:500 13px Outfit;border:0;background:none;color:var(--ink2);padding:0 14px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:36px}
+.theme button svg{width:16px;height:16px}
+.theme button[aria-pressed=true]{background:var(--blue);color:#fff}
+.theme button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.i-moon{display:contents}.i-sun{display:none}[data-theme=dark] .i-sun{display:contents}[data-theme=dark] .i-moon{display:none}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.toc a{font-size:13px;color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:32px;display:inline-flex;align-items:center}
+.toc a:hover{border-color:var(--blue2)}
+.panel,.card,.btn,.side,.hd,.crumbs,.prev,.seg .on{transition:background-color .2s,border-color .2s,color .2s}
+
+/* shared bits for the new screens */
+.sp{flex:1}
+.col{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.colh{display:flex;align-items:center;gap:8px;padding:14px 16px 10px;font-weight:500;font-size:14px}
+.colh small{color:var(--ink3);font-weight:400;font-size:12px}
+.colh a{margin-left:auto;font-size:12px;color:var(--blue);font-weight:500}
+.cb{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--ink3);flex:none;display:grid;place-items:center}
+.cb.on{background:var(--blue);border-color:var(--blue)}
+.st{width:7px;height:7px;border-radius:50%;flex:none}
+.stagebox{position:relative;overflow:hidden;background:radial-gradient(60% 60% at 50% 45%,var(--stage2),var(--stage))}
+.stagebox.gridbg{background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/32px 32px,radial-gradient(60% 60% at 50% 45%,var(--stage2),var(--stage))}
+.checker{background:repeating-conic-gradient(var(--checkA) 0 25%,var(--checkB) 0 50%) 0 0/20px 20px}
+.stagebox video,.checker video{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:lighten}
+.checker.dk{--checkA:#161B25;--checkB:#1E2430}
+.float{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.swc{width:22px;height:22px;border-radius:5px;border:1px solid var(--line);flex:none}
+.swc.on{outline:2px solid var(--blue);outline-offset:1px}
+.mchip{font:500 11px 'JetBrains Mono',monospace;padding:3px 8px;border-radius:4px;background:var(--soft);border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.dchip{position:absolute;font-size:11px;font-weight:500;padding:3px 9px;border-radius:4px;background:rgba(10,14,21,.72);color:#E6EBF3}
+.sl{position:relative;height:4px;border-radius:4px;background:var(--line)}
+.sl i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--blue)}
+.sl b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2px solid var(--blue);box-shadow:var(--shadow-s)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs span{flex:1;text-align:center;padding:12px 0;color:var(--ink2);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs .on{color:var(--blue);border-color:var(--blue)}
+.grp{border-bottom:1px solid var(--line2);padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.grp h5{margin:0;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px}
+.lbl{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink2)}
+.val{font:500 11px 'JetBrains Mono',monospace;background:var(--soft);border:1px solid var(--line);padding:1px 7px;border-radius:4px;color:var(--ink)}
+.onp{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:rgba(45,184,104,.15);color:var(--green)}
+.yel{font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:#FFF1CC;color:#8A5A00}
+.typ{font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:rgba(45,184,104,.15);color:var(--green)}
+.seg.sm span{flex:none;padding:4px 10px;font-size:12px}
+.tg{width:30px;height:18px;border-radius:9px;background:var(--line);position:relative;flex:none}
+.tg::after{content:'';position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:var(--shadow-s)}
+.tg.on{background:var(--blue)}.tg.on::after{left:14px}
+.gchip{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:5px;border:1px solid var(--line);font-size:12px;font-weight:500;background:var(--surface)}
+.gchip i{width:20px;height:5px;border-radius:3px}
+.rail{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0}
+.ri{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;color:var(--ink2);position:relative}
+.ri svg{width:19px;height:19px}
+.ri.on{background:var(--blue50);color:var(--blue)}
+.ri .nb{position:absolute;right:-4px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:var(--blue);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px}
+.tchip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:500;white-space:nowrap}
+.tchip small{color:var(--ink3);font-weight:400}
+.tchip.on{border-color:var(--blue);background:var(--blue50)}
+.qrow{display:grid;grid-template-columns:44px 170px minmax(0,1fr) 140px 64px 16px;gap:14px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.qrow .th{width:44px;height:30px;border-radius:4px;background:var(--stage);overflow:hidden}
+.qrow .th video{width:100%;height:100%;object-fit:contain}
+.arow{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;margin:0 8px;border-radius:5px}
+.arow.on{background:var(--hover)}
+.arow .mono{font-size:11px;color:var(--ink3);margin-left:auto}
+.ftree{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:5px;color:var(--ink2)}
+.ftree.on{background:var(--hover);color:var(--ink);font-weight:500}
+.ftree .n{margin-left:auto;font-size:11px;color:var(--ink3)}
+.mini{width:20px;height:20px;border-radius:4px;background:var(--stage);overflow:hidden;flex:none}
+.mini video{width:100%;height:100%;object-fit:cover}
+.itile{border:1px solid var(--line);border-radius:6px;padding:5px;background:var(--surface);width:136px;flex:none;position:relative}
+.itile .ck{height:84px;border-radius:4px;overflow:hidden;position:relative}
+.itile b{display:block;font-weight:500;font-size:12px;margin:6px 3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.itile small{display:block;font:11px 'JetBrains Mono',monospace;color:var(--ink3);margin:0 3px 2px}
+.itile.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue100)}
+.sbadge{position:absolute;left:5px;top:5px;font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;background:var(--green);color:#fff}
+.mini-panel{display:flex;flex-direction:column;min-height:0;font-size:13px;overflow:hidden}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.stepper span{padding:5px 10px;color:var(--ink2)}.stepper b{padding:5px 12px;font-weight:500;border-inline:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:12px}
+.inp{height:34px;border:1px solid var(--line);border-radius:5px;background:var(--surface);display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px}
+.inp.focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue100)}
+.inp.err{border-color:var(--red);box-shadow:0 0 0 3px rgba(239,74,64,.18)}
+.cmp{display:grid;grid-template-columns:70px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:12px;color:var(--ink2)}
+.cmp .bar{height:6px;border-radius:3px;background:var(--line2);overflow:hidden}.cmp .bar i{display:block;height:100%;border-radius:3px}
+.prow{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:6px}
+.prow small{display:block;font:11px 'JetBrains Mono',monospace;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kind{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;letter-spacing:.03em}
+.kind.lib{background:var(--blue50);color:var(--blue)}.kind.imp{background:rgba(255,194,46,.18);color:#A06A00}
+[data-theme=dark] .kind.imp{color:#FFC93C}
+.acts{display:flex;gap:4px}.acts span{width:30px;height:30px;border-radius:5px;display:grid;place-items:center;color:var(--ink2)}.acts svg{width:16px;height:16px}
+.dropz{border:1.5px dashed var(--line);border-radius:8px;padding:18px;display:flex;align-items:center;gap:16px;background:var(--soft)}
+.mode{display:flex;flex-direction:column;gap:8px}
+.mode label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:6px}
+.mode label.on{border-color:var(--blue);background:var(--blue50)}
+.mode b{font-weight:500;display:block}.mode span{font-size:12px;color:var(--ink2)}
+.warnic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;flex:none}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+.estate{padding:30px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.estate h3{font-weight:500}
+.estate p{color:var(--ink2);font-size:13px;max-width:34ch}
+.log{font:11.5px/1.6 'JetBrains Mono',monospace;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-align:left;width:100%;color:var(--ink2)}
+.toast{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font-size:13px}
+.toast .ti{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.toast .ti svg{width:16px;height:16px}
+.toast small{display:block;color:var(--ink2);font-size:12px}
+.toast a{color:var(--blue);font-weight:500;white-space:nowrap}
+table.motion{width:100%;border-collapse:collapse;font-size:13px}
+.motion th,.motion td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line2);vertical-align:top}
+.motion th{font-weight:500;color:var(--ink2);font-size:12px}
+.motion td:first-child{font-weight:500}
+.motion .mono{font-size:12px}
+.tablewrap{overflow-x:auto}
+.demo{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.demo-dlg{width:300px;padding:16px;border-radius:10px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;transform:scale(.96) translateY(6px);transition:opacity .22s cubic-bezier(.2,.8,.2,1),transform .22s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.demo-dlg.open{opacity:1;transform:none}
+.demo-toast{opacity:0;transform:translateY(12px);transition:opacity .26s ease-out,transform .26s ease-out}
+.demo-toast.open{opacity:1;transform:none}
+.demo-card{width:150px}
+.demo-card:hover{box-shadow:var(--shadow);border-color:var(--blue100);transform:translateY(-2px)}
+.demo-card:active{transform:scale(.98)}
+.appear{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.themecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.themecards div{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;text-align:center}
+.themecards div.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue100)}
+.themecards i{display:block;height:54px;border-radius:5px;margin-bottom:6px;border:1px solid var(--line)}
+@media(max-width:900px){.themecards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <rect class="f1" x="22" y="6" width="34" height="34" rx="9" fill="#BCD0FF"/>
+      <rect class="f2" x="15" y="13" width="34" height="34" rx="9" fill="#6E98FF"/>
+      <rect class="f3" x="8" y="20" width="36" height="36" rx="10" fill="#1557FF"/>
+      <path class="spark" d="M26 27c1.1 4.6 2.6 6.1 7.2 7.2-4.6 1.1-6.1 2.6-7.2 7.2-1.1-4.6-2.6-6.1-7.2-7.2 4.6-1.1 6.1-2.6 7.2-7.2z" fill="#fff"/>
+      <circle class="dot" cx="51" cy="51" r="4.2" fill="#FF8A3D"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="theme" role="group" aria-label="Giao diện trang">
+  <button type="button" data-set="light" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>Sáng</button>
+  <button type="button" data-set="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg>Tối</button>
+</div>
+<header class="top">
+  <div class="wrap hero">
+    <div>
+      <span class="pill">Bản 2 · <b>đủ các màn + chế độ tối</b> · chưa sửa code</span>
+      <h1 style="margin-top:16px">FXStack, giao diện sáng và thoáng</h1>
+      <p>Theo phong cách ảnh tham khảo bạn gửi (3 ảnh shot CopyCase): nền xám xanh nhạt, mặt trắng, viền mảnh, bo góc nhỏ, xanh dương làm màu chính, thư mục vàng, minh họa nét mảnh trong vòng tròn nhạt. Logo và icon là thiết kế riêng cho FXStack. Ô thumbnail giữ nền tối vì hiệu ứng phát sáng chỉ đẹp trên nền tối. Bấm <b>Tối</b> ở góc trên phải để xem cả trang ở chế độ tối.</p>
+      <nav class="toc" aria-label="Các phần"><a href="#style">Phong cách</a><a href="#logo">Logo</a><a href="#loading">Loading</a><a href="#icons">Icon</a><a href="#library">Thư viện</a><a href="#cards">Thẻ</a><a href="#dialogs">Import</a><a href="#json">JSON Preview</a><a href="#seq">Seq Preview / Edit</a><a href="#edit-tabs">4 tab Edit</a><a href="#split">Split</a><a href="#more-dialogs">Hộp thoại</a><a href="#errors">Lỗi, thông báo</a><a href="#dark">Chế độ tối</a><a href="#motion">Chuyển động</a></nav>
+    </div>
+    <div class="panel" style="padding:18px">
+      <div class="scaler" data-w="1440" data-h="900" style="box-shadow:none;border:1px solid var(--line)"><div class="app" id="hero-app"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="style">
+  <h2>1 · Phong cách: màu, chữ, khoảng cách</h2>
+  <p class="lead">Bộ token dùng chung cho mọi màn. Font Outfit cho toàn bộ giao diện (đã có trong app), JetBrains Mono chỉ cho số liệu kỹ thuật.</p>
+  <div class="sw" id="swatches"></div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel type" style="padding:16px 20px">
+      <div><small>Tiêu đề màn · 22/600</small><span style="font-size:22px;font-weight:600">Animation Library</span></div>
+      <div><small>Tiêu đề khối · 17/500</small><span style="font-size:17px;font-weight:500">Melee &amp; Slash</span></div>
+      <div><small>Chữ chính · 13/400</small><span style="font-size:13px">lrsc45 · action · 1.1 s</span></div>
+      <div><small>Chữ phụ · 11/400</small><span style="font-size:11px;color:var(--ink3)">Spine 3.8.75 · 460 × 388</span></div>
+      <div><small>Số liệu · Mono 12</small><span class="mono" style="font-size:12px">1,828 FX · 2,337 tags</span></div>
+    </div>
+    <div class="specs">
+      <div><b>Bo góc</b>Thẻ 6 · nút 5 · ô nhập 5 · hộp thoại 10</div>
+      <div><b>Viền</b>1 px #E3E8EF, đường chia #EEF2F6</div>
+      <div><b>Bóng</b>Chỉ cho lớp nổi: 0 18 44 rgba(28,58,120,.10)</div>
+      <div><b>Khoảng cách</b>Bậc 4: 4 · 8 · 12 · 16 · 22 · 32</div>
+      <div><b>Thanh bên</b>260 px, nền trắng</div>
+      <div><b>Thanh trên</b>58 px, logo + tìm kiếm</div>
+      <div><b>Preview</b>360 px bên phải</div>
+      <div><b>Chuyển động</b>150 ms hover · 220 ms mở · ease-out</div>
+    </div>
+  </div>
+</section>
+
+<section id="logo">
+  <h2>2 · Logo và icon app</h2>
+  <p class="lead">Tên mới <b>FXStack</b>: một chồng hiệu ứng. Ba khung chồng lên nhau vừa là "stack", vừa là các frame của animation; ngôi sao trắng là hiệu ứng, chấm cam là tia lửa. Chữ "FX" màu đậm, "Stack" màu xanh.</p>
+  <div class="grid2">
+    <div class="panel logo-stage" data-theme="light" style="background:#fff;border-color:#E3E8EF;color:#1B2230"><div class="word"><svg width="56" height="56"><use href="#mark"/></svg><span>FX<em>Stack</em></span></div></div>
+    <div class="panel logo-stage dark"><div class="word"><svg width="56" height="56"><use href="#mark"/></svg><span>FX<em>Stack</em></span></div></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel sizes">
+      <div style="text-align:center"><div class="appicon" style="width:128px;height:128px"><svg width="86" height="86" viewBox="0 0 64 64"><rect x="22" y="6" width="34" height="34" rx="9" fill="#fff" opacity=".35"/><rect x="15" y="13" width="34" height="34" rx="9" fill="#fff" opacity=".6"/><rect x="8" y="20" width="36" height="36" rx="10" fill="#fff"/><path d="M26 27c1.1 4.6 2.6 6.1 7.2 7.2-4.6 1.1-6.1 2.6-7.2 7.2-1.1-4.6-2.6-6.1-7.2-7.2 4.6-1.1 6.1-2.6 7.2-7.2z" fill="#1557FF"/><circle cx="51" cy="51" r="4.2" fill="#FF8A3D"/></svg></div><p class="cap">Icon app 256</p></div>
+      <div style="text-align:center"><div class="appicon" style="width:64px;height:64px"><svg width="44" height="44" viewBox="0 0 64 64"><rect x="22" y="6" width="34" height="34" rx="9" fill="#fff" opacity=".35"/><rect x="15" y="13" width="34" height="34" rx="9" fill="#fff" opacity=".6"/><rect x="8" y="20" width="36" height="36" rx="10" fill="#fff"/><path d="M26 27c1.1 4.6 2.6 6.1 7.2 7.2-4.6 1.1-6.1 2.6-7.2 7.2-1.1-4.6-2.6-6.1-7.2-7.2 4.6-1.1 6.1-2.6 7.2-7.2z" fill="#1557FF"/><circle cx="51" cy="51" r="4.2" fill="#FF8A3D"/></svg></div><p class="cap">64</p></div>
+      <div style="text-align:center"><div class="appicon" style="width:32px;height:32px"><svg width="24" height="24" viewBox="0 0 64 64"><rect x="15" y="13" width="34" height="34" rx="9" fill="#fff" opacity=".6"/><rect x="8" y="20" width="36" height="36" rx="10" fill="#fff"/><path d="M26 27c1.1 4.6 2.6 6.1 7.2 7.2-4.6 1.1-6.1 2.6-7.2 7.2-1.1-4.6-2.6-6.1-7.2-7.2 4.6-1.1 6.1-2.6 7.2-7.2z" fill="#1557FF"/></svg></div><p class="cap">32</p></div>
+      <div style="text-align:center"><div class="appicon" style="width:16px;height:16px;border-radius:4px"><svg width="12" height="12" viewBox="0 0 64 64"><rect x="6" y="12" width="44" height="44" rx="12" fill="#fff"/><circle cx="52" cy="12" r="9" fill="#FF8A3D"/></svg></div><p class="cap">16</p></div>
+    </div>
+    <div class="panel sizes" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:26px 30px">
+      <div class="word" style="font-size:20px"><svg width="30" height="30"><use href="#mark"/></svg><span>FX<em>Stack</em></span></div>
+      <div class="word" style="font-size:15px"><svg width="22" height="22"><use href="#mark"/></svg><span>FX<em>Stack</em></span></div>
+      <p class="cap" style="margin:0">Ở 16 px chỉ còn khung trước + chấm cam để vẫn nhận ra. Icon .ico gồm 16, 24, 32, 48, 64, 128, 256.</p>
+    </div>
+  </div>
+</section>
+
+<section id="loading">
+  <h2>3 · Màn hình loading và logo động</h2>
+  <p class="lead">Ba khung lần lượt trượt vào như các frame, ngôi sao bật ra, chấm cam lóe lên, lặp lại trong lúc tải. Thanh tiến độ mảnh màu xanh, dòng chữ báo đang làm gì.</p>
+  <div class="window">
+    <div class="titlebar"><svg width="16" height="16"><use href="#mark"/></svg> FXStack <span class="sp"></span><i></i><i></i><i></i></div>
+    <div class="boot">
+      <svg class="mark anim" width="104" height="104"><use href="#mark"/></svg>
+      <div class="word" style="font-size:26px"><span>FX<em>Stack</em></span></div>
+      <div class="bar"><i></i></div>
+      <small>Đang mở thư viện · Pack_01 · <span class="mono">1,828</span> FX</small>
+    </div>
+  </div>
+  <div class="frames" style="margin-top:18px" id="frames"></div>
+  <p class="cap">Tổng 2,8 s mỗi vòng: khung sau 0 ms, khung giữa 120 ms, khung trước 240 ms (trượt 18 px từ góc trên phải, cubic-bezier .2 .8 .2 1), sao bật 500 ms (scale 0 → 1.15 → 1, xoay −45° → 0), chấm cam 800 ms. Tắt khi máy bật "giảm chuyển động".</p>
+</section>
+
+<section id="icons">
+  <h2>4 · Bộ icon và icon động</h2>
+  <p class="lead">Nét 1.7 px, đầu tròn, khung 24, cùng một màu chữ; màu chỉ dùng cho biểu tượng loại file và thư mục. Di chuột vào ô ở dưới (trên điện thoại: chạm) để xem icon động.</p>
+  <div class="icons" id="iconset"></div>
+  <div class="ftypes" id="ftypes"></div>
+  <h3 style="margin:26px 0 12px">Icon động (khi hover hoặc khi đang chạy)</h3>
+  <div class="ani" id="anis"></div>
+</section>
+
+<section id="library">
+  <h2>5 · Màn thư viện chính</h2>
+  <p class="lead">Bố cục giống ảnh tham khảo: thanh trên có logo và ô tìm kiếm "Ctrl+F", thanh bên trắng với cây thư mục vàng và tag có chấm màu, nội dung trên nền xám nhạt, khung preview bên phải, nút tròn "+" để thêm pack.</p>
+  <div class="scaler" data-w="1440" data-h="900"><div class="app" id="lib-app"></div></div>
+</section>
+
+<section id="cards">
+  <h2>6 · Thẻ thumbnail: các trạng thái</h2>
+  <div class="states" id="states"></div>
+</section>
+
+<section id="dialogs">
+  <h2>7 · Hộp thoại Import to Spine, hàng đợi render, màn trống</h2>
+  <div class="grid2">
+    <div class="panel dlg" id="dlg" style="align-self:start"></div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="panel q" id="queue"></div>
+      <div class="panel" style="padding:14px"><div class="empty" id="empty"></div></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="json">
+  <h2>8 · JSON Preview</h2>
+  <p class="lead">Ba cột như hiện tại: cây thư mục, skin và animation (tick để đưa vào hàng đợi), sân khấu tối. Thanh điều khiển nổi trên sân khấu, Render Queue ở đáy.</p>
+  <div class="scaler" data-w="1440" data-h="900"><div class="app" id="json-app"></div></div>
+</section>
+
+<section id="seq">
+  <h2>9 · Seq Preview và Edit</h2>
+  <p class="lead">Chọn một PNG sequence: thanh bên thu lại thành rail 64 px, preview 400 px ở giữa, bảng Edit 420 px bên phải. Nền ô xem là ô caro vì PNG có trong suốt.</p>
+  <div class="scaler" data-w="1440" data-h="900"><div class="app" id="seq-app"></div></div>
+</section>
+
+<section id="edit-tabs">
+  <h2>10 · Ba tab còn lại của Edit</h2>
+  <p class="lead">Optimize, Size, Export, cùng khung với tab Color ở trên. Chức năng giữ như app hiện tại, chỉ đổi giao diện.</p>
+  <div class="grid3" id="edit-tabs-grid"></div>
+</section>
+
+<section id="split">
+  <h2>11 · Split</h2>
+  <p class="lead">Mở một skeleton để xem và sửa ảnh: danh sách animation bên trái, sân khấu (có chọn màu nền), bảng Edit bên phải, thư mục ảnh ở đáy. Bấm Hide để thu dải ảnh lại (ảnh dưới).</p>
+  <div class="scaler" data-w="1440" data-h="900"><div class="app" id="split-app"></div></div>
+  <div class="panel" style="margin-top:16px;overflow:hidden" id="split-collapsed"></div>
+  <p class="cap">Split thu gọn: dải ảnh còn một thanh 44 px, kéo lên hoặc bấm để mở lại.</p>
+</section>
+
+<section id="more-dialogs">
+  <h2>12 · Hộp thoại: Add pack, Packs, đổi tên, xóa</h2>
+  <div class="grid2">
+    <div class="panel dlg" id="addpack" style="align-self:start"></div>
+    <div class="panel dlg" id="packs" style="align-self:start;max-width:none"></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="panel" style="padding:20px" id="rename"></div>
+    <div class="panel dlg" id="delete" style="align-self:start"></div>
+  </div>
+</section>
+
+<section id="errors">
+  <h2>13 · Màn lỗi và thông báo</h2>
+  <div class="grid3" id="errgrid"></div>
+  <h3 style="margin:24px 0 12px">Thông báo nhỏ (toast), góc dưới phải</h3>
+  <div class="grid3" id="toasts"></div>
+</section>
+
+<section id="dark">
+  <h2>14 · Chế độ tối</h2>
+  <p class="lead">Cùng bố cục, đổi bộ màu: nền gần đen xanh, mặt #161C26, viền #262F3D, xanh chính sáng hơn một chút để đủ tương phản. Bật bằng nút mặt trăng trên thanh trên, hoặc Settings → Appearance (Light, Dark, theo Windows). App nhớ lựa chọn.</p>
+  <div data-theme="dark" style="border-radius:12px"><div class="scaler" data-w="1440" data-h="900"><div class="app" id="dark-app"></div></div></div>
+  <div class="grid2" style="margin-top:20px">
+    <div><div class="sw" id="swatches-dark"></div></div>
+    <div class="appear" id="appear"></div>
+  </div>
+</section>
+
+<section id="motion">
+  <h2>15 · Thông số chuyển động</h2>
+  <p class="lead">Ngắn và nhẹ, chỉ để báo trạng thái. Khi Windows bật "giảm chuyển động", mọi hiệu ứng tắt, chỉ thanh tiến độ còn chạy.</p>
+  <div class="panel tablewrap"><table class="motion" id="motion-table"></table></div>
+  <h3 style="margin:24px 0 12px">Thử ngay</h3>
+  <div class="demo" id="demo"></div>
+</section>
+
+</main>
+<footer class="wrap">FXStack · thiết kế lại, bản 2 · 13/12/2026 · Thumbnail là FX thật trong thư viện Pack_01.</footer>
+
+<script>
+{
+const I = {
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
+  folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+  tag:'<path d="M3.5 12.2V5.5a2 2 0 0 1 2-2h6.7l8.3 8.3a2 2 0 0 1 0 2.8l-5.9 5.9a2 2 0 0 1-2.8 0z"/><circle cx="8.3" cy="8.3" r="1.4"/>',
+  grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  list:'<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="5" cy="6.5" r=".9"/><circle cx="5" cy="12" r=".9"/><circle cx="5" cy="17.5" r=".9"/>',
+  play:'<path d="M8 5.5v13l10.5-6.5z"/>',
+  pause:'<path d="M8.5 5.5v13M15.5 5.5v13"/>',
+  refresh:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.5v4.2h-4.2"/>',
+  import:'<path d="M12 3.5v10.5m0 0-4-4m4 4 4-4"/><path d="M4.5 15v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/>',
+  export:'<path d="M12 14V3.5m0 0-4 4m4-4 4 4"/><path d="M4.5 15v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+  sun:'<circle cx="12" cy="12" r="3.6"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+  moon:'<path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/>',
+  back:'<path d="M15 5.5 8.5 12l6.5 6.5"/>',
+  chevron:'<path d="m9 5.5 6.5 6.5L9 18.5"/>',
+  down:'<path d="m5.5 9 6.5 6.5L18.5 9"/>',
+  loop:'<path d="M17 3.5 20 6.5l-3 3"/><path d="M4 11.5v-1a4 4 0 0 1 4-4h12M7 20.5l-3-3 3-3"/><path d="M20 12.5v1a4 4 0 0 1-4 4H4"/>',
+  prev:'<path d="M17.5 6v12L9 12z"/><path d="M6.5 6v12"/>',
+  next:'<path d="M6.5 6v12L15 12z"/><path d="M17.5 6v12"/>',
+  star:'<path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4l-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z"/>',
+  pipette:'<path d="m14.5 6.5 3 3M5 19l1.2-4.3 8.3-8.3a2.1 2.1 0 0 1 3 3l-8.3 8.3z"/><path d="m16.5 4.5 3 3"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  warn:'<path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17.2v.1"/>',
+  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 8v.1"/>',
+  save:'<path d="M5 4.5h11l3.5 3.5v11a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5z"/><path d="M8 4.5v4h7v-4M8 20.5v-6h8v6"/>',
+  undo:'<path d="M9 6.5 4.5 11 9 15.5"/><path d="M4.5 11H15a5 5 0 0 1 0 10h-2"/>',
+  window:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17"/>',
+  trash:'<path d="M5 7h14M10 7V5.2h4V7M6.5 7l.9 12a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5l.9-12"/>',
+  edit:'<path d="M4.5 19.5 5.3 16 15.6 5.7a1.9 1.9 0 0 1 2.7 2.7L8 18.7z"/><path d="m14 7.3 2.7 2.7"/>',
+  more:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
+  filter:'<path d="M4 5.5h16l-6.2 7.3v5.4l-3.6 1.8v-7.2z"/>',
+  sort:'<path d="M8 4.5v15m0 0-3.5-3.5M8 19.5l3.5-3.5M16 19.5v-15m0 0-3.5 3.5M16 4.5l3.5 3.5"/>',
+  pack:'<path d="m12 3.5 8 4.2-8 4.3-8-4.3z"/><path d="m4 12 8 4.3 8-4.3M4 16.3l8 4.2 8-4.2"/>',
+  image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 17 4.8-4.6 3.4 3 2.6-2.4L20 17.5"/>',
+  sequence:'<rect x="3.5" y="6" width="13" height="12" rx="2"/><path d="M19.5 8v8M16.5 9.5"/><path d="M8.5 9.8v4.4l3.6-2.2z"/>',
+  bone:'<path d="M8.6 15.4 15.4 8.6"/><path d="M15.4 8.6a2.4 2.4 0 1 1 3.4-3.4 2.4 2.4 0 1 1-3.4 3.4M8.6 15.4a2.4 2.4 0 1 1-3.4 3.4 2.4 2.4 0 1 1 3.4-3.4"/>',
+  spark:'<path d="M12 3.5c1 4.7 2.8 6.5 7.5 7.5-4.7 1-6.5 2.8-7.5 7.5-1-4.7-2.8-6.5-7.5-7.5 4.7-1 6.5-2.8 7.5-7.5z"/><path d="M19 17.5v3M17.5 19h3"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  eye:'<path d="M2.8 12S6.2 5.5 12 5.5 21.2 12 21.2 12 17.8 18.5 12 18.5 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  split:'<circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.4 20 16M8.6 15.6 20 8"/>',
+  wand:'<path d="m4.5 19.5 10-10"/><path d="m13 8 3 3M17 3.5v3M15.5 5h3M20 9v2M19 10h2"/>',
+  explorer:'<path d="M13.5 4.5h6v6M19.5 4.5l-8 8"/><path d="M17.5 14v4a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4"/>',
+  spine:'<path d="M6 19c0-4 3-5 6-7s6-3 6-7"/><circle cx="6" cy="19" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="5" r="1.6"/>',
+  home:'<path d="M4.5 10.5 12 4l7.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-3.5V15h-5v5.5H6A1.5 1.5 0 0 1 4.5 19z"/>',
+};
+const ico = (n, s = 1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const NAMES = {search:'Tìm',folder:'Thư mục',tag:'Tag',grid:'Lưới',list:'Danh sách',play:'Phát',pause:'Dừng',refresh:'Rescan',import:'Import',export:'Export',plus:'Thêm',settings:'Cài đặt',trash:'Xóa',edit:'Đổi tên',more:'Thêm nữa',filter:'Lọc',sort:'Sắp xếp',pack:'Pack',image:'Ảnh',sequence:'PNG seq',bone:'Bone',spark:'FX',check:'Xong',close:'Đóng',eye:'Xem',split:'Split',wand:'Edit',explorer:'Explorer',spine:'Spine',home:'Trang đầu',sun:'Sáng',moon:'Tối',back:'Quay lại',chevron:'Mở',down:'Xổ xuống',loop:'Lặp',prev:'Frame trước',next:'Frame sau',star:'Preset',pipette:'Lấy màu',lock:'Khóa tỉ lệ',warn:'Cảnh báo',info:'Thông tin',save:'Lưu',undo:'Hoàn tác',window:'Cửa sổ mới'};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+// 1. swatches
+const SW = [['#F2F5F9','Nền app','bg'],['#FFFFFF','Mặt (thanh bên, thẻ)','surface'],['#E3E8EF','Viền','line'],['#1B2230','Chữ','ink'],['#5E6A7A','Chữ phụ','ink2'],['#1557FF','Màu chính','blue'],['#EAF0FF','Chọn / nền xanh','blue50'],['#FFC22E','Thư mục','yellow'],['#FF8A3D','Điểm nhấn logo','orange'],['#2DB868','Xong','green'],['#EF4A40','Lỗi','red'],['#121827','Nền thumbnail','stage']];
+document.getElementById('swatches').innerHTML = SW.map(([c, n, k]) => `<div><i style="background:${c}"></i><span><b>${esc(n)}</b><span class="mono" style="padding:0">${c}</span> · ${k}</span></div>`).join('');
+
+// logo animation frames (static stills)
+const F = [['0 ms','Trống',0],['240 ms','Khung trượt vào',1],['500 ms','Sao bật ra',2],['800 ms','Chấm cam lóe',3],['2800 ms','Lặp lại',4]];
+document.getElementById('frames').innerHTML = F.map(([t, d, k]) => {
+  const o = (x) => (k > x ? 1 : 0);
+  return `<figure><svg width="64" height="64" viewBox="0 0 64 64"><rect x="22" y="6" width="34" height="34" rx="9" fill="#BCD0FF" opacity="${k ? 1 : .15}"/><rect x="15" y="13" width="34" height="34" rx="9" fill="#6E98FF" opacity="${k ? 1 : .15}"/><rect x="8" y="20" width="36" height="36" rx="10" fill="#1557FF" opacity="${k ? 1 : .15}"/><path d="M26 27c1.1 4.6 2.6 6.1 7.2 7.2-4.6 1.1-6.1 2.6-7.2 7.2-1.1-4.6-2.6-6.1-7.2-7.2 4.6-1.1 6.1-2.6 7.2-7.2z" fill="#fff" opacity="${o(1)}"/><circle cx="51" cy="51" r="${k === 3 ? 5.6 : 4.2}" fill="#FF8A3D" opacity="${o(2)}"/></svg><figcaption><b class="mono" style="font-weight:500;color:var(--ink)">${t}</b><br>${esc(d)}</figcaption></figure>`;
+}).join('');
+
+// 4. icons
+document.getElementById('iconset').innerHTML = Object.keys(I).map((k) => `<div>${ico(k)}${esc(NAMES[k] || k)}</div>`).join('');
+const FT = [['SPINE','#FF8A3D'],['JSON','#1557FF'],['SKEL','#7C5CFF'],['ATLAS','#14B8A6'],['PNG SEQ','#2DB868'],['WEBM','#EF4A40']];
+const fileIcon = (t, c, w = 40) => `<svg width="${w}" height="${w * 1.2}" viewBox="0 0 40 48"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="${c}"/><path d="M26 2v8a2 2 0 0 0 2 2h8z" fill="#fff" opacity=".45"/><text x="20" y="36" font-family="Outfit" font-size="${t.length > 5 ? 6.5 : 8}" font-weight="700" fill="#fff" text-anchor="middle">${t}</text></svg>`;
+const folderIcon = (w = 40) => `<svg width="${w}" height="${w * .82}" viewBox="0 0 40 33"><path d="M2 6a3 3 0 0 1 3-3h10l3.5 3.5H35a3 3 0 0 1 3 3V28a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#FFB400"/><path d="M2 11a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#FFC93C"/></svg>`;
+document.getElementById('ftypes').innerHTML = `<div class="ft">${folderIcon(46)}<br>Thư mục</div>` + FT.map(([t, c]) => `<div class="ft">${fileIcon(t, c)}<br>${t}</div>`).join('');
+const ANI = [
+  ['spin','Rescan / đang quét','<g class="rot"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.5v4.2h-4.2"/></g>'],
+  ['drop','Import to Spine','<g class="arrow"><path d="M12 3.5v10.5m0 0-4-4m4 4 4-4"/></g><path d="M4.5 15v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/>'],
+  ['render','Render thumbnail','<circle cx="12" cy="12" r="9" stroke-opacity=".2"/><circle class="ring" cx="12" cy="12" r="9"/><path d="M10 8.8v6.4l5-3.2z" fill="currentColor" stroke="none"/>'],
+  ['lid','Xóa','<g class="top"><path d="M5 7h14M10 7V5.2h4V7"/></g><path d="M6.5 7l.9 12a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5l.9-12"/>'],
+  ['twinkle','FX / thêm hiệu ứng','<path class="s1" d="M11 3.5c1 4.7 2.8 6.5 7.5 7.5-4.7 1-6.5 2.8-7.5 7.5-1-4.7-2.8-6.5-7.5-7.5 4.7-1 6.5-2.8 7.5-7.5z"/><path class="s2" d="M19 16v4M17 18h4"/>'],
+  ['plus','Thêm pack (nút +)','<g class="rot"><path d="M12 5v14M5 12h14"/></g>'],
+  ['opened','Mở thư mục','<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path class="flap" d="M3.8 11h16.4"/>'],
+  ['sync','Đồng bộ Explorer','<circle class="d1" cx="6" cy="12" r="1.6" fill="currentColor"/><circle class="d2" cx="12" cy="12" r="1.6" fill="currentColor"/><circle class="d3" cx="18" cy="12" r="1.6" fill="currentColor"/>'],
+  ['check','Import xong','<circle cx="12" cy="12" r="9" stroke-opacity=".2"/><path class="tick" d="m7.5 12.3 3 3 6-6.3"/>'],
+];
+document.getElementById('anis').innerHTML = ANI.map(([c, n, p]) => `<button type="button" class="${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>${esc(n)}</button>`).join('');
+// touch: tap toggles the animation
+document.getElementById('anis').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) b.classList.toggle('play'); });
+
+// 5. app mock
+const FX = [
+  ['lrsc45','action','1.1 s','Slash','#EF4444'],['lrsc352','attack','0.9 s','Explosion','#F97316'],['FX_machao_Critical','critical','1.2 s','Strike & Claw','#EF4444'],
+  ['lrsc2069','loop','1.6 s','Magic Circle','#F59E0B'],['FX_guiguzi_Active_A','active','1.4 s','Magic & AOE','#F59E0B'],['lrsc307','hit','0.6 s','Hit','#F97316'],
+  ['lrsc2061','idle','2.0 s','Lightning & Orb','#EAB308'],['lrsc1763','cast','1.3 s','Buff & Heal','#84CC16'],['lrsc1394','shot','0.8 s','Arrow & Bullet','#EAB308'],['lrsc1963','ult','2.4 s','Ultimate','#4ADE80'],
+];
+const vid = (n) => `<video data-src="media/${esc(n)}.webm" loop muted playsinline preload="none"></video>`;
+const card = (f, cls = '', extra = '') => `<div class="card ${cls}"><div class="tile">${vid(f[0])}${extra}</div><div class="nm">${esc(f[0])}</div><div class="mt"><span>${esc(f[1])}</span>·<span>${esc(f[2])}</span>·<span>3.8</span></div></div>`;
+const tree = [['Pack_01','1,828',1],['lrsc1 – lrsc500','412',0,1],['lrsc501 – lrsc1000','386',0,1],['FX_heroes','151',0,1],['Untagged','37',0,1]];
+const tags = [['Melee & Slash','#EF4444','421'],['Impacts & Explosions','#F97316','388'],['Magic','#F59E0B','352'],['Projectiles & Beams','#EAB308','301'],['Buffs, Debuffs & Status','#84CC16','214'],['UI, Loot & Feedback','#38BDF8','176'],['Movement & Action','#06B6D4','92']];
+const sz = (svg, w) => svg.replace('<svg', `<svg width="${w}" height="${w}"`);
+const hd = (tab) => `
+  <div class="hd">
+    <div class="word" style="font-size:19px"><svg width="30" height="30"><use href="#mark"/></svg><span>FX<em>Stack</em></span></div>
+    <div style="display:flex;align-items:center;gap:22px">
+      <div class="search">${sz(ico('search'), 16)}<span>Search FX, animation or tag</span><span class="kbd">Ctrl + F</span></div>
+      <div class="seg" style="margin:0;width:250px"><span class="${tab === 'json' ? 'on' : ''}">JSON Preview</span><span class="${tab === 'lib' ? 'on' : ''}">Library</span></div>
+    </div>
+    <div class="right"><button class="btn">${ico('pack')} Packs <span class="n" style="font-size:11px;color:var(--ink2)">1</span></button><button class="btn icon" title="Rescan">${ico('refresh')}</button><button class="btn icon" title="Dark mode"><span class="i-moon">${ico('moon')}</span><span class="i-sun">${ico('sun')}</span></button><button class="btn icon" title="Settings">${ico('settings')}</button></div>
+  </div>`;
+const appHTML = (selIdx = 0) => `${hd('lib')}
+  <div class="body">
+    <aside class="side">
+      <div class="seg"><span class="on">Folders</span><span>Tags</span></div>
+      ${tree.map(([n, c, on, sub]) => `<div class="row ${on ? 'on' : ''} ${sub ? 'sub' : ''}">${folderIcon(17)}<span>${esc(n)}</span><span class="n">${c}</span></div>`).join('')}
+      <h4>Tags</h4>
+      ${tags.map(([n, c, k]) => `<div class="row"><span class="dotc" style="background:${c}"></span><span>${esc(n)}</span><span class="n">${k}</span></div>`).join('')}
+      <div class="foot">
+        <div style="display:flex;justify-content:space-between;font-weight:500"><span>Thumbnails</span><span class="mono" style="font-size:12px;color:var(--ink2)">92%</span></div>
+        <div class="meter"><i style="width:92%"></i></div>
+        <p style="font-size:11px;color:var(--ink3);margin-top:6px">146 FX chưa có thumbnail · <span style="color:var(--blue)">Render</span></p>
+      </div>
+    </aside>
+    <div class="main" style="position:relative">
+      <div class="crumbs">${ico('home').replace('<svg', '<svg width="15" height="15"')}<span>/</span><span>Library</span><span>/</span><b>Pack_01</b><span class="sp"></span>
+        <div class="seg" style="margin:0"><span class="on" style="padding:5px 10px">Group by tag</span><span style="padding:5px 10px">Grid</span></div>
+        <button class="btn">Date added ${ico('sort')}</button><button class="btn icon">${ico('grid')}</button></div>
+      <div class="content">
+        <div class="sec"><span class="dotc" style="background:#EF4444"></span><span style="color:var(--ink2)">Melee &amp; Slash /</span> Slash <small>24</small></div>
+        <div class="cards">${FX.slice(0, 5).map((f, i) => card(f, i === selIdx ? 'sel' : i === 2 ? 'hov' : '', i === selIdx ? `<span class="chk">${ico('check', 2.4).replace('<svg', '<svg width="13" height="13" style="color:#fff"')}</span>` : i === 2 ? `<div class="over"><span>${ico('play')}</span><span>${ico('import')}</span><span>${ico('more')}</span></div>` : '')).join('')}</div>
+        <div class="sec" style="margin-top:8px"><span class="dotc" style="background:#F97316"></span><span style="color:var(--ink2)">Impacts &amp; Explosions /</span> Hit <small>31</small></div>
+        <div class="cards">${FX.slice(5, 10).map((f) => card(f)).join('')}</div>
+      </div>
+      <span class="fab">${ico('plus', 2.2).replace('<svg', '<svg width="20" height="20" style="color:#fff"')}</span>
+    </div>
+    <aside class="prev">
+      <div style="display:flex;align-items:center;justify-content:space-between"><h3 style="font-size:16px;font-weight:500">${esc(FX[selIdx][0])}</h3><button class="btn icon">${ico('more')}</button></div>
+      <div class="big">${vid(FX[selIdx][0])}</div>
+      <div class="seg" style="margin:0"><span class="on">action</span><span>idle</span><span>end</span></div>
+      <div class="kv"><span>Spine</span><b style="font-weight:500">3.8.75</b><span>Size</span><b style="font-weight:500">460 × 388</b><span>Duration</span><b style="font-weight:500">1.1 s · 20 fps</b><span>Folder</span><b style="font-weight:500">Pack_01 / lrsc45</b></div>
+      <div class="chips"><span class="chip"><span class="dotc" style="background:#EF4444"></span>Slash</span><span class="chip"><span class="dotc" style="background:#F97316"></span>Hit</span><span class="chip">+ Tag</span></div>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+        <button class="btn primary" style="height:38px;justify-content:center">${ico('import')} Import to Spine</button>
+        <button class="btn" style="height:38px;justify-content:center">${ico('explorer')} Show in Explorer</button>
+      </div>
+    </aside>
+  </div>`;
+document.getElementById('hero-app').innerHTML = appHTML(0);
+document.getElementById('lib-app').innerHTML = appHTML(0);
+
+// 6. card states
+const ST = [
+  [card(FX[1]), 'Thường'],
+  [card(FX[2], 'hov', `<div class="over"><span>${ico('play')}</span><span>${ico('import')}</span><span>${ico('more')}</span></div>`), 'Hover: nổi lên, hiện nút'],
+  [card(FX[0], 'sel', `<span class="chk">${ico('check', 2.4).replace('<svg', '<svg width="13" height="13" style="color:#fff"')}</span>`), 'Đang chọn'],
+  [card(FX[6], '', `<span class="badge" style="background:#FFF4D6;color:#8A5A00">Needs re-render</span>`), 'Cần render lại'],
+  [card(FX[7], '', `<div style="position:absolute;inset:auto 8px 8px 8px"><div class="prog" style="background:rgba(255,255,255,.2)"><i style="width:58%;background:#fff"></i></div></div><span class="badge">Rendering 58%</span>`), 'Đang render'],
+  [`<div class="card"><div class="tile" style="background:var(--soft)"><div style="text-align:center;color:var(--ink3);font-size:11px">${fileIcon('SPINE', '#FF8A3D', 30)}<br>No thumbnail</div></div><div class="nm">lrsc2210</div><div class="mt"><span>Chưa render</span></div></div>`, 'Chưa có thumbnail'],
+];
+document.getElementById('states').innerHTML = ST.map(([h, t]) => `<div>${h}<p>${esc(t)}</p></div>`).join('');
+
+// 7. dialog, queue, empty
+document.getElementById('dlg').innerHTML = `
+  <div class="dh"><span style="width:38px;height:38px;border-radius:8px;background:var(--blue50);display:grid;place-items:center;color:var(--blue)">${ico('import').replace('<svg', '<svg width="20" height="20"')}</span>
+    <div style="flex:1"><div style="font-size:17px;font-weight:500">Import to Spine</div><div style="font-size:12px;color:var(--ink2)">lrsc45 · lrsc45.json · Spine 3.8.75</div></div>
+    <span style="color:var(--ink3)">${ico('close').replace('<svg', '<svg width="18" height="18"')}</span></div>
+  <div class="db">
+    <div style="display:flex;align-items:center"><span style="flex:1;color:var(--ink2)">Spine project</span><div class="seg" style="margin:0;width:230px"><span class="on">Open in Spine</span><span>Choose a file</span></div></div>
+    <div class="field" style="background:#fff;border:1px solid var(--line)">${fileIcon('SPINE', '#FF8A3D', 26)}<div style="flex:1"><div style="font-weight:500">char_nojunui_01.spine</div><div style="font-size:12px;color:var(--ink2)">Spine 4.1.24 · 2 skeletons · open in Spine</div></div><span class="dotc" style="background:var(--green)"></span></div>
+    <div class="note ok">${ico('check').replace('<svg', '<svg width="15" height="15"')}<span>Saved in Spine. The FX goes into this file, Spine opens it again, the old file is backed up.</span></div>
+    <div style="display:flex;gap:10px">
+      <div class="choice"><b><span class="radio"></span>A · New skeleton</b><span>The FX keeps its own skeleton in the project.</span></div>
+      <div class="choice on"><b><span class="radio"></span>B · Merge into a skeleton</b><span>Bones, slots and animations go into one skeleton.</span></div>
+    </div>
+    <div class="field">Into <b style="font-weight:500;margin-left:4px">char_nojunui2</b><span style="margin-left:auto;color:var(--ink3)">▾</span></div>
+    <div class="note"><span class="radio" style="border:5px solid var(--blue);margin-top:1px"></span><span><b style="font-weight:500;color:var(--ink)">Into char_nojunui2 itself</b> · the project is rebuilt from its skeletons; hidden slots are not kept.</span></div>
+    <div class="note" style="color:var(--blue)">${ico('check').replace('<svg', '<svg width="15" height="15"')}<span>Ready: the import takes a few seconds.</span></div>
+  </div>
+  <div class="df"><button class="btn">Cancel</button><button class="btn primary">Import</button></div>`;
+const Q = [['lrsc45','action · 18 / 22 frames',82,'var(--blue)','pause'],['lrsc352','attack · 9 / 30 frames',30,'var(--blue)','pause'],['lrsc307','hit · Done',100,'var(--green)','check'],['lrsc2069','loop · Spine 3.4 is not supported',0,'var(--red)','refresh']];
+document.getElementById('queue').innerHTML = `<div class="qh"><b>Render queue</b><span class="mono" style="font-size:15px">53%</span><span class="circ">${ico('more').replace('<svg', '<svg width="15" height="15"')}</span></div>
+  <div style="margin:0 18px 12px;font-size:12px;color:var(--ink2)">4 animations · 2 left · about 20 s<div class="prog" style="height:4px"><i style="width:53%;background:var(--blue)"></i></div></div>
+  ${Q.map(([n, d, p, c, a]) => `<div class="qitem"><div class="th">${vid(n)}</div><div><div style="font-weight:500;${p === 0 ? 'color:var(--red)' : ''}">${esc(n)}</div><small>${esc(d)}</small>${p ? `<div class="prog"><i style="width:${p}%;background:${c}"></i></div>` : ''}</div><span class="circ" style="color:${a === 'check' ? 'var(--green)' : 'var(--ink)'}">${ico(a).replace('<svg', '<svg width="15" height="15"')}</span></div>`).join('')}`;
+document.getElementById('empty').innerHTML = `<div class="ill"><svg width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#1B2230" stroke-width="2" stroke-linejoin="round"><path d="M14 34a6 6 0 0 1 6-6h18l6 6h30a6 6 0 0 1 6 6v34a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="#FFC93C"/><rect x="30" y="16" width="30" height="36" rx="4" fill="#fff" transform="rotate(-8 45 34)"/><rect x="40" y="20" width="30" height="36" rx="4" fill="#fff"/><path d="M47 30h16M47 36h12" stroke-linecap="round"/><path d="M14 46h68v28a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="#FFD866"/><circle cx="64" cy="64" r="11" fill="#1557FF" stroke="none"/><path d="M64 58.5v11M58.5 64h11" stroke="#fff" stroke-linecap="round" stroke-width="2.4"/></svg></div>
+  <h3>Set up your VFX library</h3><p>Choose the Library folder, or drag pack folders here.<br>Every folder inside becomes a pack.</p>
+  <div style="display:flex;gap:10px"><button class="btn primary">Choose Library folder…</button><button class="btn">Import packs…</button></div>`;
+
+// ---------- shared pieces for the new screens ----------
+const slider = (label, val, pct) => `<div><div class="lbl"><span>${esc(label)}</span><span class="val">${esc(val)}</span></div><div class="sl" style="margin-top:10px"><i style="width:${pct}%"></i><b style="left:${pct}%"></b></div></div>`;
+const SWC = ['#1B2230', '#EF4444', '#F97316', '#EAB308', '#4ADE80', '#38BDF8', '#8B5CF6', '#EC4899'];
+const GR = [['Fire', '#7F1D1D,#F97316,#FDE68A'], ['Ice', '#1E3A8A,#38BDF8,#E0F2FE'], ['Lightning', '#312E81,#60A5FA,#F0F9FF'], ['Poison', '#14532D,#84CC16,#ECFCCB'], ['Arcane', '#3B0764,#A855F7,#F5D0FE'], ['Holy', '#78350F,#FACC15,#FFFBEB']];
+const tabs = (on) => `<div class="tabs">${['Color', 'Optimize', 'Size', 'Export'].map((t) => `<span class="${t === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+const editHead = (sub = 'fire_loop_####') => `<div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)"><h3 style="font-size:17px;font-weight:500">Edit</h3><span class="mono" style="font-size:12px;color:var(--ink2)">${esc(sub)}</span><span class="sp"></span><span class="yel">Edited</span><button class="btn icon" title="Close Edit">${sz(ico('close'), 15)}</button></div>`;
+const editFoot = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 18px;border-top:1px solid var(--line);margin-top:auto"><button class="btn primary" style="height:38px;justify-content:center">${ico('save')} Overwrite</button><button class="btn" style="height:38px;justify-content:center">${ico('plus')} Save as New</button></div>`;
+const colorTab = () => `
+  <div class="grp"><div class="field" style="justify-content:space-between;background:var(--soft)"><span style="display:flex;gap:8px;align-items:center">${sz(ico('star'), 15)} Saved presets <small style="color:var(--ink3)">3</small></span>${sz(ico('down'), 15)}</div></div>
+  <div class="grp">
+    <h5>Change Color<span class="sp"></span><span class="seg sm" style="margin:0"><span class="on">Tint</span><span>Multiply</span><span>Screen</span></span></h5>
+    <div style="display:flex;gap:7px;align-items:center">${SWC.map((c, i) => `<span class="swc ${i === 2 ? 'on' : ''}" style="background:${c}"></span>`).join('')}<span class="sp"></span><span class="val">#F97316</span></div>
+    ${slider('Tint Intensity', '60%', 60)}${slider('Hue Shift', '0°', 50)}
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">${slider('Sat', '100%', 40)}${slider('Bright', '100%', 45)}${slider('Contrast', '100%', 45)}</div>
+    <div class="field" style="justify-content:space-between;background:var(--soft)"><span>Tone curves · Shadows, Midtones, Highlights</span>${sz(ico('down'), 15)}</div>
+  </div>
+  <div class="grp">
+    <h5>Gradient Remap <span class="onp">ON</span><span class="sp"></span><button class="btn" style="height:28px">${sz(ico('pipette'), 14)} Pick</button><button class="btn" style="height:28px">Invert</button></h5>
+    <div class="lbl"><span>Map channel</span><span class="seg sm" style="margin:0"><span class="on">Lum</span><span>Alpha</span><span>R</span><span>G</span><span>B</span></span></div>
+    <div class="chips">${GR.map(([n, g], i) => `<span class="gchip" style="${i === 0 ? 'border-color:var(--blue);background:var(--blue50)' : ''}"><i style="background:linear-gradient(90deg,${g})"></i>${n}</span>`).join('')}</div>
+    <div style="position:relative;height:14px;border-radius:4px;background:linear-gradient(90deg,#7F1D1D,#F97316 50%,#FDE68A);margin:4px 6px">${[0, 50, 100].map((x) => `<span style="position:absolute;left:${x}%;top:-4px;width:12px;height:22px;margin-left:-6px;border-radius:3px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)"></span>`).join('')}</div>
+    ${slider('Remap Strength', '100%', 100)}
+  </div>`;
+
+// ---------- 8. JSON Preview ----------
+const JTREE = [['Pack_01', '1,828', 0, 'folder'], ['lrsc1 – lrsc500', '412', 1, 'folder'], ['lrsc45', '3.8', 2, 'lrsc45', 1], ['lrsc307', '3.8', 2, 'lrsc307'], ['lrsc352', '3.8', 2, 'lrsc352'], ['lrsc501 – lrsc1000', '386', 1, 'folder'], ['FX_heroes', '151', 1, 'folder']];
+const ANIMS = [['action', '1.10 s', 0, 'var(--green)', 1], ['hit', '0.60 s', 1, 'var(--yellow)'], ['loop', '1.60 s', 1, 'var(--line)'], ['end', '0.80 s', 1, 'var(--green)'], ['idle', '2.00 s', 0, 'var(--line)']];
+const QJ = [['lrsc307', 'hit · skin default', 100, 'var(--green)', 'Done', '166 × 200'], ['lrsc352', 'loop · skin default', 58, 'var(--blue)', 'Rendering 58%', '≈ 41 KB'], ['lrsc45', 'end · skin default', 0, 'var(--line)', 'Queued', '–']];
+document.getElementById('json-app').innerHTML = `${hd('json')}
+  <div style="display:grid;grid-template-columns:260px 240px minmax(0,1fr);grid-template-rows:52px minmax(0,1fr);min-height:0">
+    <div style="grid-column:1/-1;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 18px">
+      <button class="btn">${ico('folder')} Open Folder</button><button class="btn">${ico('import')} Open Files</button>
+      <span class="tchip on">${sz(ico('pack'), 14)} Default: Pack_01 <span style="color:var(--ink3)">×</span></span>
+      <span style="color:var(--ink2);margin-left:8px">Skeleton</span><div class="inp" style="height:32px">lrsc45.json ${sz(ico('down'), 14)}</div>
+      <span class="sp"></span><span class="mono" style="font-size:12px;color:var(--ink2)">Spine 3.8.75 · 5 anims · 38 bones · 41 slots</span>
+      <button class="btn">${ico('window')} Inspector</button><button class="btn primary">${ico('export')} Export All</button>
+    </div>
+    <aside class="col" style="padding:0 8px">
+      <div class="colh" style="padding-inline:8px">Folders<span class="sp"></span></div>
+      <div class="inp" style="margin:0 8px 8px;color:var(--ink3)">${sz(ico('search'), 15)} Search skeletons…</div>
+      ${JTREE.map(([n, c, lvl, k, on]) => `<div class="ftree ${on ? 'on' : ''}" style="padding-left:${10 + lvl * 16}px">${k === 'folder' ? folderIcon(17) : `<span class="mini">${vid(k)}</span>`}<span>${esc(n)}</span><span class="n">${c}</span></div>`).join('')}
+      <div style="margin-top:auto;border-top:1px solid var(--line);padding:12px 10px">
+        <div style="font-size:11px;color:var(--ink3);margin-bottom:6px">Recent</div>
+        ${['D:\\SPINE\\Library\\Pack_01', 'D:\\Art\\Boss_FX', 'E:\\Spine\\Hero_01'].map((r) => `<div class="ftree" style="height:28px;padding:0">${sz(ico('folder'), 14)}<span class="mono" style="font-size:11px">${esc(r)}</span></div>`).join('')}
+      </div>
+    </aside>
+    <aside class="col">
+      <div class="colh">Skins <small>3</small></div>
+      <div style="display:flex;gap:6px;padding:0 16px 14px;border-bottom:1px solid var(--line)"><span class="tchip on">default</span><span class="tchip">frost</span><span class="tchip">gold</span></div>
+      <div class="colh">Animations <small>5</small><a>Select all</a></div>
+      ${ANIMS.map(([n, d, ck, st, on]) => `<div class="arow ${on ? 'on' : ''}"><span class="cb ${ck ? 'on' : ''}">${ck ? sz(ico('check', 3), 11).replace('<svg', '<svg style="color:#fff"') : ''}</span><span style="${on ? 'font-weight:500' : ''}">${n}</span><span class="mono">${d}</span><span class="st" style="background:${st}"></span></div>`).join('')}
+      <div style="margin-top:auto;border-top:1px solid var(--line);padding:12px 16px;font-size:11px;color:var(--ink2)">
+        <div style="display:flex;gap:12px;margin-bottom:4px"><span><span class="st" style="display:inline-block;background:var(--green)"></span> Rendered</span><span><span class="st" style="display:inline-block;background:var(--yellow)"></span> Stale</span><span><span class="st" style="display:inline-block;background:var(--line)"></span> None</span></div>
+        Tick to add to the Render Queue, skin <b style="font-weight:500;color:var(--ink)">default</b>.
+      </div>
+    </aside>
+    <div style="display:grid;grid-template-rows:minmax(0,1fr) 236px;min-height:0">
+      <div class="stagebox gridbg">
+        <div style="position:absolute;inset:60px 120px 120px">${vid('lrsc45')}</div>
+        <span class="float" style="left:16px;top:14px;padding:6px 12px;font-size:12px"><b style="font-weight:500">lrsc45.json</b> <span style="color:var(--ink3)">/</span> default <span style="color:var(--ink3)">/</span> <b style="font-weight:500">action</b></span>
+        <span class="float" style="right:16px;top:14px;padding:6px 8px;display:flex;gap:6px;align-items:center;font-size:11px;color:var(--ink2)">BG ${['#0B0F17', '#334155', '#E2E8F0', '#16A34A'].map((c, i) => `<span class="swc ${i === 0 ? 'on' : ''}" style="background:${c}"></span>`).join('')}<span class="swc checker"></span><span class="mchip">#0B0F17</span></span>
+        <div class="float" style="left:50%;bottom:16px;transform:translateX(-50%);width:560px;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;gap:12px;align-items:center"><div class="sl" style="flex:1"><i style="width:42%"></i><b style="left:42%"></b></div><span class="mono" style="font-size:12px">0.46 / 1.10 s</span></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="btn icon">${sz(ico('prev'), 14)}</button><button class="btn icon" style="background:var(--blue50);border-color:var(--blue);color:var(--blue)">${sz(ico('pause'), 14)}</button><button class="btn icon">${sz(ico('next'), 14)}</button><button class="btn icon">${sz(ico('refresh'), 14)}</button>
+            <button class="btn">30 fps ${sz(ico('down'), 12)}</button><button class="btn" style="background:var(--blue50);border-color:var(--blue);color:var(--blue)">${sz(ico('loop'), 14)} Loop</button>
+            <span class="seg sm" style="margin:0"><span>0.5×</span><span class="on">1×</span><span>2×</span></span><span class="sp"></span><button class="btn">Fit</button><span class="mono" style="font-size:12px;color:var(--blue)">100%</span>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--bg);border-top:1px solid var(--line);padding:12px 18px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px"><button class="btn">${sz(ico('down'), 14)} Hide</button><b style="font-weight:500;font-size:15px">Render Queue</b><span class="sec"><small>3</small></span><span class="mchip">…/lrsc45/_thumbs</span><span class="sp"></span><span style="color:var(--ink2)">ETA <b class="mono" style="font-weight:500;color:var(--ink)">2.4 s</b></span><button class="btn">Clear</button><button class="btn primary">${sz(ico('play'), 14)} Render all (3)</button></div>
+        ${QJ.map(([n, d, p, c, t, sz2]) => `<div class="qrow"><div class="th">${vid(n)}</div><div><div style="font-weight:500">${n}</div><small style="color:var(--ink3);font-size:11px">${d}</small></div><div class="prog" style="margin:0;height:4px"><i style="width:${p}%;background:${c}"></i></div><span style="font-size:12px;display:flex;gap:6px;align-items:center;color:${p === 100 ? 'var(--green)' : p ? 'var(--blue)' : 'var(--ink2)'}"><span class="st" style="background:${c}"></span>${t}</span><span class="mono" style="font-size:11px;color:var(--ink3)">${sz2}</span><span style="color:var(--ink3)">${sz(ico('close'), 14)}</span></div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+
+// ---------- 9. Seq Preview + Edit ----------
+const SEQS = [['Fire_Hit', 'hit_big · default', 'lrsc352', '1.20s'], ['Fire_Hit', 'hit_small · default', 'lrsc307', '0.80s'], ['fire_loop_####', 'PNG seq · 24 frames', 'lrsc1963', 'SEQ 24f', 1]];
+const SEQS2 = [['Meteor_Fall', 'fall · default', 'lrsc1394', '2.40s'], ['smoke_seq_####', 'PNG seq · 16 frames', 'lrsc2061', 'SEQ 16f'], ['Ice_Nova', 'cast · frost', 'lrsc2069', '1.00s']];
+const scard = ([n, m, v, b, on]) => `<div class="card ${on ? 'sel' : ''}"><div class="tile">${vid(v)}${b.startsWith('SEQ') ? `<span class="sbadge" style="left:auto;right:6px">${b}</span>` : `<span class="badge" style="left:auto;right:6px;top:auto;bottom:6px;font-family:'JetBrains Mono'">${b}</span>`}</div><div class="nm">${esc(n)}</div><div class="mt"><span>${esc(m)}</span></div></div>`;
+document.getElementById('seq-app').innerHTML = `${hd('lib')}
+  <div style="display:grid;grid-template-columns:64px minmax(0,1fr) 400px 420px;min-height:0">
+    <nav class="rail"><span class="ri" title="Expand">${ico('chevron')}</span><span class="ri">${ico('folder')}</span><span class="ri on">${ico('tag')}<span class="nb">2</span></span><span style="height:1px;width:28px;background:var(--line);margin:4px 0"></span><span class="swc" style="background:#F97316;border:0"></span><span class="swc" style="background:#38BDF8;border:0"></span></nav>
+    <div class="main" style="min-width:0">
+      <div class="crumbs" style="gap:10px;padding:0 16px"><div class="inp" style="flex:1;height:32px;background:var(--soft);border-color:transparent;color:var(--ink3)">${sz(ico('search'), 15)} Search name, animation, skin…</div><span class="seg sm" style="margin:0"><span class="on">Group by tag</span><span>Grid</span></span></div>
+      <div style="display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface);overflow:hidden"><span class="tchip on"><span class="dotc" style="background:#F97316"></span>Hit <small>14</small></span><span class="tchip on"><span class="dotc" style="background:#38BDF8"></span>Skill <small>41</small></span><span class="tchip"><span class="dotc" style="background:#84CC16"></span>Buff <small>18</small></span><span class="tchip"><span class="dotc" style="background:#A855F7"></span>Ambient <small>23</small></span></div>
+      <div class="content" style="padding:16px">
+        <div class="sec"><span class="dotc" style="background:#F97316"></span>Hit <small>14</small><span class="sp"></span><span style="font-size:12px;color:var(--blue);font-weight:500">View all (14) ›</span></div>
+        <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">${SEQS.map(scard).join('')}</div>
+        <div class="sec" style="margin-top:6px"><span class="dotc" style="background:#38BDF8"></span>Skill <small>41</small><span class="sp"></span><span style="font-size:12px;color:var(--blue);font-weight:500">View all (41) ›</span></div>
+        <div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))">${SEQS2.map(scard).join('')}</div>
+      </div>
+    </div>
+    <div class="col" style="border-left:1px solid var(--line)">
+      <div style="display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)">
+        <div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center"><b style="font-weight:500;font-size:15px">fire_loop_####</b><span class="typ">PNG SEQ</span></div><div class="mono" style="font-size:11px;color:var(--ink3);margin-top:3px">Fire / Fire_Hit / images · 24 frames</div></div>
+        <button class="btn" style="background:var(--blue50);border-color:var(--blue);color:var(--blue)">${ico('edit')} Editing</button>
+      </div>
+      <div class="checker dk" style="height:360px;position:relative">${vid('lrsc1963')}<span class="dchip" style="left:10px;top:10px">Sequence autoplay · 24 fps</span><span class="dchip mono" style="right:10px;bottom:10px">frame 10 / 24</span></div>
+      <div style="display:flex;gap:8px;align-items:center;padding:12px 16px"><button class="btn icon">${sz(ico('pause'), 14)}</button><button class="btn" style="background:var(--blue50);border-color:var(--blue);color:var(--blue)">${sz(ico('loop'), 14)} Loop</button><button class="btn">1× ${sz(ico('down'), 12)}</button><div class="sl" style="flex:1"><i style="width:42%"></i><b style="left:42%"></b></div></div>
+      <div style="display:flex;gap:7px;align-items:center;margin:0 16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:11px;color:var(--ink2)">BG ${['#0B0F17', '#334155', '#E2E8F0', '#16A34A'].map((c) => `<span class="swc" style="background:${c}"></span>`).join('')}<span class="swc checker on"></span><span class="mchip">Transparent</span></div>
+      <div style="padding:14px 16px;border-bottom:1px solid var(--line2)"><div style="font-size:11px;color:var(--ink3);margin-bottom:8px">Tags of this PNG sequence</div><div class="chips"><span class="chip"><span class="dotc" style="background:#F97316"></span>Hit ×</span><span class="chip"><span class="dotc" style="background:#EF4444"></span>Debuff ×</span><span class="chip" style="border-style:dashed">+ Add tag</span></div></div>
+      <div class="kv" style="padding:14px 16px;grid-template-columns:90px 1fr"><span>Frames</span><b style="font-weight:500">24</b><span>Size</span><b style="font-weight:500">512 × 512</b><span>FPS</span><b style="font-weight:500">24</b><span>Folder</span><b class="mono" style="font-weight:500;font-size:11px">Fire / Fire_Hit / images</b></div>
+    </div>
+    <div class="col" style="border-left:1px solid var(--line);border-right:0">${editHead()}${tabs('Color')}${colorTab()}${editFoot}</div>
+  </div>`;
+
+// ---------- 10. Optimize / Size / Export ----------
+const mp = (tab, body) => `<div class="panel mini-panel">${editHead()}${tabs(tab)}${body}${editFoot}</div>`;
+const tgRow = (t, sub, on) => `<div class="lbl" style="font-size:13px;color:var(--ink)"><span>${t}${sub ? `<small style="display:block;color:var(--ink3);font-size:11px">${sub}</small>` : ''}</span><span class="tg ${on ? 'on' : ''}"></span></div>`;
+document.getElementById('edit-tabs-grid').innerHTML = [
+  mp('Optimize', `
+    <div class="grp"><h5>Clean frames</h5>${tgRow('Remove duplicate frames', '3 found', 1)}${tgRow('Remove empty frames', '1 found', 1)}
+      <div class="chips"><span class="gchip"><span class="mono" style="font-size:11px">÷2</span> Frames</span><span class="gchip">Reverse</span><span class="gchip">Flip H</span><span class="gchip">Flip V</span></div></div>
+    <div class="grp"><h5>Alpha Edge</h5>${slider('Feather', '2 px', 30)}${tgRow('Snap for GPU', 'Canvas to a multiple of 4', 1)}</div>
+    <div class="grp"><h5>Result vs original</h5>
+      <div class="cmp"><span>Original</span><div class="bar"><i style="width:100%;background:var(--ink3)"></i></div><span class="mono">6.1 MB</span></div>
+      <div class="cmp"><span>Result</span><div class="bar"><i style="width:56%;background:var(--green)"></i></div><span class="mono" style="color:var(--green)">3.4 MB</span></div>
+      <div style="font-size:12px;color:var(--ink2)">24 → 20 frames · −44%</div></div>`),
+  mp('Size', `
+    <div class="grp"><h5>Change Size</h5>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end"><div><div class="lbl" style="margin-bottom:6px">Canvas width</div><div class="inp mono">512 <span style="margin-left:auto;color:var(--ink3)">px</span></div></div><span class="btn icon" style="background:var(--blue50);border-color:var(--blue);color:var(--blue)" title="Lock aspect ratio">${sz(ico('lock'), 14)}</span><div><div class="lbl" style="margin-bottom:6px">Canvas height</div><div class="inp mono">512 <span style="margin-left:auto;color:var(--ink3)">px</span></div></div></div>
+      ${slider('Scale', '50%', 25)}
+      <div class="chips">${['25%', '50%', '75%', '100%', '200%'].map((t) => `<span class="gchip" style="${t === '50%' ? 'border-color:var(--blue);background:var(--blue50)' : ''}">${t}</span>`).join('')}</div></div>
+    <div class="grp"><h5>Resample</h5><span class="seg sm" style="margin:0;align-self:flex-start"><span class="on">Lanczos</span><span>Bilinear</span><span>Nearest</span></span>
+      <div style="font-size:12px;color:var(--ink2)">512 × 512 → <b style="color:var(--ink);font-weight:500">256 × 256</b> · each frame</div></div>`),
+  mp('Export', `
+    <div class="grp"><h5>Export for Engine &amp; Review</h5>
+      <span class="seg sm" style="margin:0;align-self:flex-start"><span class="on">PNG seq</span><span>Sprite sheet</span><span>WebM</span><span>GIF</span></span>
+      <div class="lbl"><span>FPS</span><span class="stepper"><span>−</span><b>24</b><span>+</span></span></div>
+      <div><div class="lbl" style="margin-bottom:6px">New sequence name</div><div class="inp mono">fire_loop_small_####</div></div>
+      <div><div class="lbl" style="margin-bottom:6px">Output</div><div class="inp">${folderIcon(16)}<span class="mono" style="font-size:12px">…/Fire_Hit/images_small</span><span class="sp"></span><span style="color:var(--blue);font-weight:500">Change…</span></div></div>
+      ${tgRow('Keep transparency', '', 1)}</div>`),
+].join('');
+
+// ---------- 11. Split ----------
+const IMGS = [['fire_loop_####', '24 f · 512²', 'lrsc1963', 'SEQ 24f', 1], ['smoke_seq_####', '16 f · 256²', 'lrsc2061', 'SEQ 16f'], ['spark_seq_####', '12 f · 128²', 'lrsc1394', 'SEQ 12f'], ['flame_a', '512 × 512', 'lrsc352'], ['flame_b', '512 × 512', 'lrsc307'], ['glow_core', '256 × 256', 'lrsc45'], ['ember_01', '64 × 64', 'lrsc1763']];
+document.getElementById('split-app').innerHTML = `${hd('lib')}
+  <div style="display:grid;grid-template-columns:230px minmax(0,1fr) 400px;grid-template-rows:48px minmax(0,1fr) 210px;min-height:0">
+    <div class="crumbs" style="grid-column:1/-1;padding:0 16px"><button class="btn">${sz(ico('back'), 14)} Back to library</button><span>Pack_01</span><span>/</span><span>lrsc45</span><span>/</span><b>lrsc45.json</b><span class="tchip on" style="padding:2px 9px">Split</span><span class="sp"></span><span class="mono" style="font-size:12px">…/lrsc45/images · 14 items</span></div>
+    <aside class="col">
+      <div class="colh">Animations <small>4</small></div>
+      ${[['action', '1.10 s', 1], ['hit', '0.60 s'], ['loop', '1.60 s'], ['end', '0.80 s']].map(([n, d, on]) => `<div class="arow ${on ? 'on' : ''}"><span style="${on ? 'font-weight:500' : ''}">${n}</span><span class="mono">${d}</span></div>`).join('')}
+      <div style="margin-top:auto;border-top:1px solid var(--line);padding:12px 16px"><div style="font-size:11px;color:var(--ink3);margin-bottom:8px">Skins</div><div style="display:flex;gap:6px"><span class="tchip on">default</span><span class="tchip">frost</span></div></div>
+    </aside>
+    <div class="stagebox" style="background:#5B2BD6">
+      <div style="position:absolute;inset:40px 250px 90px 40px">${vid('lrsc45')}</div>
+      <span class="dchip" style="left:14px;top:14px">Same preview as JSON Preview · sequences autoplay</span>
+      <div class="float" style="right:14px;top:14px;width:250px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:12px">
+        <b style="font-weight:500;font-size:13px">Custom background color</b>
+        <div style="height:120px;border-radius:6px;background:linear-gradient(0deg,#000,transparent),linear-gradient(90deg,#fff,#7C3AED);position:relative"><span style="position:absolute;left:70%;top:24%;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)"></span></div>
+        <div style="height:10px;border-radius:5px;background:linear-gradient(90deg,red,#ff0,lime,cyan,blue,#f0f,red);position:relative"><span style="position:absolute;left:76%;top:-3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)"></span></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="swc" style="background:#5B2BD6;width:30px;height:30px"></span><div class="inp mono" style="flex:1;height:30px">#5B2BD6</div></div>
+        <div style="display:flex;gap:6px;align-items:center;color:var(--ink2)">Recent ${['#5B2BD6', '#0F766E', '#B91C1C', '#F59E0B', '#0B0F17'].map((c) => `<span class="swc" style="background:${c};width:18px;height:18px"></span>`).join('')}</div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px"><button class="btn primary" style="justify-content:center">Apply</button><button class="btn">Reset</button></div>
+      </div>
+      <div class="float" style="left:50%;bottom:14px;transform:translateX(-50%);width:400px;padding:8px 12px;display:flex;gap:8px;align-items:center"><button class="btn icon">${sz(ico('pause'), 14)}</button><button class="btn icon" style="background:var(--blue50);border-color:var(--blue);color:var(--blue)">${sz(ico('loop'), 14)}</button><div class="sl" style="flex:1"><i style="width:42%"></i><b style="left:42%"></b></div><span class="mono" style="font-size:11px;color:var(--ink2)">frame 10 / 24</span></div>
+    </div>
+    <div class="col" style="border-left:1px solid var(--line);border-right:0;grid-row:2/4;grid-column:3">
+      ${editHead('Tools')}
+      <div style="margin:12px 18px 0;padding:10px;border:1px solid var(--line);border-radius:6px;display:flex;gap:10px;align-items:center"><span class="mini" style="width:36px;height:36px">${vid('lrsc1963')}</span><div><b style="font-weight:500">fire_loop_####</b><div class="mono" style="font-size:11px;color:var(--ink3)">Sequence · 24 frames · 512×512</div></div></div>
+      ${tabs('Color')}${colorTab()}
+      ${editFoot}
+      <div style="display:flex;justify-content:space-between;padding:0 18px 10px;font-size:11px;color:var(--ink3)"><span class="mono">Backup: .vfx_backup/</span><span><span class="st" style="display:inline-block;background:var(--green)"></span> Auto ON</span></div>
+    </div>
+    <div style="grid-column:1/3;background:var(--surface);border-top:1px solid var(--line);display:flex;flex-direction:column;min-width:0">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 16px"><button class="btn">${sz(ico('down'), 14)} Hide</button><b style="font-weight:500;font-size:15px">Images folder</b><span class="seg sm" style="margin:0"><span class="on">All 14</span><span>Sequence 3</span><span>Singles 11</span></span><span class="sp"></span><span style="font-size:12px;color:var(--ink2)">Numbered files are grouped into a sequence and autoplay</span></div>
+      <div style="display:flex;gap:10px;padding:4px 16px 14px;overflow:hidden">${IMGS.map(([n, m, v, b, on]) => `<div class="itile ${on ? 'on' : ''}"><div class="ck checker dk">${vid(v)}${b ? `<span class="sbadge">${b}</span>` : ''}</div><b>${esc(n)}</b><small>${esc(m)}</small></div>`).join('')}</div>
+    </div>
+  </div>`;
+document.getElementById('split-collapsed').innerHTML = `<div style="display:flex;align-items:center;gap:12px;height:44px;padding:0 16px;font-size:13px"><span style="color:var(--ink2)">${sz(ico('down'), 14).replace('<svg', '<svg style="transform:rotate(180deg)"')}</span><b style="font-weight:500">Images folder</b><span class="sec"><small>14</small></span><span style="color:var(--ink3)">Drag up or click to reopen</span><span class="sp"></span><span style="width:40px;height:4px;border-radius:2px;background:var(--line)"></span><span class="sp"></span></div>`;
+
+// ---------- 12. Dialogs ----------
+const dlgHead = (icon, color, bg, title, sub) => `<div class="dh"><span class="warnic" style="background:${bg};color:${color}">${sz(ico(icon), 20)}</span><div style="flex:1"><div style="font-size:17px;font-weight:500">${title}</div><div style="font-size:12px;color:var(--ink2)">${sub}</div></div><span style="color:var(--ink3)">${sz(ico('close'), 18)}</span></div>`;
+document.getElementById('addpack').innerHTML = `${dlgHead('pack', 'var(--blue)', 'var(--blue50)', 'Add pack', 'Pick the folder of VFX to add.')}
+  <div class="db">
+    <div class="dropz">${folderIcon(40)}<div style="flex:1"><b style="font-weight:500">Drop a folder here</b><div style="font-size:12px;color:var(--ink2)">or <span style="color:var(--blue);font-weight:500">Choose…</span> · every skeleton and PNG sequence inside is found</div></div></div>
+    <div class="field" style="background:var(--surface);border:1px solid var(--line)">${folderIcon(22)}<div style="flex:1;min-width:0"><div class="mono" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">D:\\Downloads\\VFXs\\Hero_Skills</div><div style="font-size:12px;color:var(--ink2)">214 skeletons · 37 PNG sequences · 12 without thumbnails</div></div><span style="color:var(--blue);font-weight:500">Change…</span></div>
+    <div><div class="lbl" style="margin-bottom:6px">Pack name</div><div class="inp focus">Hero_Skills</div></div>
+    <div class="mode">
+      <label class="on"><span class="radio" style="border:5px solid var(--blue);margin-top:2px"></span><span><b>Move into Library</b><span>The folder moves into D:\\SPINE\\Library. Tags come with it.</span></span></label>
+      <label><span class="radio" style="margin-top:2px"></span><span><b>Copy into Library</b><span>The original folder stays as it is.</span></span></label>
+      <label><span class="radio" style="margin-top:2px"></span><span><b>Use it where it is</b><span>The folder stays where it is.</span></span></label>
+    </div>
+    ${tgRow('Render missing thumbnails after adding', '12 skeletons, about 1 minute', 1)}
+  </div>
+  <div class="df"><button class="btn">Cancel</button><button class="btn primary">Add pack</button></div>`;
+const PK = [['Pack_01', '1,828 FX', 'D:\\SPINE\\Library\\Pack_01', 'lib'], ['Hero_Skills', '214 FX', 'D:\\SPINE\\Library\\Hero_Skills', 'lib'], ['UI_Effects', '96 FX', 'E:\\Assets\\UI_Effects', 'imp'], ['Old_Boss_FX', 'folder not found', 'F:\\Backup\\Old_Boss_FX', 'imp', 1]];
+document.getElementById('packs').innerHTML = `${dlgHead('pack', 'var(--blue)', 'var(--blue50)', 'Packs', 'Pick the packs to import. Each keeps its tags.')}
+  <div class="db">
+    <div class="field" style="background:var(--soft)"><span style="color:var(--ink2)">Library folder</span><span class="mono" style="font-size:12px;flex:1">D:\\SPINE\\Library</span><span style="color:var(--blue);font-weight:500">Change…</span></div>
+    ${PK.map(([n, c, path, k, bad]) => `<div class="prow">${folderIcon(26)}<div style="min-width:0"><div style="font-weight:500;${bad ? 'color:var(--red)' : ''}">${esc(n)} <span style="font-weight:400;font-size:12px;color:${bad ? 'var(--red)' : 'var(--ink3)'}">· ${esc(c)}</span></div><small>${esc(path)}</small></div><span class="kind ${k}">${k === 'lib' ? 'LIBRARY' : 'IMPORTED'}</span><span class="acts"><span title="Render">${ico('play')}</span><span title="Show in Explorer">${ico('explorer')}</span><span title="Remove from the library (the folder and its files are kept)">${ico('close')}</span></span></div>`).join('')}
+  </div>
+  <div class="df" style="justify-content:space-between;align-items:center"><span style="font-size:12px;color:var(--ink2)">${sz(ico('check'), 14).replace('<svg', '<svg style="color:var(--green);vertical-align:-2px"')} Every skeleton already has thumbnails.</span><span style="display:flex;gap:10px"><button class="btn">Render all</button><button class="btn primary">${ico('plus')} Add pack</button></span></div>`;
+document.getElementById('rename').innerHTML = `<h3 style="font-weight:500;margin-bottom:4px">Rename (double-click the name)</h3><p class="cap" style="margin:0 0 14px">Enter saves, Esc cancels. Only the label in the library changes, the files keep their names.</p>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+    <div><div class="card"><div class="tile">${vid('lrsc45')}</div><div class="inp focus" style="margin:6px 0 2px;height:30px">Blue_Vortex<span style="width:1.5px;height:16px;background:var(--blue);margin-left:-6px"></span></div><div class="mt"><span>action · 1.1 s</span></div></div><p class="cap" style="text-align:center">Đang đổi tên</p></div>
+    <div><div class="card" style="border-color:var(--red)"><div class="tile">${vid('lrsc352')}</div><div class="inp err" style="margin:6px 0 2px;height:30px">Blue_Vortex</div><div style="font-size:11px;color:var(--red);margin:4px 4px 2px">${sz(ico('warn'), 12).replace('<svg', '<svg style="vertical-align:-2px"')} This name is already used in Pack_01.</div></div><p class="cap" style="text-align:center">Lỗi: tên trùng</p></div>
+  </div>`;
+document.getElementById('delete').innerHTML = `${dlgHead('trash', 'var(--red)', 'rgba(239,74,64,.12)', 'Delete folder “lrsc1 – lrsc500”?', '412 FX · 1.2 GB')}
+  <div class="db">
+    <p style="color:var(--ink2)">The folder and its files go to the <b style="color:var(--ink);font-weight:500">Recycle Bin</b>, so you can bring them back from there. Their tags stay in the library file and come back with them.</p>
+    <div class="note" style="background:rgba(255,194,46,.14);border-radius:6px;padding:10px 12px;color:var(--ink)">${sz(ico('warn'), 15).replace('<svg', '<svg style="color:#D99A00;flex:none"')}<span>3 FX in this folder are used by other packs’ PNG sequences.</span></div>
+  </div>
+  <div class="df"><button class="btn">Cancel</button><button class="btn danger">${ico('trash')} Move to Recycle Bin</button></div>`;
+
+// ---------- 13. Errors and toasts ----------
+const ill = (inner) => `<div class="ill" style="width:120px;height:120px">${inner}</div>`;
+document.getElementById('errgrid').innerHTML = [
+  `<div class="panel estate">${ill(`<div style="position:relative">${fileIcon('SPINE', '#FF8A3D', 46)}<span style="position:absolute;right:-12px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff">${sz(ico('close', 2.6), 13)}</span></div>`)}<h3>Spine is not found</h3><p>Import to Spine and thumbnails need Spine. Install it, or show the app where Spine.com is.</p><div style="display:flex;gap:8px"><button class="btn primary">Set Spine path…</button><button class="btn">Retry</button></div></div>`,
+  `<div class="panel estate">${ill(`<div style="position:relative">${fileIcon('WEBM', '#EF4A40', 46)}<span style="position:absolute;right:-12px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:#FFC22E;display:grid;place-items:center;color:#1B2230">${sz(ico('warn', 2.2), 14)}</span></div>`)}<h3>2 thumbnails failed</h3><div class="log">lrsc2069 · Spine 3.4 is not supported<br>lrsc2210 · atlas page missing: lrsc2210.png</div><div style="display:flex;gap:8px"><button class="btn primary">${sz(ico('refresh'), 14)} Retry</button><button class="btn">Copy log</button></div></div>`,
+  `<div class="panel estate">${ill(`<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" style="color:var(--ink2)">${I.search}</svg>`)}<h3>No FX match “fire tornado”</h3><p>Try fewer words, or clear the tag filters (2 on).</p><div style="display:flex;gap:8px"><button class="btn">Clear filters</button><button class="btn">Search all packs</button></div></div>`,
+].join('');
+const toast = (icon, c, bg, t, sub, a) => `<div class="toast"><span class="ti" style="background:${bg};color:${c}">${ico(icon, 2)}</span><div style="flex:1"><b style="font-weight:500">${t}</b><small>${sub}</small></div>${a ? `<a>${a}</a>` : ''}</div>`;
+document.getElementById('toasts').innerHTML = [
+  toast('check', 'var(--green)', 'rgba(45,184,104,.14)', 'Imported into char_nojunui_01.spine', 'Reopened in Spine · backup saved', 'Open backup'),
+  `<div class="toast"><span class="ti" style="background:var(--blue50);color:var(--blue)">${ico('play', 2)}</span><div style="flex:1"><b style="font-weight:500">Rendering 146 thumbnails</b><small>34 / 146 · about 2 min left</small><div class="prog" style="height:3px"><i style="width:23%;background:var(--blue)"></i></div></div><a>Pause</a></div>`,
+  toast('warn', 'var(--red)', 'rgba(239,74,64,.12)', 'Spine has unsaved changes', 'Save in Spine (Ctrl+S), then Import', 'Retry'),
+].join('');
+
+// ---------- 14. Dark mode ----------
+document.getElementById('dark-app').innerHTML = appHTML(0);
+const SWD = [['#0F141C', 'Nền app', 'bg'], ['#161C26', 'Mặt', 'surface'], ['#262F3D', 'Viền', 'line'], ['#E6EBF3', 'Chữ', 'ink'], ['#9CA8BA', 'Chữ phụ', 'ink2'], ['#2E6AFF', 'Màu chính', 'blue'], ['#0A0E15', 'Nền thumbnail', 'stage'], ['#FFC22E', 'Thư mục', 'yellow']];
+document.getElementById('swatches-dark').innerHTML = SWD.map(([c, n, k]) => `<div><i style="background:${c}"></i><span><b>${esc(n)}</b><span class="mono" style="padding:0">${c}</span> · ${k}</span></div>`).join('');
+document.getElementById('appear').innerHTML = `<div style="display:flex;align-items:center;gap:10px"><span style="color:var(--ink2)">${ico('settings')}</span><h3 style="font-weight:500">Settings · Appearance</h3></div>
+  <div class="themecards">
+    <div><i style="background:linear-gradient(90deg,#fff 0 30%,#F2F5F9 30%)"></i>Light</div>
+    <div><i style="background:linear-gradient(90deg,#161C26 0 30%,#0F141C 30%)"></i>Dark</div>
+    <div class="on"><i style="background:linear-gradient(135deg,#F2F5F9 0 50%,#0F141C 50%)"></i>System <small style="color:var(--ink3)">(Windows)</small></div>
+  </div>
+  <p class="cap" style="margin:0">Mặc định theo Windows. Nút mặt trăng trên thanh trên đổi nhanh giữa sáng và tối, app nhớ cho lần sau.</p>`;
+
+// ---------- 15. Motion ----------
+const MO = [
+  ['Hover thẻ', '150 ms', 'ease-out', 'Nổi lên 2 px, viền xanh nhạt, bóng mềm; hiện nút Play / Import / ⋯'],
+  ['Nhấn nút, thẻ', '80 ms', 'ease-out', 'Thu nhỏ còn 98 %'],
+  ['Mở hộp thoại', '220 ms', 'cubic-bezier(.2,.8,.2,1)', 'Mờ → rõ, phóng 96 % → 100 %, nền tối dần 0 → 40 %'],
+  ['Đóng hộp thoại', '150 ms', 'ease-in', 'Ngược lại, không nảy'],
+  ['Mở Edit / thu thanh bên thành rail', '240 ms', 'cubic-bezier(.2,.8,.2,1)', 'Trượt ngang, nội dung giữa co giãn theo'],
+  ['Đổi tab', '200 ms', 'ease-out', 'Gạch chân xanh trượt sang tab mới'],
+  ['Chuyển JSON Preview ↔ Library', '180 ms', 'ease-out', 'Mờ chéo, không trượt'],
+  ['Toast', '260 ms vào · 180 ms ra', 'ease-out', 'Trượt lên 12 px; tự ẩn sau 4 s (lỗi thì giữ tới khi đóng)'],
+  ['Thumbnail tải xong', '200 ms', 'ease-out', 'Hiện dần từ nền tối'],
+  ['Thanh tiến độ', '300 ms', 'linear', 'Độ dài chạy mượt tới giá trị mới'],
+  ['Đổi sáng / tối', '200 ms', 'ease', 'Chỉ đổi màu, không chuyển động'],
+  ['Logo khi khởi động', '2,8 s / vòng', 'cubic-bezier(.2,.8,.2,1)', 'Xem phần 3'],
+];
+document.getElementById('motion-table').innerHTML = `<thead><tr><th>Lúc nào</th><th>Thời lượng</th><th>Easing</th><th>Chuyển động</th></tr></thead><tbody>${MO.map(([a, b, c, d]) => `<tr><td>${esc(a)}</td><td class="mono">${esc(b)}</td><td class="mono">${esc(c)}</td><td>${esc(d)}</td></tr>`).join('')}</tbody>`;
+document.getElementById('demo').innerHTML = `
+  <div class="card demo-card"><div class="tile">${vid('lrsc2069')}</div><div class="nm">Di chuột vào đây</div><div class="mt"><span>hover · nhấn</span></div></div>
+  <div style="display:flex;flex-direction:column;gap:10px"><button class="btn primary" type="button" id="demo-open" style="min-height:44px">Mở thử hộp thoại</button><button class="btn" type="button" id="demo-toast-btn" style="min-height:44px">Hiện thử toast</button></div>
+  <div class="demo-dlg" id="demo-dlg"><b style="font-weight:500">Import to Spine</b><p class="cap" style="margin:6px 0 12px">Hộp thoại mở trong 220 ms.</p><button class="btn" type="button" id="demo-close" style="min-height:36px">Đóng</button></div>
+  <div class="demo-toast" id="demo-toast" style="width:320px">${toast('check', 'var(--green)', 'rgba(45,184,104,.14)', 'Imported lrsc45', 'Reopened in Spine', '')}</div>`;
+const dd = document.getElementById('demo-dlg'), dt = document.getElementById('demo-toast');
+document.getElementById('demo-open').onclick = () => dd.classList.add('open');
+document.getElementById('demo-close').onclick = () => dd.classList.remove('open');
+let tt;
+document.getElementById('demo-toast-btn').onclick = () => { dt.classList.add('open'); clearTimeout(tt); tt = setTimeout(() => dt.classList.remove('open'), 4000); };
+
+// ---------- theme switch ----------
+const setTheme = (t) => {
+  if (t === 'dark') document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme;
+  document.querySelectorAll('.theme button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === t)));
+  try { localStorage.setItem('ss-design-theme', t); } catch (e) { /* storage off */ }
+};
+document.querySelectorAll('.theme button').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.set)));
+try { setTheme(localStorage.getItem('ss-design-theme') === 'dark' ? 'dark' : 'light'); } catch (e) { setTheme('light'); }
+
+// ---------- videos play only while on screen ----------
+const vio = new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target;
+  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+}), { rootMargin: '200px' });
+document.querySelectorAll('video[data-src]').forEach((v) => vio.observe(v));
+
+// scale the 1440×900 mock screens to their box
+const fit = () => document.querySelectorAll('.scaler').forEach((s) => {
+  const w = +s.dataset.w, h = +s.dataset.h, k = s.clientWidth / w;
+  s.style.height = h * k + 'px';
+  s.firstElementChild.style.transform = `scale(${k})`;
+});
+const ro = new ResizeObserver(fit);
+document.querySelectorAll('.scaler').forEach((s) => ro.observe(s));
+fit();
+}
+</script>
+</body>
+</html>

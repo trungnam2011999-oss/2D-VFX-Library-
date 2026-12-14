@@ -1,0 +1,28 @@
+{
+ "cells": {
+  "1": "b8760490-3f08-4c52-b498-e758026189bf::default::hit1",
+  "2": "b8760490-3f08-4c52-b498-e758026189bf::default::hit2",
+  "3": "b8760490-3f08-4c52-b498-e758026189bf::default::hit3",
+  "4": "b8760490-3f08-4c52-b498-e758026189bf::default::ready",
+  "5": "b8760490-3f08-4c52-b498-e758026189bf::default::run",
+  "6": "dd0ec475-f283-4b9d-91af-80f23ab3bdbd::default::skill0",
+  "7": "6f126a8d-b67d-4d48-9136-8c3995b8cd9e::default::skill0",
+  "8": "b8760490-3f08-4c52-b498-e758026189bf::default::skill0",
+  "9": "c8ae8de1-c01c-4e41-b46c-77901ec96563::default::skill0_hit",
+  "10": "fa8f2a64-af49-4717-aef5-c83f32321591::default::skill0_hit",
+  "11": "97d06751-3815-420f-9231-16f3f775019c::default::skill1",
+  "12": "b8760490-3f08-4c52-b498-e758026189bf::default::skill1",
+  "13": "b05d7eda-a7d8-4d15-82c9-7da40850a296::default::skill1_fly",
+  "14": "126431f7-ec6e-440d-8515-886b277f1a6e::default::skill1_hit",
+  "15": "b8760490-3f08-4c52-b498-e758026189bf::default::skill1beifen",
+  "16": "b8760490-3f08-4c52-b498-e758026189bf::default::style",
+  "17": "b8760490-3f08-4c52-b498-e758026189bf::default::win",
+  "18": "b8760490-3f08-4c52-b498-e758026189bf::default::win2",
+  "19": "9845f7ec-fd06-433e-a167-0fb690f3ac92::default::appear",
+  "20": "9845f7ec-fd06-433e-a167-0fb690f3ac92::default::dead",
+  "21": "9845f7ec-fd06-433e-a167-0fb690f3ac92::default::fate",
+  "22": "9845f7ec-fd06-433e-a167-0fb690f3ac92::default::hit1",
+  "23": "9845f7ec-fd06-433e-a167-0fb690f3ac92::default::hit2",
+  "24": "9845f7ec-fd06-433e-a167-0fb690f3ac92::default::hit3"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "cells": {
+  "1": "dcb6d21f-f91c-42f2-a1dc-2d21a2e615e7::default::bi_qi_up_mingzhong1",
+  "2": "8a749a4d-ab17-4d8e-ae41-a64c9920caad::default::bi_qi_up_mingzhong1",
+  "3": "014a6982-77a2-4eb7-b3d2-eda712c080a5::default::blkl_up_mingzhong",
+  "4": "ae861eb1-754c-4413-ab1c-5488cc2fa1a7::default::blkl_up_mingzhong",
+  "5": "20296ca7-b1ea-4bec-ac2d-e2f8cfbcd6db::default::idle_1",
+  "6": "df10702f-38a4-4149-bd6f-12522909e716::default::death_1",
+  "7": "94bda30f-b335-4f91-ab90-79eba579a69c::default::death_2",
+  "8": "38c6c808-d842-4da8-93ae-e59029adf5db::default::death_1",
+  "9": "e0609ce8-1b7e-4fa5-90af-8b5da8caf57c::default::death_2",
+  "10": "eb13e47b-15e7-4ebf-8b8d-b548073959c4::default::idle_1",
+  "11": "553bb3d4-5470-4028-a7d7-cf43f4ebaddc::default::grhx_up_mingzhong_1",
+  "12": "36ca34a2-cfd8-4c15-9c1e-d43c2ba2b98e::default::grhx_up_mingzhong_1",
+  "13": "e8c0ec89-7616-48b6-9a03-8317a3f2cb3f::default::death_2",
+  "14": "86aff9a7-74fb-441d-b32c-9966e07d641f::default::death_2",
+  "15": "1f9e69f7-e19d-4ba8-b45c-48d307f64f74::default::gt_skill_mingzhong_1",
+  "16": "579789cd-ef39-4ebb-98d6-d54f025df1a1::default::gt_skill_mingzhong_1",
+  "17": "1f9e69f7-e19d-4ba8-b45c-48d307f64f74::default::gt_skill_mingzhong_2",
+  "18": "579789cd-ef39-4ebb-98d6-d54f025df1a1::default::gt_skill_mingzhong_2",
+  "19": "1f9e69f7-e19d-4ba8-b45c-48d307f64f74::default::gt_up_mingzhong_fanse",
+  "20": "746df8cb-4182-4497-87ae-2d560363397d::default::idle_1",
+  "21": "0d96f39e-ed2e-4e59-bdd8-c633101fedf4::default::death_2",
+  "22": "f9310e3b-9d6f-4244-a3be-0494a73d10fd::default::idle_1",
+  "23": "87281fa4-1c02-47b8-a635-359adce75dcb::default::idle_1",
+  "24": "87281fa4-1c02-47b8-a635-359adce75dcb::default::idle_2"
+ }
+}
